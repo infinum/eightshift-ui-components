@@ -13,6 +13,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 | Removed API | Replacement |
 | --- | --- |
+| Legacy `Tabs` designs and the `vertical` / `flat` props | Choose a fixed-orientation [tabs design](./docs/components/tabs.md): `basic`, `segmented`, `pill`, `pillVertical`, `sidebar`, or `iconSidebar`. |
 | `OptionsPanel`, `OptionsPanelSection` | Use `ContainerGroup` with `Container` children. Map the old panel `title` to `label` and render `help` separately. Add `es:max-w-lg` to a `Container` to retain the section width. |
 | `OptionsPanelHeader`, `OptionsPanelIntro` | `PageHeader`, `IntroCard` |
 | `ContainerPanel` | [`Panel` for layout only](./docs/migrations/container-panel.md). Compose headings, actions, toggles, or `Disclosure` separately as needed. Use conditional rendering instead of `hidden` if the panel should not mount. |

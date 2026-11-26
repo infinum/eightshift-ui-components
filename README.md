@@ -22,6 +22,7 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 - [List](./docs/components/list.md) — editable and reorderable lists.
 - [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
 - [Popover](./docs/components/popover.md) — built-in triggers and custom anchoring.
+- [Tabs](./docs/components/tabs.md) — six designs with fixed orientations.
 
 ## Migration prompts
 

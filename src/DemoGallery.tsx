@@ -68,7 +68,7 @@ export const DemoGallery = ({ groups, settings }: { groups: [DemoGroup, ...DemoG
 							<p className='es:text-sm es:text-secondary-700'>{description}</p>
 						</div>
 						<Tabs
-							type='underlineSecondary'
+							type='basic'
 							selectedKey={id === activeGroup.id ? activeExample.id : examples[0].id}
 							onSelectionChange={(key) => selectExample(String(key))}
 						>

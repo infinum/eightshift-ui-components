@@ -278,32 +278,58 @@ function DisclosureExample() {
 
 function TabsExample() {
 	const [showVenue, setShowVenue] = useState(true);
+	const variants = [
+		['basic', 'Basic'],
+		['segmented', 'Segmented'],
+		['pill', 'Pill horizontal'],
+		['pillVertical', 'Pill vertical'],
+		['sidebar', 'Sidebar'],
+		['iconSidebar', 'Icon sidebar'],
+	] as const;
 	return (
-		<Tabs type='underlineSecondary'>
-			<TabList aria-label='Event card inspector'>
-				<Tab label='Content' />
-				<Tab label='Display' />
-				<Tab
-					label='Registration'
-					disabled
-				/>
-			</TabList>
-			<TabPanel className='es:pt-3'>
-				<BlockPreview label='Event card preview'>
-					<p className={previewHeading}>Saturday printmaking workshop</p>
-					<p className={muted}>Saturday, 10 am{showVenue && ' · Paper Mill Studio'}</p>
+		<div className='es:space-y-6'>
+			{variants.map(([type, name]) => (
+				<BlockPreview
+					key={type}
+					label={name}
+				>
+					<Tabs type={type}>
+						<TabList aria-label={`${name} event card inspector`}>
+							<Tab
+								label='Content'
+								icon={fieldLabel}
+								subtitle='Event details'
+							/>
+							<Tab
+								label='Display'
+								icon={layoutAlt}
+								subtitle='Card appearance'
+							/>
+							<Tab
+								label='Registration'
+								icon={options}
+								disabled
+							/>
+						</TabList>
+						<TabPanel className='es:pt-3'>
+							<BlockPreview label='Event card preview'>
+								<p className={previewHeading}>Saturday printmaking workshop</p>
+								<p className={muted}>Saturday, 10 am{showVenue && ' · Paper Mill Studio'}</p>
+							</BlockPreview>
+						</TabPanel>
+						<TabPanel className='es:pt-3'>
+							<Toggle
+								label='Show venue in the event card'
+								checked={showVenue}
+								onChange={setShowVenue}
+							/>
+							<p className={muted}>Switch back to Content to see the card.</p>
+						</TabPanel>
+						<TabPanel>Registration is managed by the ticket provider.</TabPanel>
+					</Tabs>
 				</BlockPreview>
-			</TabPanel>
-			<TabPanel className='es:pt-3'>
-				<Toggle
-					label='Show venue in the event card'
-					checked={showVenue}
-					onChange={setShowVenue}
-				/>
-				<p className={muted}>Switch back to Content to see the card.</p>
-			</TabPanel>
-			<TabPanel>Registration is managed by the ticket provider.</TabPanel>
-		</Tabs>
+			))}
+		</div>
 	);
 }
 
@@ -327,7 +353,7 @@ function SettingsExample() {
 					</Button>
 				}
 			/>
-			<Tabs vertical>
+			<Tabs type='sidebar'>
 				<TabList aria-label='Journal settings sections'>
 					<Tab label='General' />
 					<Tab label='Search' />
