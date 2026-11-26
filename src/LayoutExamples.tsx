@@ -1,0 +1,584 @@
+import { useId, useState, type ComponentProps, type ReactNode } from 'react';
+import {
+	AnimatedVisibility,
+	BaseControl,
+	Button,
+	ColumnConfigSlider,
+	Container,
+	ContainerGroup,
+	Disclosure,
+	DisclosureGroup,
+	HStack,
+	Input,
+	IntroCard,
+	MiniResponsive,
+	OptionPicker,
+	PageHeader,
+	Panel,
+	Responsive,
+	ResponsivePreview,
+	Spacer,
+	Tab,
+	TabList,
+	TabPanel,
+	Tabs,
+	Toggle,
+	ToggleButton,
+	VStack,
+} from '../lib';
+import { animationGeneric, columnGuttersLr, dropdownClose, fieldLabel, group, layoutAlt, newTab, options, previewResponsive, responsive, verticalSpacing } from '../lib/icons';
+import type { DemoGroup } from './DemoGallery';
+
+const muted = 'es:text-sm es:text-secondary-700';
+const frame = 'es:min-w-0 es:rounded-xl es:border es:border-secondary-200 es:bg-secondary-50 es:p-4';
+const previewHeading = 'es:text-xl es:font-medium es:text-secondary-950';
+
+function BlockPreview({ label, children }: { label: string; children: ReactNode }) {
+	return (
+		<section
+			aria-label={label}
+			className={`${frame} es:space-y-2`}
+		>
+			<p className='es:text-xs es:font-medium es:text-secondary-700'>{label}</p>
+			{children}
+		</section>
+	);
+}
+
+function StackExample() {
+	const [wrap, setWrap] = useState(true);
+	const [category, setCategory] = useState('All events');
+	return (
+		<VStack>
+			<Toggle
+				label='Wrap filters on narrow screens'
+				checked={wrap}
+				onChange={setWrap}
+			/>
+			<ContainerGroup label='Events listing block'>
+				<Container>
+					<VStack>
+						<p className={previewHeading}>What’s on at the library</p>
+						<HStack
+							noWrap={!wrap}
+							className='es:w-full es:max-w-78 es:overflow-x-auto es:py-1'
+						>
+							{['All events', 'Workshops', 'Book clubs', 'Family events'].map((item) => (
+								<ToggleButton
+									key={item}
+									selected={category === item}
+									onChange={() => setCategory(item)}
+								>
+									{item}
+								</ToggleButton>
+							))}
+						</HStack>
+						<p
+							className={muted}
+							role='status'
+						>
+							Previewing: {category}
+						</p>
+					</VStack>
+				</Container>
+			</ContainerGroup>
+		</VStack>
+	);
+}
+
+function SpacerExample() {
+	const [divider, setDivider] = useState(true);
+	return (
+		<VStack>
+			<Toggle
+				label='Show delivery divider'
+				checked={divider}
+				onChange={setDivider}
+			/>
+			<ContainerGroup label='Order confirmation settings'>
+				<Container>
+					<p className='es:font-medium'>Sender: North Coast Books</p>
+					<p className={muted}>Customers receive this email after checkout.</p>
+				</Container>
+				<Spacer
+					size='m'
+					border={divider}
+					label={divider ? 'Delivery' : undefined}
+				/>
+				<Container>
+					<p className='es:font-medium'>Standard delivery</p>
+					<p className={muted}>Orders ship within two working days.</p>
+				</Container>
+			</ContainerGroup>
+		</VStack>
+	);
+}
+
+function BaseControlExample() {
+	const [days, setDays] = useState('3');
+	const selectId = useId();
+	return (
+		<Container standalone>
+			<BaseControl
+				icon={fieldLabel}
+				label={<label htmlFor={selectId}>Lead time</label>}
+				subtitle='Pickup block settings'
+				help={<span id={`${selectId}-help`}>The earliest pickup date shown to customers.</span>}
+				action={
+					<Button
+						size='small'
+						type='ghost'
+						disabled={days === '3'}
+						onPress={() => setDays('3')}
+					>
+						Reset
+					</Button>
+				}
+				inline
+			>
+				<select
+					id={selectId}
+					aria-describedby={`${selectId}-help`}
+					value={days}
+					onChange={(event) => setDays(event.target.value)}
+					className='es:rounded-md es:border es:border-secondary-300 es:bg-white es:p-2'
+				>
+					<option value='1'>1 day</option>
+					<option value='3'>3 days</option>
+					<option value='7'>7 days</option>
+				</select>
+			</BaseControl>
+		</Container>
+	);
+}
+
+function PanelExample() {
+	const [caption, setCaption] = useState('A self-guided walk along the harbour.');
+	return (
+		<Panel className={frame}>
+			<p className='es:font-medium'>Feature card block</p>
+			<BlockPreview label='Editor canvas'>
+				<p className={previewHeading}>Harbour walking trail</p>
+				<Input.Text
+					aria-label='Feature card caption'
+					value={caption}
+					onChange={setCaption}
+					placeholder='Write a caption…'
+				/>
+			</BlockPreview>
+			<p className={muted}>Edit the caption where it appears in the card.</p>
+		</Panel>
+	);
+}
+
+function VisibilityExample() {
+	const [show, setShow] = useState(false);
+	return (
+		<VStack>
+			<Toggle
+				label='Show closure notice'
+				checked={show}
+				onChange={setShow}
+			/>
+			<BlockPreview label='Pool hours block preview'>
+				<p className={previewHeading}>Riverside Pool</p>
+				<AnimatedVisibility
+					visible={show}
+					noInitial
+					transition='slideFade'
+				>
+					<p className='es:rounded-lg es:bg-accent-100 es:p-3 es:text-sm es:text-accent-950'>The outdoor pool is closed on Monday for maintenance.</p>
+				</AnimatedVisibility>
+				<p className={muted}>Regular hours: 7 am–8 pm.</p>
+			</BlockPreview>
+		</VStack>
+	);
+}
+
+function ControlledDisclosureExample() {
+	const [expanded, setExpanded] = useState<Set<string | number>>(() => new Set(['accessibility']));
+	return (
+		<VStack>
+			<p className={muted}>Review the checks before publishing the event page.</p>
+			<HStack>
+				<Button
+					onPress={() => setExpanded(new Set(['accessibility', 'publishing']))}
+					disabled={expanded.size === 2}
+				>
+					Expand all checks
+				</Button>
+				<Button
+					onPress={() => setExpanded(new Set())}
+					disabled={expanded.size === 0}
+				>
+					Collapse all checks
+				</Button>
+			</HStack>
+			<DisclosureGroup
+				expandedKeys={expanded}
+				onExpandedChange={setExpanded}
+			>
+				<Disclosure
+					id='accessibility'
+					label='Accessibility'
+				>
+					The event poster includes a text alternative. The date and venue also appear in the page copy.
+				</Disclosure>
+				<Disclosure
+					id='publishing'
+					label='Publishing'
+				>
+					The registration link has been checked. The page is scheduled for 9 am on Monday.
+				</Disclosure>
+			</DisclosureGroup>
+			<p
+				className={muted}
+				role='status'
+			>
+				Open checks: {expanded.size} of 2
+			</p>
+		</VStack>
+	);
+}
+
+function DisclosureExample() {
+	return (
+		<VStack>
+			<Disclosure
+				standalone
+				label='Advanced block settings'
+				subtitle='Team directory block'
+			>
+				<p className={muted}>
+					This block uses the anchor <code>team-directory</code> so the page navigation can jump directly to it.
+				</p>
+			</Disclosure>
+			<BlockPreview label='Visitor FAQ preview'>
+				<DisclosureGroup
+					allowsMultipleExpanded={false}
+					defaultExpandedKeys={['tickets']}
+				>
+					<Disclosure
+						id='tickets'
+						label='Do I need a ticket?'
+					>
+						Entry to the exhibition is free. Book ahead if you are bringing a group of ten or more.
+					</Disclosure>
+					<Disclosure
+						id='access'
+						label='Is there step-free access?'
+					>
+						Use the east entrance for step-free access. The lift serves both exhibition floors.
+					</Disclosure>
+				</DisclosureGroup>
+			</BlockPreview>
+		</VStack>
+	);
+}
+
+function TabsExample() {
+	const [showVenue, setShowVenue] = useState(true);
+	return (
+		<Tabs type='underlineSecondary'>
+			<TabList aria-label='Event card inspector'>
+				<Tab label='Content' />
+				<Tab label='Display' />
+				<Tab
+					label='Registration'
+					disabled
+				/>
+			</TabList>
+			<TabPanel className='es:pt-3'>
+				<BlockPreview label='Event card preview'>
+					<p className={previewHeading}>Saturday printmaking workshop</p>
+					<p className={muted}>Saturday, 10 am{showVenue && ' · Paper Mill Studio'}</p>
+				</BlockPreview>
+			</TabPanel>
+			<TabPanel className='es:pt-3'>
+				<Toggle
+					label='Show venue in the event card'
+					checked={showVenue}
+					onChange={setShowVenue}
+				/>
+				<p className={muted}>Switch back to Content to see the card.</p>
+			</TabPanel>
+			<TabPanel>Registration is managed by the ticket provider.</TabPanel>
+		</Tabs>
+	);
+}
+
+function SettingsExample() {
+	const [draft, setDraft] = useState({ name: 'North Coast Journal', indexing: true });
+	const [saved, setSaved] = useState(draft);
+	const dirty = draft.name !== saved.name || draft.indexing !== saved.indexing;
+	const valid = draft.name.trim().length > 0;
+	return (
+		<VStack>
+			<PageHeader
+				level={4}
+				title='Journal settings'
+				actions={
+					<Button
+						type='selected'
+						disabled={!dirty || !valid}
+						onPress={() => setSaved(draft)}
+					>
+						Save settings
+					</Button>
+				}
+			/>
+			<Tabs vertical>
+				<TabList aria-label='Journal settings sections'>
+					<Tab label='General' />
+					<Tab label='Search' />
+				</TabList>
+				<TabPanel>
+					<IntroCard
+						title='Site identity'
+						subtitle='Set the name used in navigation and the browser title.'
+					/>
+					<ContainerGroup label='Identity'>
+						<Container>
+							<Input.Text
+								label='Site name'
+								value={draft.name}
+								onChange={(name) => setDraft({ ...draft, name })}
+							/>
+						</Container>
+					</ContainerGroup>
+				</TabPanel>
+				<TabPanel>
+					<IntroCard
+						title='Search visibility'
+						subtitle='Choose whether search engines should index the journal.'
+					/>
+					<ContainerGroup label='Indexing'>
+						<Container>
+							<Toggle
+								label='Allow search indexing'
+								checked={draft.indexing}
+								onChange={(indexing) => setDraft({ ...draft, indexing })}
+							/>
+						</Container>
+					</ContainerGroup>
+				</TabPanel>
+			</Tabs>
+			<p
+				role='status'
+				className={muted}
+			>
+				{dirty ? 'Unsaved changes' : 'Settings are saved for this demo.'}
+			</p>
+		</VStack>
+	);
+}
+
+const breakpointData = { mobile: 0, tablet: 640, desktop: 960 };
+const breakpoints = Object.keys(breakpointData);
+const galleryOptions = [
+	{ value: '1', label: '1 column' },
+	{ value: '2', label: '2 columns' },
+	{ value: '3', label: '3 columns' },
+];
+type ResponsiveValue = NonNullable<ComponentProps<typeof Responsive>['value']>;
+type ResponsiveControl = Parameters<ComponentProps<typeof Responsive>['children']>[0];
+
+function getGalleryPicker({ breakpoint, handleChange, currentValue }: ResponsiveControl) {
+	return {
+		'aria-label': `Gallery columns: ${breakpoint === '_default' ? 'default' : breakpoint}`,
+		options: galleryOptions,
+		value: currentValue === undefined ? undefined : String(currentValue),
+		onChange: (value: ComponentProps<typeof OptionPicker.Buttons>['value']) => handleChange(String(value)),
+	};
+}
+
+function GalleryPreview({ value }: { value: ResponsiveValue }) {
+	return (
+		<BlockPreview label='Studio tour gallery preview'>
+			<div className='es:grid es:gap-3 es:sm:grid-cols-3'>
+				{(['mobile', 'tablet', 'desktop'] as const).map((device) => {
+					const columns = Number((device === 'desktop' && value.desktop) || (device !== 'mobile' && value.tablet) || value['_default'] || '1');
+					return (
+						<div
+							key={device}
+							className='es:min-w-0 es:space-y-2'
+						>
+							<p className='es:text-sm es:font-medium es:capitalize'>
+								{device} · {columns} {columns === 1 ? 'column' : 'columns'}
+							</p>
+							<ul
+								className='es:grid es:gap-1'
+								style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+							>
+								{['Print shop', 'Kiln room', 'Gallery'].map((room) => (
+									<li
+										key={room}
+										className='es:rounded-md es:bg-accent-100 es:px-2 es:py-3 es:text-xs es:wrap-break-word es:text-accent-950'
+									>
+										{room}
+									</li>
+								))}
+							</ul>
+						</div>
+					);
+				})}
+			</div>
+		</BlockPreview>
+	);
+}
+
+function ResponsiveExample() {
+	const [value, setValue] = useState<ResponsiveValue>({ _default: '1', tablet: '2', desktop: '3' });
+	const [compact, setCompact] = useState(false);
+	const Control = compact ? MiniResponsive : Responsive;
+	return (
+		<VStack>
+			<Toggle
+				label='Use compact toolbar control'
+				checked={compact}
+				onChange={setCompact}
+			/>
+			<Control
+				label='Gallery columns'
+				value={value}
+				onChange={setValue}
+				breakpoints={breakpoints}
+				breakpointData={breakpointData}
+				options={galleryOptions}
+				noModeSelect
+			>
+				{(controls) => (controls.isInlineCollapsedView ? <OptionPicker.Menu {...getGalleryPicker(controls)} /> : <OptionPicker.Buttons {...getGalleryPicker(controls)} />)}
+			</Control>
+			<GalleryPreview value={value} />
+		</VStack>
+	);
+}
+
+function BreakpointPreviewExample() {
+	const [desktopFirst, setDesktopFirst] = useState(false);
+	const value = desktopFirst ? { _desktopFirst: true, _default: '3', 'max-tablet': '1', 'max-desktop': '2' } : { _default: '1', tablet: '2', desktop: '3' };
+	return (
+		<VStack>
+			<Toggle
+				label='Show desktop-first rules'
+				checked={desktopFirst}
+				onChange={setDesktopFirst}
+			/>
+			<p className={muted}>Compare two ways to set the same gallery layout: one column below 640 px, two from 640 px, and three from 960 px.</p>
+			<div className='es:max-w-full es:overflow-x-auto'>
+				<ResponsivePreview
+					value={value}
+					options={galleryOptions}
+					breakpoints={breakpoints}
+					desktopFirstBreakpoints={['max-tablet', 'max-desktop']}
+					breakpointData={breakpointData}
+				/>
+			</div>
+		</VStack>
+	);
+}
+
+function ColumnOutputExample() {
+	const [range, setRange] = useState<[number, number]>([3, 8]);
+	const [start, end] = range;
+	const span = end - start + 1;
+	return (
+		<VStack>
+			<ColumnConfigSlider
+				label='Pull quote columns'
+				value={range}
+				onChange={setRange}
+			/>
+			<BlockPreview label='Article grid preview'>
+				<div className='es:grid es:grid-cols-12 es:gap-1'>
+					{Array.from({ length: 12 }, (_, index) => (
+						<span
+							key={index}
+							aria-hidden='true'
+							className='es:h-2 es:rounded-sm es:bg-secondary-200'
+						/>
+					))}
+					<blockquote
+						className='es:min-w-0 es:rounded-md es:bg-accent-100 es:p-2 es:text-sm es:wrap-break-word es:text-accent-950'
+						style={{ gridColumn: `${start} / span ${span}` }}
+					>
+						“A garden is never quite finished.”
+					</blockquote>
+				</div>
+				<p className={muted}>
+					Start: {start} · Span: {span} {span === 1 ? 'column' : 'columns'} · End: {end}
+				</p>
+			</BlockPreview>
+			<Button
+				onPress={() => setRange([3, 8])}
+				disabled={start === 3 && end === 8}
+			>
+				Reset columns
+			</Button>
+		</VStack>
+	);
+}
+
+function ColumnConfigExample() {
+	const [range, setRange] = useState<[number, number]>([2, 13]);
+	const [lockStart, setLockStart] = useState(false);
+	const [lockedTemplate, setLockedTemplate] = useState(false);
+	const [start, end] = range;
+	return (
+		<VStack>
+			<Toggle
+				label='Use locked site template'
+				checked={lockedTemplate}
+				onChange={setLockedTemplate}
+			/>
+			<Toggle
+				label='Lock the start edge'
+				checked={lockStart}
+				onChange={setLockStart}
+				disabled={lockedTemplate}
+			/>
+			<ColumnConfigSlider
+				label='Hero banner placement'
+				subtitle='12 content columns, plus two outer gutters'
+				help='Move either edge into a gutter to extend the banner beyond the content area.'
+				columns={14}
+				showOuterAsGutter
+				disableOffset={lockStart}
+				disabled={lockedTemplate}
+				value={range}
+				onChange={setRange}
+			/>
+			<p className={muted}>{start === 1 || end === 14 ? 'The banner extends into the outer gutter.' : 'The banner stays inside the content grid.'}</p>
+		</VStack>
+	);
+}
+
+export const layoutGroups: [DemoGroup, DemoGroup] = [
+	{
+		id: 'layout',
+		title: 'Layout & navigation',
+		description: 'Compose block toolbars, editor panels, and settings pages.',
+		examples: [
+			{ id: 'stacks', title: 'Stacks & containers', icon: layoutAlt, content: <StackExample /> },
+			{ id: 'spacer', title: 'Spacer', icon: verticalSpacing, content: <SpacerExample /> },
+			{ id: 'base-ctrl', title: 'Field layout', icon: fieldLabel, content: <BaseControlExample /> },
+			{ id: 'cont-panel', title: 'Panel', icon: group, content: <PanelExample /> },
+			{ id: 'anim-vis', title: 'Animated visibility', icon: animationGeneric, content: <VisibilityExample /> },
+			{ id: 'controlled-disclosure', title: 'Controlled disclosure', icon: dropdownClose, content: <ControlledDisclosureExample /> },
+			{ id: 'expandable', title: 'Disclosure', icon: dropdownClose, content: <DisclosureExample /> },
+			{ id: 'tabs', title: 'Tabs', icon: newTab, content: <TabsExample /> },
+			{ id: 'opt-panel', title: 'Settings page', icon: options, content: <SettingsExample />, wide: true },
+		],
+	},
+	{
+		id: 'responsive',
+		title: 'Responsive',
+		description: 'Set breakpoint overrides and preview how content spans the grid.',
+		examples: [
+			{ id: 'responsive-2', title: 'Responsive & MiniResponsive', icon: responsive, content: <ResponsiveExample />, wide: true },
+			{ id: 'resp-preview', title: 'Breakpoint previews', icon: previewResponsive, content: <BreakpointPreviewExample />, wide: true },
+			{ id: 'column-output', title: 'Live column output', icon: columnGuttersLr, content: <ColumnOutputExample />, wide: true },
+			{ id: 'col-config-slider', title: 'Column config slider', icon: columnGuttersLr, content: <ColumnConfigExample />, wide: true },
+		],
+	},
+];

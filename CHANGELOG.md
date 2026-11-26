@@ -35,6 +35,8 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- Updated demo app.
+
 - Added opt-in batch selection and removal to `List.Editable` with `allowBatchSelection`.
 
 - Migrated `List.Editable` and `List.Reorderable` to React Aria drag and drop, with keyboard handles and reduced-motion-aware reorder animations. `List.Editable` no longer deletes on drag-out; use the item menu’s Remove action instead.
