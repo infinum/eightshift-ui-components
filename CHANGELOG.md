@@ -7,6 +7,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ### Breaking changes
 
+- [`Draggable`](./docs/components/draggable.md) no longer wraps each item by default. Attach `itemRef` to the item’s DOM root or pass `itemWrapper` to keep the wrapper.
+
 The old component exports below were removed. Update imports and JSX as follows:
 
 | Removed API | Replacement |

@@ -16,6 +16,7 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 ## Component documentation
 
 - [Disclosure](./docs/components/disclosure.md) — standalone panels, grouping, and migration from `Expandable`.
+- [Draggable](./docs/components/draggable.md) — sortable custom layouts and wrapper-free items.
 - [FilePickerShell](./docs/components/file-picker-shell.md) — file and image previews.
 - [Input](./docs/components/input.md) — text, search, multiline, numeric, and link inputs.
 - [List](./docs/components/list.md) — editable and reorderable lists.

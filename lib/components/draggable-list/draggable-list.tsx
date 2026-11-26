@@ -2,7 +2,8 @@ import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import { type ComponentProps, type ReactNode, useMemo } from 'react';
 import { Container } from '../base-control/container';
-import { getListLabel, ReorderableGrid, useReorderableRows, type ItemControlsPlacement, type ListItemControls } from '../list/reorderable-grid';
+import { getListLabel, ReorderableGrid, type ItemControlsPlacement, type ListItemControls } from '../list/reorderable-grid';
+import { useReorderableRows } from '../list/use-reorderable-rows';
 import { BaseControl } from '../base-control/base-control';
 import type { Prettify } from '../../utilities/types';
 

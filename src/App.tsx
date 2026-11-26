@@ -192,11 +192,6 @@ type DemoDraggableItem = {
 type DemoDraggableListItem = DemoDraggableItem & {
 	icon?: ReactElement;
 };
-type DemoDraggableRenderItem = DemoDraggableItem & {
-	updateData: (newValue: Partial<DemoDraggableItem>) => void;
-	itemIndex: number;
-	deleteItem: () => void;
-};
 type DemoDraggableListRenderItem = DemoDraggableListItem & {
 	updateData: (newValue: Partial<DemoDraggableListItem>) => void;
 	itemIndex: number;
@@ -205,16 +200,6 @@ type DemoDraggableListRenderItem = DemoDraggableListItem & {
 type FilePickerShellDemoProps = ComponentProps<typeof FilePickerShell.Image>;
 
 const isStringValue = <T,>(value: T): value is T & string => Object.prototype.toString.call(value) === '[object String]';
-
-// SAFETY: This adapter binds Draggable's generic item contract to the demo item type.
-const TypedDraggable = Draggable as (props: {
-	items?: DemoDraggableItem[] | null;
-	onChange: (items: DemoDraggableItem[]) => void;
-	className?: string;
-	onAfterItemRemove?: (item: DemoDraggableItem) => void;
-	axis?: 'both' | 'horizontal' | 'vertical';
-	children: (item: DemoDraggableRenderItem) => ReactNode;
-}) => ReactNode;
 
 // SAFETY: This adapter binds DraggableList's generic item contract to the demo item type.
 const TypedDraggableList = List.Reorderable as (props: {
@@ -4201,7 +4186,7 @@ function App() {
 						inline
 					/>
 
-					<TypedDraggable
+					<Draggable<DemoDraggableItem>
 						items={draggableItems}
 						onChange={handleDraggableItemsChange}
 						className={clsx(
@@ -4212,11 +4197,14 @@ function App() {
 						onAfterItemRemove={(item) => console.log('Removed item:', item)}
 						axis={draggableLayout === 'grid' ? 'both' : draggableLayout}
 					>
-						{(item) => {
+						{(item, { itemRef }) => {
 							const { toggle, title, updateData, deleteItem } = item;
 
 							return (
-								<div className='es:relative es:flex es:size-full es:flex-col es:gap-2 es:rounded-lg es:border es:border-secondary-200 es:bg-secondary-50 es:p-2'>
+								<div
+									ref={itemRef}
+									className='es:relative es:flex es:size-full es:flex-col es:gap-2 es:rounded-lg es:border es:border-secondary-200 es:bg-secondary-50 es:p-2'
+								>
 									<DraggableHandle className='es:absolute es:top-1 es:right-1' />
 									<p>{title}</p>
 									<Switch
@@ -4234,7 +4222,7 @@ function App() {
 								</div>
 							);
 						}}
-					</TypedDraggable>
+					</Draggable>
 
 					<pre className='es:w-xs es:overflow-clip'>{JSON.stringify(draggableItems, null, 2)}</pre>
 				</TabPanel>

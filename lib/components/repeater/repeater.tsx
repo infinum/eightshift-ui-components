@@ -1,7 +1,8 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import { getListLabel, ReorderableGrid, useReorderableRows, type ListItemControls } from '../list/reorderable-grid';
+import { getListLabel, ReorderableGrid, type ListItemControls } from '../list/reorderable-grid';
+import { useReorderableRows } from '../list/use-reorderable-rows';
 import type { Key } from 'react-aria-components';
 import { Checkbox } from '../checkbox/checkbox';
 import { isString } from '../../utilities/es-dash';
