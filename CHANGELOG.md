@@ -5,6 +5,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Added `FilePickerShell.File` and `FilePickerShell.Image` with variant-specific props. Existing `FilePickerShell` calls still work.
+
 - Added `OptionPicker.Segmented` for segmented radios and `OptionPicker.Checkboxes` for visible multi-selection with optional Select all. Legacy `toggleButtonsSplit` and `radiosSegmented` calls still work.
 
 - Added `OptionPicker` with typed `Buttons`, `Radios`, `Menu`, `Submenu`, and `MenuItems` variants, plus `Select`, `SelectAsync`, `MultiSelect`, and `MultiSelectAsync` aliases for the existing dropdown pickers. The standalone dropdown exports are unchanged; `OptionSelect` still works but is deprecated.

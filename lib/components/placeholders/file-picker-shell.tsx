@@ -7,120 +7,88 @@ import { SmartImage } from '../smart-image/smart-image';
 
 type ShellType = 'image' | 'file';
 
-type SmartImageClassNameContext = {
-	hasAnalysed?: boolean;
-	isTransparent?: boolean;
-	transparencyInfo?: {
-		left?: boolean;
-		right?: boolean;
-		top?: boolean;
-		bottom?: boolean;
-	};
-	isDark?: boolean;
-	hasError?: boolean;
-};
+type SmartImageRenderer = Exclude<ComponentPropsWithoutRef<typeof SmartImage>['children'], ReactNode>;
+type FilePickerShellRender = (context: Pick<Parameters<SmartImageRenderer>[0], 'dominantColors' | 'isDark' | 'isTransparent'> & { hasError?: boolean }) => ReactNode;
 
-type SmartImageChildContext = {
-	image?: ReactNode;
-	dominantColors?: Array<{ color?: string; isDark?: boolean; saturation?: number }>;
-	isDark?: boolean;
-	hasAnalysed?: boolean;
-	isTransparent?: boolean;
-	hasError?: boolean;
-	errorBadge?: ReactNode;
-};
-
-type FilePickerShellProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
+type SharedShellProps = {
 	/** Current file URL. */
 	url?: string;
-	/** File type icon override. Defaults to `'file'`. */
-	type?: ShellType;
-	/** Icon to display within the button. Defaults to `file`. */
-	icon?: ReactNode;
-	/** Classes to pass to the component. */
+	/** Classes to pass to the preview. */
 	className?: string;
-	children?: ReactNode | ((context: { dominantColors?: SmartImageChildContext['dominantColors']; isDark?: boolean; isTransparent?: boolean; hasError?: boolean }) => ReactNode);
 	/** Content to display if no file is selected. */
 	noUrlContent?: ReactNode;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
 
-type FilePickerShellRender = (context: { dominantColors?: SmartImageChildContext['dominantColors']; isDark?: boolean; isTransparent?: boolean; hasError?: boolean }) => ReactNode;
+type FileShellProps = SharedShellProps &
+	Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
+		/** Icon to display in the preview. Defaults to the file icon. */
+		icon?: ReactNode;
+		children?: ReactNode;
+	};
 
-const isRenderFunction = (value: ReactNode | FilePickerShellRender): value is FilePickerShellRender => Object.prototype.toString.call(value) === '[object Function]';
+type ImageShellProps = SharedShellProps & {
+	/** Actions, or a renderer that receives image analysis and error state. */
+	children?: ReactNode | FilePickerShellRender;
+};
 
-// SAFETY: This adapter exposes the SmartImage render context fields consumed by FilePickerShell.
-const TypedSmartImage = SmartImage as (props: {
-	src?: string;
-	alt?: string;
-	className?: (context: SmartImageClassNameContext) => string;
-	children?: (context: SmartImageChildContext) => ReactNode;
-}) => ReactNode;
+type FilePickerShellProps = Omit<FileShellProps, 'children'> &
+	ImageShellProps & {
+		/** Preview mode. Defaults to `file`. */
+		type?: ShellType;
+	};
 
-/**
- * A shell for a file picker UI, handling both rich visual presentation and simple file placeholders.
- *
- * @component
- * @param {FilePickerShellProps} props - Component props.
- *
- * @returns {JSX.Element} The FilePickerShell component.
- *
- * @example
- * <FilePickerShell
- * 	className='es:w-full'
- * 	url='myfile.json'
- * 	noUrlContent={<Button size='large'>Upload</Button>}
- * >
- * 	<Button flat>Replace</Button>
- * 	<Button flat>Remove</Button>
- * </FilePickerShell>
- *
- * @example
- * <FilePickerShell
- * 	className='es:w-full'
- * 	url='https://picsum.photos/300/200'
- * 	noUrlContent={<Button size='large'>Upload</Button>}
- * 	type='image'
- * >
- * 	<Button type='glass'>Replace</Button>
- * 	<Button type='glass'>Remove</Button>
- * </FilePickerShell>
- */
-export const FilePickerShell = (props: Prettify<FilePickerShellProps>) => {
-	const { url, type = 'file', icon = file, children, className, noUrlContent, hidden, ...rest } = props;
+const isRenderFunction = (value: ImageShellProps['children']): value is FilePickerShellRender => Object.prototype.toString.call(value) === '[object Function]';
 
+const renderEmptyShell = (content: ReactNode) => {
+	if (!content) {
+		return null;
+	}
+
+	return <div className='es:grid es:w-full es:auto-cols-fr es:grid-flow-col es:gap-2 es:p-px'>{content}</div>;
+};
+
+/** Preview a generic file and render its actions. */
+const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden, ...rest }: Prettify<FileShellProps>) => {
 	if (hidden) {
 		return null;
 	}
 
 	if (!url) {
-		return noUrlContent ? <div className={clsx('es:grid es:w-full es:auto-cols-fr es:grid-flow-col es:gap-2 es:p-px')}>{noUrlContent}</div> : null;
-	}
-
-	if (type !== 'image') {
-		return (
-			<div
-				{...rest}
-				className={clsx(
-					'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-2 es:overflow-clip es:rounded-2xl es:border es:border-surface-200 es:bg-surface-50 es:p-2',
-					className,
-				)}
-			>
-				{type === 'file' ? (
-					<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-2 es:rounded-xl es:bg-white/50 es:px-2 es:py-4 es:font-mono es:text-sm es:text-surface-700 es:inset-ring es:inset-ring-surface-100 es:icon:size-6 es:icon:text-surface-500'>
-						{icon}
-						<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
-					</div>
-				) : null}
-
-				{children && !isRenderFunction(children) ? <div className='es-button-group-h es:flex es:items-center-safe es:gap-0.75'>{children}</div> : null}
-			</div>
-		);
+		return renderEmptyShell(noUrlContent);
 	}
 
 	return (
-		<TypedSmartImage
+		<div
+			{...rest}
+			className={clsx(
+				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-2 es:overflow-clip es:rounded-2xl es:border es:border-surface-200 es:bg-surface-50 es:p-2',
+				className,
+			)}
+		>
+			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-2 es:rounded-xl es:bg-white/50 es:px-2 es:py-4 es:font-mono es:text-sm es:text-surface-700 es:inset-ring es:inset-ring-surface-100 es:icon:size-6 es:icon:text-surface-500'>
+				{icon}
+				<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
+			</div>
+
+			{Boolean(children) && <div className='es-button-group-h es:flex es:items-center-safe es:gap-0.75'>{children}</div>}
+		</div>
+	);
+};
+
+/** Preview an image with SmartImage and render its actions. */
+const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify<ImageShellProps>) => {
+	if (hidden) {
+		return null;
+	}
+
+	if (!url) {
+		return renderEmptyShell(noUrlContent);
+	}
+
+	return (
+		<SmartImage
 			src={url}
 			alt=''
 			className={({ hasAnalysed, isTransparent, transparencyInfo, isDark, hasError }) =>
@@ -178,6 +146,26 @@ export const FilePickerShell = (props: Prettify<FilePickerShellProps>) => {
 					</div>
 				);
 			}}
-		</TypedSmartImage>
+		</SmartImage>
 	);
 };
+
+const LegacyFilePickerShell = ({ type = 'file', children, url, className, noUrlContent, hidden, ...fileProps }: Prettify<FilePickerShellProps>) => {
+	const sharedProps = { url, className, noUrlContent, hidden };
+
+	if (type === 'image') {
+		return <ImageShell {...sharedProps}>{children}</ImageShell>;
+	}
+
+	return (
+		<FileShell
+			{...sharedProps}
+			{...fileProps}
+		>
+			{isRenderFunction(children) ? undefined : children}
+		</FileShell>
+	);
+};
+
+/** A shell for file or image previews. Prefer `.File` or `.Image` for variant-specific props. */
+export const FilePickerShell = Object.assign(LegacyFilePickerShell, { File: FileShell, Image: ImageShell });

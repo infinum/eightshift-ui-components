@@ -215,7 +215,7 @@ type DemoDraggableListRenderItem = DemoDraggableListItem & {
 	itemIndex: number;
 	deleteItem: () => void;
 };
-type FilePickerShellDemoProps = ComponentProps<typeof FilePickerShell>;
+type FilePickerShellDemoProps = ComponentProps<typeof FilePickerShell.Image>;
 
 const isStringValue = <T,>(value: T): value is T & string => Object.prototype.toString.call(value) === '[object String]';
 
@@ -329,12 +329,10 @@ const slugify = (input: string | number) => {
 const iconEntries = Object.keys(iconLoaders).sort((iconNameA, iconNameB) => iconNameA.localeCompare(iconNameB));
 
 const FilePickerShellDemo = ({ url, ...rest }: FilePickerShellDemoProps) => (
-	<FilePickerShell
+	<FilePickerShell.Image
 		className='es:w-full'
-		// url='https://picsum.photos/600/400.jpg'
 		url={url}
 		noUrlContent={<Button size='large'>Upload</Button>}
-		type='image'
 		{...rest}
 	>
 		{({ isDark, dominantColors, isTransparent, hasError }) => {
@@ -385,7 +383,7 @@ const FilePickerShellDemo = ({ url, ...rest }: FilePickerShellDemoProps) => (
 				</>
 			);
 		}}
-	</FilePickerShell>
+	</FilePickerShell.Image>
 );
 
 function App() {
@@ -5066,14 +5064,14 @@ function App() {
 					</ItemCollection>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<FilePickerShell
+					<FilePickerShell.File
 						className='es:w-full'
 						url='myfile.json'
 						noUrlContent={<Button size='large'>Upload</Button>}
 					>
 						<Button className='es:grow'>Replace</Button>
 						<Button className='es:grow'>Remove</Button>
-					</FilePickerShell>
+					</FilePickerShell.File>
 
 					<FilePickerShellDemo url='https://lorem.testsum/test.png' />
 
@@ -5099,7 +5097,7 @@ function App() {
 
 					<FilePickerShellDemo url='https://raw.githubusercontent.com/thi-ng/umbrella/develop/assets/banners/thing-rdom.svg' />
 
-					<FilePickerShell
+					<FilePickerShell.File
 						className='es:w-full'
 						noUrlContent={
 							<Button
