@@ -198,14 +198,14 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{prefix ? (
 							<span
 								slot='prefix'
-								className='es:mr-1 es:-translate-y-px es:leading-none es:text-current/65 es:select-none es:font-variation-["wdth"_76,"wght"_325,"slnt"_-2,"ROND"_100] es:group-focus-within:text-surface-500'
+								className='es:mr-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-surface-500'
 							>
 								{prefix}
 							</span>
 						) : null}
 
 						<Input
-							className='es:border-none! es:bg-transparent es:p-px! es:text-13! es:shadow-none! es:font-variation-["wdth"_80,"wght"_325,"slnt"_0,"ROND"_100] es:placeholder-shown:font-variation-["wdth"_60,"wght"_300,"slnt"_-10,"ROND"_0] es:any-focus:outline-hidden!'
+							className='es:border-none! es:bg-transparent es:p-px! es:text-13! es:font-normal es:shadow-none! es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0 es:any-focus:outline-hidden!'
 							placeholder={placeholder}
 							style={{ width: inputWidth }}
 						/>
@@ -243,7 +243,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{suffix ? (
 							<span
 								slot='suffix'
-								className='es:ml-1 es:-translate-y-px es:leading-none es:text-current/60 es:select-none es:font-variation-["wdth"_76,"wght"_325,"slnt"_-2,"ROND"_100] es:group-focus-within:text-surface-500'
+								className='es:ml-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-surface-500'
 							>
 								{suffix}
 							</span>

@@ -413,9 +413,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 						hidden={noReorder || disabled || currentValue.length < 2}
 						style={getPopoverStyle(null)}
 					>
-						<span className='es:mt-2 es:mb-1 es:ml-3 es:text-sm es:text-surface-600 es:font-variation-["wdth"_100,"wght"_325,"ROND"_100]'>
-							{__('Item order', 'eightshift-ui-components')}
-						</span>
+						<span className='es:mt-2 es:mb-1 es:ml-3 es:text-sm es:font-normal es:text-surface-600 es:font-roundness-100'>{__('Item order', 'eightshift-ui-components')}</span>
 
 						<TypedDraggableList
 							items={currentValue}

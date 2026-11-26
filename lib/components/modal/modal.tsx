@@ -124,7 +124,7 @@ const ModalInternal = (props: ModalProps) => {
 							<HStack className={clsx(title && 'es:justify-between es:p-6 es:pb-3', headerClassName)}>
 								{title ? (
 									<Heading
-										className='es:my-0! es:text-3xl! es:text-balance es:text-accent-800 es:font-variation-["wdth"_40,"wght"_425,"slnt"_-3,"ROND"_100]'
+										className='es:my-0! es:text-3xl! es:font-weight-450 es:text-balance es:text-accent-800 es:font-roundness-100'
 										slot='title'
 									>
 										{title}

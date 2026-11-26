@@ -414,6 +414,7 @@ const FilePickerShellDemo = ({ url, ...rest }: FilePickerShellDemoProps) => (
 
 function App() {
 	const [controlTheme, setControlTheme] = useState('default');
+	const [useCustomFonts, setUseCustomFonts] = useState(true);
 
 	const [toggled, setToggled] = useState(false);
 	const [toggled2, setToggled2] = useState<boolean | null>(null);
@@ -973,9 +974,25 @@ function App() {
 		<div className='es:flex es:flex-col es:items-center es:justify-center es:overscroll-none es:p-10'>
 			<TriggeredPopover
 				triggerButtonIcon={options}
-				triggerButtonProps={{ className: 'es:absolute es:top-4 es:right-4' }}
-				className='es:p-4'
+				triggerButtonProps={{ 'aria-label': 'Demo settings', className: 'es:absolute es:top-4 es:right-4' }}
+				className='es:space-y-3 es:p-4'
 			>
+				<Toggle
+					label='Use custom fonts'
+					checked={useCustomFonts}
+					onChange={(checked) => {
+						setUseCustomFonts(checked);
+
+						const { style } = document.documentElement;
+						if (checked) {
+							style.removeProperty('--es-uic-sans-family');
+							style.removeProperty('--es-uic-mono-family');
+						} else {
+							style.setProperty('--es-uic-sans-family', 'ui-sans-serif');
+							style.setProperty('--es-uic-mono-family', 'ui-monospace');
+						}
+					}}
+				/>
 				<OptionSelect
 					label='Control theme'
 					value={controlTheme}

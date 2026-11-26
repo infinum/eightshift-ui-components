@@ -203,11 +203,9 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				arrow
 				text={
 					<>
-						<span className='es:block es:text-14 es:leading-none es:text-surface-600 es:font-variation-["wdth"_95,"wght"_475,"ROND"_100]'>
-							{__('Default', 'eightshift-ui-components')}
-						</span>
+						<span className='es:block es:text-14 es:leading-none es:font-medium es:text-surface-600 es:font-roundness-100'>{__('Default', 'eightshift-ui-components')}</span>
 
-						<span className='es:mt-1 es:block es:text-balance es:text-surface-500 es:tabular-nums es:font-variation-["wdth"_64,"wght"_275,"ROND"_50,"slnt"_-2]'>
+						<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-surface-500 es:tabular-nums es:font-roundness-50'>
 							{!firstMobileFirstOverride && !lastDesktopFirstOverride ? __('Always applied, regardless of browser width.', 'eightshift-ui-components') : null}
 
 							{firstMobileFirstOverride && !isDesktopFirst
@@ -490,11 +488,11 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 								arrow
 								text={
 									<>
-										<span className='es:block es:text-14 es:leading-none es:text-surface-600 es:font-variation-["wdth"_95,"wght"_475,"ROND"_100]'>
+										<span className='es:block es:text-14 es:leading-none es:font-medium es:text-surface-600 es:font-roundness-100'>
 											{breakpointUiData?.[realBreakpointName]?.label ?? upperFirst(realBreakpointName)}
 										</span>
 
-										<span className='es:mt-1 es:block es:text-balance es:text-surface-500 es:tabular-nums es:font-variation-["wdth"_64,"wght"_275,"ROND"_50,"slnt"_-2]'>
+										<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-surface-500 es:tabular-nums es:font-roundness-50'>
 											{!isDesktopFirst ? (
 												<>
 													{!belowOverride && value[breakpoint] !== undefined
@@ -531,9 +529,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 										</span>
 
 										{value[breakpoint] === undefined ? (
-											<span className='es:mt-2 es:block es:text-sm es:leading-none es:font-variation-["wdth"_75,"wght"_300,"slnt"_-5]'>
-												{__('Not set', 'eightshift-ui-components')}
-											</span>
+											<span className='es:mt-2 es:block es:text-sm es:leading-none es:font-normal es:font-roundness-0'>{__('Not set', 'eightshift-ui-components')}</span>
 										) : null}
 
 										{value[breakpoint] !== undefined ? (

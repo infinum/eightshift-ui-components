@@ -25,13 +25,24 @@ Bun loads `lib/style.css` to sort classes using the `es:` prefix and project uti
 
 Non-Tailwind theme and SVG marker classes are explicitly allowed by `better-tailwindcss/no-unknown-classes` in `oxlint.config.ts`. Extend that list only for classes defined or consumed by the project, not for unknown `es:` utilities.
 
+## UI font
+
+The library defaults to system fonts. To enable [Allo](https://allo.joshpuckett.me/) for sans-serif text or [DM Mono](https://fontsource.org/fonts/dm-mono) for monospace text, import either stylesheet once in the host app:
+
+```ts
+import '@eightshift/ui-components/font-allo';
+import '@eightshift/ui-components/font-dm-mono';
+```
+
+The demo enables both by default. Turn off **Use custom fonts** in Demo settings to preview the system font stacks.
+
+Allo supports `es:font-weight-450` for numeric weight (`wght`, 100–900) and `es:font-roundness-50` for roundness (`ROND`, 0–100). These utilities pass integers through without clamping. System fonts honor `font-weight` but may not support roundness.
+
 ## Shared font assets
 
-Existing `styles`, `styles-editor`, and `styles-admin` exports continue to include fonts. Applications managing shared same-origin fonts can instead load `styles-no-fonts`, `styles-editor-no-fonts`, and `styles-admin-no-fonts`. Their files are `dist/assets/style-no-fonts.css`, `style-editor-no-fonts.css`, and `style-admin-no-fonts.css`; explicit file-path exports are also available. These companions omit font declarations, not font-family styling. Load only one version of each stylesheet.
+`styles`, `styles-editor`, and `styles-admin` no longer include font declarations. When upgrading from an older release, replace `styles-no-fonts`, `styles-editor-no-fonts`, and `styles-admin-no-fonts` imports (including direct asset paths) with `styles`, `styles-editor`, and `styles-admin`, respectively.
 
-The `fonts-manifest` export (`dist/assets/fonts-manifest.json`) contains `{ version: 1, fonts: [{ hash, file }], css }`. Each hash is the full lowercase SHA-256 of the emitted font bytes; each file is an assets-relative `fonts/<filename>` path. `css` is the complete font-face stylesheet, preserving weights, subsets, display settings, and Unicode ranges, with assets-relative `./fonts/<filename>` URLs. Original files remain under `dist/assets/fonts/`.
-
-Consumers must validate the manifest, publish these font bytes at their shared same-origin URLs, rewrite the matching CSS URLs, and load the resulting font stylesheet once alongside the font-free companions. Do not import a font-included stylesheet as well: this would reintroduce the original font URLs. Without a shared-font integration, continue using the existing exports.
+For hosts managing shared DM Mono assets, `fonts-manifest` exports `{ version: 1, fonts: [{ hash, file }], css }`. Each hash is a lowercase SHA-256 of the font bytes. Each file path is relative to `dist/assets/`, and the CSS uses matching `./fonts/<filename>` URLs. Validate the manifest, publish the font files at shared URLs, rewrite the URLs in the CSS, and load that CSS once instead of importing `font-dm-mono`. Allo is separate from this manifest.
 
 ## Who do I talk to?
 

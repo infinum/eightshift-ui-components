@@ -137,7 +137,7 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 					className={clsx(
 						'es:col-span-2 es:col-start-2 es:text-14 es:text-balance',
 						subtitle ? 'es:self-end' : 'es:row-span-2 es:self-center-safe',
-						'es:font-variation-["wdth"_78,"wght"_325,"ROND"_100]',
+						'es:font-normal es:font-roundness-100',
 						currentStyle.textColorClassName,
 					)}
 				>
@@ -149,7 +149,7 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 				<span
 					className={clsx(
 						'es:col-span-2 es:col-start-2 es:pt-0.75 es:text-xs es:text-balance',
-						'es:font-variation-["wdth"_90,"wght"_350,"slnt"_-1]',
+						'es:font-normal es:font-roundness-0',
 						currentStyle.subtitleColorClassName,
 						label ? 'es:self-start' : 'es:row-span-2 es:self-center-safe',
 					)}

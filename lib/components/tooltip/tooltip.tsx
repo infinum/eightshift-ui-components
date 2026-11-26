@@ -128,7 +128,7 @@ export const Tooltip = (props: Prettify<TooltipProps>) => {
 				className={({ isEntering, isExiting }) =>
 					clsx(
 						'es:group es:pointer-events-none',
-						'es:font-variation-["wdth"_72,"wght"_380,"ROND"_100]',
+						'es:font-normal es:font-roundness-100',
 						'es:z-40 es:rounded-lg es:px-2.5 es:py-2 es:text-13 es:leading-none es:shadow-sm es:inset-ring es:backdrop-blur-xl es:backdrop-brightness-105 es:backdrop-saturate-125 es:will-change-[transform,opacity] es:select-none es:[animation-fill-mode:forwards]',
 						theme === 'light' && 'es:bg-surface-50/90 es:text-secondary-700 es:inset-ring-surface-800/5',
 						theme === 'dark' && 'es:bg-surface-800/80 es:text-secondary-100 es:inset-ring-surface-200/15',

@@ -424,7 +424,7 @@ export const MenuSectionHeader = (props: Prettify<MenuSectionHeaderProps>) => {
 		<ReactAriaMenuItem
 			{...other}
 			className={clsx(
-				'es:mx-1 es:flex es:min-w-44 es:items-center es:gap-1.5 es:px-1 es:pt-1.5 es:pb-2 es:font-variation-["wdth"_76,"wght"_325,"ROND"_100] es:first:pt-2',
+				'es:mx-1 es:flex es:min-w-44 es:items-center es:gap-1.5 es:px-1 es:pt-1.5 es:pb-2 es:font-normal es:font-roundness-100 es:first:pt-2',
 				'es:text-13 es:select-none',
 				'es:icon:shrink-0',
 				'es:text-surface-500',

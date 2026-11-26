@@ -72,7 +72,7 @@ type ButtonGroupType = 'segmented' | 'split';
 const createComponentClasses = ({ className, flat, pending }: { className?: string; flat?: boolean; pending?: boolean }) =>
 	cva(
 		[
-			'es:font-variation-["wdth"_82,"wght"_325,"ROND"_100,"GRAD"_0] es:hover:font-variation-["wdth"_82,"wght"_325,"ROND"_100,"GRAD"_70]',
+			'es:font-normal es:font-roundness-100',
 			'es:flex es:items-center es:justify-center',
 			'es:text-13 es:transition-plus es:duration-300 es:ease-spring-smooth',
 			'es:any-focus:outline-hidden',
@@ -181,10 +181,7 @@ const createComponentClasses = ({ className, flat, pending }: { className?: stri
 				{
 					disabled: false,
 					type: ['selected', 'danger'],
-					class: [
-						'es:font-variation-["wdth"_85,"wght"_325,"ROND"_100,"GRAD"_50] es:hover:font-variation-["wdth"_85,"wght"_325,"ROND"_100,"GRAD"_100]',
-						'es:any-icon:drop-shadow-xs es:any-icon:drop-shadow-accent-800/25',
-					],
+					class: ['es:font-normal es:font-roundness-100', 'es:any-icon:drop-shadow-xs es:any-icon:drop-shadow-accent-800/25'],
 				},
 				{
 					type: 'selected',

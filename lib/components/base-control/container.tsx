@@ -258,7 +258,7 @@ const ContainerGroupBase = <T extends ElementType = 'div'>(props: ContainerGroup
 
 	return (
 		<div className={wrapClassName}>
-			<span className='es:mb-1 es:ml-2 es:inline-block es:text-12 es:text-surface-600 es:font-variation-["wdth"_108,"wght"_300,"ROND"_100]'>{label}</span>
+			<span className='es:mb-1 es:ml-2 es:inline-block es:text-12 es:font-normal es:text-surface-600 es:font-roundness-100'>{label}</span>
 			{inner}
 		</div>
 	);

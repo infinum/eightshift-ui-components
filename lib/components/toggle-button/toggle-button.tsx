@@ -7,7 +7,7 @@ import type { Prettify } from '../../utilities/types';
 
 const componentClasses = cva(
 	[
-		'es:font-variation-["wdth"_85,"wght"_325,"ROND"_100,"GRAD"_0,"slnt"_0] es:not-aria-pressed:hover:font-variation-["wdth"_85,"wght"_325,"ROND"_100,"GRAD"_75,"slnt"_0] es:aria-pressed:font-variation-["wdth"_85,"wght"_325,"ROND"_100,"GRAD"_75,"slnt"_0]',
+		'es:font-normal es:font-roundness-100',
 		'es:flex es:items-center es:justify-center',
 		'es:text-13 es:transition-plus es:duration-300 es:ease-spring-smooth',
 		'es:any-focus:outline-hidden',
@@ -113,7 +113,7 @@ const componentClasses = cva(
 				disabled: false,
 				selected: true,
 				class: [
-					'es:font-variation-["wdth"_80,"wdth"_64,"wght"_375,"GRAD"_150]',
+					'es:font-normal es:font-roundness-0',
 					'es:any-icon:drop-shadow-xs es:any-icon:drop-shadow-accent-800/25',
 					'es:text-white es:text-shadow-accent-900/30 es:text-shadow-xs',
 					'es:bg-accent-500 es:bg-linear-to-b es:from-accent-800/10 es:from-30% es:to-accent-800/30',

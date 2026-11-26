@@ -2,9 +2,9 @@
 @source '../safelist.txt';
 
 @theme {
-	--font-sans: 'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	--font-sans-alt: 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+	--font-sans: var(--es-uic-sans-family, ui-sans-serif), system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-sans-alt: var(--es-uic-sans-family, ui-sans-serif), system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-mono: var(--es-uic-mono-family, ui-monospace), SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
 	--default-transition-duration: 300ms;
 
@@ -286,8 +286,12 @@
 	animation: es-uic-shimmer 3s infinite linear;
 }
 
-@utility font-variation-* {
-	font-variation-settings: --value([*]);
+@utility font-roundness-* {
+	font-variation-settings: "ROND" --value(integer);
+}
+
+@utility font-weight-* {
+	font-weight: --value(integer);
 }
 
 @utility squircle {

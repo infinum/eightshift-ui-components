@@ -85,7 +85,7 @@ const inputClass = cva(
 		'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
 		'es:pr-10 es:placeholder-shown:pr-0',
 		'es:focus:placeholder:text-surface-400',
-		'es:font-variation-["wdth"_80,"wght"_325,"slnt"_0,"ROND"_100] es:placeholder-shown:font-variation-["wdth"_60,"wght"_300,"slnt"_-10,"ROND"_0]',
+		'es:font-normal es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0',
 	],
 	{
 		variants: {
@@ -392,7 +392,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 												label={title}
 												subtitle={itemUrl.replace(location.origin, '').replace(/\/$/, '')}
 												className='es:select-none'
-												subtitleClassName='es:font-variation-["wdth"_80,"wght"_250,"ROND"_100,"slnt"_-2]!'
+												subtitleClassName='es:font-normal! es:font-roundness-100!'
 												iconClassName='es:p-1 es:text-accent-900 es:bg-surface-50/65 es:rounded-md'
 												noColor
 											/>
@@ -404,33 +404,27 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							{keyboardShortcuts ? (
 								<div className='es:flex es:flex-wrap es:items-center es:justify-end-safe es:gap-x-4 es:gap-y-0.5 es:px-2.5 es:pt-0.5 es:pb-2'>
 									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:text-surface-600 es:font-variation-["wdth"_100,"wght"_450,"ROND"_100] es:text-box-trim'>
+										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
 											&darr;
 										</kbd>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:text-surface-600 es:font-variation-["wdth"_100,"wght"_450,"ROND"_100] es:text-box-trim'>
+										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
 											&uarr;
 										</kbd>
-										<span className='es:text-12 es:text-surface-700 es:font-variation-["wdth"_75,"wght"_325,"ROND"_100,"slnt"_-4] es:text-box-trim'>
-											{__('Navigate', 'eightshift-ui-components')}
-										</span>
+										<span className='es:text-12 es:font-normal es:text-surface-700 es:font-roundness-100 es:text-box-trim'>{__('Navigate', 'eightshift-ui-components')}</span>
 									</div>
 
 									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:text-surface-600 es:font-variation-["wdth"_100,"wght"_450,"ROND"_100] es:text-box-trim'>
+										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
 											&crarr;
 										</kbd>
-										<span className='es:text-12 es:text-surface-700 es:font-variation-["wdth"_75,"wght"_325,"ROND"_100,"slnt"_-4] es:text-box-trim'>
-											{__('Select', 'eightshift-ui-components')}
-										</span>
+										<span className='es:text-12 es:font-normal es:text-surface-700 es:font-roundness-100 es:text-box-trim'>{__('Select', 'eightshift-ui-components')}</span>
 									</div>
 
 									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:h-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:px-0.75 es:font-sans es:text-10 es:text-surface-600 es:font-variation-["wdth"_67,"wght"_450,"ROND"_100] es:text-box-trim'>
+										<kbd className='es:flex es:h-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:px-0.75 es:font-sans es:text-10 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
 											Esc
 										</kbd>
-										<span className='es:text-12 es:text-surface-700 es:font-variation-["wdth"_75,"wght"_325,"ROND"_100,"slnt"_-4] es:text-box-trim'>
-											{__('Hide', 'eightshift-ui-components')}
-										</span>
+										<span className='es:text-12 es:font-normal es:text-surface-700 es:font-roundness-100 es:text-box-trim'>{__('Hide', 'eightshift-ui-components')}</span>
 									</div>
 								</div>
 							) : null}
