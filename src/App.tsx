@@ -46,15 +46,13 @@ import {
 	OptionPicker,
 	DraggableListItem,
 	RichLabel,
-	OptionsPanel,
-	OptionsPanelSection,
 	ResponsivePreview,
 	Modal,
 	Draggable,
 	DraggableHandle,
-	OptionsPanelHeader,
+	PageHeader,
 	MiniResponsive,
-	OptionsPanelIntro,
+	IntroCard,
 	FilePickerShell,
 	SmartImage,
 	Container,
@@ -1108,7 +1106,7 @@ function App() {
 					/>
 					<Tab
 						icon={options}
-						label='Options panel'
+						label='Settings page'
 						id='opt-panel'
 					/>
 					<Tab
@@ -4286,7 +4284,7 @@ function App() {
 					</TypedDraggableList>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-4xl es:max-w-[90vw] es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-[#f1f1f1] es:p-5!'>
-					<OptionsPanelHeader
+					<PageHeader
 						title='Global settings'
 						actions={
 							<>
@@ -4297,7 +4295,7 @@ function App() {
 						limitWidth
 					>
 						{/* <Button>Demo</Button> */}
-					</OptionsPanelHeader>
+					</PageHeader>
 
 					<Tabs vertical>
 						<TabList>
@@ -4305,14 +4303,14 @@ function App() {
 							<Tab icon={bot}>SEO</Tab>
 						</TabList>
 						<TabPanel>
-							<OptionsPanelIntro
+							<IntroCard
 								icon={locationSettings}
 								title='Location'
 								subtitle='Source, service, starting point'
 								iconClassName='es:stroke-[0.5]'
 							/>
-							<OptionsPanel>
-								<OptionsPanelSection>
+							<ContainerGroup>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4321,11 +4319,11 @@ function App() {
 										options={data}
 										inline
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
 
-							<OptionsPanel title='Header & footer'>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4334,14 +4332,11 @@ function App() {
 										options={data}
 										inline
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
 
-							<OptionsPanel
-								title='Header & footer'
-								help='Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!'
-							>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4349,14 +4344,12 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
+							<span className='es:mx-1 es:mt-2 es:block es:text-sm es:text-secondary-400'>Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!</span>
 
-							<OptionsPanel
-								title='Header & footer'
-								help='Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!'
-							>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4364,9 +4357,9 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
+								</Container>
 
-								<OptionsPanelSection>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4374,20 +4367,18 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
+							<span className='es:mx-1 es:mt-2 es:block es:text-sm es:text-secondary-400'>Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!</span>
 						</TabPanel>
 						<TabPanel>
-							<OptionsPanelIntro
+							<IntroCard
 								title='SEO'
 								subtitle='Optimize your Lorem so it can better Ipsum!'
 							/>
 
-							<OptionsPanel
-								title='Header & footer'
-								help='Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!'
-							>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4395,9 +4386,9 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
+								</Container>
 
-								<OptionsPanelSection>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4405,9 +4396,9 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
+								</Container>
 
-								<OptionsPanelSection>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4415,8 +4406,9 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
+							<span className='es:mx-1 es:mt-2 es:block es:text-sm es:text-secondary-400'>Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!</span>
 						</TabPanel>
 					</Tabs>
 
@@ -4426,12 +4418,12 @@ function App() {
 							<Tab icon={bot}>SEO</Tab>
 						</TabList>
 						<TabPanel>
-							<OptionsPanelIntro
+							<IntroCard
 								title='Lorem ipsum'
 								subtitle='Dolor, ipsum, sit amet, lorem, ipsum dolor, sit...'
 							/>
-							<OptionsPanel>
-								<OptionsPanelSection>
+							<ContainerGroup>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4440,11 +4432,11 @@ function App() {
 										options={data}
 										inline
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
 
-							<OptionsPanel title='Header & footer'>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4453,14 +4445,11 @@ function App() {
 										options={data}
 										inline
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
 
-							<OptionsPanel
-								title='Header & footer'
-								help='Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!'
-							>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4468,14 +4457,12 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
+							<span className='es:mx-1 es:mt-2 es:block es:text-sm es:text-secondary-400'>Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!</span>
 
-							<OptionsPanel
-								title='Header & footer'
-								help='Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!'
-							>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4483,9 +4470,9 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
+								</Container>
 
-								<OptionsPanelSection>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4493,20 +4480,18 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
+							<span className='es:mx-1 es:mt-2 es:block es:text-sm es:text-secondary-400'>Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!</span>
 						</TabPanel>
 						<TabPanel>
-							<OptionsPanelIntro
+							<IntroCard
 								title='SEO'
 								subtitle='Optimize your Lorem so it can better Ipsum!'
 							/>
 
-							<OptionsPanel
-								title='Header & footer'
-								help='Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!'
-							>
-								<OptionsPanelSection>
+							<ContainerGroup label='Header & footer'>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4514,8 +4499,8 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-								<OptionsPanelSection>
+								</Container>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4523,8 +4508,8 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-								<OptionsPanelSection>
+								</Container>
+								<Container className='es:max-w-lg'>
 									<Select
 										icon={emptyCircle}
 										label='Pick an item'
@@ -4532,8 +4517,9 @@ function App() {
 										value={v}
 										options={data}
 									/>
-								</OptionsPanelSection>
-							</OptionsPanel>
+								</Container>
+							</ContainerGroup>
+							<span className='es:mx-1 es:mt-2 es:block es:text-sm es:text-secondary-400'>Lorem ipsum dolor sit amet, lorem dolor sit amet? Ipsum!</span>
 						</TabPanel>
 					</Tabs>
 				</TabPanel>
