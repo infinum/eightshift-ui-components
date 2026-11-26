@@ -11,6 +11,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 | Removed API | Replacement |
 | --- | --- |
+| `ComponentToggle` | [`Toggle` and conditionally rendered options](./docs/migrations/component-toggle.md) |
 | `OptionSelect` | [`OptionPicker` variants](./docs/components/option-picker.md#migrating-from-optionselect) |
 | `MatrixAlign` | `OptionPicker.Alignment` |
 | `Select`, `AsyncSelect` | `OptionPicker.Select`, `OptionPicker.SelectAsync` |
@@ -22,6 +23,12 @@ The old component exports below were removed. Update imports and JSX as follows:
 | `ItemCollection`, `Repeater`, `DraggableList` | `List`, `List.Editable`, `List.Reorderable` |
 | Callable `FilePickerShell` | `FilePickerShell.File` or `FilePickerShell.Image` |
 | `OptionPicker.Radios design='segmented'` | `OptionPicker.Segmented` |
+
+### Deprecated
+
+- Deprecated `ResponsiveLegacy`. It remains available; see the [migration prompt for `Responsive`](./docs/migrations/responsive-legacy.md).
+
+### Other changes
 
 - Added `DisclosureGroup`, which allows multiple open panels by default.
 - Added `OptionPicker.Checkboxes` for visible multi-selection with optional Select all.

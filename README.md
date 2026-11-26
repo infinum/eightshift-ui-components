@@ -22,6 +22,11 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 - [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
 - [Popover](./docs/components/popover.md) — built-in triggers and custom anchoring.
 
+## Migration prompts
+
+- [ComponentToggle](./docs/migrations/component-toggle.md) — use a `Toggle` and conditionally render the settings.
+- [ResponsiveLegacy](./docs/migrations/responsive-legacy.md) — migrate saved breakpoint values to `Responsive`.
+
 ## Linting and formatting
 
 Formatting requires Bun 1.4.4 or newer. Settings live in `bunfig.toml`; no standalone formatter is needed. `quoteProps = "preserve"` keeps intentional property-key quotes, preserving compatibility with identifier-based lint rules.

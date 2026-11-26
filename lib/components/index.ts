@@ -3,7 +3,6 @@ export { BaseControl } from './base-control/base-control';
 export { BreakpointPreview } from './breakpoint-preview/breakpoint-preview';
 export { Button, ButtonGroup } from './button/button';
 export { Checkbox } from './checkbox/checkbox';
-export { ComponentToggle } from './component-toggle/component-toggle';
 export { ContainerPanel } from './container-panel/container-panel';
 export { ColorSwatch } from './color-pickers/color-swatch';
 export { ColorPicker } from './color-pickers/color-picker';

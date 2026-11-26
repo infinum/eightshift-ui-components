@@ -23,7 +23,6 @@ import {
 	TabPanel,
 	Tabs,
 	Input,
-	ComponentToggle,
 	ButtonGroup,
 	List,
 	RepeaterItem,
@@ -36,7 +35,6 @@ import {
 	ColorSwatch,
 	ColorPicker,
 	DecorativeTooltip,
-	ResponsiveLegacy,
 	Switch,
 	ColumnConfigSlider,
 	ContainerPanel,
@@ -94,7 +92,6 @@ import {
 	loopMode,
 	newTab,
 	inputField,
-	componentOptions,
 	gridAutoRows,
 	checkSquare,
 	listUnordered,
@@ -103,7 +100,6 @@ import {
 	gradient,
 	color,
 	eyedropper,
-	responsiveOverridesAlt,
 	columnGuttersLr,
 	group,
 	layoutAlt,
@@ -133,10 +129,6 @@ import {
 	GenericColorSwatch,
 	help,
 	arrowDown,
-	paragraph,
-	heading,
-	image,
-	video,
 	magicAlt,
 	columns,
 	a11yWarning,
@@ -167,7 +159,6 @@ type DemoRangeValue = [number, number];
 type DemoRangeValueTriple = [number, number, number];
 type DemoColumnConfigValue = [number, number];
 type DemoResponsiveValue = Record<string, DemoPrimitive | undefined>;
-type DemoResponsiveLegacyValue = Record<string, string | boolean | undefined>;
 type DemoLinkSuggestionItem = {
 	label: string;
 	value: string;
@@ -388,7 +379,6 @@ function App() {
 	const [animVis, setAnimVis] = useState(true);
 	const [txt1, setTxt1] = useState('');
 	const [txt2, setTxt2] = useState('');
-	const [useComp, setUseComp] = useState(false);
 	const [alerts, setAlerts] = useState(['transactions', 'system']);
 	const [loremIpsum, setLoremIpsum] = useState('s');
 	const [loremIpsum2, setLoremIpsum2] = useState('s');
@@ -803,39 +793,6 @@ function App() {
 	const [color3, setColor3] = useState<string | undefined>('blue');
 	const [color2, setColor2] = useState<string | undefined>('blue500');
 
-	const respOptions = [
-		{ label: 'Lorem', value: false },
-		{ label: 'Ipsum', value: true },
-	];
-
-	const [responsiveState, setResponsiveState] = useState<DemoResponsiveLegacyValue>({
-		myAttrLarge: false,
-		myAttrDesktop: undefined,
-		myAttrTablet: undefined,
-		myAttrMobile: true,
-	});
-
-	const [responsiveState2, setResponsiveState2] = useState<DemoResponsiveLegacyValue>({
-		myAttrLarge: false,
-		myAttrDesktop: undefined,
-		myAttrTablet: undefined,
-		myAttrMobile: true,
-	});
-
-	const [responsiveState3, setResponsiveState3] = useState<DemoResponsiveLegacyValue>({
-		myAttrLarge: false,
-		myAttrDesktop: '',
-		myAttrTablet: '',
-		myAttrMobile: true,
-	});
-
-	const responsiveAttr = {
-		large: 'myAttrLarge',
-		desktop: 'myAttrDesktop',
-		tablet: 'myAttrTablet',
-		mobile: 'myAttrMobile',
-	};
-
 	const globalManifest = {
 		globalVariables: {
 			breakpoints: {
@@ -1095,11 +1052,6 @@ function App() {
 						id='input'
 					/>
 					<Tab
-						icon={componentOptions}
-						label='Component toggle'
-						id='comp-toggle'
-					/>
-					<Tab
 						icon={gridAutoRows}
 						label='Repeater'
 						id='repeater'
@@ -1138,11 +1090,6 @@ function App() {
 						icon={eyedropper}
 						label='Color picker'
 						id='color-picker'
-					/>
-					<Tab
-						icon={responsiveOverridesAlt}
-						label='Responsive (legacy)'
-						id='resp-legacy'
 					/>
 					<Tab
 						icon={columnGuttersLr}
@@ -3315,77 +3262,6 @@ function App() {
 					/>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<ComponentToggle
-						icon={paragraph}
-						label='Paragraph'
-						useComponent={useComp}
-						onChange={setUseComp}
-					>
-						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
-							Lorem options
-							<Button>Hello</Button>
-							<Input.Text label='Hi' />
-						</div>
-					</ComponentToggle>
-
-					<ComponentToggle
-						icon={heading}
-						label='Heading'
-						useComponent={useComp}
-						onChange={setUseComp}
-						noUseToggle
-					>
-						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
-							Lorem options no use
-							<Button>Hello</Button>
-							<Input.Text label='Hi' />
-						</div>
-					</ComponentToggle>
-
-					<ComponentToggle
-						icon={image}
-						label='Image'
-						useComponent={useComp}
-						onChange={setUseComp}
-						expandButtonDisabled
-					>
-						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
-							Lorem options expandButtonDisabled
-							<Button>Hello</Button>
-							<Input.Text label='Hi' />
-						</div>
-					</ComponentToggle>
-
-					<ComponentToggle
-						icon={video}
-						label='Video'
-						useComponent={useComp}
-						onChange={setUseComp}
-						noExpandButton
-					>
-						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
-							Lorem options noExpandButton
-							<Button>Hello</Button>
-							<Input.Text label='Hi' />
-						</div>
-					</ComponentToggle>
-
-					<ComponentToggle
-						icon={componentGeneric}
-						label='Generic'
-						useComponent={useComp}
-						onChange={setUseComp}
-						noExpandButton
-						noUseToggle
-					>
-						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
-							Lorem options noExpandButton noUseToggle
-							<Button>Hello</Button>
-							<Input.Text label='Hi' />
-						</div>
-					</ComponentToggle>
-				</TabPanel>
-				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
 					<List.Editable
 						items={repeaterItems}
 						onChange={setRepeaterItems}
@@ -4103,115 +3979,6 @@ function App() {
 						noColorGroups
 						showColorCode
 					/>
-				</TabPanel>
-				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<ResponsiveLegacy
-						icon={help}
-						label='Lorem or ipsum?'
-						attribute={responsiveAttr}
-						value={responsiveState}
-						onChange={(attrName, newVal) => {
-							setResponsiveState({
-								...responsiveState,
-								[attrName]: newVal,
-							});
-						}}
-						options={respOptions}
-						breakpointData={globalManifest.globalVariables.breakpoints}
-						allowUndefined
-					>
-						{({ currentValue, options, handleChange }) => (
-							<ButtonGroup>
-								{(options ?? []).map(({ label, value }) => (
-									<ToggleButton
-										key={String(value)}
-										onChange={() => handleChange(value)}
-										selected={currentValue === value}
-									>
-										{label}
-									</ToggleButton>
-								))}
-							</ButtonGroup>
-						)}
-					</ResponsiveLegacy>
-
-					<pre className='es:w-full es:text-xs'>{JSON.stringify(responsiveState, null, 2)}</pre>
-
-					<ResponsiveLegacy
-						icon={help}
-						label='Lorem or ipsum?'
-						attribute={responsiveAttr}
-						value={responsiveState2}
-						onChange={(attrName, newVal) => {
-							setResponsiveState2({
-								...responsiveState2,
-								[attrName]: newVal,
-							});
-						}}
-						options={respOptions}
-						breakpointData={globalManifest.globalVariables.breakpoints}
-						allowUndefined
-						inline
-					>
-						{({ currentValue, options, handleChange, isInlineCollapsedView }) => {
-							if (isInlineCollapsedView) {
-								return (
-									<Switch
-										checked={Boolean(currentValue)}
-										onChange={(v) => handleChange(v)}
-									/>
-								);
-							}
-
-							return (
-								<ButtonGroup>
-									{(options ?? []).map(({ label, value }) => (
-										<ToggleButton
-											key={String(value)}
-											onChange={() => handleChange(value)}
-											selected={currentValue === value}
-										>
-											{label}
-										</ToggleButton>
-									))}
-								</ButtonGroup>
-							);
-						}}
-					</ResponsiveLegacy>
-
-					<pre className='es:w-full es:text-xs'>{JSON.stringify(responsiveState2, null, 2)}</pre>
-
-					<ResponsiveLegacy
-						icon={help}
-						label='Lorem or ipsum?'
-						attribute={responsiveAttr}
-						value={responsiveState3}
-						onChange={(attrName, newVal) => {
-							setResponsiveState3({
-								...responsiveState3,
-								[attrName]: newVal,
-							});
-						}}
-						options={respOptions}
-						breakpointData={globalManifest.globalVariables.breakpoints}
-						inline
-					>
-						{({ currentValue, options, handleChange }) => (
-							<ButtonGroup>
-								{(options ?? []).map(({ label, value }) => (
-									<ToggleButton
-										key={String(value)}
-										onChange={() => handleChange(value)}
-										selected={currentValue === value}
-									>
-										{label}
-									</ToggleButton>
-								))}
-							</ButtonGroup>
-						)}
-					</ResponsiveLegacy>
-
-					<pre className='es:w-full es:text-xs'>{JSON.stringify(responsiveState3, null, 2)}</pre>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
 					<ColumnConfigSlider

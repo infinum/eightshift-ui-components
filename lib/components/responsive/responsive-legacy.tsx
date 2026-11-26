@@ -92,7 +92,7 @@ const getResolvedValueLabel = (value: ResponsiveValueItem, options?: ResponsiveO
 /**
  * A component that allows the user to set different values for different breakpoints.
  *
- * Replacement for the `Responsive` component from Eightshift Frontend libs v12 (and older).
+ * @deprecated Use `Responsive` with a breakpoint-keyed value object and a single `onChange` callback. See docs/migrations/responsive-legacy.md.
  *
  * Meant to be used with a more complex attribute setup, with one attribute per breakpoint,
  * and a single value object that contains all the values.
