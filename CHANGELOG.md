@@ -5,6 +5,7 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Renamed `Expandable` to `Disclosure` and kept `Expandable` as a deprecated alias. Added `DisclosureGroup`, which allows multiple open panels by default.
 - Added `FilePickerShell.File` and `FilePickerShell.Image` with variant-specific props. Existing `FilePickerShell` calls still work.
 
 - Added `OptionPicker.Segmented` for segmented radios and `OptionPicker.Checkboxes` for visible multi-selection with optional Select all. Legacy `toggleButtonsSplit` and `radiosSegmented` calls still work.

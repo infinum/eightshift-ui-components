@@ -15,6 +15,7 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 
 ## Component documentation
 
+- [Disclosure](./docs/components/disclosure.md) — standalone panels, grouping, and migration from `Expandable`.
 - [FilePickerShell](./docs/components/file-picker-shell.md) — file and image previews.
 - [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
 

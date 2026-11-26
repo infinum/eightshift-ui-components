@@ -15,7 +15,7 @@ export { DraggableListItem, DraggableListItemHandle } from './draggable-list/dra
 export { DraggableContext } from './draggable/draggable-context';
 export { Draggable } from './draggable/draggable';
 export { DraggableHandle } from './draggable/draggable-handle';
-export { Expandable } from './expandable/expandable';
+export { Disclosure, DisclosureGroup, Expandable } from './disclosure/disclosure';
 export { FilePickerShell } from './placeholders/file-picker-shell';
 export { FilePlaceholder } from './placeholders/file-placeholder';
 export { GradientEditor } from './color-pickers/gradient-editor';

@@ -3,7 +3,8 @@ import {
 	Toggle,
 	AnimatedVisibility,
 	Spacer,
-	Expandable,
+	Disclosure,
+	DisclosureGroup,
 	Notice,
 	LinkInput,
 	TriggeredPopover,
@@ -1027,7 +1028,7 @@ function App() {
 					/>
 					<Tab
 						icon={dropdownClose}
-						label='Expandable'
+						label='Disclosure'
 						id='expandable'
 					/>
 					<Tab
@@ -1408,7 +1409,7 @@ function App() {
 					</span>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<Expandable
+					<Disclosure
 						standalone
 						icon={experiment}
 						label='Lorem ipsum dolor'
@@ -1429,9 +1430,9 @@ function App() {
 							type='ghost'
 							size='small'
 						/>
-					</Expandable>
+					</Disclosure>
 
-					<Expandable
+					<Disclosure
 						standalone
 						icon={experiment}
 						label='Lorem ipsum dolor'
@@ -1448,9 +1449,9 @@ function App() {
 							lorem
 							<Button>Ipsum</Button>
 						</div>
-					</Expandable>
+					</Disclosure>
 
-					<Expandable
+					<Disclosure
 						standalone
 						icon={experiment}
 						label='Lorem ipsum dolor'
@@ -1466,14 +1467,15 @@ function App() {
 						flat
 					>
 						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-200 es:p-4'>lorem</div>
-					</Expandable>
+					</Disclosure>
 
 					<hr className='es:my-2' />
 
-					<div className='es:space-y-0.75'>
-						<Expandable
+					<DisclosureGroup defaultExpandedKeys={['group-first']}>
+						<Disclosure
 							icon={experiment}
-							label='Lorem ipsum dolor'
+							id='group-first'
+							label='Group first'
 							actions={
 								<Button
 									onPress={() => console.log('hi')}
@@ -1490,11 +1492,12 @@ function App() {
 								type='ghost'
 								size='small'
 							/>
-						</Expandable>
+						</Disclosure>
 
-						<Expandable
+						<Disclosure
 							icon={experiment}
-							label='Lorem ipsum dolor'
+							id='group-second'
+							label='Group second'
 							actions={
 								<Button
 									onPress={() => console.log('hi')}
@@ -1508,11 +1511,12 @@ function App() {
 								lorem
 								<Button>Ipsum</Button>
 							</div>
-						</Expandable>
+						</Disclosure>
 
-						<Expandable
+						<Disclosure
 							icon={experiment}
-							label='Lorem ipsum dolor'
+							id='group-third'
+							label='Group third'
 							keepActionsOnExpand
 							actions={
 								<Button
@@ -1525,8 +1529,28 @@ function App() {
 							flat
 						>
 							<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-200 es:p-4'>lorem</div>
-						</Expandable>
-					</div>
+						</Disclosure>
+					</DisclosureGroup>
+
+					<hr className='es:my-2' />
+
+					<DisclosureGroup
+						allowsMultipleExpanded={false}
+						defaultExpandedKeys={['single-first']}
+					>
+						<Disclosure
+							id='single-first'
+							label='Single first'
+						>
+							First panel content
+						</Disclosure>
+						<Disclosure
+							id='single-second'
+							label='Single second'
+						>
+							Second panel content
+						</Disclosure>
+					</DisclosureGroup>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
 					<LinkInput

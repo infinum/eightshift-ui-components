@@ -6,7 +6,7 @@ import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
 import { BaseControl } from '../base-control/base-control';
 import { ButtonGroup } from '../button/button';
 import type { Prettify } from '../../utilities/types';
-import { Expandable } from '../expandable/expandable';
+import { Disclosure } from '../disclosure/disclosure';
 import { TriggeredPopover } from '../popover/popover';
 import { Spacer } from '../spacer/spacer';
 import { Switch } from '../toggle/switch';
@@ -48,7 +48,7 @@ type ComponentToggleProps = {
 	hidden?: boolean;
 };
 
-type LegacyExpandableProps = {
+type LegacyDisclosureProps = {
 	children?: ReactNode;
 	standalone?: boolean;
 	icon?: ReactNode;
@@ -80,8 +80,8 @@ type LegacyBaseControlProps = {
 	disabled?: boolean;
 };
 
-// SAFETY: The legacy adapter exposes only props that Expandable already handles at runtime.
-const TypedExpandable = Expandable as (props: LegacyExpandableProps) => ReactNode;
+// SAFETY: The legacy adapter exposes only props that Disclosure already handles at runtime.
+const TypedDisclosure = Disclosure as (props: LegacyDisclosureProps) => ReactNode;
 // SAFETY: The legacy adapter exposes only props that TriggeredPopover already handles at runtime.
 const TypedTriggeredPopover = TriggeredPopover as (props: LegacyTriggeredPopoverProps) => ReactNode;
 // SAFETY: The legacy adapter exposes only props that BaseControl already handles at runtime.
@@ -198,7 +198,7 @@ export const ComponentToggle = (props: Prettify<ComponentToggleProps>) => {
 	}
 
 	return (
-		<TypedExpandable
+		<TypedDisclosure
 			standalone
 			icon={
 				!noUseToggle ? (
@@ -219,6 +219,6 @@ export const ComponentToggle = (props: Prettify<ComponentToggleProps>) => {
 			noFocusHandling
 		>
 			{!expandButtonDisabled ? <div className={contentClassName}>{children}</div> : null}
-		</TypedExpandable>
+		</TypedDisclosure>
 	);
 };

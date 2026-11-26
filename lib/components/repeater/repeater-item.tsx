@@ -5,11 +5,11 @@ import type { Prettify } from '../../utilities/types';
 
 import { copy, dropdownCaretAlt, moreH, trash } from '../../icons/internal';
 import { Button } from '../button/button';
-import { Expandable } from '../expandable/expandable';
+import { Disclosure } from '../disclosure/disclosure';
 import { Menu, MenuItem, MenuSeparator } from '../menu/menu';
 import { RepeaterContext } from './repeater-context';
 
-type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Expandable>, 'icon' | 'label' | 'subtitle' | 'className' | 'actions'> & {
+type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Disclosure>, 'icon' | 'label' | 'subtitle' | 'className' | 'actions'> & {
 	/** Icon to display in the label. */
 	icon?: ReactNode;
 	/** Label to display. */
@@ -43,7 +43,7 @@ type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Expandable>, 'icon
 export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 	const { children, icon, label, subtitle, className, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
 	const context = useContext(RepeaterContext);
-	// SAFETY: This literal contains valid intrinsic div data attributes and is passed directly to Expandable's header element.
+	// SAFETY: This literal contains valid intrinsic div data attributes and is passed directly to Disclosure's header element.
 	const movableHandleHeaderProps = {
 		'data-movable-handle': true,
 	} as ComponentPropsWithoutRef<'div'>;
@@ -55,7 +55,7 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 	const { deleteItem, duplicateItem, isDragged, isOutOfBounds, canDelete, canAdd, allOpen, setAllOpen, setOpenItems, isItemOpen, index, noDuplicateButton } = context;
 
 	return (
-		<Expandable
+		<Disclosure
 			icon={isOutOfBounds ? trash : icon}
 			label={isOutOfBounds ? __('Release to delete', 'eightshift-ui-components') : label}
 			subtitle={isOutOfBounds ? null : subtitle}
@@ -129,6 +129,6 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 			{...rest}
 		>
 			{children}
-		</Expandable>
+		</Disclosure>
 	);
 };
