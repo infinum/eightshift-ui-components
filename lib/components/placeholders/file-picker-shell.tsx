@@ -5,8 +5,6 @@ import type { Prettify } from '../../utilities/types';
 import { truncateMiddle } from '../../utilities';
 import { SmartImage } from '../smart-image/smart-image';
 
-type ShellType = 'image' | 'file';
-
 type SmartImageRenderer = Exclude<ComponentPropsWithoutRef<typeof SmartImage>['children'], ReactNode>;
 type FilePickerShellRender = (context: Pick<Parameters<SmartImageRenderer>[0], 'dominantColors' | 'isDark' | 'isTransparent'> & { hasError?: boolean }) => ReactNode;
 
@@ -32,12 +30,6 @@ type ImageShellProps = SharedShellProps & {
 	/** Actions, or a renderer that receives image analysis and error state. */
 	children?: ReactNode | FilePickerShellRender;
 };
-
-type FilePickerShellProps = Omit<FileShellProps, 'children'> &
-	ImageShellProps & {
-		/** Preview mode. Defaults to `file`. */
-		type?: ShellType;
-	};
 
 const isRenderFunction = (value: ImageShellProps['children']): value is FilePickerShellRender => Object.prototype.toString.call(value) === '[object Function]';
 
@@ -150,22 +142,5 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 	);
 };
 
-const LegacyFilePickerShell = ({ type = 'file', children, url, className, noUrlContent, hidden, ...fileProps }: Prettify<FilePickerShellProps>) => {
-	const sharedProps = { url, className, noUrlContent, hidden };
-
-	if (type === 'image') {
-		return <ImageShell {...sharedProps}>{children}</ImageShell>;
-	}
-
-	return (
-		<FileShell
-			{...sharedProps}
-			{...fileProps}
-		>
-			{isRenderFunction(children) ? undefined : children}
-		</FileShell>
-	);
-};
-
-/** A shell for file or image previews. Prefer `.File` or `.Image` for variant-specific props. */
-export const FilePickerShell = Object.assign(LegacyFilePickerShell, { File: FileShell, Image: ImageShell });
+/** File and image preview shells. */
+export const FilePickerShell = { File: FileShell, Image: ImageShell };

@@ -17,6 +17,4 @@ import { Input } from '@eightshift/ui-components';
 
 ## Migrating
 
-`Input.Number` is a direct alias of `NumberPicker`. The standalone export remains available with the same props and behavior.
-
-`InputField` and `LinkInput` still work. Use `Input.TextArea` instead of `InputField type='multiline'`, `Input.Search` instead of `InputField type='search'`, and `Input.Text` for other `InputField` calls. `Input.Link` is an alias of `LinkInput` with the same props and behavior. For a plain URL string without suggestions, use `Input.Text type='url'`.
+In v9, import `Input` instead of `InputField`, `NumberPicker`, or `LinkInput`. Use `Input.TextArea` instead of `InputField type='multiline'`, `Input.Search` instead of `InputField type='search'`, and `Input.Text` for other `InputField` calls. Drop the `type` prop when switching to `Input.TextArea` or `Input.Search`. `Input.Number` and `Input.Link` keep the props of `NumberPicker` and `LinkInput`. For a plain URL string without suggestions, use `Input.Text type='url'`.

@@ -9,9 +9,9 @@ Use `OptionPicker` to choose one or more options. Use `Buttons`, `Radios`, or `M
 
 Use `OptionPicker.Checkboxes` when multiple choices should stay visible, such as notification preferences. Pass an array of selected values via `value` and enable `selectAll` to add a bulk checkbox. It shows a mixed state when only some enabled options are selected and leaves disabled options unchanged. Use `OptionPicker.Segmented` for a single choice presented as a segmented radio group.
 
-Use `OptionPicker.Alignment` to pick a position from a built-in `3x3` or `2x2` grid. It is a direct alias of `MatrixAlign`, which remains available as a named import.
+Use `OptionPicker.Alignment` to pick a position from a built-in `3x3` or `2x2` grid. It replaces `MatrixAlign` with the same props.
 
-The dropdown variants are direct aliases of `Select`, `AsyncSelect`, `MultiSelect`, and `AsyncMultiSelect`, which remain available as named imports. Their props and behavior are unchanged.
+In v9, import `OptionPicker` instead of `MatrixAlign`, `Select`, `AsyncSelect`, `MultiSelect`, or `AsyncMultiSelect`. The dropdown replacements keep the same props.
 
 Picker variants share the `value` and `onChange` prop names, but not the value type: buttons, radios, and menus emit one option value; dropdowns may emit an option object, a simple value, or multiple selections depending on the variant and configuration. Local pickers take `options` except `Alignment`, which has built-in positions. Async dropdowns fetch their options.
 
@@ -33,14 +33,14 @@ Pass `action={<Button onPress={reset}>Reset</Button>}` to any standalone picker 
 
 ## Migrating from OptionSelect
 
-| Deprecated `OptionSelect` `type` | Replacement |
+| Removed `OptionSelect` `type` | Replacement |
 | --- | --- |
 | `toggleButtons` (the default) | `OptionPicker.Buttons` |
-| `toggleButtonsSplit` (deprecated) | `OptionPicker.Buttons` with `design='split'` |
+| `toggleButtonsSplit` | `OptionPicker.Buttons` with `design='split'` |
 | `radios` | `OptionPicker.Radios` |
 | `radiosSegmented` | `OptionPicker.Segmented` |
 | `menu` | `OptionPicker.Menu` |
 | `submenu` | `OptionPicker.Submenu` inside a menu |
 | `standaloneMenuItems` | `OptionPicker.MenuItems` inside a menu |
 
-Existing `OptionSelect` calls still work. For new code, use the named variants; their `wrapperProps` and `itemProps` are specific to the underlying controls.
+Import `OptionPicker` instead of `OptionSelect` and remove the old `type` prop. The variants' `wrapperProps` and `itemProps` are specific to the underlying controls. Replace `OptionPicker.Radios design='segmented'` with `OptionPicker.Segmented`; `OptionPicker.Radios` no longer accepts `design`.

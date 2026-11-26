@@ -9,21 +9,18 @@ type RadiosProps = PickerProps<PickerOption> &
 	PickerFieldProps & {
 		/** Display the radios vertically instead of horizontally. */
 		vertical?: boolean;
-		/** @deprecated Use `OptionPicker.Segmented` for segmented radios. */
-		design?: RadioGroupProps['design'];
 		wrapperProps?: Omit<RadioGroupProps, 'children' | 'orientation' | 'design' | 'value' | 'onChange'>;
 		itemProps?: Omit<ComponentPropsWithoutRef<typeof RadioButton>, 'value'>;
 	};
 
-/** Choose one option using radio buttons. */
-export const Radios = ({
+const PickerRadios = ({
 	value,
 	onChange,
 	options,
 	disabled,
 	hidden,
 	vertical,
-	design = 'default',
+	design,
 	itemClassName,
 	wrapperProps,
 	itemProps,
@@ -31,7 +28,7 @@ export const Radios = ({
 	noItemIcon,
 	'aria-label': ariaLabel,
 	...fieldProps
-}: Prettify<RadiosProps>) => {
+}: Prettify<RadiosProps & { design: NonNullable<RadioGroupProps['design']> }>) => {
 	if (hidden) {
 		return null;
 	}
@@ -72,9 +69,17 @@ export const Radios = ({
 	);
 };
 
+/** Choose one option using radio buttons. */
+export const Radios = (props: Prettify<RadiosProps>) => (
+	<PickerRadios
+		{...props}
+		design='default'
+	/>
+);
+
 /** Choose one option using a segmented radio group. */
-export const Segmented = (props: Prettify<Omit<RadiosProps, 'design'>>) => (
-	<Radios
+export const Segmented = (props: Prettify<RadiosProps>) => (
+	<PickerRadios
 		{...props}
 		design='segmented'
 	/>

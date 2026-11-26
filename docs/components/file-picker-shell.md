@@ -19,4 +19,4 @@ import { Button, FilePickerShell } from '@eightshift/ui-components';
 </FilePickerShell.Image>;
 ```
 
-Existing `<FilePickerShell>` calls still work. Use `.File` in place of `type='file'` (the old default), and `.Image` in place of `type='image'`.
+In v9, `FilePickerShell` is no longer callable. Keep the `FilePickerShell` import, but use `.File` in place of the old default or `type='file'`, and `.Image` in place of `type='image'`. Remove the `type` prop.

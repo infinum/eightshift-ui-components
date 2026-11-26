@@ -116,7 +116,6 @@ type CommonInputProps = SharedFieldProps &
 		children?: ReactNode;
 	};
 
-type InputFieldProps = CommonInputProps & InputElementProps & TextAreaElementProps & { type?: InputType };
 type TextInputProps = CommonInputProps & Omit<InputElementProps, 'size'> & { type?: Exclude<InputType, 'multiline' | 'search'> };
 type SearchInputProps = Omit<TextInputProps, 'type'>;
 type TextAreaInputProps = CommonInputProps & TextAreaElementProps;
@@ -235,27 +234,6 @@ const MultilineInput = (props: MultilineProps) => {
 			onKeyUp={onKeyUp}
 		/>
 	));
-};
-
-/** An input field. Prefer `Input.Text`, `Input.Search`, or `Input.TextArea` for new code. */
-export const InputField = ({ type, ...props }: Prettify<InputFieldProps>) => {
-	if (type === 'multiline') {
-		const { onKeyUp: _onKeyUp, ...textareaProps } = props;
-
-		return (
-			<MultilineInput
-				{...textareaProps}
-				type='multiline'
-			/>
-		);
-	}
-
-	return (
-		<SingleLineInput
-			{...props}
-			type={type}
-		/>
-	);
 };
 
 /** A single-line text field, including native email, telephone, password, and URL types. */

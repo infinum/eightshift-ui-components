@@ -10,4 +10,4 @@ import { Popover } from '@eightshift/ui-components';
 
 Use `Popover` directly when you need to anchor it to a separate element via `triggerRef` or control it with `isOpen` and `onOpenChange`.
 
-`TriggeredPopover` still works as an alias of `Popover.WithTrigger`, with the same props and behavior.
+`TriggeredPopover` was removed in v9. Import `Popover` and use `<Popover.WithTrigger>` with the same props. Direct `<Popover>` usage is unchanged.

@@ -1,6 +1,6 @@
 # Disclosure
 
-Use `Disclosure` to show or hide a panel. The old `Expandable` export is a deprecated alias; change the import and JSX tags to migrate. Use `open` to set a standalone panel's initial state and `onOpenChange` to listen for toggles.
+Use `Disclosure` to show or hide a panel. The `Expandable` export was removed in v9. Import `Disclosure` and update the JSX tags. Use `open` to set a standalone panel's initial state and `onOpenChange` to listen for toggles.
 
 ## Grouping panels
 

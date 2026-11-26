@@ -5,23 +5,28 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
-- Added `List`, `List.Editable`, and `List.Reorderable` as aliases for `ItemCollection`, `Repeater`, and `DraggableList`. The standalone exports remain available.
+### Breaking changes
 
-- Added `OptionPicker.Alignment` as an alias for `MatrixAlign`, which remains available as a standalone export.
+The old component exports below were removed. Update imports and JSX as follows:
 
-- Added `Popover.WithTrigger` as the preferred name for `TriggeredPopover`. The existing export still works.
+| Removed API | Replacement |
+| --- | --- |
+| `OptionSelect` | [`OptionPicker` variants](./docs/components/option-picker.md#migrating-from-optionselect) |
+| `MatrixAlign` | `OptionPicker.Alignment` |
+| `Select`, `AsyncSelect` | `OptionPicker.Select`, `OptionPicker.SelectAsync` |
+| `MultiSelect`, `AsyncMultiSelect` | `OptionPicker.MultiSelect`, `OptionPicker.MultiSelectAsync` |
+| `InputField` | [`Input.Text`, `Input.Search`, or `Input.TextArea`](./docs/components/input.md#migrating) |
+| `NumberPicker`, `LinkInput` | `Input.Number`, `Input.Link` |
+| `Expandable` | `Disclosure` |
+| `TriggeredPopover` | `Popover.WithTrigger` |
+| `ItemCollection`, `Repeater`, `DraggableList` | `List`, `List.Editable`, `List.Reorderable` |
+| Callable `FilePickerShell` | `FilePickerShell.File` or `FilePickerShell.Image` |
+| `OptionPicker.Radios design='segmented'` | `OptionPicker.Segmented` |
 
-- Added `Input.Text`, `Input.TextArea`, `Input.Search`, `Input.Number`, and `Input.Link`. The existing `InputField`, `NumberPicker`, and `LinkInput` exports remain available.
-
-- Renamed `Expandable` to `Disclosure` and kept `Expandable` as a deprecated alias. Added `DisclosureGroup`, which allows multiple open panels by default.
-- Added `FilePickerShell.File` and `FilePickerShell.Image` with variant-specific props. Existing `FilePickerShell` calls still work.
-
-- Added `OptionPicker.Segmented` for segmented radios and `OptionPicker.Checkboxes` for visible multi-selection with optional Select all. Legacy `toggleButtonsSplit` and `radiosSegmented` calls still work.
-
-- Added `OptionPicker` with typed `Buttons`, `Radios`, `Menu`, `Submenu`, and `MenuItems` variants, plus `Select`, `SelectAsync`, `MultiSelect`, and `MultiSelectAsync` aliases for the existing dropdown pickers. The standalone dropdown exports are unchanged; `OptionSelect` still works but is deprecated.
-
-- Migrated Switch, Checkbox, RadioButton, and MatrixAlign to React Aria's field and button primitives. Toggle inherits the Switch migration.
-- Migrated single Select to React Aria's `value` and `onChange` API. Select wrappers no longer expose React Aria's legacy selection props; use the wrapper's `value` and `onChange` instead.
+- Added `DisclosureGroup`, which allows multiple open panels by default.
+- Added `OptionPicker.Checkboxes` for visible multi-selection with optional Select all.
+- Migrated Switch, Checkbox, RadioButton, and `OptionPicker.Alignment` to React Aria's field and button primitives. Toggle inherits the Switch migration.
+- Migrated `OptionPicker.Select` to React Aria's `value` and `onChange` API. Select wrappers no longer expose React Aria's legacy selection props; use the wrapper's `value` and `onChange` instead.
 
 ## [8.5.0] - 2026-11-16
 

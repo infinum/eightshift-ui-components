@@ -271,6 +271,3 @@ const PopoverWithTrigger = (props: Prettify<TriggeredPopoverProps>) => {
 
 /** A popover for custom anchoring or use with a trigger via `.WithTrigger`. */
 export const Popover = Object.assign(PopoverBase, { WithTrigger: PopoverWithTrigger });
-
-/** Compatibility alias for `Popover.WithTrigger`. */
-export const TriggeredPopover = PopoverWithTrigger;

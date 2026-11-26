@@ -207,9 +207,6 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 	);
 };
 
-/** @deprecated Use `Disclosure` instead. */
-export const Expandable = Disclosure;
-
 type DisclosureGroupProps = Omit<ComponentPropsWithoutRef<typeof AriaDisclosureGroup>, 'className'> & {
 	className?: string;
 };
