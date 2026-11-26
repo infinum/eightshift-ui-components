@@ -3,7 +3,7 @@ export { BaseControl } from './base-control/base-control';
 export { BreakpointPreview } from './breakpoint-preview/breakpoint-preview';
 export { Button, ButtonGroup } from './button/button';
 export { Checkbox } from './checkbox/checkbox';
-export { ContainerPanel } from './container-panel/container-panel';
+export { Panel } from './panel/panel';
 export { ColorSwatch } from './color-pickers/color-swatch';
 export { ColorPicker } from './color-pickers/color-picker';
 export { ColumnConfigSlider, ColumnConfigSliderOutput } from './slider/column-config-slider';

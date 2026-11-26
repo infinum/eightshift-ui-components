@@ -25,6 +25,7 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 ## Migration prompts
 
 - [ComponentToggle](./docs/migrations/component-toggle.md) — use a `Toggle` and conditionally render the settings.
+- [ContainerPanel](./docs/migrations/container-panel.md) — migrate layout-only usages and review toggled or collapsible panels.
 - [ResponsiveLegacy](./docs/migrations/responsive-legacy.md) — migrate saved breakpoint values to `Responsive`.
 
 ## Linting and formatting

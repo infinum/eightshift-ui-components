@@ -37,7 +37,7 @@ import {
 	DecorativeTooltip,
 	Switch,
 	ColumnConfigSlider,
-	ContainerPanel,
+	Panel,
 	HStack,
 	VStack,
 	ImagePlaceholder,
@@ -583,8 +583,6 @@ function App() {
 
 	const [draggableLayout, setDraggableLayout] = useState<'grid' | 'horizontal' | 'vertical'>('grid');
 
-	const [cpOpen, setCpOpen] = useState(false);
-
 	const repeaterDefaultItems: DemoRepeaterItem[] = [
 		{
 			title: 'Item 1',
@@ -1098,7 +1096,7 @@ function App() {
 					/>
 					<Tab
 						icon={group}
-						label='Container panel'
+						label='Panel'
 						id='cont-panel'
 					/>
 					<Tab
@@ -4050,107 +4048,10 @@ function App() {
 				</TabPanel>
 
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-0 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<ContainerPanel>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-					</ContainerPanel>
-
-					<ContainerPanel title='Component name'>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Component name'
-						icon={emptyCircle}
-						accentLabel
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Component name'
-						closable
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Component name'
-						closable
-						use={toggled}
-						onUseChange={setToggled}
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Component name'
-						use={toggled}
-						onUseChange={setToggled}
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-					</ContainerPanel>
-
-					<ContainerPanel>
+					<Panel>
 						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
 						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
-
-					<ContainerPanel title='Component name'>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Component name'
-						closable
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Component name'
-						closable
-						use={toggled}
-						onUseChange={setToggled}
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Component name'
-						use={toggled}
-						onUseChange={setToggled}
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-400' />
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
-
-					<Checkbox
-						checked={cpOpen}
-						onChange={setCpOpen}
-						label='Use'
-					/>
-
-					<ContainerPanel use={cpOpen}>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Demo'
-						use={cpOpen}
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
-
-					<ContainerPanel
-						title='Demo'
-						use={cpOpen}
-						closable
-					>
-						<div className='es:h-40 es:w-full es:rounded-md es:bg-secondary-300' />
-					</ContainerPanel>
+					</Panel>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
 					<HStack className='es:max-w-72'>

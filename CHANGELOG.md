@@ -11,6 +11,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 | Removed API | Replacement |
 | --- | --- |
+| `ContainerPanel` | [`Panel` for layout only](./docs/migrations/container-panel.md). Compose headings, actions, toggles, or `Disclosure` separately as needed. Use conditional rendering instead of `hidden` if the panel should not mount. |
 | `ComponentToggle` | [`Toggle` and conditionally rendered options](./docs/migrations/component-toggle.md) |
 | `OptionSelect` | [`OptionPicker` variants](./docs/components/option-picker.md#migrating-from-optionselect) |
 | `MatrixAlign` | `OptionPicker.Alignment` |
