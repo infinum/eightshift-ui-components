@@ -6,7 +6,6 @@ import {
 	Disclosure,
 	DisclosureGroup,
 	Notice,
-	LinkInput,
 	TriggeredPopover,
 	PromptPopover,
 	Button,
@@ -25,7 +24,7 @@ import {
 	TabList,
 	TabPanel,
 	Tabs,
-	InputField,
+	Input,
 	ComponentToggle,
 	ButtonGroup,
 	Repeater,
@@ -291,18 +290,6 @@ const TypedMultiSelect = OptionPicker.MultiSelect as (props: {
 }) => ReactNode;
 
 const Select = TypedSelect;
-
-// SAFETY: This adapter exposes the legacy InputField prop subset used throughout the demo.
-const TypedInputField = InputField as (props: {
-	value?: string;
-	onChange?: (value: string) => void;
-	label?: ReactNode;
-	type?: 'text' | 'search' | 'url' | 'tel' | 'email' | 'password' | 'multiline';
-	inline?: boolean;
-	flat?: boolean;
-	disabled?: boolean;
-	size?: 'small' | 'medium' | 'default' | 'large';
-}) => ReactNode;
 
 const getResponsivePickerProps = ({ options, currentValue, handleChange }: Parameters<NonNullable<ComponentProps<typeof Responsive>['children']>>[0]) => ({
 	options: (options ?? []).map(({ icon, endIcon, ...option }) => ({
@@ -1553,14 +1540,14 @@ function App() {
 					</DisclosureGroup>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
 						fetchSuggestions={getLinkData}
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -1569,7 +1556,7 @@ function App() {
 						keyboardShortcuts
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -1577,7 +1564,7 @@ function App() {
 						size='small'
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -1586,7 +1573,7 @@ function App() {
 						flat
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -1594,7 +1581,7 @@ function App() {
 						size='medium'
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -1603,7 +1590,7 @@ function App() {
 						flat
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -1611,7 +1598,7 @@ function App() {
 						size='large'
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -1620,7 +1607,7 @@ function App() {
 						flat
 					/>
 
-					<LinkInput
+					<Input.Link
 						url={linkTxt}
 						help='Help, not sure how to input this'
 						onChange={({ url }) => setLinkTxt(url)}
@@ -3222,7 +3209,7 @@ function App() {
 				<hr className='es:my-2' />
 
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<InputField
+					<Input.Text
 						value={txt1}
 						onChange={setTxt1}
 						label='Lorem'
@@ -3230,7 +3217,7 @@ function App() {
 						disabled
 					/>
 
-					<InputField
+					<Input.Text
 						value={txt1}
 						onChange={setTxt1}
 						label='Lorem'
@@ -3240,7 +3227,7 @@ function App() {
 
 					<hr className='es:my-2' />
 
-					<TypedInputField
+					<Input.Text
 						value={txt1}
 						onChange={setTxt1}
 						label='Lorem'
@@ -3249,7 +3236,7 @@ function App() {
 						size='small'
 					/>
 
-					<TypedInputField
+					<Input.Text
 						value={txt1}
 						onChange={setTxt1}
 						label='Lorem'
@@ -3258,7 +3245,7 @@ function App() {
 						size='medium'
 					/>
 
-					<TypedInputField
+					<Input.Text
 						value={txt1}
 						onChange={setTxt1}
 						label='Lorem'
@@ -3267,7 +3254,7 @@ function App() {
 						size='default'
 					/>
 
-					<TypedInputField
+					<Input.Text
 						value={txt1}
 						onChange={setTxt1}
 						label='Lorem'
@@ -3278,23 +3265,21 @@ function App() {
 
 					<hr className='es:my-2' />
 
-					<InputField
+					<Input.Search
 						value={txt1}
 						onChange={setTxt1}
 						label='Search'
-						type='search'
 						inline
 					/>
 
-					<InputField
+					<Input.Text
 						value={txt1}
 						onChange={setTxt1}
 						label='Lorem'
 						type='password'
 					/>
 
-					<InputField
-						type='multiline'
+					<Input.TextArea
 						value={txt2}
 						onChange={setTxt2}
 						help={txt2?.length < 5 ? 'Nema dovoljno znakova?' : 'Iiiiima'}
@@ -3303,8 +3288,7 @@ function App() {
 						readOnly
 					/>
 
-					<InputField
-						type='multiline'
+					<Input.TextArea
 						value={txt2}
 						onChange={setTxt2}
 						help={txt2?.length < 5 ? 'Nema dovoljno znakova?' : 'Iiiiima'}
@@ -3314,8 +3298,7 @@ function App() {
 						flat
 					/>
 
-					<InputField
-						type='multiline'
+					<Input.TextArea
 						value={txt2}
 						onChange={setTxt2}
 						help={txt2?.length < 5 ? 'Nema dovoljno znakova?' : 'Iiiiima'}
@@ -3326,8 +3309,7 @@ function App() {
 						placeholder='Type here...'
 					/>
 
-					<InputField
-						type='multiline'
+					<Input.TextArea
 						value={txt2}
 						onChange={setTxt2}
 						help={txt2?.length < 5 ? 'Nema dovoljno znakova?' : 'Iiiiima'}
@@ -3346,7 +3328,7 @@ function App() {
 						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
 							Lorem options
 							<Button>Hello</Button>
-							<InputField label='Hi' />
+							<Input.Text label='Hi' />
 						</div>
 					</ComponentToggle>
 
@@ -3360,7 +3342,7 @@ function App() {
 						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
 							Lorem options no use
 							<Button>Hello</Button>
-							<InputField label='Hi' />
+							<Input.Text label='Hi' />
 						</div>
 					</ComponentToggle>
 
@@ -3374,7 +3356,7 @@ function App() {
 						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
 							Lorem options expandButtonDisabled
 							<Button>Hello</Button>
-							<InputField label='Hi' />
+							<Input.Text label='Hi' />
 						</div>
 					</ComponentToggle>
 
@@ -3388,7 +3370,7 @@ function App() {
 						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
 							Lorem options noExpandButton
 							<Button>Hello</Button>
-							<InputField label='Hi' />
+							<Input.Text label='Hi' />
 						</div>
 					</ComponentToggle>
 
@@ -3403,7 +3385,7 @@ function App() {
 						<div className='es:min-h-24 es:w-full es:rounded-md es:bg-secondary-200 es:p-2'>
 							Lorem options noExpandButton noUseToggle
 							<Button>Hello</Button>
-							<InputField label='Hi' />
+							<Input.Text label='Hi' />
 						</div>
 					</ComponentToggle>
 				</TabPanel>
@@ -3428,15 +3410,14 @@ function App() {
 									icon={emptyCircle}
 									className={clsx(!title && 'es:text-secondary-400!')}
 								>
-									<InputField
+									<Input.Text
 										label='Title'
 										type='text'
 										value={title}
 										onChange={(value) => updateData({ title: value })}
 									/>
-									<InputField
+									<Input.TextArea
 										label='Subtitle'
-										type='multiline'
 										value={subtitle}
 										onChange={(value) => updateData({ subtitle: value })}
 									/>
@@ -3448,7 +3429,7 @@ function App() {
 										onChange={(value) => updateData({ toggledThingy: value })}
 									/>
 
-									<LinkInput
+									<Input.Link
 										url={link}
 										help='Help, not sure how to input this'
 										onChange={({ url }) => updateData({ link: url })}
@@ -3481,7 +3462,7 @@ function App() {
 									subtitle={subtitle}
 									icon={icon}
 								>
-									<InputField
+									<Input.Text
 										label='Title'
 										type='text'
 										value={title}
@@ -3495,16 +3476,15 @@ function App() {
 										onChange={(value) => updateData({ toggledThingy: value })}
 									/>
 
-									<LinkInput
+									<Input.Link
 										url={link}
 										help='Help, not sure how to input this'
 										onChange={({ url }) => updateData({ link: url })}
 										fetchSuggestions={getLinkData}
 									/>
 
-									<InputField
+									<Input.TextArea
 										label='Subtitle'
-										type='multiline'
 										value={subtitle}
 										onChange={(value) => updateData({ subtitle: value })}
 									/>
@@ -3516,7 +3496,7 @@ function App() {
 					<Spacer border />
 
 					{repeaterItems?.map((item, index) => (
-						<InputField
+						<Input.Text
 							label={`Title ${index}`}
 							key={index}
 							value={item.title}

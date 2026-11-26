@@ -5,6 +5,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Added `Input.Text`, `Input.TextArea`, `Input.Search`, and `Input.Link`. The existing `InputField` and `LinkInput` exports remain available.
+
 - Renamed `Expandable` to `Disclosure` and kept `Expandable` as a deprecated alias. Added `DisclosureGroup`, which allows multiple open panels by default.
 - Added `FilePickerShell.File` and `FilePickerShell.Image` with variant-specific props. Existing `FilePickerShell` calls still work.
 

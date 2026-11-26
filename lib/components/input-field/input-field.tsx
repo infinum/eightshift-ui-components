@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
-import { type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Input as ReactAriaInput, Label, TextArea, TextField } from 'react-aria-components';
 import { BaseControl, type BaseControlProps } from '../base-control/base-control';
 import type { Prettify } from '../../utilities/types';
@@ -91,16 +91,12 @@ type SharedFieldProps = Omit<ComponentPropsWithoutRef<typeof TextField>, 'childr
 type InputElementProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaInput>, 'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'disabled' | 'readOnly'>;
 type TextAreaElementProps = Omit<ComponentPropsWithoutRef<typeof TextArea>, 'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'disabled' | 'readOnly'>;
 
-type InputFieldProps = SharedFieldProps &
-	InputElementProps &
-	TextAreaElementProps &
+type CommonInputProps = SharedFieldProps &
 	BaseControlProps & {
 		/** The current value of the input. */
 		value?: string;
 		/** Function to run when the input value changes. */
 		onChange?: (value: string) => void;
-		/** The input type. Renders a `<textarea>` instead of `<input>` if set to 'multiline'. Defaults to `'text'`. */
-		type?: InputType;
 		/** If `true`, the input is disabled. */
 		disabled?: boolean;
 		/** If `true`, the input is read-only. */
@@ -120,32 +116,53 @@ type InputFieldProps = SharedFieldProps &
 		children?: ReactNode;
 	};
 
-/**
- * An input field.
- *
- * @component
- * @param {InputFieldProps} props - Component props.
- *
- * @returns {JSX.Element} The InputField component.
- *
- * @example
- * <InputField
- * 	label='My input'
- * 	value={inputValue}
- * 	onChange={setInputValue}
- * />
- */
-export const InputField = (props: Prettify<InputFieldProps>) => {
+type InputFieldProps = CommonInputProps & InputElementProps & TextAreaElementProps & { type?: InputType };
+type TextInputProps = CommonInputProps & Omit<InputElementProps, 'size'> & { type?: Exclude<InputType, 'multiline' | 'search'> };
+type SearchInputProps = Omit<TextInputProps, 'type'>;
+type TextAreaInputProps = CommonInputProps & TextAreaElementProps;
+
+type SingleLineProps = SearchInputProps & { type?: Exclude<InputType, 'multiline'> };
+type MultilineProps = TextAreaInputProps & { type: 'multiline' };
+
+const renderInputField = <Props extends CommonInputProps & { type?: InputType }>(
+	props: Props,
+	renderControl: (
+		elementProps: Omit<
+			Props,
+			| 'icon'
+			| 'label'
+			| 'subtitle'
+			| 'help'
+			| 'action'
+			| 'actions'
+			| 'inline'
+			| 'value'
+			| 'onChange'
+			| 'type'
+			| 'disabled'
+			| 'readOnly'
+			| 'className'
+			| 'flat'
+			| 'size'
+			| 'wrapperClassName'
+			| 'hidden'
+			| 'monospaceFont'
+			| 'children'
+		>,
+		className: string,
+	) => ReactNode,
+) => {
 	const {
 		icon,
 		label,
 		subtitle,
 		help,
+		action,
 		actions,
 		inline,
 		value,
 		onChange,
-		type = 'text',
+		type,
 		disabled,
 		readOnly,
 		className,
@@ -154,7 +171,7 @@ export const InputField = (props: Prettify<InputFieldProps>) => {
 		wrapperClassName,
 		hidden,
 		monospaceFont,
-		onKeyUp,
+		children: _children,
 		...other
 	} = props;
 
@@ -162,13 +179,7 @@ export const InputField = (props: Prettify<InputFieldProps>) => {
 		return null;
 	}
 
-	const handleKeyUp = (event: KeyboardEvent<HTMLInputElement>) => {
-		if (type === 'search' && event.key === 'Escape') {
-			onChange?.('');
-		}
-
-		onKeyUp?.(event);
-	};
+	const controlClassName = clsx(inputClass({ disabled, flat, size, readOnly, mono: monospaceFont || type === 'password', multiline: type === 'multiline' }), className);
 
 	return (
 		<TextField
@@ -183,25 +194,85 @@ export const InputField = (props: Prettify<InputFieldProps>) => {
 				icon={icon}
 				label={label}
 				subtitle={subtitle}
+				action={action}
 				actions={actions}
 				inline={inline}
 				labelAs={Label}
 				help={help}
 			>
-				{type !== 'multiline' ? (
-					<ReactAriaInput
-						{...other}
-						type={type}
-						className={clsx(inputClass({ disabled, flat, size, readOnly, mono: monospaceFont || type === 'password' }), className)}
-						onKeyUp={handleKeyUp}
-					/>
-				) : (
-					<TextArea
-						{...other}
-						className={clsx(inputClass({ disabled, flat, size, readOnly, mono: monospaceFont, multiline: true }), className)}
-					/>
-				)}
+				{renderControl(other, controlClassName)}
 			</BaseControl>
 		</TextField>
 	);
 };
+
+const SingleLineInput = (props: SingleLineProps) => {
+	const { type = 'text', onKeyUp, ...rest } = props;
+
+	return renderInputField({ ...rest, type }, (elementProps, className) => (
+		<ReactAriaInput
+			{...elementProps}
+			type={type}
+			className={className}
+			onKeyUp={(event) => {
+				if (type === 'search' && event.key === 'Escape') {
+					props.onChange?.('');
+				}
+
+				onKeyUp?.(event);
+			}}
+		/>
+	));
+};
+
+const MultilineInput = (props: MultilineProps) => {
+	const { onKeyUp, ...rest } = props;
+
+	return renderInputField(rest, (elementProps, className) => (
+		<TextArea
+			{...elementProps}
+			className={className}
+			onKeyUp={onKeyUp}
+		/>
+	));
+};
+
+/** An input field. Prefer `Input.Text`, `Input.Search`, or `Input.TextArea` for new code. */
+export const InputField = ({ type, ...props }: Prettify<InputFieldProps>) => {
+	if (type === 'multiline') {
+		const { onKeyUp: _onKeyUp, ...textareaProps } = props;
+
+		return (
+			<MultilineInput
+				{...textareaProps}
+				type='multiline'
+			/>
+		);
+	}
+
+	return (
+		<SingleLineInput
+			{...props}
+			type={type}
+		/>
+	);
+};
+
+/** A single-line text field, including native email, telephone, password, and URL types. */
+export const TextInput = (props: Prettify<TextInputProps>) => <SingleLineInput {...props} />;
+
+/** A search field that clears when Escape is pressed. */
+export const SearchInput = (props: Prettify<SearchInputProps>) => (
+	<SingleLineInput
+		{...props}
+		type='search'
+	/>
+);
+
+/** A multiline text field. */
+export const TextAreaInput = (props: Prettify<TextAreaInputProps>) => (
+	<MultilineInput
+		{...props}
+		type='multiline'
+	/>
+);
