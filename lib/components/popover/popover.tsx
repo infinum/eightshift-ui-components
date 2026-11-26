@@ -109,7 +109,7 @@ type TriggeredPopoverProps = Omit<PopoverProps, 'triggerRef' | 'isOpen'> & {
  * 	...
  * </Popover>
  */
-export const Popover = (props: Prettify<PopoverProps>) => {
+const PopoverBase = (props: Prettify<PopoverProps>) => {
 	const {
 		children,
 		triggerRef,
@@ -212,15 +212,14 @@ export const Popover = (props: Prettify<PopoverProps>) => {
  * @component
  * @param {TriggeredPopoverProps} props - Component props.
  *
- * @returns {JSX.Element} The TriggeredPopover component.
+ * @returns {JSX.Element} The popover and its trigger.
  *
  * @example
- * <TriggeredPopover>
+ * <Popover.WithTrigger>
  * 	...
- * </TriggeredPopover>
+ * </Popover.WithTrigger>
  */
-
-export const TriggeredPopover = (props: Prettify<TriggeredPopoverProps>) => {
+const PopoverWithTrigger = (props: Prettify<TriggeredPopoverProps>) => {
 	const {
 		trigger,
 		triggerButtonIcon,
@@ -254,7 +253,7 @@ export const TriggeredPopover = (props: Prettify<TriggeredPopoverProps>) => {
 					{triggerButtonLabel}
 				</Button>
 			) : null}
-			<Popover
+			<PopoverBase
 				placement={placement}
 				openByDefault={openByDefault}
 				offset={offset}
@@ -265,7 +264,13 @@ export const TriggeredPopover = (props: Prettify<TriggeredPopoverProps>) => {
 				{...rest}
 			>
 				{children}
-			</Popover>
+			</PopoverBase>
 		</DialogTrigger>
 	);
 };
+
+/** A popover for custom anchoring or use with a trigger via `.WithTrigger`. */
+export const Popover = Object.assign(PopoverBase, { WithTrigger: PopoverWithTrigger });
+
+/** Compatibility alias for `Popover.WithTrigger`. */
+export const TriggeredPopover = PopoverWithTrigger;

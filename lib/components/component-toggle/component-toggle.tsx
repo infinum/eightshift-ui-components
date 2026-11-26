@@ -7,7 +7,7 @@ import { BaseControl } from '../base-control/base-control';
 import { ButtonGroup } from '../button/button';
 import type { Prettify } from '../../utilities/types';
 import { Disclosure } from '../disclosure/disclosure';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import { Spacer } from '../spacer/spacer';
 import { Switch } from '../toggle/switch';
 import { ToggleButton } from '../toggle-button/toggle-button';
@@ -82,8 +82,8 @@ type LegacyBaseControlProps = {
 
 // SAFETY: The legacy adapter exposes only props that Disclosure already handles at runtime.
 const TypedDisclosure = Disclosure as (props: LegacyDisclosureProps) => ReactNode;
-// SAFETY: The legacy adapter exposes only props that TriggeredPopover already handles at runtime.
-const TypedTriggeredPopover = TriggeredPopover as (props: LegacyTriggeredPopoverProps) => ReactNode;
+// SAFETY: The legacy adapter exposes only props that Popover.WithTrigger already handles at runtime.
+const TypedTriggeredPopover = Popover.WithTrigger as (props: LegacyTriggeredPopoverProps) => ReactNode;
 // SAFETY: The legacy adapter exposes only props that BaseControl already handles at runtime.
 const TypedBaseControl = BaseControl as (props: LegacyBaseControlProps) => ReactNode;
 

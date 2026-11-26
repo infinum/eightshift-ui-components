@@ -5,6 +5,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Added `Popover.WithTrigger` as the preferred name for `TriggeredPopover`. The existing export still works.
+
 - Added `Input.Text`, `Input.TextArea`, `Input.Search`, and `Input.Link`. The existing `InputField` and `LinkInput` exports remain available.
 
 - Renamed `Expandable` to `Disclosure` and kept `Expandable` as a deprecated alias. Added `DisclosureGroup`, which allows multiple open panels by default.

@@ -6,7 +6,7 @@ import type { Color, ColorFormat } from 'react-aria-components';
 
 import { dropdownCaretAlt } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import { ColorSwatch } from './color-swatch';
 import type { Prettify } from '../../utilities/types';
 
@@ -190,7 +190,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 					/>
 				</ColorField>
 
-				<TriggeredPopover
+				<Popover.WithTrigger
 					triggerButtonIcon={dropdownCaretAlt}
 					className='es:w-52 es:p-3'
 					triggerButtonProps={{
@@ -389,7 +389,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							</BaseControl>
 						</ColorField>
 					</BaseControl>
-				</TriggeredPopover>
+				</Popover.WithTrigger>
 			</div>
 		</div>
 	);

@@ -25,7 +25,7 @@ import { unescapeHTML } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
 import { DraggableList } from '../draggable-list/draggable-list';
 import { DraggableListItem } from '../draggable-list/draggable-list-item';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover as UIPopover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
 import { getGroupedOptions, getOptionKey, isPrimitive, isStringValue, OptionItemBase, SelectClearButton, type Primitive } from './shared';
 import { selectButtonClass, selectControlClass } from './styles';
@@ -543,7 +543,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 
 					{clearable ? <SelectClearButton multi /> : null}
 
-					<TriggeredPopover
+					<UIPopover.WithTrigger
 						aria-label={__('Item order', 'eightshift-ui-components')}
 						triggerButtonIcon={reorder}
 						triggerButtonProps={{
@@ -591,7 +591,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 								);
 							}}
 						</TypedDraggableList>
-					</TriggeredPopover>
+					</UIPopover.WithTrigger>
 				</div>
 
 				<Popover

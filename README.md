@@ -19,6 +19,7 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 - [FilePickerShell](./docs/components/file-picker-shell.md) — file and image previews.
 - [Input](./docs/components/input.md) — text, search, multiline, and link inputs.
 - [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
+- [Popover](./docs/components/popover.md) — built-in triggers and custom anchoring.
 
 ## Linting and formatting
 

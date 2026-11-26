@@ -13,7 +13,7 @@ import { MatrixAlign } from '../matrix-align/matrix-align';
 import { Menu, MenuItem } from '../menu/menu';
 import { NumberPicker } from '../number-picker/number-picker';
 import { Buttons as PickerButtons } from '../option-picker/buttons';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import { Slider } from '../slider/slider';
 import { Toggle } from '../toggle/toggle';
 // oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name.
@@ -566,7 +566,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 								label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(itemIndex + 1))}
 								subtitle={color}
 								icon={
-									<TriggeredPopover
+									<Popover.WithTrigger
 										triggerButtonIcon={
 											<ColorSwatch
 												className='es:size-5.5 es:rounded-full es:border es:border-white es:ring-1 es:ring-black'
@@ -584,7 +584,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 											allowTransparency
 											outputFormat='rgba'
 										/>
-									</TriggeredPopover>
+									</Popover.WithTrigger>
 								}
 							>
 								<ButtonGroup>

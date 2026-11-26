@@ -5,7 +5,7 @@ import { RadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { Icon } from '../../icons/internal';
 import { camelCase, upperFirst } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 
@@ -88,8 +88,8 @@ const allSizeOptions: MatrixAlignOption[] = [
 	},
 ];
 
-// SAFETY: This adapter exposes the TriggeredPopover props used by MatrixAlign and handled by the component at runtime.
-const TypedTriggeredPopover = TriggeredPopover as (props: {
+// SAFETY: This adapter exposes the Popover.WithTrigger props used by MatrixAlign and handled by the component at runtime.
+const TypedTriggeredPopover = Popover.WithTrigger as (props: {
 	children?: ReactNode;
 	triggerButtonIcon?: ReactNode;
 	triggerButtonProps?: {

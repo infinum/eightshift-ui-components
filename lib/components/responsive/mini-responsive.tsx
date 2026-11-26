@@ -12,7 +12,7 @@ import { Container, ContainerGroup } from '../base-control/container';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import { HStack } from '../layout/hstack';
 import { Buttons as PickerButtons } from '../option-picker/buttons';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import type { Prettify } from '../../utilities/types';
 import { ResponsivePreview } from '../responsive-preview/responsive-preview';
 
@@ -284,7 +284,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 					isInlineCollapsedView: true,
 				})}
 
-				<TriggeredPopover
+				<Popover.WithTrigger
 					triggerButtonIcon={cloneElement(
 						// SAFETY: dropdownCaretAlt is an internal JSX icon element.
 						dropdownCaretAlt as ReactElement,
@@ -571,7 +571,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 								inline
 							>
 								<HStack>
-									<TriggeredPopover
+									<Popover.WithTrigger
 										triggerButtonLabel={__('Preview', 'eightshift-ui-components')}
 										triggerButtonProps={{
 											disabled: !responsiveOverridesApplied,
@@ -586,7 +586,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 											breakpointData={breakpointData}
 											breakpointUiData={breakpointUiData}
 										/>
-									</TriggeredPopover>
+									</Popover.WithTrigger>
 
 									<Button
 										icon={clearAlt}
@@ -626,7 +626,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 							/>
 						</Container>
 					</ContainerGroup>
-				</TriggeredPopover>
+				</Popover.WithTrigger>
 			</ButtonGroup>
 		</BaseControl>
 	);

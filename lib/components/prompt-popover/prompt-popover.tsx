@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Button } from '../button/button';
 import { HStack } from '../layout/hstack';
 import { VStack } from '../layout/vstack';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 import { isString } from '../../utilities/es-dash';
@@ -13,14 +13,14 @@ export type PromptPopoverType = 'default' | 'ai' | 'danger' | 'success';
 
 type PromptPopoverAction = (close: () => void, event: Parameters<NonNullable<ComponentPropsWithoutRef<typeof Button>['onPress']>>[0]) => void;
 
-type TriggeredPopoverWithCloseProps = Omit<ComponentPropsWithoutRef<typeof TriggeredPopover>, 'children'> & {
+type TriggeredPopoverWithCloseProps = Omit<ComponentPropsWithoutRef<typeof Popover.WithTrigger>, 'children'> & {
 	children?: ReactNode | ((props: { close: () => void }) => ReactNode);
 };
 
-// SAFETY: TriggeredPopover forwards children unchanged through Popover to React Aria Dialog, which supports the close render prop.
-const TypedTriggeredPopover = TriggeredPopover as (props: TriggeredPopoverWithCloseProps) => ReactNode;
+// SAFETY: Popover.WithTrigger forwards children unchanged through Popover to React Aria Dialog, which supports the close render prop.
+const TypedTriggeredPopover = Popover.WithTrigger as (props: TriggeredPopoverWithCloseProps) => ReactNode;
 
-export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof TriggeredPopover>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'> & {
+export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof Popover.WithTrigger>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'> & {
 	/** Content to display between the label and action buttons. */
 	children?: ReactNode;
 	/** Additional props for the trigger button. */
@@ -58,7 +58,7 @@ export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof TriggeredP
 	/** If `true`, the secondary action is not rendered. Defaults to `false`. */
 	hideSecondary?: boolean;
 	/** Additional props for the underlying triggered popover. */
-	popoverProps?: Omit<ComponentPropsWithoutRef<typeof TriggeredPopover>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'>;
+	popoverProps?: Omit<ComponentPropsWithoutRef<typeof Popover.WithTrigger>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'>;
 };
 
 const typeClassNames = {

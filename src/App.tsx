@@ -6,7 +6,7 @@ import {
 	Disclosure,
 	DisclosureGroup,
 	Notice,
-	TriggeredPopover,
+	Popover,
 	PromptPopover,
 	Button,
 	MatrixAlign,
@@ -345,7 +345,7 @@ const FilePickerShellDemo = ({ url, ...rest }: FilePickerShellDemoProps) => (
 						Remove
 					</Button>
 
-					<TriggeredPopover
+					<Popover.WithTrigger
 						triggerButtonIcon={info}
 						triggerButtonProps={{ type: buttonType }}
 						hidden={hasError}
@@ -367,7 +367,7 @@ const FilePickerShellDemo = ({ url, ...rest }: FilePickerShellDemoProps) => (
 								</li>
 							))}
 						</ul>
-					</TriggeredPopover>
+					</Popover.WithTrigger>
 				</>
 			);
 		}}
@@ -935,7 +935,7 @@ function App() {
 
 	return (
 		<div className='es:flex es:flex-col es:items-center es:justify-center es:overscroll-none es:p-10'>
-			<TriggeredPopover
+			<Popover.WithTrigger
 				triggerButtonIcon={options}
 				triggerButtonProps={{ 'aria-label': 'Demo settings', className: 'es:absolute es:top-4 es:right-4' }}
 				className='es:space-y-3 es:p-4'
@@ -982,7 +982,7 @@ function App() {
 					]}
 					vertical
 				/>
-			</TriggeredPopover>
+			</Popover.WithTrigger>
 
 			<div className='es:mx-auto es:flex es:w-90 es:flex-col es:items-center es:justify-center es:gap-2.5 es:p-10 es:empty:hidden' />
 
@@ -1688,7 +1688,7 @@ function App() {
 					/>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<TriggeredPopover className='es:rounded-2xl es:bg-purple-50 es:p-5'>Hello</TriggeredPopover>
+					<Popover.WithTrigger className='es:rounded-2xl es:bg-purple-50 es:p-5'>Hello</Popover.WithTrigger>
 
 					<PromptPopover
 						triggerButtonIcon={trash}

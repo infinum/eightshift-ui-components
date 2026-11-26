@@ -24,7 +24,7 @@ import { Icon, clearAlt, dropdownCaret, multiple, reorder, searchEmpty } from '.
 import { BaseControl } from '../base-control/base-control';
 import { DraggableList } from '../draggable-list/draggable-list';
 import { DraggableListItem } from '../draggable-list/draggable-list-item';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover as UIPopover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
 import { getGroupedOptions, getOptionKey, isSelectOption, isStringValue, OptionItemBase, SelectClearButton, type Primitive } from './shared';
 import { selectButtonClass, selectControlClass } from './styles';
@@ -405,7 +405,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 
 					{clearable ? <SelectClearButton multi /> : null}
 
-					<TriggeredPopover
+					<UIPopover.WithTrigger
 						triggerButtonIcon={reorder}
 						triggerButtonProps={{
 							size: 'small',
@@ -447,7 +447,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 								);
 							}}
 						</TypedDraggableList>
-					</TriggeredPopover>
+					</UIPopover.WithTrigger>
 				</div>
 
 				<Popover
