@@ -26,6 +26,8 @@ type DisclosureProps = Omit<ComponentPropsWithoutRef<typeof AriaDisclosure>, 'ch
 	labelClassName?: string;
 	/** Classes to pass to the header (label + trigger). */
 	headerClassName?: string;
+	/** Content to render before the label, outside the label element. */
+	leadingControl?: ReactNode;
 	/** Actions to display in the panel header, left of the expand button. */
 	actions?: ReactNode;
 	/** If `true`, the actions are not hidden when the panel is expanded. Defaults to `false`. */
@@ -73,6 +75,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 		contentClassName,
 		contentWrapClassName,
 		headerClassName,
+		leadingControl,
 		actions,
 		keepActionsOnExpand = false,
 		disabled,
@@ -133,6 +136,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 						)}
 						{...headerProps}
 					>
+						{leadingControl}
 						<RichLabel
 							icon={icon}
 							label={label}

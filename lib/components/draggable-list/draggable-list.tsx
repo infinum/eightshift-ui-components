@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
-import { type ComponentProps, type ReactNode, type Ref, useCallback, useMemo } from 'react';
-import { List, arrayMove, arrayRemove, type OnChangeMeta, type RenderItemParams, type RenderListParams } from 'react-movable';
-import { Container, type ContainerProps } from '../base-control/container';
+import { type ComponentProps, type ReactNode, useMemo } from 'react';
+import { Container } from '../base-control/container';
+import { getListLabel, ReorderableGrid, useReorderableRows, type ItemControlsPlacement, type ListItemControls } from '../list/reorderable-grid';
 import { BaseControl } from '../base-control/base-control';
 import type { Prettify } from '../../utilities/types';
 
@@ -12,8 +12,12 @@ type DraggableListRenderContext<TItem extends object> = TItem & {
 	deleteItem: () => void;
 };
 
-type DraggableListProps<TItem extends object> = ComponentProps<typeof BaseControl> & {
-	children: (item: DraggableListRenderContext<TItem>) => ReactNode;
+type DraggableListProps<TItem extends object> = Omit<ComponentProps<typeof BaseControl>, 'children'> & {
+	children: (item: DraggableListRenderContext<TItem>, controls: ListItemControls) => ReactNode;
+	/** By default, controls appear at the end of the item. Use `leading` to put them first or `custom` to place them yourself. */
+	itemControlsPlacement?: ItemControlsPlacement;
+	/** Additional menu items for each row, shown after the built-in move actions. */
+	itemMenuOptions?: (item: DraggableListRenderContext<TItem>) => ReactNode;
 	/** Data to display in the list. */
 	items?: TItem[] | null;
 	/** Function to run when the items change. */
@@ -28,10 +32,6 @@ type DraggableListProps<TItem extends object> = ComponentProps<typeof BaseContro
 
 // SAFETY: This adapter preserves BaseControl's runtime props while exposing its accepted children shape.
 const TypedBaseControl = BaseControl as (props: ComponentProps<typeof BaseControl> & { children?: ReactNode }) => ReactNode;
-// SAFETY: This adapter preserves Container's runtime props while exposing the ref shape supplied by react-movable.
-const TypedContainer = Container as (props: ContainerProps<'li'> & { ref?: Ref<Element> }) => ReactNode;
-const mergeItem = <TItem extends object>(item: TItem, newValue: Partial<TItem>): TItem => ({ ...item, ...newValue });
-
 /**
  * A component that allows re-ordering a list of items.
  *
@@ -66,7 +66,24 @@ const mergeItem = <TItem extends object>(item: TItem, newValue: Partial<TItem>):
  * </DraggableList>
  */
 export const DraggableList = <TItem extends object>(props: Prettify<DraggableListProps<TItem>>) => {
-	const { children, items, onChange, icon, label, subtitle, help, actions, className, itemClassName, itemContainerClassName, onAfterItemRemove, hidden, ...rest } = props;
+	const {
+		children,
+		itemControlsPlacement,
+		itemMenuOptions,
+		items,
+		onChange,
+		icon,
+		label,
+		subtitle,
+		help,
+		actions,
+		className,
+		itemClassName,
+		itemContainerClassName,
+		onAfterItemRemove,
+		hidden,
+		...rest
+	} = props;
 
 	const normalizedItems = useMemo(() => (Array.isArray(items) ? items : []), [items]);
 
@@ -74,61 +91,17 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 		console.warn(__("DraggableList: 'items' are not an array or are undefined!", 'eightshift-ui-components'));
 	}
 
-	const handleListChange = useCallback(
-		({ oldIndex, newIndex }: OnChangeMeta) => onChange(newIndex === -1 ? arrayRemove(normalizedItems, oldIndex) : arrayMove(normalizedItems, oldIndex, newIndex)),
-		[normalizedItems, onChange],
-	);
+	const rows = useReorderableRows(normalizedItems);
 
-	const renderList = useCallback(
-		({ children: listChildren, props: listProps }: RenderListParams) => {
-			return (
-				<ul
-					ref={listProps.ref}
-					className={clsx('es:m-0! es:w-full es:list-none', itemContainerClassName)}
-				>
-					{listChildren}
-				</ul>
-			);
+	const getItemContext = (item: TItem, index: number): DraggableListRenderContext<TItem> => ({
+		...item,
+		updateData: (next) => onChange(normalizedItems.map((current, i) => (i === index ? { ...current, ...next } : current))),
+		itemIndex: index,
+		deleteItem: () => {
+			onChange(normalizedItems.filter((_, i) => i !== index));
+			onAfterItemRemove?.(item);
 		},
-		[itemContainerClassName],
-	);
-
-	const renderItem = useCallback(
-		({ value, index = 0, isDragged, isSelected, props: itemProps }: RenderItemParams<TItem>) => {
-			const { key, ref, ...containerProps } = itemProps;
-
-			return (
-				<TypedContainer
-					as='li'
-					key={key}
-					accent={isDragged || isSelected}
-					elevated={isDragged || isSelected}
-					className={clsx('es:m-0! es:list-none', isDragged && 'es:z-99999', itemClassName)}
-					data-selected={isDragged || isSelected || containerProps.style?.position === 'fixed'}
-					ref={ref}
-					{...containerProps}
-				>
-					{children({
-						...value,
-						updateData: (newValue) => {
-							const updated = normalizedItems.map((currentItem, itemIndex) => (itemIndex === index ? mergeItem(currentItem, newValue) : currentItem));
-
-							onChange(updated);
-						},
-						itemIndex: index,
-						deleteItem: () => {
-							onChange(normalizedItems.filter((_, itemIndex) => itemIndex !== index));
-
-							if (onAfterItemRemove) {
-								onAfterItemRemove(value);
-							}
-						},
-					})}
-				</TypedContainer>
-			);
-		},
-		[children, itemClassName, normalizedItems, onAfterItemRemove, onChange],
-	);
+	});
 
 	if (hidden || !normalizedItems.length) {
 		return null;
@@ -144,13 +117,32 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 			className={clsx('es:w-full', className)}
 			{...rest}
 		>
-			<List
-				transitionDuration={200}
-				values={normalizedItems}
-				onChange={handleListChange}
-				renderList={renderList}
-				renderItem={renderItem}
-			/>
+			<ReorderableGrid
+				rows={rows}
+				label={getListLabel(label)}
+				className={itemContainerClassName}
+				onReorder={onChange}
+				itemControlsPlacement='custom'
+				insetGrip={itemControlsPlacement !== 'leading'}
+				getItemMenuOptions={itemMenuOptions && (({ item }, index) => itemMenuOptions(getItemContext(item, index)))}
+			>
+				{({ item }, index, dragging, controls) => (
+					<Container
+						accent={dragging}
+						elevated={dragging}
+						className={clsx(itemControlsPlacement !== 'custom' && 'es:flex es:items-center es:gap-1', itemClassName)}
+					>
+						{itemControlsPlacement === 'custom' && children(getItemContext(item, index), controls)}
+						{itemControlsPlacement !== 'custom' && (
+							<>
+								{itemControlsPlacement === 'leading' && controls.dragHandle}
+								<div className='es:min-w-0 es:grow'>{children(getItemContext(item, index), {})}</div>
+								{itemControlsPlacement !== 'leading' && controls.dragHandle}
+							</>
+						)}
+					</Container>
+				)}
+			</ReorderableGrid>
 		</TypedBaseControl>
 	);
 };

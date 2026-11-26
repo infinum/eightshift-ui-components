@@ -222,7 +222,9 @@ const TypedDraggableList = List.Reorderable as (props: {
 	items?: DemoDraggableListItem[] | null;
 	onChange: (items: DemoDraggableListItem[]) => void;
 	onAfterItemRemove?: (item: DemoDraggableListItem) => void;
-	children: (item: DemoDraggableListRenderItem) => ReactNode;
+	itemControlsPlacement?: ComponentProps<typeof List.Reorderable>['itemControlsPlacement'];
+	itemMenuOptions?: (item: DemoDraggableListRenderItem) => ReactNode;
+	children: (item: DemoDraggableListRenderItem, controls: { dragHandle?: ReactNode }) => ReactNode;
 }) => ReactNode;
 
 // SAFETY: This adapter binds Select's generic option contract to the demo option type.
@@ -3265,6 +3267,8 @@ function App() {
 						onChange={setRepeaterItems}
 						itemLabelProp='title'
 						label='Hello'
+						allowBatchSelection
+						minItems={1}
 						addDefaultItem={{
 							title: 'Hello',
 						}}
@@ -4237,12 +4241,22 @@ function App() {
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
 					<TypedDraggableList
 						label='My draggable list'
+						itemControlsPlacement='custom'
 						items={draggableListItems}
 						onChange={handleDraggableListItemsChange}
 						onAfterItemRemove={(item) => console.log('Removed item:', item)}
+						itemMenuOptions={({ deleteItem }) => (
+							<MenuItem
+								icon={trash}
+								danger
+								onClick={deleteItem}
+							>
+								Remove
+							</MenuItem>
+						)}
 					>
-						{(item) => {
-							const { toggle, title, icon, updateData, deleteItem } = item;
+						{(item, { dragHandle }) => {
+							const { toggle, title, icon, updateData } = item;
 
 							return (
 								<DraggableListItem
@@ -4254,7 +4268,7 @@ function App() {
 										checked={toggle}
 										onChange={(value) => updateData({ toggle: value })}
 									/>
-									<Button onPress={deleteItem}>Del</Button>
+									{dragHandle}
 								</DraggableListItem>
 							);
 						}}

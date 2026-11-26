@@ -1,6 +1,5 @@
 import { clsx } from 'clsx';
-import { type ButtonHTMLAttributes, cloneElement, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
-import { reorderGrabberV } from '../../icons/internal';
+import { type ButtonHTMLAttributes, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { HStack } from '../layout/hstack';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
@@ -55,10 +54,6 @@ export const DraggableListItem = (props: Prettify<DraggableListItemProps>) => {
 				subtitleClassName={subtitleClassName}
 				fullWidth
 			/>
-
-			{cloneElement(reorderGrabberV, {
-				className: 'es:opacity-0 es:transition-opacity es:group-focus-visible:opacity-100 es:text-secondary-400 es:size-4 es:group-hover:opacity-100',
-			})}
 
 			{children}
 		</HStack>

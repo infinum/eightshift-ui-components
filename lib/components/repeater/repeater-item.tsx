@@ -43,41 +43,35 @@ type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Disclosure>, 'icon
 export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 	const { children, icon, label, subtitle, className, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
 	const context = useContext(RepeaterContext);
-	// SAFETY: This literal contains valid intrinsic div data attributes and is passed directly to Disclosure's header element.
-	const movableHandleHeaderProps = {
-		'data-movable-handle': true,
-	} as ComponentPropsWithoutRef<'div'>;
 
 	if (!context) {
 		throw new Error('RepeaterItem must be used within RepeaterContext.Provider');
 	}
 
-	const { deleteItem, duplicateItem, isDragged, isOutOfBounds, canDelete, canAdd, allOpen, setAllOpen, setOpenItems, isItemOpen, index, noDuplicateButton } = context;
+	const { controls, deleteItem, duplicateItem, isDragged, canDelete, canAdd, allOpen, setOpenItems, isItemOpen, id, noDuplicateButton } = context;
 
 	return (
 		<Disclosure
-			icon={isOutOfBounds ? trash : icon}
-			label={isOutOfBounds ? __('Release to delete', 'eightshift-ui-components') : label}
-			subtitle={isOutOfBounds ? null : subtitle}
-			labelClassName={clsx(className, isDragged && 'es:cursor-grabbing', !isDragged && !isItemOpen && 'es:cursor-grab')}
+			icon={!controls.selectionCheckbox && icon}
+			leadingControl={controls.selectionCheckbox}
+			label={label}
+			subtitle={subtitle}
+			labelClassName={className}
 			headerClassName={clsx(
-				'es:transition-plus',
+				'es:transition-plus es:[&>label]:pointer-events-none',
 				!isItemOpen && !isDragged && 'es:not-group-first:not-group-before-current:rounded-t-md es:not-group-last:not-group-after-current:rounded-b-md',
-				!isItemOpen && isOutOfBounds && 'es:bg-red-50! es:text-red-900! es:inset-ring-red-200! es:[&_button]:invisible es:[&_svg_path]:stroke-red-600',
 				isDragged && 'es:rounded-2xl! es:bg-surface-50! es:inset-ring-surface-100',
 			)}
-			open={allOpen}
+			open={isItemOpen}
 			disabled={expandDisabled}
 			onOpenChange={(open) => {
-				if (allOpen && !open) {
-					setAllOpen(false);
-				}
-
-				setOpenItems((previousOpenItems) => ({ ...previousOpenItems, [index]: open }));
+				setOpenItems((previousOpenItems) => ({ ...previousOpenItems, [id]: open }));
 			}}
 			key={String(allOpen)}
 			customOpenButton={({ open, toggleOpen, tooltip, disabled }) => (
 				<div className='es:flex es:items-center es:gap-px'>
+					{controls.dragHandle}
+					{noMenuButton && controls.moveMenu}
 					<Menu
 						hidden={noMenuButton}
 						triggerIcon={moreH}
@@ -91,6 +85,8 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 						{menuOptions}
 
 						{menuOptions ? <MenuSeparator /> : null}
+						{controls.moveActions}
+						{controls.moveActions && <MenuSeparator />}
 
 						{!noDuplicateButton ? (
 							<MenuItem
@@ -123,7 +119,6 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 				</div>
 			)}
 			actions={actions}
-			headerProps={movableHandleHeaderProps}
 			noFocusHandling
 			standalone
 			{...rest}
