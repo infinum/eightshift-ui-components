@@ -47,7 +47,7 @@ import {
 	ImagePlaceholder,
 	FilePlaceholder,
 	MediaPlaceholder,
-	OptionSelect as OptionSelectBase,
+	OptionPicker,
 	DraggableList,
 	DraggableListItem,
 	RichLabel,
@@ -60,10 +60,6 @@ import {
 	ItemCollection,
 	OptionsPanelHeader,
 	MiniResponsive,
-	AsyncSelect,
-	MultiSelect as MultiSelectBase,
-	AsyncMultiSelect,
-	Select as SelectBase,
 	OptionsPanelIntro,
 	FilePickerShell,
 	SmartImage,
@@ -171,12 +167,6 @@ type DemoOption = {
 type DemoPrimitive = string | number | boolean;
 type DemoSelectValue = DemoOption | string | null;
 type DemoMultiSelectValue = DemoOption[] | string[] | '' | null;
-type DemoOptionSelectValue = string | number | boolean | null;
-type DemoOptionSelectOption = Omit<ComponentProps<typeof OptionSelectBase>['options'][number], 'value' | 'icon' | 'endIcon'> & {
-	value: DemoOptionSelectValue;
-	icon?: ReactNode;
-	endIcon?: ReactNode;
-};
 type DemoRangeValue = [number, number];
 type DemoRangeValueTriple = [number, number, number];
 type DemoColumnConfigValue = [number, number];
@@ -189,8 +179,8 @@ type DemoLinkSuggestionItem = {
 		subtype?: string | null;
 	};
 };
-type AsyncSelectProps = ComponentProps<typeof AsyncSelect>;
-type AsyncMultiSelectProps = ComponentProps<typeof AsyncMultiSelect>;
+type AsyncSelectProps = ComponentProps<typeof OptionPicker.SelectAsync>;
+type AsyncMultiSelectProps = ComponentProps<typeof OptionPicker.MultiSelectAsync>;
 type DemoAsyncSelectOption = NonNullable<AsyncSelectProps['value']>;
 type DemoAsyncMultiSelectValue = AsyncMultiSelectProps['value'];
 type DemoRawAsyncItem = Parameters<NonNullable<AsyncSelectProps['getLabel']>>[0];
@@ -249,7 +239,8 @@ const TypedDraggableList = DraggableList as (props: {
 }) => ReactNode;
 
 // SAFETY: This adapter binds Select's generic option contract to the demo option type.
-const TypedSelect = SelectBase as (props: {
+const TypedSelect = OptionPicker.Select as (props: {
+	action?: ReactNode;
 	label?: ReactNode;
 	value: DemoSelectValue;
 	onChange: (value: DemoSelectValue) => void;
@@ -278,7 +269,7 @@ const TypedSelect = SelectBase as (props: {
 }) => ReactNode;
 
 // SAFETY: This adapter binds MultiSelect's generic option contract to the demo option type.
-const TypedMultiSelect = MultiSelectBase as (props: {
+const TypedMultiSelect = OptionPicker.MultiSelect as (props: {
 	label?: ReactNode;
 	value: DemoMultiSelectValue;
 	onChange: (value: DemoMultiSelectValue) => void;
@@ -312,31 +303,16 @@ const TypedInputField = InputField as (props: {
 	size?: 'small' | 'medium' | 'default' | 'large';
 }) => ReactNode;
 
-const OptionSelect = ({
-	value,
-	onChange,
-	options,
-	itemProps,
-	...rest
-}: Omit<ComponentProps<typeof OptionSelectBase>, 'value' | 'onChange' | 'options' | 'itemProps'> & {
-	value?: DemoOptionSelectValue;
-	onChange?: (value: string) => void;
-	options?: DemoOptionSelectOption[];
-	itemProps?: ComponentProps<typeof OptionSelectBase>['itemProps'] | false;
-}) => (
-	<OptionSelectBase
-		{...rest}
-		itemProps={itemProps || undefined}
-		value={value === null || value === undefined ? undefined : String(value)}
-		onChange={(nextValue) => onChange?.(String(nextValue))}
-		options={(options ?? []).map(({ icon: optionIcon, endIcon: optionEndIcon, ...option }) => ({
-			...option,
-			icon: isStringValue(optionIcon) || isValidElement(optionIcon) ? optionIcon : undefined,
-			endIcon: isStringValue(optionEndIcon) || isValidElement(optionEndIcon) ? optionEndIcon : undefined,
-			value: option.value === null || option.value === undefined ? '' : String(option.value),
-		}))}
-	/>
-);
+const getResponsivePickerProps = ({ options, currentValue, handleChange }: Parameters<NonNullable<ComponentProps<typeof Responsive>['children']>>[0]) => ({
+	options: (options ?? []).map(({ icon, endIcon, ...option }) => ({
+		...option,
+		icon: isStringValue(icon) || isValidElement(icon) ? icon : undefined,
+		endIcon: isStringValue(endIcon) || isValidElement(endIcon) ? endIcon : undefined,
+		value: String(option.value),
+	})),
+	value: currentValue === undefined ? undefined : String(currentValue),
+	onChange: (value: ComponentProps<typeof OptionPicker.Buttons>['value']) => handleChange(String(value)),
+});
 
 const slugify = (input: string | number) => {
 	return input
@@ -431,6 +407,7 @@ function App() {
 	const [txt1, setTxt1] = useState('');
 	const [txt2, setTxt2] = useState('');
 	const [useComp, setUseComp] = useState(false);
+	const [alerts, setAlerts] = useState(['transactions', 'system']);
 	const [loremIpsum, setLoremIpsum] = useState('s');
 	const [loremIpsum2, setLoremIpsum2] = useState('s');
 	const [radioValue, setRadioValue] = useState<string | undefined>(undefined);
@@ -956,12 +933,12 @@ function App() {
 		}
 	};
 	const handleSelectValueChange = (value: DemoSelectValue) => setV(value);
-	const handleTabVarChange = (value: DemoOptionSelectValue) => {
+	const handleTabVarChange = (value: DemoPrimitive | null | undefined) => {
 		if (value === 'underline' || value === 'underlineSecondary' || value === 'pill' || value === 'pillCompact' || value === 'bubble' || value === 'chips') {
 			setTabVar(value);
 		}
 	};
-	const handleDraggableLayoutChange = (value: DemoOptionSelectValue) => {
+	const handleDraggableLayoutChange = (value: DemoPrimitive | null | undefined) => {
 		if (value === 'grid' || value === 'horizontal' || value === 'vertical') {
 			setDraggableLayout(value);
 		}
@@ -993,13 +970,13 @@ function App() {
 						}
 					}}
 				/>
-				<OptionSelect
+				<OptionPicker.Radios
 					label='Control theme'
 					value={controlTheme}
 					onChange={(value) => {
 						document.documentElement.classList.remove(`es-uic-theme-${controlTheme}`);
 
-						setControlTheme(value);
+						setControlTheme(String(value));
 						document.documentElement.classList.add(`es-uic-theme-${value}`);
 					}}
 					options={[
@@ -1017,7 +994,6 @@ function App() {
 						{ value: 'slate', label: 'Slate' },
 						{ value: 'mono', label: 'Monochrome' },
 					]}
-					type='radios'
 					vertical
 				/>
 			</TriggeredPopover>
@@ -2057,128 +2033,137 @@ function App() {
 
 					<hr className='es:my-2' />
 
-					<OptionSelect
+					<OptionPicker.Buttons
+						inline
+						action={
+							<Button
+								type='ghost'
+								onPress={() => setLoremIpsum2('')}
+							>
+								Reset size
+							</Button>
+						}
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ type: 'simple' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ type: 'ghost' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
 					<hr className='es:my-2' />
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ size: 'small' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ type: 'simple', size: 'small' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ type: 'ghost', size: 'small' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
 					<hr className='es:my-2' />
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ size: 'large' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ type: 'simple', size: 'large' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						itemProps={{ type: 'ghost', size: 'large' }}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 					/>
 
 					<hr className='es:my-2' />
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum2}
-						onChange={(v) => setLoremIpsum2(v)}
+						onChange={(v) => setLoremIpsum2(String(v))}
 						options={[
-							{ tooltip: 'Small', value: 0, icon: small },
-							{ tooltip: 'Medium', value: 1, icon: medium },
-							{ tooltip: 'Large', value: 2, icon: large },
+							{ tooltip: 'Small', value: '0', icon: small },
+							{ tooltip: 'Medium', value: '1', icon: medium },
+							{ tooltip: 'Large', value: '2', icon: large },
 						]}
 						vertical
 					/>
 
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						vertical
 					/>
@@ -2280,14 +2265,13 @@ function App() {
 						</SubMenuItem>
 					</Menu>
 
-					<OptionSelect
-						type='menu'
+					<OptionPicker.Menu
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						tooltip='Size'
 					/>
@@ -2296,155 +2280,140 @@ function App() {
 						triggerLabel='Menu with submenu'
 						keepOpen
 					>
-						<OptionSelect
-							type='standaloneMenuItems'
+						<OptionPicker.MenuItems
 							value={loremIpsum}
-							onChange={(v) => setLoremIpsum(v)}
+							onChange={(v) => setLoremIpsum(String(v))}
 							options={[
-								{ label: 'Small', value: 0, icon: small },
-								{ label: 'Medium', value: 1, icon: medium },
-								{ label: 'Large', value: 2, icon: large },
+								{ label: 'Small', value: '0', icon: small },
+								{ label: 'Medium', value: '1', icon: medium },
+								{ label: 'Large', value: '2', icon: large },
+							]}
+						/>
+						<MenuSeparator />
+						<OptionPicker.Submenu
+							value={loremIpsum}
+							onChange={(v) => setLoremIpsum(String(v))}
+							options={[
+								{ label: 'Small', value: '0', icon: small },
+								{ label: 'Medium', value: '1', icon: medium },
+								{ label: 'Large', value: '2', icon: large },
 							]}
 							label='Pero'
 							icon={small}
 							wrapperProps={{ keepOpen: true }}
 						/>
 						<MenuSeparator />
-						<OptionSelect
-							type='submenu'
+						<OptionPicker.Submenu
 							value={loremIpsum}
-							onChange={(v) => setLoremIpsum(v)}
+							onChange={(v) => setLoremIpsum(String(v))}
 							options={[
-								{ label: 'Small', value: 0, icon: small },
-								{ label: 'Medium', value: 1, icon: medium },
-								{ label: 'Large', value: 2, icon: large },
-							]}
-							label='Pero'
-							icon={small}
-							wrapperProps={{ keepOpen: true }}
-						/>
-						<MenuSeparator />
-						<OptionSelect
-							type='submenu'
-							value={loremIpsum}
-							onChange={(v) => setLoremIpsum(v)}
-							options={[
-								{ label: 'Small', value: 0, icon: small },
-								{ label: 'Medium', value: 1, icon: medium },
-								{ label: 'Large', value: 2, icon: large },
+								{ label: 'Small', value: '0', icon: small },
+								{ label: 'Medium', value: '1', icon: medium },
+								{ label: 'Large', value: '2', icon: large },
 							]}
 							label='Pero'
 							subtitle
 						/>
 						<MenuSeparator />
-						<OptionSelect
-							type='submenu'
+						<OptionPicker.Submenu
 							value={loremIpsum}
-							onChange={(v) => setLoremIpsum(v)}
+							onChange={(v) => setLoremIpsum(String(v))}
 							options={[
-								{ label: 'Small', value: 0, icon: small },
-								{ label: 'Medium', value: 1, icon: medium },
-								{ label: 'Large', value: 2, icon: large },
+								{ label: 'Small', value: '0', icon: small },
+								{ label: 'Medium', value: '1', icon: medium },
+								{ label: 'Large', value: '2', icon: large },
 							]}
 							label='Pero'
 							subtitle='Ždero'
 						/>
 					</Menu>
 
-					<OptionSelect
-						type='menu'
+					<OptionPicker.Menu
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						noTriggerIcon
 						tooltip='Size'
 					/>
 
-					<OptionSelect
-						type='menu'
+					<OptionPicker.Menu
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						noTriggerLabel
 						tooltip='Size'
 					/>
 
-					<OptionSelect
-						type='menu'
+					<OptionPicker.Menu
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						label='Size'
 					/>
 
-					<OptionSelect
-						type='menu'
+					<OptionPicker.Menu
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						noTriggerIcon
 						label='Size'
 					/>
 
-					<OptionSelect
-						type='menu'
+					<OptionPicker.Menu
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						noTriggerLabel
 						label='Size'
 					/>
 
-					<OptionSelect
-						type='menu'
-						onChange={(v) => setLoremIpsum(v)}
+					<OptionPicker.Menu
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						noTriggerLabel
 						label='Not set demo'
 					/>
 
-					<OptionSelect
-						type='menu'
-						onChange={(v) => setLoremIpsum(v)}
+					<OptionPicker.Menu
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						noTriggerIcon
 						label='Not set demo'
 					/>
-					<OptionSelect
-						type='menu'
-						onChange={(v) => setLoremIpsum(v)}
+					<OptionPicker.Menu
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
-							{ label: 'Small', value: 0, icon: small },
-							{ label: 'Medium', value: 1, icon: medium },
-							{ label: 'Large', value: 2, icon: large },
+							{ label: 'Small', value: '0', icon: small },
+							{ label: 'Medium', value: '1', icon: medium },
+							{ label: 'Large', value: '2', icon: large },
 						]}
 						label='Not set demo'
 					/>
@@ -2671,13 +2640,7 @@ function App() {
 						breakpoints={['mobile', 'tablet', 'desktop', 'large']}
 						breakpointData={globalManifest.globalVariables.breakpoints}
 					>
-						{({ currentValue, handleChange, options }) => (
-							<OptionSelect
-								options={options ?? []}
-								onChange={(value) => handleChange(value)}
-								value={currentValue}
-							/>
-						)}
+						{(controls) => <OptionPicker.Buttons {...getResponsivePickerProps(controls)} />}
 					</Responsive>
 
 					<Responsive
@@ -2690,14 +2653,15 @@ function App() {
 						breakpointData={globalManifest.globalVariables.breakpoints}
 						inline
 					>
-						{({ currentValue, handleChange, options, isInlineCollapsedView }) => (
-							<OptionSelect
-								options={options ?? []}
-								onChange={(value) => handleChange(value)}
-								value={currentValue}
-								type={isInlineCollapsedView ? 'menu' : 'toggleButtons'}
-							/>
-						)}
+						{(controls) => {
+							const pickerProps = getResponsivePickerProps(controls);
+
+							if (controls.isInlineCollapsedView) {
+								return <OptionPicker.Menu {...pickerProps} />;
+							}
+
+							return <OptionPicker.Buttons {...pickerProps} />;
+						}}
 					</Responsive>
 
 					<pre className='es:w-full es:text-xs'>{JSON.stringify(resp, null, 2)}</pre>
@@ -2713,15 +2677,20 @@ function App() {
 						breakpoints={['mobile', 'tablet', 'desktop', 'large']}
 						breakpointData={globalManifest.globalVariables.breakpoints}
 					>
-						{({ currentValue, handleChange, options, isInlineCollapsedView }) => (
-							<OptionSelect
-								options={options ?? []}
-								onChange={(value) => handleChange(value)}
-								value={currentValue}
-								type={isInlineCollapsedView ? 'menu' : 'toggleButtons'}
-								itemProps={isInlineCollapsedView ? undefined : { type: 'simple' }}
-							/>
-						)}
+						{(controls) => {
+							const pickerProps = getResponsivePickerProps(controls);
+
+							if (controls.isInlineCollapsedView) {
+								return <OptionPicker.Menu {...pickerProps} />;
+							}
+
+							return (
+								<OptionPicker.Buttons
+									{...pickerProps}
+									itemProps={{ type: 'simple' }}
+								/>
+							);
+						}}
 					</MiniResponsive>
 
 					<Spacer
@@ -2736,17 +2705,27 @@ function App() {
 						breakpoints={['mobile', 'tablet', 'desktop', 'large']}
 						breakpointData={globalManifest.globalVariables.breakpoints}
 					>
-						{({ currentValue, handleChange, options, isInlineCollapsedView }) => (
-							<OptionSelect
-								options={options ?? []}
-								onChange={(value) => handleChange(value)}
-								value={currentValue}
-								type={isInlineCollapsedView ? 'menu' : 'toggleButtons'}
-								aria-label='Font family'
-								itemProps={isInlineCollapsedView ? undefined : { type: 'simple' }}
-								tooltip
-							/>
-						)}
+						{(controls) => {
+							const pickerProps = getResponsivePickerProps(controls);
+
+							if (controls.isInlineCollapsedView) {
+								return (
+									<OptionPicker.Menu
+										{...pickerProps}
+										aria-label='Font family'
+										tooltip
+									/>
+								);
+							}
+
+							return (
+								<OptionPicker.Buttons
+									{...pickerProps}
+									aria-label='Font family'
+									itemProps={{ type: 'simple' }}
+								/>
+							);
+						}}
 					</MiniResponsive>
 
 					<pre className='es:w-full es:text-xs'>{JSON.stringify(resp, null, 2)}</pre>
@@ -2768,13 +2747,7 @@ function App() {
 							xl: { label: 'Large', icon: screenLarge },
 						}}
 					>
-						{({ currentValue, handleChange, options }) => (
-							<OptionSelect
-								options={options}
-								onChange={(value) => handleChange(value)}
-								value={currentValue}
-							/>
-						)}
+						{(controls) => <OptionPicker.Buttons {...getResponsivePickerProps(controls)} />}
 					</Responsive>
 
 					<pre className='es:w-full es:text-xs'>{JSON.stringify(resp2, null, 2)}</pre>
@@ -2869,6 +2842,15 @@ function App() {
 					/>
 					<TypedSelect
 						label='Simple value'
+						inline
+						action={
+							<Button
+								type='ghost'
+								onPress={() => setSinSelSimple(null)}
+							>
+								Reset value
+							</Button>
+						}
 						value={sinSelSimple}
 						onChange={setSinSelSimple}
 						options={data}
@@ -2983,7 +2965,7 @@ function App() {
 					/>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<AsyncSelect
+					<OptionPicker.SelectAsync
 						label='Async single'
 						value={sinASel2}
 						onChange={setSinASel2}
@@ -2998,7 +2980,7 @@ function App() {
 						getIcon={() => <span className='es:shrink-0 es:text-lg'>😂</span>}
 						getData={getJokeItems}
 					/>
-					<AsyncSelect
+					<OptionPicker.SelectAsync
 						label='Async single (universities)'
 						value={sinASel2}
 						onChange={setSinASel2}
@@ -3014,7 +2996,7 @@ function App() {
 						clearable
 					/>
 					<hr className='es:my-2' />
-					<AsyncSelect
+					<OptionPicker.SelectAsync
 						label='Async grouped (mapping)'
 						value={sinASel}
 						onChange={setSinASel}
@@ -3028,7 +3010,7 @@ function App() {
 						}}
 						clearable
 					/>
-					<AsyncSelect
+					<OptionPicker.SelectAsync
 						label='Async grouped (via getGroup)'
 						value={sinASel2}
 						onChange={setSinASel2}
@@ -3044,7 +3026,7 @@ function App() {
 					/>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<AsyncMultiSelect
+					<OptionPicker.MultiSelectAsync
 						label='Async multi (universities)'
 						value={mulASel}
 						onChange={setMulASel}
@@ -3060,7 +3042,7 @@ function App() {
 						clearable
 					/>
 					<hr className='es:my-2' />
-					<AsyncMultiSelect
+					<OptionPicker.MultiSelectAsync
 						label='Async multi grouped (mapping)'
 						value={mulASel}
 						onChange={setMulASel}
@@ -3085,7 +3067,7 @@ function App() {
 						</Container>
 
 						<Container>
-							<OptionSelect
+							<OptionPicker.Radios
 								value={tabVar}
 								onChange={handleTabVarChange}
 								options={[
@@ -3099,7 +3081,6 @@ function App() {
 									{ label: 'Bubble', value: 'bubble' },
 									{ label: 'Chips', value: 'chips' },
 								]}
-								type='radios'
 								vertical
 							/>
 						</Container>
@@ -3553,16 +3534,16 @@ function App() {
 					</pre>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<Checkbox
-						checked={toggled && toggled3 && toggled4 && toggled5}
-						indeterminate={(toggled || toggled3 || toggled4 || toggled5) && !(toggled && toggled3 && toggled4 && toggled5)}
-						label='Select all'
-						onChange={(value) => {
-							setToggled(value);
-							setToggled3(value);
-							setToggled4(value);
-							setToggled5(value);
-						}}
+					<OptionPicker.Checkboxes
+						label='Alerts'
+						selectAll
+						value={alerts}
+						onChange={setAlerts}
+						options={[
+							{ label: 'Transaction alerts', value: 'transactions', subtitle: 'Deposits and transfers' },
+							{ label: 'Security alerts', value: 'security', subtitle: 'Sign-ins and account changes' },
+							{ label: 'System alerts', value: 'system', disabled: true },
+						]}
 					/>
 
 					<Checkbox
@@ -3740,10 +3721,9 @@ function App() {
 						/>
 					</RadioButtonGroup>
 
-					<OptionSelect
-						type='radios'
+					<OptionPicker.Radios
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
 							{ label: 'Small', value: 's' },
 							{ label: 'Medium', value: 'm' },
@@ -3751,10 +3731,9 @@ function App() {
 						]}
 					/>
 
-					<OptionSelect
-						type='radiosSegmented'
+					<OptionPicker.Segmented
 						value={loremIpsum}
-						onChange={(v) => setLoremIpsum(v)}
+						onChange={(v) => setLoremIpsum(String(v))}
 						options={[
 							{ label: 'Small', value: 's', icon: small },
 							{ label: 'Medium', value: 'm', icon: medium },
@@ -4540,7 +4519,7 @@ function App() {
 					</MediaPlaceholder>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<OptionSelect
+					<OptionPicker.Buttons
 						value={draggableLayout}
 						onChange={handleDraggableLayoutChange}
 						options={[

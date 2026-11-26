@@ -11,7 +11,7 @@ import { Button, ButtonGroup } from '../button/button';
 import { Container, ContainerGroup } from '../base-control/container';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import { HStack } from '../layout/hstack';
-import { OptionSelect } from '../option-select/option-select';
+import { Buttons as PickerButtons } from '../option-picker/buttons';
 import { TriggeredPopover } from '../popover/popover';
 import type { Prettify } from '../../utilities/types';
 import { ResponsivePreview } from '../responsive-preview/responsive-preview';
@@ -608,7 +608,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 						</Container>
 
 						<Container lessSpaceEnd>
-							<OptionSelect
+							<PickerButtons
 								hidden={noModeSelect}
 								label={__('Mode', 'eightshift-ui-components')}
 								value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}

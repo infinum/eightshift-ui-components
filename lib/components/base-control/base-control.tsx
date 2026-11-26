@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { Children, type ElementType, type ReactNode } from 'react';
-import { Text } from 'react-aria-components';
+import { ButtonContext, Text } from 'react-aria-components';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 
@@ -11,12 +11,14 @@ export type BaseControlProps = {
 	label?: ReactNode;
 	/** Subtitle to display below the label. */
 	subtitle?: ReactNode;
+	/** Action to show beside the label, including in inline layouts. Takes precedence over `actions`. */
+	action?: ReactNode;
 	/** Actions to show to the right of the label. */
 	actions?: ReactNode;
 	/** Help text to show below the component. */
 	help?: ReactNode;
 	children?: ReactNode;
-	/** If `true`, the component is displayed inline - icon/label/subtitle are on the left, the passed content is on the right. **Note:** not compatible with `actions`. */
+	/** If `true`, the component is displayed inline - icon/label/subtitle are on the left, the passed content is on the right. */
 	inline?: boolean;
 	/** Classes to pass to the main element wrapper. */
 	className?: string;
@@ -65,6 +67,7 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 		icon,
 		label,
 		subtitle,
+		action,
 		actions,
 		help,
 		children,
@@ -83,7 +86,9 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 		return null;
 	}
 
-	if (!(label || icon || subtitle)) {
+	const actionContent = action ?? actions;
+
+	if (!(label || icon || subtitle || actionContent)) {
 		return children;
 	}
 
@@ -105,11 +110,14 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 					/>
 				)}
 
-				{inline && actions && <div className='es:mr-auto es:ml-1 es:flex es:items-center es:gap-1'>{actions}</div>}
+				{actionContent && (
+					<div className={clsx('es:flex es:items-center es:gap-1', inline && 'es:mr-auto es:ml-1', !inline && 'es:ml-auto')}>
+						{/* Keep action buttons independent of any surrounding Select trigger. */}
+						<ButtonContext.Provider value={null}>{actionContent}</ButtonContext.Provider>
+					</div>
+				)}
 
 				{inline && <div className={clsx('es:ml-auto es:flex es:items-center es:gap-1', controlContainerClassName)}>{children}</div>}
-
-				{!inline && actions && <div className={clsx('es:flex es:items-center es:gap-1', 'es:ml-auto')}>{actions}</div>}
 			</div>
 
 			{!inline && hasMultipleChildren && <div className={clsx('es:space-y-1', controlContainerClassName)}>{children}</div>}

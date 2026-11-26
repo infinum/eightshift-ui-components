@@ -9,7 +9,7 @@ import { BaseControl } from '../base-control/base-control';
 import { BreakpointPreview } from '../breakpoint-preview/breakpoint-preview';
 import { Button, ButtonGroup } from '../button/button';
 import { Menu, MenuItem, MenuSectionHeader, MenuSeparator, SubMenuItem } from '../menu/menu';
-import { OptionSelect } from '../option-select/option-select';
+import { MenuItems as PickerMenuItems } from '../option-picker/menu';
 import { ResponsivePreview } from '../responsive-preview/responsive-preview';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import { ToggleButton } from '../toggle-button/toggle-button';
@@ -323,7 +323,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							{!noModeSelect ? (
 								<>
 									<MenuSectionHeader>{__('Mode', 'eightshift-ui-components')}</MenuSectionHeader>
-									<OptionSelect
+									<PickerMenuItems
 										value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
 										onChange={(newMode) => {
 											onChange({
@@ -335,7 +335,6 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 											{ endIcon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
 											{ endIcon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
 										]}
-										type='standaloneMenuItems'
 									/>
 									<MenuSeparator />
 								</>

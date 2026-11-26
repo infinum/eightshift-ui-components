@@ -1,6 +1,5 @@
 import { clsx } from 'clsx';
 import { type ReactElement } from 'react';
-import { Label } from 'react-aria-components';
 import { RichLabel } from '../rich-label/rich-label';
 import { Switch } from './switch';
 import type { Prettify } from '../../utilities/types';
@@ -65,7 +64,6 @@ export const Toggle = (props: Prettify<ToggleProps>) => {
 			flat={flat}
 		>
 			<RichLabel
-				as={Label}
 				icon={icon}
 				label={label}
 				subtitle={subtitle}

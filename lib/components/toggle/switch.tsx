@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { Switch as ReactAriaSwitch } from 'react-aria-components';
+import { SwitchButton, SwitchField } from 'react-aria-components';
 import type { Prettify } from '../../utilities/types';
 
 const outsideClasses = cva(
@@ -160,7 +160,11 @@ const thumbClasses = cva(['es:block es:rounded-full es:will-change-transform', '
 
 type SwitchSize = NonNullable<VariantProps<typeof outsideClasses>['size']>;
 
-type SwitchProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaSwitch>, 'children' | 'className' | 'isDisabled' | 'isSelected' | 'onChange'> & {
+type SwitchProps = Omit<
+	Omit<ComponentPropsWithoutRef<typeof SwitchField>, 'style' | 'render'> &
+		Pick<ComponentPropsWithoutRef<typeof SwitchButton>, 'style' | 'render' | 'onHoverStart' | 'onHoverChange' | 'onHoverEnd'>,
+	'children' | 'className' | 'isDisabled' | 'isSelected' | 'onChange'
+> & {
 	/** Whether the switch is checked. */
 	checked?: boolean;
 	/** Function to call when the switch is toggled. */
@@ -197,31 +201,57 @@ type SwitchProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaSwitch>, 'child
  * />
  */
 export const Switch = (props: Prettify<SwitchProps>) => {
-	const { checked, onChange, disabled, id, children, className, isIndeterminate, flat, hidden, size = 'default', ...rest } = props;
+	const {
+		checked,
+		onChange,
+		disabled,
+		id,
+		children,
+		className,
+		isIndeterminate,
+		flat,
+		hidden,
+		size = 'default',
+		style,
+		render,
+		onHoverStart,
+		onHoverChange,
+		onHoverEnd,
+		...rest
+	} = props;
 
 	if (hidden) {
 		return null;
 	}
 
 	return (
-		<ReactAriaSwitch
+		<SwitchField
 			id={id}
 			isDisabled={disabled}
 			isSelected={checked ?? false}
 			onChange={onChange}
-			className='es:group es:flex es:items-center es:justify-between es:gap-2.5 es:any-focus:outline-hidden'
+			className='es:contents'
 			{...rest}
 		>
-			{children}
+			<SwitchButton
+				className='es:group es:flex es:items-center es:justify-between es:gap-2.5 es:any-focus:outline-hidden'
+				style={style}
+				render={render}
+				onHoverStart={onHoverStart}
+				onHoverChange={onHoverChange}
+				onHoverEnd={onHoverEnd}
+			>
+				{children}
 
-			<div className={clsx(outsideClasses({ checked: checked ?? false, disabled: Boolean(disabled), size }), !flat && !disabled && 'es:shadow-xs es:shadow-black/5', className)}>
-				<div
-					className={clsx(
-						thumbClasses({ checked: checked ?? false, disabled: Boolean(disabled), indeterminate: Boolean(isIndeterminate), size }),
-						!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-					)}
-				/>
-			</div>
-		</ReactAriaSwitch>
+				<div className={clsx(outsideClasses({ checked: checked ?? false, disabled: Boolean(disabled), size }), !flat && !disabled && 'es:shadow-xs es:shadow-black/5', className)}>
+					<div
+						className={clsx(
+							thumbClasses({ checked: checked ?? false, disabled: Boolean(disabled), indeterminate: Boolean(isIndeterminate), size }),
+							!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
+						)}
+					/>
+				</div>
+			</SwitchButton>
+		</SwitchField>
 	);
 };

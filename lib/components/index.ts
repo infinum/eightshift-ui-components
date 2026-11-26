@@ -44,6 +44,7 @@ export { AsyncMultiSelect } from './select/async-multi-select';
 export { AsyncSelect } from './select/async-select';
 export { Modal } from './modal/modal';
 export { MultiSelect } from './select/multi-select';
+export { OptionPicker } from './option-picker/option-picker';
 export { OptionSelect } from './option-select/option-select';
 export { OptionsPanel, OptionsPanelSection, OptionsPanelHeader, OptionsPanelIntro } from './options-panel/options-panel';
 export { Select } from './select/single-select';

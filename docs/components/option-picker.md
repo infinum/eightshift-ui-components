@@ -1,0 +1,44 @@
+# OptionPicker
+
+Use `OptionPicker` to choose one or more options. Use `Buttons`, `Radios`, or `Menu` for a single choice, or pick a dropdown variant:
+
+| Choices | Local options | Remote options |
+| --- | --- | --- |
+| One | `OptionPicker.Select` | `OptionPicker.SelectAsync` |
+| Multiple | `OptionPicker.MultiSelect` | `OptionPicker.MultiSelectAsync` |
+
+Use `OptionPicker.Checkboxes` when multiple choices should stay visible, such as notification preferences. Pass an array of selected values via `value` and enable `selectAll` to add a bulk checkbox. It shows a mixed state when only some enabled options are selected and leaves disabled options unchanged. Use `OptionPicker.Segmented` for a single choice presented as a segmented radio group.
+
+The dropdown variants are direct aliases of `Select`, `AsyncSelect`, `MultiSelect`, and `AsyncMultiSelect`, which remain available as named imports. Their props and behavior are unchanged.
+
+Picker variants share the `value` and `onChange` prop names, but not the value type: buttons, radios, and menus emit one option value; dropdowns may emit an option object, a simple value, or multiple selections depending on the variant and configuration. Local pickers take `options`; async dropdowns fetch them instead.
+
+```tsx
+import { OptionPicker } from '@eightshift/ui-components';
+
+<OptionPicker.Menu
+	label='Size'
+	value={size}
+	onChange={(value) => setSize(String(value))}
+	options={[
+		{ label: 'Small', value: 'small' },
+		{ label: 'Large', value: 'large' },
+	]}
+/>;
+```
+
+Pass `action={<Button onPress={reset}>Reset</Button>}` to any standalone picker to render an independent action next to its label. It also works with `inline` and without a visible label. The existing `actions` prop still works; `action` takes precedence when both are provided. `Submenu` and `MenuItems` do not have an action slot.
+
+## Migrating from OptionSelect
+
+| Deprecated `OptionSelect` `type` | Replacement |
+| --- | --- |
+| `toggleButtons` (the default) | `OptionPicker.Buttons` |
+| `toggleButtonsSplit` (deprecated) | `OptionPicker.Buttons` with `design='split'` |
+| `radios` | `OptionPicker.Radios` |
+| `radiosSegmented` | `OptionPicker.Segmented` |
+| `menu` | `OptionPicker.Menu` |
+| `submenu` | `OptionPicker.Submenu` inside a menu |
+| `standaloneMenuItems` | `OptionPicker.MenuItems` inside a menu |
+
+Existing `OptionSelect` calls still work. For new code, use the named variants; their `wrapperProps` and `itemProps` are specific to the underlying controls.

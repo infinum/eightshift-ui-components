@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
-import { Label, Radio, RadioGroup } from 'react-aria-components';
+import { Label, RadioButton as ReactAriaRadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
 import { BaseControl } from '../base-control/base-control';
 import { RichLabel } from '../rich-label/rich-label';
@@ -110,8 +110,18 @@ const radioContainerClass = cva('es:flex es:items-center-safe es:gap-2', {
 			design: ['segmented', 'segmentedHorizontal'],
 			class: 'es:rounded-3xl es:bg-surface-100 es:text-accent-900 es:inset-ring-accent-600/10',
 		},
-		{ design: 'segmented', checked: false, class: 'es:first:rounded-t-2xl es:last:rounded-b-2xl es:before-current:rounded-b-2xl es:after-current:rounded-t-2xl' },
-		{ design: 'segmentedHorizontal', checked: false, class: 'es:first:rounded-l-2xl es:last:rounded-r-2xl es:before-current:rounded-r-2xl es:after-current:rounded-l-2xl' },
+		{
+			design: 'segmented',
+			checked: false,
+			class:
+				'es:group-first/radio-option:rounded-t-2xl es:group-last/radio-option:rounded-b-2xl es:group-before-current/radio-option:rounded-b-2xl es:group-after-current/radio-option:rounded-t-2xl',
+		},
+		{
+			design: 'segmentedHorizontal',
+			checked: false,
+			class:
+				'es:group-first/radio-option:rounded-l-2xl es:group-last/radio-option:rounded-r-2xl es:group-before-current/radio-option:rounded-r-2xl es:group-after-current/radio-option:rounded-l-2xl',
+		},
 	],
 	defaultVariants: {
 		design: 'default',
@@ -125,7 +135,11 @@ type RadioButtonGroupOrientation = 'horizontal' | 'vertical';
 type RadioButtonGroupDesign = 'default' | 'segmented';
 type InternalRadioButtonDesign = NonNullable<VariantProps<typeof radioContainerClass>['design']>;
 
-type RadioButtonProps = Omit<ComponentPropsWithoutRef<typeof Radio>, 'children' | 'className' | 'isDisabled'> & {
+type RadioButtonProps = Omit<
+	Omit<ComponentPropsWithoutRef<typeof RadioField>, 'style' | 'render'> &
+		Pick<ComponentPropsWithoutRef<typeof ReactAriaRadioButton>, 'style' | 'render' | 'onHoverStart' | 'onHoverChange' | 'onHoverEnd'>,
+	'children' | 'className' | 'isDisabled'
+> & {
 	/** The checkbox icon. */
 	icon?: ReactNode;
 	/** The checkbox label. */
@@ -151,64 +165,90 @@ type RadioButtonProps = Omit<ComponentPropsWithoutRef<typeof Radio>, 'children' 
 };
 
 const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
-	const { icon, label, subtitle, disabled, className, labelClassName, design = 'default', flat, alignEnd, children, inlineSubtitle, hidden, ...rest } = props;
+	const {
+		icon,
+		label,
+		subtitle,
+		disabled,
+		className,
+		labelClassName,
+		design = 'default',
+		flat,
+		alignEnd,
+		children,
+		inlineSubtitle,
+		hidden,
+		style,
+		render,
+		onHoverStart,
+		onHoverChange,
+		onHoverEnd,
+		...rest
+	} = props;
 
 	if (hidden) {
 		return null;
 	}
 
 	return (
-		<Radio
+		<RadioField
 			isDisabled={disabled}
-			className={({ isSelected }) =>
-				clsx(radioContainerClass({ design, flat, disabled, checked: isSelected }), className, !flat && design !== 'default' && 'es:shadow-xs es:shadow-black/5')
-			}
+			className='es:group/radio-option es:contents'
 			{...rest}
 		>
-			{({ isSelected }) => (
-				<>
-					{alignEnd && (label || subtitle || icon) ? (
-						<RichLabel
-							icon={icon}
-							label={label}
-							subtitle={subtitle}
-							className={clsx(subtitle && 'es:mt-1.25', labelClassName)}
-							inlineSubtitle={inlineSubtitle}
-							fullWidth
-							fullSizeSubtitle
-							as={Label}
-							noColor
-						/>
-					) : null}
+			<ReactAriaRadioButton
+				className={({ isSelected }) =>
+					clsx(radioContainerClass({ design, flat, disabled, checked: isSelected }), className, !flat && design !== 'default' && 'es:shadow-xs es:shadow-black/5')
+				}
+				style={style}
+				render={render}
+				onHoverStart={onHoverStart}
+				onHoverChange={onHoverChange}
+				onHoverEnd={onHoverEnd}
+			>
+				{({ isSelected }) => (
+					<>
+						{alignEnd && (label || subtitle || icon) ? (
+							<RichLabel
+								icon={icon}
+								label={label}
+								subtitle={subtitle}
+								className={clsx(subtitle && 'es:mt-1.25', labelClassName)}
+								inlineSubtitle={inlineSubtitle}
+								fullWidth
+								fullSizeSubtitle
+								noColor
+							/>
+						) : null}
 
-					<div className={radioClasses({ disabled, flat: design !== 'default' ? true : flat, checked: isSelected })}>
-						<AnimatedVisibility
-							transition='scaleFade'
-							visible={isSelected}
-							className={clsx('es:icon:size-3 es:icon:stroke-2', disabled && 'es:opacity-55')}
-							noInitial
-						>
-							<div className={clsx('es:size-2 es:rounded-full es:bg-accent-50', !disabled && 'es:shadow-xs es:shadow-accent-950/30')} />
-						</AnimatedVisibility>
-					</div>
+						<div className={radioClasses({ disabled, flat: design !== 'default' ? true : flat, checked: isSelected })}>
+							<AnimatedVisibility
+								transition='scaleFade'
+								visible={isSelected}
+								className={clsx('es:icon:size-3 es:icon:stroke-2', disabled && 'es:opacity-55')}
+								noInitial
+							>
+								<div className={clsx('es:size-2 es:rounded-full es:bg-accent-50', !disabled && 'es:shadow-xs es:shadow-accent-950/30')} />
+							</AnimatedVisibility>
+						</div>
 
-					{!alignEnd ? (
-						<RichLabel
-							icon={alignEnd && icon}
-							label={label}
-							subtitle={subtitle}
-							className={clsx(labelClassName, disabled && 'es:text-secondary-300')}
-							inlineSubtitle={inlineSubtitle}
-							fullSizeSubtitle
-							as={Label}
-							noColor
-						/>
-					) : null}
+						{!alignEnd ? (
+							<RichLabel
+								icon={alignEnd && icon}
+								label={label}
+								subtitle={subtitle}
+								className={clsx(labelClassName, disabled && 'es:text-secondary-300')}
+								inlineSubtitle={inlineSubtitle}
+								fullSizeSubtitle
+								noColor
+							/>
+						) : null}
 
-					{!(icon || label || subtitle) ? children : null}
-				</>
-			)}
-		</Radio>
+						{!(icon || label || subtitle) ? children : null}
+					</>
+				)}
+			</ReactAriaRadioButton>
+		</RadioField>
 	);
 };
 

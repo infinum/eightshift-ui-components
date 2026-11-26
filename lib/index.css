@@ -190,13 +190,13 @@
 }
 
 @custom-variant before-current {
-	&:has(+ :where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'])) {
+	&:has(+ :where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'], .es\:group\/radio-option:has(> label:where([data-focus-visible='true'], [data-hovered='true'])))) {
 		@slot;
 	}
 }
 
 @custom-variant after-current {
-	:where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true']) + & {
+	:where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'], .es\:group\/radio-option:has(> label:where([data-focus-visible='true'], [data-hovered='true']))) + & {
 		@slot;
 	}
 }

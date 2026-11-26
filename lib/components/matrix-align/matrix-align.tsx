@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import clsx from 'clsx';
 import { type ReactNode } from 'react';
-import { Radio, RadioGroup } from 'react-aria-components';
+import { RadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { Icon } from '../../icons/internal';
 import { camelCase, upperFirst } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
@@ -161,20 +161,24 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 						className={clsx('es:mx-auto es:grid es:w-fit es:gap-1', size === '2x2' && 'es:grid-cols-2 es:p-5', size === '3x3' && 'es:grid-cols-3 es:p-3')}
 					>
 						{sizeOptions.map(({ value: itemValue, label: itemLabel }) => (
-							<Radio
+							<RadioField
 								aria-label={itemLabel}
 								key={itemValue}
 								autoFocus={itemValue === value}
 								value={itemValue}
-								className={({ isSelected }) =>
-									clsx(
-										'es:size-6 es:rounded-sm es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
-										isSelected &&
-											'es:rounded-xl es:bg-accent-500 es:bg-linear-to-b es:from-accent-700/5 es:from-25% es:to-accent-700/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-accent-50/25 es:inset-ring-accent-700',
-										!isSelected && 'es:bg-surface-300 es:inset-ring-surface-400/20 es:hover:rounded-md es:hover:bg-surface-400 es:focus-visible:rounded-lg es:pressed:rounded-xl',
-									)
-								}
-							/>
+								className='es:contents'
+							>
+								<RadioButton
+									className={({ isSelected }) =>
+										clsx(
+											'es:size-6 es:rounded-sm es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
+											isSelected &&
+												'es:rounded-xl es:bg-accent-500 es:bg-linear-to-b es:from-accent-700/5 es:from-25% es:to-accent-700/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-accent-50/25 es:inset-ring-accent-700',
+											!isSelected && 'es:bg-surface-300 es:inset-ring-surface-400/20 es:hover:rounded-md es:hover:bg-surface-400 es:focus-visible:rounded-lg es:pressed:rounded-xl',
+										)
+									}
+								/>
+							</RadioField>
 						))}
 					</RadioGroup>
 				</div>

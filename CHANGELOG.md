@@ -3,6 +3,15 @@ All notable changes to this project will be documented in this file.
 
 This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a CHANGELOG](https://keepachangelog.com/).
 
+## [Unreleased]
+
+- Added `OptionPicker.Segmented` for segmented radios and `OptionPicker.Checkboxes` for visible multi-selection with optional Select all. Legacy `toggleButtonsSplit` and `radiosSegmented` calls still work.
+
+- Added `OptionPicker` with typed `Buttons`, `Radios`, `Menu`, `Submenu`, and `MenuItems` variants, plus `Select`, `SelectAsync`, `MultiSelect`, and `MultiSelectAsync` aliases for the existing dropdown pickers. The standalone dropdown exports are unchanged; `OptionSelect` still works but is deprecated.
+
+- Migrated Switch, Checkbox, RadioButton, and MatrixAlign to React Aria's field and button primitives. Toggle inherits the Switch migration.
+- Migrated single Select to React Aria's `value` and `onChange` API. Select wrappers no longer expose React Aria's legacy selection props; use the wrapper's `value` and `onChange` instead.
+
 ## [8.5.0] - 2026-11-16
 
 - Added opt-in font-free stylesheet exports: `styles-no-fonts`, `styles-editor-no-fonts`, and `styles-admin-no-fonts`, including explicit `dist/assets` paths.

@@ -42,7 +42,10 @@ type GroupValueMapping = object;
 
 type SelectValueType = SelectOption | Primitive | null;
 
-type SelectProps = Omit<ReactAriaSelectProps<SelectOption>, 'children' | 'className' | 'isDisabled' | 'selectedKey' | 'onSelectionChange' | 'items' | 'placeholder'> & {
+type SelectProps = Omit<
+	ReactAriaSelectProps<SelectOption>,
+	'children' | 'className' | 'isDisabled' | 'selectedKey' | 'defaultSelectedKey' | 'onSelectionChange' | 'items' | 'placeholder'
+> & {
 	/** Icon of the component. */
 	icon?: ReactNode;
 	/** Help text of the component. */
@@ -53,6 +56,8 @@ type SelectProps = Omit<ReactAriaSelectProps<SelectOption>, 'children' | 'classN
 	inline?: boolean;
 	/** Actions to show to the right of the label. */
 	actions?: ReactNode;
+	/** Action to show beside the label, including when inline. Takes precedence over `actions`. */
+	action?: ReactNode;
 	/** Subtitle of the component. */
 	subtitle?: ReactNode;
 	/** Options to display in the select. `[{ label: string, value: string }]`. */
@@ -151,6 +156,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 		help,
 		label,
 		inline,
+		action,
 		actions,
 		subtitle,
 		value,
@@ -220,13 +226,13 @@ export const Select = (props: Prettify<SelectProps>) => {
 	return (
 		<ReactAriaSelect<SelectOption>
 			isDisabled={disabled}
-			selectedKey={currentValue}
+			value={currentValue}
 			onOpenChange={(isOpen) => {
 				if (!isOpen) {
 					setSearchTerm('');
 				}
 			}}
-			onSelectionChange={(selected) => {
+			onChange={(selected) => {
 				if (selected === null || selected === undefined) {
 					onChange(null);
 
@@ -269,6 +275,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 				label={label}
 				icon={icon}
 				subtitle={subtitle}
+				action={action}
 				actions={actions}
 				help={help}
 				inline={inline}

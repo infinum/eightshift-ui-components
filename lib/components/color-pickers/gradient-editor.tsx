@@ -12,7 +12,7 @@ import { DraggableListItem } from '../draggable-list/draggable-list-item';
 import { MatrixAlign } from '../matrix-align/matrix-align';
 import { Menu, MenuItem } from '../menu/menu';
 import { NumberPicker } from '../number-picker/number-picker';
-import { OptionSelect } from '../option-select/option-select';
+import { Buttons as PickerButtons } from '../option-picker/buttons';
 import { TriggeredPopover } from '../popover/popover';
 import { Slider } from '../slider/slider';
 import { Toggle } from '../toggle/toggle';
@@ -366,7 +366,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 
 			<ContainerGroup>
 				<Container>
-					<OptionSelect
+					<PickerButtons
 						label={__('Type', 'eightshift-ui-components')}
 						value={gradientType}
 						onChange={(nextType) => {
@@ -375,7 +375,6 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							}
 						}}
 						options={gradientTypes}
-						type='toggleButtons'
 						inline
 					/>
 				</Container>
@@ -429,7 +428,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 				</Container>
 
 				<Container hidden={gradientType !== 'radial'}>
-					<OptionSelect
+					<PickerButtons
 						label={__('Shape', 'eightshift-ui-components')}
 						icon={
 							/* oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name. */

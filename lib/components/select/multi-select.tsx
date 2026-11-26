@@ -51,7 +51,10 @@ type DraggableSelectItemContext = SelectOption & {
 	deleteItem: () => void;
 };
 
-type MultiSelectProps = Omit<ReactAriaSelectProps<SelectOption, 'multiple'>, 'children' | 'className' | 'isDisabled' | 'items' | 'placeholder' | 'selectionMode'> & {
+type MultiSelectProps = Omit<
+	ReactAriaSelectProps<SelectOption, 'multiple'>,
+	'children' | 'className' | 'isDisabled' | 'selectedKey' | 'defaultSelectedKey' | 'onSelectionChange' | 'items' | 'placeholder' | 'selectionMode'
+> & {
 	/** Icon of the component. */
 	icon?: ReactNode;
 	/** Help text of the component. */
@@ -62,6 +65,8 @@ type MultiSelectProps = Omit<ReactAriaSelectProps<SelectOption, 'multiple'>, 'ch
 	inline?: boolean;
 	/** Actions to show to the right of the label. */
 	actions?: ReactNode;
+	/** Action to show beside the label, including when inline. Takes precedence over `actions`. */
+	action?: ReactNode;
 	/** Subtitle of the component. */
 	subtitle?: ReactNode;
 	/** Options to display in the select. `[{ label: string, value: string }]`. */
@@ -193,6 +198,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 		help,
 		label,
 		inline,
+		action,
 		actions,
 		subtitle,
 		value,
@@ -326,6 +332,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 				label={label}
 				icon={icon}
 				subtitle={subtitle}
+				action={action}
 				actions={actions}
 				help={help}
 				inline={inline}

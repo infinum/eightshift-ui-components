@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { Checkbox as ReactAriaCheckbox, Label } from 'react-aria-components';
+import { CheckboxButton, CheckboxField } from 'react-aria-components';
 import { check } from '../../icons/internal';
 import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
 import { RichLabel } from '../rich-label/rich-label';
@@ -86,7 +86,8 @@ const checkboxClasses = cva(
 );
 
 type CheckboxProps = Omit<
-	ComponentPropsWithoutRef<typeof ReactAriaCheckbox>,
+	Omit<ComponentPropsWithoutRef<typeof CheckboxField>, 'style' | 'render'> &
+		Pick<ComponentPropsWithoutRef<typeof CheckboxButton>, 'style' | 'render' | 'onHoverStart' | 'onHoverChange' | 'onHoverEnd'>,
 	'children' | 'className' | 'isDisabled' | 'isReadOnly' | 'isIndeterminate' | 'isSelected' | 'onChange'
 > & {
 	/** The checkbox icon. */
@@ -136,76 +137,105 @@ type CheckboxProps = Omit<
  * />
  */
 export const Checkbox = (props: Prettify<CheckboxProps>) => {
-	const { icon, label, subtitle, checked, disabled, readOnly, indeterminate, onChange, className, labelClassName, inlineSubtitle, flat, alignEnd, children, hidden, ...other } =
-		props;
+	const {
+		icon,
+		label,
+		subtitle,
+		checked,
+		disabled,
+		readOnly,
+		indeterminate,
+		onChange,
+		className,
+		labelClassName,
+		inlineSubtitle,
+		flat,
+		alignEnd,
+		children,
+		hidden,
+		style,
+		render,
+		onHoverStart,
+		onHoverChange,
+		onHoverEnd,
+		...other
+	} = props;
 
 	if (hidden) {
 		return null;
 	}
 
 	return (
-		<ReactAriaCheckbox
+		<CheckboxField
 			isDisabled={disabled}
 			isIndeterminate={indeterminate}
 			isReadOnly={readOnly}
 			isSelected={checked ?? false}
 			onChange={onChange}
-			className={clsx('es:group es:flex es:w-fill es:items-center es:gap-2', className)}
+			className='es:contents'
 			{...other}
 		>
-			{!alignEnd && (label || subtitle) && (
-				<RichLabel
-					icon={icon}
-					label={label}
-					subtitle={subtitle}
-					className={labelClassName}
-					inlineSubtitle={inlineSubtitle}
-					fullSizeSubtitle
-					fullWidth
-					as={Label}
-					noColor
-				/>
-			)}
-			<div
-				className={checkboxClasses({
-					active: checked || indeterminate,
-					indeterminate,
-					checked,
-					disabled,
-					flat,
-				})}
+			<CheckboxButton
+				className={clsx('es:group es:flex es:w-fill es:items-center es:gap-2', className)}
+				style={style}
+				render={render}
+				onHoverStart={onHoverStart}
+				onHoverChange={onHoverChange}
+				onHoverEnd={onHoverEnd}
 			>
-				<AnimatedVisibility
-					transition='scaleRotateFade'
-					visible={Boolean(indeterminate)}
-					className='es:transition-none'
+				{!alignEnd && (label || subtitle) && (
+					<RichLabel
+						icon={icon}
+						label={label}
+						subtitle={subtitle}
+						className={labelClassName}
+						inlineSubtitle={inlineSubtitle}
+						fullSizeSubtitle
+						fullWidth
+						noColor
+					/>
+				)}
+				<div
+					className={checkboxClasses({
+						active: checked || indeterminate,
+						indeterminate,
+						checked,
+						disabled,
+						flat,
+					})}
 				>
-					<div className={clsx('es:h-0.5 es:w-3 es:rounded-full es:bg-white', !disabled && 'es:shadow-xs es:shadow-accent-950/30')} />
-				</AnimatedVisibility>
+					<AnimatedVisibility
+						transition='scaleRotateFade'
+						visible={Boolean(indeterminate)}
+						className='es:transition-none'
+					>
+						<div className={clsx('es:h-0.5 es:w-3 es:rounded-full es:bg-white', !disabled && 'es:shadow-xs es:shadow-accent-950/30')} />
+					</AnimatedVisibility>
 
-				<AnimatedVisibility
-					transition='scaleRotateFade'
-					visible={!indeterminate && Boolean(checked)}
-					className={clsx('es:transition-none es:icon:size-3.5 es:icon:stroke-[2.5]', !disabled && 'es:icon:drop-shadow-xs es:icon:drop-shadow-accent-950/30')}
-					noInitial
-				>
-					{check}
-				</AnimatedVisibility>
-			</div>
+					<AnimatedVisibility
+						transition='scaleRotateFade'
+						visible={!indeterminate && Boolean(checked)}
+						className={clsx('es:transition-none es:icon:size-3.5 es:icon:stroke-[2.5]', !disabled && 'es:icon:drop-shadow-xs es:icon:drop-shadow-accent-950/30')}
+						noInitial
+					>
+						{check}
+					</AnimatedVisibility>
+				</div>
 
-			{alignEnd && (label || subtitle) && (
-				<RichLabel
-					label={label}
-					subtitle={subtitle}
-					className={clsx(subtitle && 'es:mt-1.25', labelClassName)}
-					inlineSubtitle={inlineSubtitle}
-					fullSizeSubtitle
-					as={Label}
-					noColor
-				/>
-			)}
+				{alignEnd && (label || subtitle) && (
+					<RichLabel
+						icon={icon}
+						label={label}
+						subtitle={subtitle}
+						className={clsx(subtitle && 'es:mt-1.25', labelClassName)}
+						inlineSubtitle={inlineSubtitle}
+						fullSizeSubtitle
+						noColor
+					/>
+				)}
 
-			{!(icon || label || subtitle) && children}
-		</ReactAriaCheckbox>
+				{!(icon || label || subtitle) && children}
+			</CheckboxButton>
+		</CheckboxField>
 	);
 };

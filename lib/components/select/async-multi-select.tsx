@@ -78,7 +78,7 @@ type DraggableSelectItemContext = AsyncMultiSelectOption & {
 
 type AsyncMultiSelectProps = Omit<
 	ReactAriaSelectProps<AsyncMultiSelectOption, 'multiple'>,
-	'children' | 'className' | 'isDisabled' | 'items' | 'placeholder' | 'selectionMode' | 'value' | 'onChange'
+	'children' | 'className' | 'isDisabled' | 'selectedKey' | 'defaultSelectedKey' | 'onSelectionChange' | 'items' | 'placeholder' | 'selectionMode' | 'value' | 'onChange'
 > & {
 	/** Label of the component. */
 	label?: ReactNode;
@@ -90,6 +90,8 @@ type AsyncMultiSelectProps = Omit<
 	subtitle?: ReactNode;
 	/** Actions to show to the right of the label. */
 	actions?: ReactNode;
+	/** Action to show beside the label, including when inline. Takes precedence over `actions`. */
+	action?: ReactNode;
 	/** Whether the Select menu is displayed inline with the label, to the right. */
 	inline?: boolean;
 	/** Current value of the select. */
@@ -248,6 +250,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 		help,
 		icon,
 		subtitle,
+		action,
 		actions,
 		inline,
 		value,
@@ -462,6 +465,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 				label={label}
 				icon={renderOptionIcon(icon)}
 				subtitle={subtitle}
+				action={action}
 				actions={actions}
 				help={help}
 				inline={inline}

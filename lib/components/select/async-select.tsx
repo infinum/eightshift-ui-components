@@ -65,7 +65,7 @@ const isNumberValue = <T,>(value: T): value is T & number => Object.prototype.to
 
 type AsyncSelectProps = Omit<
 	ReactAriaSelectProps<AsyncSelectOption>,
-	'children' | 'className' | 'isDisabled' | 'selectedKey' | 'onSelectionChange' | 'items' | 'placeholder' | 'value' | 'onChange'
+	'children' | 'className' | 'isDisabled' | 'selectedKey' | 'defaultSelectedKey' | 'onSelectionChange' | 'items' | 'placeholder' | 'value' | 'onChange'
 > & {
 	/** Label of the component. */
 	label?: ReactNode;
@@ -77,6 +77,8 @@ type AsyncSelectProps = Omit<
 	subtitle?: ReactNode;
 	/** Actions to show to the right of the label. */
 	actions?: ReactNode;
+	/** Action to show beside the label, including when inline. Takes precedence over `actions`. */
+	action?: ReactNode;
 	/** Whether the Select menu is displayed inline with the label, to the right. */
 	inline?: boolean;
 	/** Current value of the select. */
@@ -203,6 +205,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 		help,
 		icon,
 		subtitle,
+		action,
 		actions,
 		inline,
 		value: rawValue,
@@ -398,6 +401,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 				label={label}
 				icon={renderOptionIcon(icon)}
 				subtitle={subtitle}
+				action={action}
 				actions={actions}
 				help={help}
 				inline={inline}

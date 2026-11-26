@@ -13,6 +13,10 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 2. `bun install`
 3. `bun start` to run the example
 
+## Component documentation
+
+- [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
+
 ## Linting and formatting
 
 Formatting requires Bun 1.4.4 or newer. Settings live in `bunfig.toml`; no standalone formatter is needed. `quoteProps = "preserve"` keeps intentional property-key quotes, preserving compatibility with identifier-based lint rules.
