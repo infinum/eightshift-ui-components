@@ -1,3 +1,4 @@
+import { MatrixAlign } from '../matrix-align/matrix-align';
 import { AsyncMultiSelect } from '../select/async-multi-select';
 import { AsyncSelect } from '../select/async-select';
 import { MultiSelect } from '../select/multi-select';
@@ -7,8 +8,9 @@ import { Checkboxes } from './checkboxes';
 import { MenuItems, MenuPicker, Submenu } from './menu';
 import { Radios, Segmented } from './radios';
 
-/** Choose one or more options from a local or remote list. */
+/** Choose one or more options from a built-in set or a local or remote list. */
 export const OptionPicker = {
+	Alignment: MatrixAlign,
 	Buttons,
 	Radios,
 	Segmented,

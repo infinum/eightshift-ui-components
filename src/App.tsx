@@ -9,7 +9,6 @@ import {
 	Popover,
 	PromptPopover,
 	Button,
-	MatrixAlign,
 	Menu,
 	MenuItem,
 	MenuSection,
@@ -2178,12 +2177,12 @@ function App() {
 					/>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<MatrixAlign
+					<OptionPicker.Alignment
 						value={matrixVal}
 						onChange={handleMatrixValChange}
 					/>
 
-					<MatrixAlign
+					<OptionPicker.Alignment
 						value={matrixVal2}
 						onChange={handleMatrixVal2Change}
 						size='2x2'

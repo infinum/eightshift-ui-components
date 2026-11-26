@@ -9,9 +9,11 @@ Use `OptionPicker` to choose one or more options. Use `Buttons`, `Radios`, or `M
 
 Use `OptionPicker.Checkboxes` when multiple choices should stay visible, such as notification preferences. Pass an array of selected values via `value` and enable `selectAll` to add a bulk checkbox. It shows a mixed state when only some enabled options are selected and leaves disabled options unchanged. Use `OptionPicker.Segmented` for a single choice presented as a segmented radio group.
 
+Use `OptionPicker.Alignment` to pick a position from a built-in `3x3` or `2x2` grid. It is a direct alias of `MatrixAlign`, which remains available as a named import.
+
 The dropdown variants are direct aliases of `Select`, `AsyncSelect`, `MultiSelect`, and `AsyncMultiSelect`, which remain available as named imports. Their props and behavior are unchanged.
 
-Picker variants share the `value` and `onChange` prop names, but not the value type: buttons, radios, and menus emit one option value; dropdowns may emit an option object, a simple value, or multiple selections depending on the variant and configuration. Local pickers take `options`; async dropdowns fetch them instead.
+Picker variants share the `value` and `onChange` prop names, but not the value type: buttons, radios, and menus emit one option value; dropdowns may emit an option object, a simple value, or multiple selections depending on the variant and configuration. Local pickers take `options` except `Alignment`, which has built-in positions. Async dropdowns fetch their options.
 
 ```tsx
 import { OptionPicker } from '@eightshift/ui-components';
