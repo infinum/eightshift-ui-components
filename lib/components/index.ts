@@ -26,6 +26,7 @@ export { InputField } from './input-field/input-field';
 export { ImagePlaceholder } from './placeholders/image-placeholder';
 export { ItemCollection } from './item-collection/item-collection';
 export { LinkInput } from './link-input/link-input';
+export { List } from './list/list';
 export { MatrixAlign } from './matrix-align/matrix-align';
 export { MediaPlaceholder } from './placeholders/media-placeholder';
 export { Menu, MenuItem, MenuSection, MenuSeparator, SubMenuItem, MenuSectionHeader } from './menu/menu';

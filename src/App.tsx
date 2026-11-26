@@ -25,7 +25,7 @@ import {
 	Input,
 	ComponentToggle,
 	ButtonGroup,
-	Repeater,
+	List,
 	RepeaterItem,
 	Checkbox,
 	RadioButton,
@@ -46,7 +46,6 @@ import {
 	FilePlaceholder,
 	MediaPlaceholder,
 	OptionPicker,
-	DraggableList,
 	DraggableListItem,
 	RichLabel,
 	OptionsPanel,
@@ -55,7 +54,6 @@ import {
 	Modal,
 	Draggable,
 	DraggableHandle,
-	ItemCollection,
 	OptionsPanelHeader,
 	MiniResponsive,
 	OptionsPanelIntro,
@@ -228,7 +226,7 @@ const TypedDraggable = Draggable as (props: {
 }) => ReactNode;
 
 // SAFETY: This adapter binds DraggableList's generic item contract to the demo item type.
-const TypedDraggableList = DraggableList as (props: {
+const TypedDraggableList = List.Reorderable as (props: {
 	label?: ReactNode;
 	items?: DemoDraggableListItem[] | null;
 	onChange: (items: DemoDraggableListItem[]) => void;
@@ -3388,7 +3386,7 @@ function App() {
 					</ComponentToggle>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<Repeater
+					<List.Editable
 						items={repeaterItems}
 						onChange={setRepeaterItems}
 						itemLabelProp='title'
@@ -3436,9 +3434,9 @@ function App() {
 								</RepeaterItem>
 							);
 						}}
-					</Repeater>
+					</List.Editable>
 
-					<Repeater
+					<List.Editable
 						items={repeaterItems2}
 						onChange={setRepeaterItems2}
 						itemLabelProp='title'
@@ -3489,7 +3487,7 @@ function App() {
 								</RepeaterItem>
 							);
 						}}
-					</Repeater>
+					</List.Editable>
 
 					<Spacer border />
 
@@ -5037,7 +5035,7 @@ function App() {
 					</Modal>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<ItemCollection
+					<List
 						items={draggableItems}
 						onChange={setDraggableItems}
 					>
@@ -5063,7 +5061,7 @@ function App() {
 								</div>
 							);
 						}}
-					</ItemCollection>
+					</List>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
 					<FilePickerShell.File

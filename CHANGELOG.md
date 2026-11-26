@@ -5,6 +5,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Added `List`, `List.Editable`, and `List.Reorderable` as aliases for `ItemCollection`, `Repeater`, and `DraggableList`. The standalone exports remain available.
+
 - Added `OptionPicker.Alignment` as an alias for `MatrixAlign`, which remains available as a standalone export.
 
 - Added `Popover.WithTrigger` as the preferred name for `TriggeredPopover`. The existing export still works.
