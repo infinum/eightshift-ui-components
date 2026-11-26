@@ -15,7 +15,6 @@ import {
 	MenuSeparator,
 	SubMenuItem,
 	Tooltip,
-	NumberPicker,
 	Responsive,
 	BaseControl,
 	ToggleButton,
@@ -2472,7 +2471,7 @@ function App() {
 					</Tooltip>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2484,7 +2483,7 @@ function App() {
 						flat
 					/>
 
-					<NumberPicker
+					<Input.Number
 						aria-label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2496,7 +2495,7 @@ function App() {
 
 					<hr className='es:my-2' />
 
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2510,7 +2509,7 @@ function App() {
 						inline
 					/>
 
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2524,7 +2523,7 @@ function App() {
 						inline
 					/>
 
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2538,7 +2537,7 @@ function App() {
 						inline
 					/>
 
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2554,7 +2553,7 @@ function App() {
 
 					<hr className='es:my-2' />
 
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2565,7 +2564,7 @@ function App() {
 						disabled
 					/>
 
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2574,7 +2573,7 @@ function App() {
 						suffix='%'
 						inline
 					/>
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2582,7 +2581,7 @@ function App() {
 						prefix='$'
 						inline
 					/>
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2590,14 +2589,14 @@ function App() {
 						suffix='%'
 						inline
 					/>
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
 						max={200}
 						inline
 					/>
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2605,7 +2604,7 @@ function App() {
 						step={5}
 						inline
 					/>
-					<NumberPicker
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2619,8 +2618,8 @@ function App() {
 							icon={resetToZero}
 							slot={null}
 						/>
-					</NumberPicker>
-					<NumberPicker
+					</Input.Number>
+					<Input.Number
 						label='Pick a number'
 						value={num}
 						onChange={(value) => setNum(value)}
@@ -2636,7 +2635,7 @@ function App() {
 							disabled={num === 0}
 							slot={null}
 						/>
-					</NumberPicker>
+					</Input.Number>
 				</TabPanel>
 				<TabPanel className='es:h-fit es:max-h-[85vh] es:w-96 es:space-y-4 es:overflow-y-auto es:rounded-3xl es:bg-white es:p-5!'>
 					<Responsive

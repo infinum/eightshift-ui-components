@@ -17,7 +17,7 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 
 - [Disclosure](./docs/components/disclosure.md) — standalone panels, grouping, and migration from `Expandable`.
 - [FilePickerShell](./docs/components/file-picker-shell.md) — file and image previews.
-- [Input](./docs/components/input.md) — text, search, multiline, and link inputs.
+- [Input](./docs/components/input.md) — text, search, multiline, numeric, and link inputs.
 - [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
 - [Popover](./docs/components/popover.md) — built-in triggers and custom anchoring.
 
