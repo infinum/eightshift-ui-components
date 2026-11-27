@@ -44,13 +44,13 @@ export const MediaPlaceholder = (props: Prettify<MediaPlaceholderProps>) => {
 
 	const styleClassName = {
 		default: [
-			'es:rounded-2xl es:bg-gray-200 es:text-gray-1100',
+			'es:rounded-16 es:bg-gray-200 es:text-gray-1100',
 			'es:inset-ring es:inset-ring-gray-400/60',
 			'es:bg-linear-to-b es:from-gray-1000/2 es:to-gray-900/16 es:from-25%',
 			'es:inset-shadow-sm es:inset-shadow-gray-100/30',
 			!flat && 'es:shadow-xs es:shadow-black/5',
 		],
-		simple: 'es:rounded-2xl es:inset-ring es:inset-ring-gray-300/75 es:bg-gray-100 es:text-gray-1100 es:bg-linear-to-br es:from-gray-200/5 es:to-gray-200/40',
+		simple: 'es:rounded-16 es:inset-ring es:inset-ring-gray-300/75 es:bg-gray-100 es:text-gray-1100 es:bg-linear-to-br es:from-gray-200/5 es:to-gray-200/40',
 	} satisfies Record<MediaPlaceholderStyle, string | Array<string | false | undefined>>;
 
 	const sizeClassName = {

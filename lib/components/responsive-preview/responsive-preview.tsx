@@ -147,7 +147,7 @@ export const ResponsivePreview = (props: Prettify<ResponsivePreviewProps>) => {
 					label={__('Breakpoint preview', 'eightshift-ui-components')}
 				/>
 
-				<span className='es:ml-auto es:rounded-sm es:bg-gray-200 es:px-4 es:py-2 es:text-xs es:text-gray-900 es:select-none'>
+				<span className='es:ml-auto es:rounded-4 es:bg-gray-200 es:px-4 es:py-2 es:text-xs es:text-gray-900 es:select-none'>
 					{isDesktopFirst ? __('Desktop-first', 'eightshift-ui-components') : __('Mobile-first', 'eightshift-ui-components')}
 				</span>
 			</div>

@@ -152,7 +152,7 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 				}}
 				wrapperClassName='es:from-gray-400/30 es:to-gray-400/30 es:p-2'
 			>
-				<div className='es:rounded-t-xl es:rounded-b-md es:bg-color-100/60 es:inset-ring es:inset-ring-color-1200/3'>
+				<div className='es:rounded-t-12 es:rounded-b-6 es:bg-color-100/60 es:inset-ring es:inset-ring-color-1200/3'>
 					<RadioGroup
 						aria-label={isStringValue(tooltip) ? tooltip : __('Position', 'eightshift-ui-components')}
 						value={value}
@@ -171,10 +171,10 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 								<RadioButton
 									className={({ isSelected }) =>
 										clsx(
-											'es:size-24 es:rounded-sm es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
+											'es:size-24 es:rounded-4 es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
 											isSelected &&
-												'es:rounded-xl es:bg-color-900 es:bg-linear-to-b es:from-color-1100/5 es:from-25% es:to-color-1100/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-color-100/25 es:inset-ring-color-1100',
-											!isSelected && 'es:bg-gray-400 es:inset-ring-gray-500/20 es:hover:rounded-md es:hover:bg-gray-500 es:focus-visible:rounded-lg es:pressed:rounded-xl',
+												'es:rounded-12 es:bg-color-900 es:bg-linear-to-b es:from-color-1100/5 es:from-25% es:to-color-1100/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-color-100/25 es:inset-ring-color-1100',
+											!isSelected && 'es:bg-gray-400 es:inset-ring-gray-500/20 es:hover:rounded-6 es:hover:bg-gray-500 es:focus-visible:rounded-8 es:pressed:rounded-12',
 										)
 									}
 								/>

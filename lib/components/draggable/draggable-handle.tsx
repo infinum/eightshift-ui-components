@@ -28,10 +28,10 @@ export const DraggableHandle = (props: Prettify<DraggableHandleProps>) => {
 	return (
 		<div
 			className={clsx(
-				'es:flex es:h-20 es:w-16 es:items-center es:justify-center es:rounded-sm es:bg-gray-100 es:text-gray-900/80 es:inset-ring es:inset-ring-gray-500/10 es:transition-plus es:hover:rounded-md',
+				'es:flex es:h-20 es:w-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-100 es:text-gray-900/80 es:inset-ring es:inset-ring-gray-500/10 es:transition-plus es:hover:rounded-6',
 				'es:shadow-2xs es:shadow-gray-1400/2',
 				'es:icon:size-16 es:icon:shrink-0',
-				'es:active:rounded-xl es:active:bg-gray-200 es:active:text-color-900 es:active:inset-ring-color-900/30',
+				'es:active:rounded-12 es:active:bg-gray-200 es:active:text-color-900 es:active:inset-ring-color-900/30',
 				'es:any-focus:outline-hidden',
 				status !== 'dragging' && 'es:focus:ring-2 es:focus:ring-color-900/30 es:focus:inset-ring-color-900',
 				'es:hover:text-color-1100',

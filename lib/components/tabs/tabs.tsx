@@ -85,7 +85,7 @@ const isNamedElement = <Props,>(child: ReactNode, name: string): child is NamedE
 
 const listStyles = {
 	basic: 'es:border-b es:border-gray-300',
-	segmented: 'es:gap-4 es:rounded-2xl es:bg-gray-200 es:p-4',
+	segmented: 'es:gap-4 es:rounded-16 es:bg-gray-200 es:p-4',
 	pill: 'es:gap-4',
 	sidebar: 'es:flex-col es:gap-4',
 	iconSidebar: 'es:flex-col es:items-stretch es:gap-12',
@@ -93,17 +93,17 @@ const listStyles = {
 
 const tabStyles = {
 	basic: 'es:flex-col es:gap-6 es:px-12 es:pt-8 es:pb-12 es:selected:text-color-1200',
-	segmented: 'es:gap-6 es:rounded-xl es:px-16 es:py-8',
+	segmented: 'es:gap-6 es:rounded-12 es:px-16 es:py-8',
 	pill: 'es:gap-6 es:rounded-full es:px-16 es:py-8',
-	sidebar: 'es:justify-start es:gap-10 es:rounded-xl es:px-12 es:py-10 es:text-start',
-	iconSidebar: 'es:flex-col es:gap-6 es:rounded-xl es:px-8 es:py-8 es:selected:text-color-1200',
+	sidebar: 'es:justify-start es:gap-10 es:rounded-12 es:px-12 es:py-10 es:text-start',
+	iconSidebar: 'es:flex-col es:gap-6 es:rounded-12 es:px-8 es:py-8 es:selected:text-color-1200',
 };
 
 const indicatorStyles = {
 	basic: 'es:inset-x-0 es:bottom-0 es:h-3 es:bg-color-1000',
-	segmented: 'es:inset-0 es:rounded-xl es:bg-canvas es:shadow-sm',
+	segmented: 'es:inset-0 es:rounded-12 es:bg-canvas es:shadow-sm',
 	pill: 'es:inset-0 es:rounded-full es:bg-gray-300',
-	sidebar: 'es:inset-0 es:rounded-xl es:bg-gray-200',
+	sidebar: 'es:inset-0 es:rounded-12 es:bg-gray-200',
 	iconSidebar: 'es:inset-0 es:rounded-full es:bg-color-200',
 };
 

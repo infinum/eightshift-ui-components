@@ -470,7 +470,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 							'es:font-sans',
 							'es:w-(--select-width) es:min-w-288',
 							'es:outline-hidden',
-							'es:rounded-t-3xl',
+							'es:rounded-t-24',
 							'es:grid es:grid-cols-1 es:overflow-clip',
 							'es:grid-rows-[auto_minmax(0,1fr)]',
 							'es:has-last-selected:rounded-b-20!',
@@ -479,7 +479,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 							!list.items.length ? 'es:bg-gray-100/50' : 'es:bg-gray-400/50',
 							!list.items.length ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
 							!list.items.length ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
-							list.isLoading || !list.items.length ? 'es:rounded-b-3xl' : 'es:rounded-b-xl',
+							list.isLoading || !list.items.length ? 'es:rounded-b-24' : 'es:rounded-b-12',
 							'es:backdrop-saturate-125',
 							'es:shadow-lg es:shadow-black/10',
 							'es:transition-plus',
@@ -508,7 +508,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 								placeholder={__('Search...', 'eightshift-ui-components')}
 								className={clsx(
 									'es:peer es:size-full es:h-38 es:pr-36 es:pl-14 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-gray-900 es:[&::-webkit-search-cancel-button]:hidden',
-									'es:m-6 es:rounded-3xl! es:border-none! es:bg-color-1400/8',
+									'es:m-6 es:rounded-24! es:border-none! es:bg-color-1400/8',
 									'es:inset-ring! es:inset-ring-color-1600/7 es:focus:inset-ring-color-1600/20',
 									'es:text-color-1600 es:placeholder:text-color-1100/50',
 									'es:transition',
@@ -520,7 +520,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 								aria-label={__('Clear', 'eightshift-ui-components')}
 								className={clsx(
 									'es:absolute es:inset-y-0 es:right-12 es:my-auto es:border-none es:bg-transparent',
-									'es:flex es:size-28 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-gray-1100 es:transition es:hover:bg-color-100 es:hover:text-color-1200 es:focus:ring-2 es:focus:ring-color-900/50 es:disabled:text-gray-400 es:any-focus:outline-hidden',
+									'es:flex es:size-28 es:items-center es:justify-center es:rounded-24 es:text-sm es:text-gray-1100 es:transition es:hover:bg-color-100 es:hover:text-color-1200 es:focus:ring-2 es:focus:ring-color-900/50 es:disabled:text-gray-400 es:any-focus:outline-hidden',
 									'es:peer-placeholder-shown:opacity-0',
 								)}
 							>
@@ -535,7 +535,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						) : null}
 
 						<ListBox
-							className={clsx('es:h-full es:space-y-3 es:overflow-y-auto es:rounded-t-xl es:p-6 es:pt-0 es:any-focus:outline-hidden', list.isLoading && 'es:hidden')}
+							className={clsx('es:h-full es:space-y-3 es:overflow-y-auto es:rounded-t-12 es:p-6 es:pt-0 es:any-focus:outline-hidden', list.isLoading && 'es:hidden')}
 							selectedKeys={list.selectedKeys}
 							onSelectionChange={(selected) => {
 								list.setSelectedKeys(selected);

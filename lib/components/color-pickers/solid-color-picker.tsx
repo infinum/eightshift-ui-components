@@ -78,7 +78,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 		'es:min-h-36',
 		'es:px-12',
 		'es:font-mono es:text-12',
-		'es:rounded-lg es:focus:rounded-xl es:aria-[controls]:rounded-xl',
+		'es:rounded-8 es:focus:rounded-12 es:aria-[controls]:rounded-12',
 		'es:transition-plus',
 		'es:any-focus:outline-hidden',
 		'es:inset-ring!',
@@ -101,7 +101,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 				xChannel='saturation'
 				yChannel='lightness'
 				className={clsx(
-					'es:size-192 es:rounded-xl es:border es:border-gray-400 es:shadow-sm es:transition',
+					'es:size-192 es:rounded-12 es:border es:border-gray-400 es:shadow-sm es:transition',
 					'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-color-900/50',
 					'es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200',
 				)}
@@ -184,7 +184,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							'es:hover:placeholder:text-gray-500',
 							'es:placeholder:text-gray-500',
 							'es:shadow-xs es:shadow-black/5',
-							'es:rounded-lg! es:focus:rounded-xl!',
+							'es:rounded-8! es:focus:rounded-12!',
 							'es:border-none!',
 						)}
 					/>

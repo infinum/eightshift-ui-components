@@ -12,7 +12,7 @@ const checkboxClasses = cva(
 		'es:size-20 es:shrink-0',
 		'es:grid es:grid-cols-1 es:grid-rows-1 es:place-items-center',
 		'es:*:col-start-1 es:*:row-start-1',
-		'es:rounded-sm',
+		'es:rounded-4',
 		'es:transition-plus es:duration-300 es:ease-spring-smooth',
 		'es:inset-ring',
 		'es:any-focus:outline-hidden',

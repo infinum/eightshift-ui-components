@@ -48,7 +48,7 @@ export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
 
 	const styleClassName = {
 		default: [
-			'es:rounded-2xl',
+			'es:rounded-16',
 			hasUrl && 'es:ring es:ring-gray-400',
 			!hasUrl && 'es:inset-ring es:inset-ring-gray-400/30',
 			'es:bg-gray-300',
@@ -57,7 +57,7 @@ export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
 			'es:inset-shadow-sm es:inset-shadow-gray-100/30',
 			!flat && 'es:shadow-xs es:shadow-black/5',
 		],
-		simple: ['es:rounded-xl es:bg-gray-900 es:text-gray-100'],
+		simple: ['es:rounded-12 es:bg-gray-900 es:text-gray-100'],
 	} satisfies Record<ImagePlaceholderStyle, Array<string | false | undefined>>;
 
 	const sizeClassName = {

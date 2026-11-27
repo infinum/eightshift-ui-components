@@ -50,347 +50,78 @@ type ButtonTooltipProps = {
 };
 
 type ButtonSize = 'small' | 'default' | 'large';
-type ButtonType =
-	| 'default'
-	| 'selected'
-	| 'selectedGhost'
-	| 'selectedOutline'
-	| 'ghost'
-	| 'outline'
-	| 'danger'
-	| 'dangerGhost'
-	| 'dangerOutline'
-	| 'glass'
-	| 'glassDark'
-	| 'dangerGlass'
-	| 'selectedGlass'
-	| 'simple'
-	| 'selectedSimple'
-	| 'dangerSimple';
+type ButtonType = 'primary' | 'secondary' | 'ghost' | 'outline';
+type GlassTone = 'light' | 'dark' | 'accent';
 type ButtonGroupType = 'segmented' | 'split';
 
-const createComponentClasses = ({ className, flat, pending }: { className?: string; flat?: boolean; pending?: boolean }) =>
+const quietButton = 'es:text-gray-1300 es:hover:bg-color-200 es:hover:text-color-1400 es:pressed:bg-color-200 es:pressed:text-color-1400';
+const buttonStyles = {
+	primary:
+		'es:bg-color-100 es:text-color-1400 es:pressed:bg-color-200 es:[--es-uic-button-edge:var(--es-uic-color-300)] es:[--es-uic-button-shade:light-dark(var(--es-uic-color-400),var(--es-uic-color-200))] es:[--es-uic-button-inner:var(--es-uic-color-200)]',
+	secondary:
+		'es:bg-gray-100 es:text-gray-1400 es:pressed:bg-gray-200 es:[--es-uic-button-edge:var(--es-uic-gray-300)] es:[--es-uic-button-shade:light-dark(var(--es-uic-gray-400),var(--es-uic-gray-200))] es:[--es-uic-button-inner:var(--es-uic-gray-200)]',
+	ghost: quietButton,
+	outline: clsx(
+		quietButton,
+		'es:inset-ring es:inset-ring-gray-400 es:hover:inset-ring-color-500 es:focus-visible:inset-ring-color-500 es:aria-pressed:inset-ring-color-500 es:pressed:inset-ring-color-500',
+	),
+};
+const buttonEdge = 'es:inset-ring es:inset-ring-(--es-uic-button-edge)';
+const buttonDepth =
+	'es:inset-shadow-[0_1px_light-dark(transparent,var(--es-uic-button-highlight)),0_-1px_var(--es-uic-button-shade),0_0_0_1px_var(--es-uic-button-edge),0_2px_light-dark(var(--es-uic-button-highlight),transparent),0_-8px_8px_-2px_light-dark(var(--es-uic-button-inner),transparent),0_8px_8px_-2px_light-dark(transparent,var(--es-uic-button-inner))] es:forced-colors:inset-shadow-none';
+const selectedButton =
+	'es:bg-[oklch(from_var(--es-uic-button-seed)_55%_c_h)] es:text-white es:pressed:bg-[oklch(from_var(--es-uic-button-seed)_50%_c_h)] es:[--es-uic-button-edge:oklch(from_var(--es-uic-button-seed)_50%_c_h)] es:[--es-uic-button-shade:light-dark(oklch(from_var(--es-uic-button-seed)_30%_c_h),var(--es-uic-button-edge))] es:[--es-uic-button-inner:light-dark(var(--es-uic-button-edge),#fff3)] es:[--es-uic-button-highlight:light-dark(#fff3,#fff6)]';
+const pendingGradient =
+	'es:relative es:isolate es:before:pointer-events-none es:before:absolute es:before:inset-0 es:before:-z-10 es:before:rounded-[inherit] es:before:-bg-linear-75 es:before:from-transparent es:before:from-35% es:before:via-50% es:before:to-transparent es:before:to-65% es:motion-safe:before:shimmer-animation';
+const glassStyles = {
+	light: {
+		base: 'es:backdrop-brightness-120 es:backdrop-saturate-120',
+		rest: 'es:from-white/25 es:to-white/0 es:hover:from-white/35 es:hover:to-white/15 es:pressed:from-white/15',
+		pending: 'es:before:via-white/35',
+	},
+	dark: {
+		base: 'es:backdrop-brightness-75 es:backdrop-saturate-115',
+		rest: 'es:from-black/45 es:to-black/30 es:hover:from-black/55 es:hover:to-black/40 es:pressed:from-black/60',
+		pending: 'es:before:via-white/25',
+	},
+	accent: {
+		base: 'es:bg-color-1400/65 es:backdrop-saturate-125',
+		rest: 'es:from-color-1200/25 es:to-color-1200/0 es:hover:from-color-1200/35 es:pressed:bg-color-1600/70',
+		pending: 'es:before:via-on-accent/25',
+	},
+};
+
+const createComponentClasses = ({ className, pending }: { className?: string; pending?: boolean }) =>
 	cva(
 		[
 			'es:font-normal es:font-roundness-100',
 			'es:flex es:items-center es:justify-center',
 			'es:text-13 es:transition-plus es:duration-300 es:ease-spring-smooth',
-			'es:any-focus:outline-hidden',
-			'es:focus-visible:ring-2',
+			'es:outline-color-900 es:outline-none es:focus-visible:outline-2 es:focus-visible:outline-offset-2 es:focus-visible:outline-solid es:forced-colors:outline-[Highlight]',
 			'es:text-box-trim',
 			'es:leading-none',
-			'es:btn-group-h:not-pressed:not-after-current:not-first:rounded-l-sm',
-			'es:btn-group-h:not-pressed:not-before-current:not-last:rounded-r-sm',
-			'es:btn-group-v:not-pressed:not-after-current:not-first:rounded-t-sm',
-			'es:btn-group-v:not-pressed:not-before-current:not-last:rounded-b-sm',
-			'es:icon:size-20',
+			'es:btn-group-h:not-first:rounded-l-4',
+			'es:btn-group-h:not-last:rounded-r-4',
+			'es:btn-group-v:not-first:rounded-t-4',
+			'es:btn-group-v:not-last:rounded-b-4',
 			pending && 'es:cursor-wait',
 			className,
 		],
 		{
 			variants: {
 				size: {
-					small: 'es:gap-3 es:rounded-lg es:hover:rounded-10! es:pressed:rounded-xl!',
-					default: 'es:gap-5 es:rounded-10 es:hover:rounded-xl! es:pressed:rounded-14!',
-					large: 'es:gap-6 es:rounded-xl es:hover:rounded-2xl! es:pressed:rounded-18!',
+					small: 'es:gap-3 es:rounded-7',
+					default: 'es:gap-5 es:rounded-9 es:icon:size-20',
+					large: 'es:gap-6 es:rounded-11 es:icon:size-20',
 				},
-				type: {
-					default: null,
-					selected: null,
-					selectedGhost: null,
-					selectedOutline: null,
-					ghost: null,
-					outline: null,
-					danger: null,
-					dangerGhost: null,
-					dangerOutline: null,
-					glass: null,
-					glassDark: null,
-					dangerGlass: null,
-					selectedGlass: null,
-					simple: null,
-					selectedSimple: null,
-					dangerSimple: null,
-				},
-				disabled: {
-					true: null,
-					false: null,
-				},
-				hasIcon: {
-					true: null,
-					false: null,
-				},
-				iconOnly: {
-					true: null,
-					false: null,
-				},
+				hasIcon: { true: null, false: null },
+				iconOnly: { true: null, false: null },
 			},
 			compoundVariants: [
-				{
-					type: 'default',
-					disabled: false,
-					class: [
-						'es:text-ink',
-						!pending && 'es:bg-canvas es:bg-linear-to-b es:from-black/2 es:from-25% es:to-black/4',
-						pending && 'es:shimmer-animation es:bg-gray-200 es:-bg-linear-75 es:from-color-500/0 es:from-35% es:via-color-500/25 es:via-50% es:to-color-500/0 es:to-65%',
-						'es:inset-ring',
-						pending ? 'es:inset-ring-color-1000/20' : 'es:inset-ring-gray-1200/20',
-						'es:inset-shadow-sm es:inset-shadow-white/75',
-						!flat && 'es:shadow-xs es:shadow-black/5',
-						'es:hover:bg-gray-200 es:hover:text-color-1400 es:hover:inset-shadow-white/10 es:hover:inset-ring-gray-400',
-						'es:pressed:bg-gray-200 es:pressed:text-color-1600 es:pressed:inset-shadow-white/10 es:pressed:inset-ring-gray-400',
-						'es:focus-visible:bg-color-100 es:focus-visible:text-color-1600 es:focus-visible:ring-color-900/30 es:focus-visible:inset-shadow-color-400/10 es:focus-visible:inset-ring-color-900',
-					],
-				},
-				{
-					type: 'simple',
-					disabled: false,
-					class: [
-						'es:text-ink',
-						!pending && 'es:bg-gray-100 es:bg-radial-[at_50%_5%] es:from-gray-900/6 es:from-50% es:to-gray-900/12',
-						pending && 'es:shimmer-animation es:bg-gray-200 es:-bg-linear-75 es:from-color-500/0 es:from-35% es:via-color-500/25 es:via-50% es:to-color-500/0 es:to-65%',
-						'es:hover:bg-gray-200 es:hover:from-color-1000/4 es:hover:to-color-1000/10 es:hover:text-color-1400 es:hover:inset-shadow-white/10 es:hover:inset-ring-gray-400',
-						'es:pressed:bg-gray-200 es:pressed:text-color-1600 es:pressed:inset-shadow-white/10 es:pressed:inset-ring-gray-400',
-						'es:focus-visible:bg-color-100 es:focus-visible:text-color-1600 es:focus-visible:inset-ring es:focus-visible:ring-color-900/30 es:focus-visible:inset-shadow-color-400/10 es:focus-visible:inset-ring-color-900',
-					],
-				},
-				{
-					type: 'selectedSimple',
-					disabled: false,
-					class: [
-						'es:text-color-1000',
-						!pending && 'es:bg-gray-100 es:bg-radial-[at_50%_5%] es:from-color-1400/2 es:from-50% es:to-color-1400/5',
-						pending && 'es:shimmer-animation es:bg-gray-200 es:-bg-linear-75 es:from-color-500/5 es:from-35% es:via-color-500/25 es:via-50% es:to-color-500/5 es:to-65%',
-						'es:hover:from-color-1000/4 es:hover:to-color-1000/10 es:hover:text-color-1400 es:hover:inset-shadow-white/10 es:hover:inset-ring-gray-400',
-						'es:pressed:from-color-1100/10 es:pressed:to-color-1100/20 es:pressed:text-color-1600',
-						'es:focus-visible:bg-color-100 es:focus-visible:text-color-1600 es:focus-visible:inset-ring es:focus-visible:ring-color-900/30 es:focus-visible:inset-shadow-color-400/10 es:focus-visible:inset-ring-color-900',
-					],
-				},
-				{
-					type: 'dangerSimple',
-					disabled: false,
-					class: [
-						'es:text-status-red-600',
-						!pending && 'es:bg-canvas es:bg-radial-[at_50%_5%] es:from-gray-900/8 es:from-50% es:to-gray-900/14',
-						pending && 'es:shimmer-animation es:bg-status-red-50 es:-bg-linear-75 es:from-red-500/0 es:from-35% es:via-red-500/30 es:via-50% es:to-red-500/0 es:to-65%',
-						'es:hover:from-red-600/4 es:hover:to-red-600/10 es:hover:inset-shadow-white/10 es:hover:inset-ring-gray-400',
-						'es:pressed:from-red-600/5 es:pressed:to-red-600/15 es:pressed:text-status-red-700',
-						'es:focus-visible:bg-status-red-50 es:focus-visible:text-status-red-700 es:focus-visible:inset-ring es:focus-visible:ring-red-500/30 es:focus-visible:inset-shadow-red-300/10 es:focus-visible:inset-ring-red-700',
-					],
-				},
-				{
-					disabled: false,
-					type: ['selected', 'danger'],
-					class: ['es:font-normal es:font-roundness-100', 'es:any-icon:drop-shadow-xs es:any-icon:drop-shadow-color-1200/25'],
-				},
-				{
-					type: 'selected',
-					disabled: false,
-					class: [
-						'es:text-on-accent es:text-shadow-color-1400/30 es:text-shadow-xs',
-						!pending && 'es:bg-color-900 es:bg-linear-to-b es:from-color-1200/10 es:from-30% es:to-color-1200/30',
-						pending && 'es:shimmer-animation es:bg-color-1000 es:bg-linear-to-r es:from-color-100/0 es:from-35% es:via-color-100/35 es:via-50% es:to-color-100/0 es:to-65%',
-						'es:inset-ring es:inset-ring-color-1000',
-						'es:inset-shadow-sm es:inset-shadow-color-100/25',
-						!flat && 'es:shadow-xs es:shadow-color-1400/30',
-						'es:hover:from-color-1200/20 es:hover:to-color-1200/40',
-						'es:pressed:from-color-1200/30 es:pressed:to-color-1200/50',
-						'es:focus-visible:bg-color-1000 es:focus-visible:ring-color-900/30 es:focus-visible:inset-ring-color-1100',
-					],
-				},
-				{
-					type: 'danger',
-					disabled: false,
-					class: [
-						'es:text-white es:text-shadow-red-900/30 es:text-shadow-xs',
-						!pending && 'es:bg-red-500 es:bg-linear-to-b es:from-red-800/10 es:from-30% es:to-red-800/30',
-						pending && 'es:shimmer-animation es:bg-red-600 es:bg-linear-to-r es:from-red-50/0 es:from-35% es:via-red-50/35 es:via-50% es:to-red-50/0 es:to-65%',
-						'es:inset-ring es:inset-ring-red-700',
-						'es:inset-shadow-sm es:inset-shadow-red-50/25',
-						!flat && 'es:shadow-xs es:shadow-red-900/30',
-						'es:hover:from-red-800/20 es:hover:to-red-800/40',
-						'es:pressed:from-red-800/30 es:pressed:to-red-800/50',
-						'es:focus-visible:bg-red-600 es:focus-visible:ring-red-500/30 es:focus-visible:inset-ring-red-900',
-					],
-				},
-				{
-					type: 'ghost',
-					disabled: false,
-					class: [
-						!pending && 'es:bg-linear-to-br es:from-gray-300/0 es:to-gray-300/0 es:text-gray-1100',
-						pending &&
-							'es:shimmer-animation es:bg-gray-100 es:-bg-linear-75 es:from-color-1000/0 es:from-35% es:via-color-1000/15 es:via-50% es:to-color-1000/0 es:to-65% es:text-color-1400 es:inset-ring es:inset-ring-color-1000/5',
-						'es:hover:from-gray-300/30 es:hover:to-gray-300/50 es:hover:text-color-1600',
-						'es:pressed:from-color-1000/5 es:pressed:to-color-1000/15 es:pressed:text-color-1400',
-						'es:focus-visible:bg-color-100 es:focus-visible:text-color-1600 es:focus-visible:inset-ring es:focus-visible:ring-color-900/30 es:focus-visible:inset-shadow-color-400/10 es:focus-visible:inset-ring-color-900',
-					],
-				},
-				{
-					type: 'dangerGhost',
-					disabled: false,
-					class: [
-						!pending && 'es:bg-linear-to-br es:from-gray-300/0 es:to-gray-300/0 es:text-status-red-700',
-						pending &&
-							'es:shimmer-animation es:bg-gray-100 es:-bg-linear-75 es:from-red-600/0 es:from-35% es:via-red-600/10 es:via-50% es:to-red-600/0 es:to-65% es:text-status-red-700 es:inset-ring es:inset-ring-red-600/10',
-						'es:hover:from-red-500/4 es:hover:to-red-500/7',
-						'es:pressed:from-red-500/10 es:pressed:to-red-500/15 es:pressed:text-status-red-700',
-						'es:focus-visible:bg-status-red-50 es:focus-visible:text-status-red-950 es:focus-visible:inset-ring es:focus-visible:ring-red-500/30 es:focus-visible:inset-shadow-red-300/10 es:focus-visible:inset-ring-red-500',
-					],
-				},
-				{
-					type: 'selectedGhost',
-					disabled: false,
-					class: [
-						!pending && 'es:bg-linear-to-br es:from-gray-300/0 es:to-gray-300/0 es:text-color-1000',
-						pending &&
-							'es:shimmer-animation es:bg-gray-100 es:-bg-linear-75 es:from-color-1000/0 es:from-35% es:via-color-1000/15 es:via-50% es:to-color-1000/0 es:to-65% es:text-color-1100 es:inset-ring es:inset-ring-color-1000/15',
-						'es:hover:from-color-900/5 es:hover:to-color-900/15',
-						'es:pressed:from-color-900/10 es:pressed:to-color-900/20 es:pressed:text-color-1100',
-						'es:focus-visible:bg-color-100 es:focus-visible:text-color-1600 es:focus-visible:inset-ring es:focus-visible:ring-color-900/30 es:focus-visible:inset-shadow-color-400/10 es:focus-visible:inset-ring-color-900',
-					],
-				},
-				{
-					type: 'outline',
-					disabled: false,
-					class: [
-						!pending && 'es:bg-canvas es:bg-linear-to-br es:from-gray-300/0 es:to-gray-300/0 es:text-gray-1100',
-						pending &&
-							'es:shimmer-animation es:bg-gray-100 es:-bg-linear-75 es:from-color-1000/0 es:from-35% es:via-color-1000/15 es:via-50% es:to-color-1000/0 es:to-65% es:text-color-1400 es:inset-ring es:inset-ring-color-1000/5',
-						'es:inset-ring es:inset-ring-gray-1100/12',
-						'es:hover:from-gray-300/30 es:hover:to-gray-300/50 es:hover:text-color-1600 es:hover:inset-ring-color-1600/6',
-						'es:pressed:from-color-1000/5 es:pressed:to-color-1000/15 es:pressed:text-color-1400',
-						'es:focus-visible:bg-color-100 es:focus-visible:text-color-1600 es:focus-visible:inset-ring es:focus-visible:ring-color-900/30 es:focus-visible:inset-shadow-color-400/10 es:focus-visible:inset-ring-color-900',
-					],
-				},
-				{
-					type: 'dangerOutline',
-					disabled: false,
-					class: [
-						!pending && 'es:bg-canvas es:bg-linear-to-br es:from-gray-300/0 es:to-gray-300/0 es:text-status-red-700',
-						pending &&
-							'es:shimmer-animation es:bg-gray-100 es:-bg-linear-75 es:from-red-600/0 es:from-35% es:via-red-600/10 es:via-50% es:to-red-600/0 es:to-65% es:text-status-red-700 es:inset-ring es:inset-ring-red-600/10',
-						'es:inset-ring es:inset-ring-red-800/12',
-						'es:hover:from-red-500/4 es:hover:to-red-500/7 es:hover:inset-ring-red-700/6',
-						'es:pressed:from-red-500/10 es:pressed:to-red-500/15 es:pressed:text-status-red-700',
-						'es:focus-visible:bg-status-red-50 es:focus-visible:text-status-red-950 es:focus-visible:inset-ring es:focus-visible:ring-red-500/30 es:focus-visible:inset-shadow-red-300/10 es:focus-visible:inset-ring-red-500',
-					],
-				},
-				{
-					type: 'selectedOutline',
-					disabled: false,
-					class: [
-						!pending && 'es:bg-canvas es:bg-linear-to-br es:from-gray-300/0 es:to-gray-300/0 es:text-color-1000',
-						pending &&
-							'es:shimmer-animation es:bg-gray-100 es:-bg-linear-75 es:from-color-1000/0 es:from-35% es:via-color-1000/15 es:via-50% es:to-color-1000/0 es:to-65% es:text-color-1100 es:inset-ring es:inset-ring-color-1000/15',
-						'es:inset-ring es:inset-ring-color-1200/12',
-						'es:hover:from-color-900/5 es:hover:to-color-900/15 es:hover:inset-ring-color-1000/6',
-						'es:pressed:from-color-900/10 es:pressed:to-color-900/20 es:pressed:text-color-1100',
-						'es:focus-visible:bg-color-100 es:focus-visible:text-color-1600 es:focus-visible:inset-ring es:focus-visible:ring-color-900/30 es:focus-visible:inset-shadow-color-400/10 es:focus-visible:inset-ring-color-900',
-					],
-				},
-				{
-					type: ['glass', 'glassDark', 'dangerGlass', 'selectedGlass'],
-					disabled: false,
-					class: 'es:overflow-clip es:backdrop-blur-md',
-				},
-				{
-					type: 'glass',
-					disabled: false,
-					class: [
-						'es:backdrop-brightness-120 es:backdrop-contrast-95 es:backdrop-saturate-120',
-						!pending && 'es:bg-radial-[at_50%_75%] es:from-white/25 es:to-white/0',
-						pending &&
-							'es:shimmer-animation es:bg-white/15 es:-bg-linear-75 es:from-color-900/0 es:from-35% es:via-color-900/20 es:via-50% es:to-color-900/0 es:to-65% es:text-color-1100',
-						'es:hover:from-white/35 es:hover:to-white/15',
-						'es:text-white',
-						'es:inset-shadow-sm es:inset-shadow-white/40',
-						!flat && 'es:shadow-xs es:shadow-black/15',
-						'es:inset-ring es:inset-ring-white/5',
-						'es:text-shadow-black/15 es:text-shadow-xs',
-						'es:focus-visible:bg-color-400/30 es:focus-visible:ring-color-900/30 es:focus-visible:inset-ring-color-1100/50',
-					],
-				},
-				{
-					type: 'glassDark',
-					disabled: false,
-					class: [
-						'es:backdrop-brightness-75 es:backdrop-contrast-95 es:backdrop-saturate-115',
-						!pending && 'es:bg-radial-[at_50%_75%] es:from-black/40 es:to-black/20',
-						pending && 'es:shimmer-animation es:bg-color-1600/10 es:-bg-linear-75 es:from-color-100/0 es:from-35% es:via-color-100/20 es:via-50% es:to-color-100/0 es:to-65%',
-						'es:hover:from-black/50 es:hover:to-black/35',
-						'es:text-white',
-						'es:inset-shadow-sm es:inset-shadow-white/20',
-						!flat && 'es:shadow-xs es:shadow-black/15',
-						'es:inset-ring es:inset-ring-black/20',
-						'es:text-shadow-black/15 es:text-shadow-xs es:focus-visible:text-shadow-color-1600/15',
-						'es:focus-visible:bg-color-400/30 es:focus-visible:ring-color-900/30 es:focus-visible:inset-ring-color-1100/50',
-					],
-				},
-				{
-					type: 'dangerGlass',
-					disabled: false,
-					class: [
-						'es:backdrop-brightness-75 es:backdrop-contrast-95 es:backdrop-saturate-125',
-						!pending && 'es:bg-red-600/25 es:bg-radial-[at_50%_75%] es:from-red-500/30 es:to-red-500/10',
-						pending && 'es:shimmer-animation es:bg-red-700/25 es:-bg-linear-75 es:from-red-400/0 es:from-35% es:via-red-500/35 es:via-50% es:to-red-400/5 es:to-65%',
-						'es:hover:from-red-400/30 es:hover:to-red-400/25',
-						'es:text-red-50',
-						'es:inset-shadow-sm es:inset-shadow-red-300/40',
-						!flat && 'es:shadow-xs es:shadow-black/15',
-						'es:inset-ring es:inset-ring-red-200/5',
-						'es:text-shadow-red-950/15 es:text-shadow-xs',
-						'es:focus-visible:bg-red-700/30 es:focus-visible:ring-red-500/30 es:focus-visible:inset-ring-red-700/50',
-					],
-				},
-				{
-					type: 'selectedGlass',
-					disabled: false,
-					class: [
-						'es:backdrop-brightness-120 es:backdrop-contrast-95 es:backdrop-saturate-120',
-						!pending && 'es:bg-color-1000/10 es:bg-radial-[at_50%_75%] es:from-color-900/30 es:to-color-900/5',
-						pending && 'es:shimmer-animation es:bg-color-1100/25 es:-bg-linear-75 es:from-color-500/0 es:from-35% es:via-color-500/50 es:via-50% es:to-color-500/0 es:to-65%',
-						'es:hover:from-color-500/30 es:hover:to-color-500/25',
-						'es:text-color-100/95',
-						'es:inset-shadow-sm es:inset-shadow-color-300/40',
-						!flat && 'es:shadow-xs es:shadow-black/15',
-						'es:inset-ring es:inset-ring-color-300/5',
-						'es:text-shadow-color-1600/15 es:text-shadow-xs',
-						'es:focus-visible:bg-color-1000/30 es:focus-visible:ring-color-900/30 es:focus-visible:inset-ring-color-1100/50',
-					],
-				},
-				{
-					type: ['default', 'selected', 'danger'],
-					disabled: true,
-					class: ['es:bg-linear-to-br es:from-gray-100 es:to-gray-200', 'es:text-gray-500 es:any-icon:text-gray-500/50', 'es:inset-ring es:inset-ring-gray-300'],
-				},
-				{
-					type: ['simple', 'selectedSimple', 'dangerSimple'],
-					disabled: true,
-					class: ['es:bg-linear-to-br es:from-gray-100 es:to-gray-200', 'es:text-gray-500 es:any-icon:text-gray-500/50', 'es:inset-ring es:inset-ring-gray-200'],
-				},
-				{
-					type: ['ghost', 'dangerGhost', 'selectedGhost'],
-					disabled: true,
-					class: ['es:text-gray-900 es:any-icon:text-gray-900/50'],
-				},
-				{
-					type: ['outline', 'dangerOutline', 'selectedOutline'],
-					disabled: true,
-					class: ['es:bg-gray-100 es:text-gray-900 es:any-icon:text-gray-900/50', 'es:inset-ring es:inset-ring-gray-200'],
-				},
-				{
-					type: ['glass', 'glassDark', 'dangerGlass', 'selectedGlass'],
-					disabled: true,
-					class: [
-						'es:backdrop-blur-md es:backdrop-brightness-105 es:backdrop-contrast-30 es:backdrop-saturate-25',
-						'es:text-gray-400 es:any-icon:text-gray-400/50',
-						'es:inset-ring es:inset-ring-black/5',
-					],
-				},
 				{ size: 'small', iconOnly: false, class: 'es:h-32 es:min-w-32' },
-				{ size: 'small', iconOnly: true, class: 'es:size-32' },
-				{ size: 'small', hasIcon: false, iconOnly: false, class: 'es:px-8' },
-				{ size: 'small', hasIcon: true, iconOnly: false, class: 'es:px-6' },
+				{ size: 'small', iconOnly: true, class: 'es:size-32 es:icon:size-20' },
+				{ size: 'small', hasIcon: false, iconOnly: false, class: 'es:px-8 es:icon:size-20' },
+				{ size: 'small', hasIcon: true, iconOnly: false, class: 'es:px-6 es:icon:size-16' },
 				{ size: 'default', iconOnly: false, class: 'es:h-36 es:min-w-36' },
 				{ size: 'default', iconOnly: true, class: 'es:size-36' },
 				{ size: 'default', hasIcon: false, iconOnly: false, class: 'es:px-10' },
@@ -400,20 +131,15 @@ const createComponentClasses = ({ className, flat, pending }: { className?: stri
 				{ size: 'large', hasIcon: false, iconOnly: false, class: 'es:px-12' },
 				{ size: 'large', hasIcon: true, iconOnly: false, class: 'es:px-10' },
 			],
-			defaultVariants: {
-				disabled: false,
-			},
 		},
 	);
 
-type ButtonProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaButton>, 'children' | 'className' | 'isDisabled' | 'isPending' | 'onPress' | 'aria-label' | 'type'> & {
+type SharedButtonProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaButton>, 'children' | 'className' | 'isDisabled' | 'isPending' | 'onPress' | 'aria-label' | 'type'> & {
 	children?: ReactNode;
 	/** Icon to display within the button. */
 	icon?: ReactNode;
 	/** The size of the button. Defaults to `'default'`. */
 	size?: ButtonSize;
-	/** The type of the button. Defaults to `'default'`. */
-	type?: ButtonType;
 	/** If `true`, the button is disabled. */
 	disabled?: boolean;
 	/** Classes to pass to the button. */
@@ -432,11 +158,21 @@ type ButtonProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaButton>, 'child
 	pending?: boolean;
 	/** ARIA label for the pending state, used for screen readers. Defaults to `'Loading'`. */
 	pendingAriaLabel?: string;
-	/** If `true`, component will look more flat (applies only to `default`, `selected`, and `danger` types). Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	'aria-label'?: string;
+};
+
+type ButtonProps = SharedButtonProps & {
+	/** Visual variant. Defaults to `secondary`. */
+	type?: ButtonType;
+	/** Remove the shadow from filled buttons. */
+	flat?: boolean;
+};
+
+type GlassButtonProps = SharedButtonProps & {
+	/** Neutral light or dark overlay, or a tinted overlay using the current palette. Defaults to `dark`. */
+	tone?: GlassTone;
 };
 
 // SAFETY: The tooltip adapter narrows the existing Tooltip props to the subset used by Button.
@@ -444,27 +180,12 @@ const TypedTooltip = Tooltip as (props: ButtonTooltipProps & { children?: ReactN
 
 const isStringValue = <T,>(value: T): value is T & string => Object.prototype.toString.call(value) === '[object String]';
 
-/**
- * A simple button component.
- *
- * @component
- * @param {ButtonProps} props - Component props.
- *
- * @returns {JSX.Element} The Button component.
- *
- * @example
- * <Button onPress={() => console.log('Hi!')} icon={myIcon} />
- *
- * @example
- * <Button onPress={() => console.log('Hi!')} icon={myIcon}>My button</Button>
- */
-export const Button = (props: Prettify<ButtonProps>) => {
+const ButtonBase = (props: SharedButtonProps & { appearanceClassName: string }) => {
 	const {
 		children,
 		icon,
 		size = 'default',
-		type = 'default',
-		flat,
+		appearanceClassName,
 		pending,
 		pendingAriaLabel = __('Loading', 'eightshift-ui-components'),
 		disabled,
@@ -489,7 +210,10 @@ export const Button = (props: Prettify<ButtonProps>) => {
 	const resolvedTooltip = tooltip === true ? ariaLabel : tooltip;
 
 	const objRef = useObjectRef<HTMLButtonElement>(forwardedRef);
-	const componentClasses = createComponentClasses({ className, flat, pending });
+	const componentClasses = createComponentClasses({
+		className: clsx(appearanceClassName, pending && !disabled && pendingGradient, className),
+		pending,
+	});
 
 	if (hidden) {
 		return null;
@@ -501,11 +225,9 @@ export const Button = (props: Prettify<ButtonProps>) => {
 			isDisabled={disabled}
 			isPending={pending}
 			className={componentClasses({
-				disabled: !pending && disabled,
 				hasIcon: Boolean(icon),
 				iconOnly: Boolean(icon && !children),
 				size,
-				type,
 			})}
 			ref={objRef}
 			aria-label={ariaLabel}
@@ -541,6 +263,58 @@ export const Button = (props: Prettify<ButtonProps>) => {
 		</TypedTooltip>
 	);
 };
+
+const StandardButton = ({ type = 'secondary', flat, disabled, pending, ...props }: Prettify<ButtonProps>) => {
+	const selected = !disabled && (props['aria-pressed'] === true || props['aria-pressed'] === 'true');
+	const filled = type === 'primary' || type === 'secondary' || selected;
+
+	return (
+		<ButtonBase
+			{...props}
+			disabled={disabled}
+			pending={pending}
+			appearanceClassName={clsx(
+				!disabled && !selected && buttonStyles[type],
+				selected && selectedButton,
+				selected && (type === 'secondary' ? 'es:[--es-uic-button-seed:var(--es-uic-gray-1000)]' : 'es:[--es-uic-button-seed:var(--es-uic-color-1000)]'),
+				'es:forced-colors:forced-color-adjust-none es:forced-colors:before:hidden',
+				selected && 'es:forced-colors:bg-[Highlight]! es:forced-colors:text-[HighlightText]! es:forced-colors:inset-ring-[Highlight]!',
+				!selected && 'es:forced-colors:bg-[ButtonFace]! es:forced-colors:text-[ButtonText]! es:forced-colors:disabled:text-[GrayText]!',
+				type !== 'ghost' && !selected && 'es:forced-colors:inset-ring es:forced-colors:inset-ring-[ButtonBorder]! es:forced-colors:disabled:inset-ring-[GrayText]!',
+				type === 'ghost' && !selected && !disabled && 'es:forced-colors:inset-ring-[ButtonBorder] es:forced-colors:hover:inset-ring es:forced-colors:pressed:inset-ring',
+				pending && !disabled && (selected ? 'es:before:via-white/30' : 'es:before:via-color-1000/20'),
+				disabled && 'es:text-gray-600',
+				disabled && (type === 'primary' || type === 'secondary') && 'es:bg-gray-300',
+				disabled && type === 'outline' && 'es:inset-ring es:inset-ring-gray-400',
+				!disabled && !pending && 'es:motion-safe:pressed:scale-99',
+				!disabled && filled && !selected && 'es:[--es-uic-button-highlight:light-dark(#fffc,#ffffff26)]',
+				!disabled && filled && flat && buttonEdge,
+				!disabled && filled && !flat && buttonDepth,
+				selected && 'es:forced-colors:inset-ring',
+			)}
+		/>
+	);
+};
+
+/** Action button. Use `Button.Glass` for translucent controls over imagery. */
+export const Button = Object.assign(StandardButton, {
+	Glass: ({ tone = 'dark', disabled, pending, ...props }: Prettify<GlassButtonProps>) => (
+		<ButtonBase
+			{...props}
+			disabled={disabled}
+			pending={pending}
+			appearanceClassName={clsx(
+				'es:overflow-clip es:shadow-xs es:inset-ring es:shadow-black/15 es:inset-ring-white/20 es:backdrop-blur-md',
+				!disabled && 'es:backdrop-contrast-95',
+				!disabled && tone === 'accent' ? 'es:text-on-accent' : 'es:text-white',
+				disabled && 'es:bg-black/35 es:opacity-60',
+				!disabled && glassStyles[tone].base,
+				!disabled && clsx('es:bg-radial-[at_50%_75%]', glassStyles[tone].rest),
+				!disabled && pending && glassStyles[tone].pending,
+			)}
+		/>
+	),
+});
 
 type ButtonGroupProps = Omit<ComponentPropsWithoutRef<typeof Toolbar>, 'children' | 'className' | 'orientation'> & {
 	children?: ReactNode;

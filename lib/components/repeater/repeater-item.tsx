@@ -59,8 +59,8 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 			labelClassName={className}
 			headerClassName={clsx(
 				'es:transition-plus es:[&>label]:pointer-events-none',
-				!isItemOpen && !isDragged && 'es:not-group-first:not-group-before-current:rounded-t-md es:not-group-last:not-group-after-current:rounded-b-md',
-				isDragged && 'es:rounded-2xl! es:bg-gray-100! es:inset-ring-gray-200',
+				!isItemOpen && !isDragged && 'es:not-group-first:not-group-before-current:rounded-t-6 es:not-group-last:not-group-after-current:rounded-b-6',
+				isDragged && 'es:rounded-16! es:bg-gray-100! es:inset-ring-gray-200',
 			)}
 			open={isItemOpen}
 			disabled={expandDisabled}

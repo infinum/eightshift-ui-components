@@ -7,24 +7,7 @@ import { FilePickerShellLabExample, SmartImageLabExample } from './VisualExample
 
 const rowClass = 'es:flex es:flex-wrap es:items-center es:gap-8';
 const gridClass = 'es:grid es:gap-12 es:sm:grid-cols-2';
-const buttonTypes = [
-	'default',
-	'simple',
-	'ghost',
-	'outline',
-	'selected',
-	'selectedSimple',
-	'selectedGhost',
-	'selectedOutline',
-	'danger',
-	'dangerSimple',
-	'dangerGhost',
-	'dangerOutline',
-	'glass',
-	'glassDark',
-	'selectedGlass',
-	'dangerGlass',
-] as const satisfies NonNullable<ComponentProps<typeof Button>['type']>[];
+const buttonTypes = ['primary', 'secondary', 'ghost', 'outline'] as const satisfies NonNullable<ComponentProps<typeof Button>['type']>[];
 const toggleButtonTypes = ['default', 'simple', 'ghost', 'outline'] as const;
 const buttonSizes = ['small', 'default', 'large'] as const;
 
@@ -39,7 +22,7 @@ function ButtonMatrix() {
 						className='es:space-y-4'
 					>
 						<h5 className='es:font-mono es:text-xs'>{type}</h5>
-						<div className={`${rowClass} es:rounded-lg es:bg-gray-300 es:p-8`}>
+						<div className={`${rowClass} es:rounded-8 es:bg-gray-300 es:p-8`}>
 							<Button
 								type={type}
 								icon={save}
@@ -78,6 +61,42 @@ function ButtonMatrix() {
 					tooltip='Icon-only button'
 				/>
 				<Button flat>Flat</Button>
+			</div>
+			<div className={rowClass}>
+				<Button
+					type='primary'
+					className='es-uic-theme-red'
+				>
+					Delete
+				</Button>
+				<Button
+					type='primary'
+					size='small'
+					className='es-uic-theme-purple'
+				>
+					Press me
+				</Button>
+				<Button
+					type='outline'
+					className='es-uic-theme-blue'
+				>
+					Blue outline
+				</Button>
+			</div>
+			<div className={`${rowClass} es:rounded-8 es:bg-slate-800 es:p-8`}>
+				<Button.Glass tone='light'>Light glass</Button.Glass>
+			</div>
+			<div className={`${rowClass} es:rounded-8 es:bg-slate-200 es:p-8`}>
+				<Button.Glass>Dark glass</Button.Glass>
+				<Button.Glass tone='accent'>Accent glass</Button.Glass>
+				<Button.Glass
+					tone='accent'
+					className='es-uic-theme-red'
+				>
+					Red accent glass
+				</Button.Glass>
+				<Button.Glass pending>Pending glass</Button.Glass>
+				<Button.Glass disabled>Disabled glass</Button.Glass>
 			</div>
 		</>
 	);
@@ -422,7 +441,7 @@ function ComponentLab({ groups }: { groups: readonly DemoGroup[] }) {
 					{entries.map((entry) => (
 						<section
 							key={entry.id}
-							className='es:min-w-0 es:space-y-12 es:rounded-xl es:border es:border-gray-300 es:p-16'
+							className='es:min-w-0 es:space-y-12 es:rounded-12 es:border es:border-gray-300 es:p-16'
 						>
 							<h4 className='es:text-base es:font-medium es:text-gray-1600'>{entry.title}</h4>
 							{entry.content}

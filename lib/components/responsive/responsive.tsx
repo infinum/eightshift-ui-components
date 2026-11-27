@@ -197,7 +197,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 		return (
 			<DecorativeTooltip
 				placement='left'
-				className='es:max-w-384! es:rounded-2xl! es:p-16!'
+				className='es:max-w-384! es:rounded-16! es:p-16!'
 				theme='light'
 				offset={7.5}
 				arrow
@@ -386,7 +386,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<div
 					className={clsx(
 						'es:grid es:items-center es:gap-x-8 es:transition-[grid-template-columns,margin-block-end] es:duration-200',
-						detailsVisible && 'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						detailsVisible && 'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -416,7 +416,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<AnimatedVisibility
 					className={clsx(
 						'es:mb-2 es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-						'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -469,9 +469,9 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 						<div
 							className={clsx(
 								'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-								'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60',
-								!isDesktopFirst && 'es:last:rounded-b-2xl',
-								isDesktopFirst && 'es:first:rounded-t-2xl',
+								'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60',
+								!isDesktopFirst && 'es:last:rounded-b-16',
+								isDesktopFirst && 'es:first:rounded-t-16',
 								innerContentAlign === 'start' && 'es:justify-items-start',
 								innerContentAlign === 'center' && 'es:justify-items-center',
 								innerContentAlign === 'end' && 'es:justify-items-end',
@@ -482,7 +482,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							<DecorativeTooltip
 								placement='left'
 								theme='light'
-								className='es:max-w-384! es:rounded-2xl! es:p-16!'
+								className='es:max-w-384! es:rounded-16! es:p-16!'
 								offset={7.5}
 								arrow
 								text={
@@ -650,7 +650,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<div
 					className={clsx(
 						'es:grid es:items-center es:gap-x-8 es:transition-[grid-template-columns,margin-block-start] es:duration-150',
-						detailsVisible && 'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:transition-plus es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						detailsVisible && 'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:transition-plus es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -680,7 +680,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<AnimatedVisibility
 					className={clsx(
 						'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8 es:pt-4',
-						'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',

@@ -5,9 +5,11 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
-- Color tokens now follow the system color scheme. Use `es-uic-light` or `es-uic-dark` to force a mode, or `es-uic-theme-custom` to generate a tint from one color. Existing tint presets keep their hues. The `color-*` and `gray-*` scales use all 16 React Aria shade stops.
+- Color tokens now follow the system color scheme. Use `es-uic-light` or `es-uic-dark` to force a mode, or `es-uic-theme-custom` to generate a tint from one color. All tint presets remain available, with per-preset chroma for softer accents. The `color-*` and `gray-*` scales use all 16 React Aria shade stops.
 
 ### Breaking changes
+
+- The `es:rounded-*` scale now uses [numeric corner-radius tokens](./README.md#corner-radius) instead of named sizes such as `sm`, `md`, and `xl`.
 
 - The `es:` Tailwind spacing unit is now 1px. Multiply old numeric spacing values by four to retain the same dimensions at a 16px root font size (for example, `es:gap-4` becomes `es:gap-16`).
 
@@ -17,6 +19,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 | Removed API | Replacement |
 | --- | --- |
+| Legacy `Button` types | Use `primary`, `secondary`, `ghost`, or `outline`; apply tint classes for color and use `Button.Glass` for image overlays. See the [migration guide](./docs/components/button.md#migrating-from-older-button-types). |
 | `Tabs` design props (`type`, `vertical`, `flat`) | Use [`Tabs` or a named variant](./docs/components/tabs.md): `Tabs.Segmented`, `Tabs.Pill`, `Tabs.Sidebar`, or `Tabs.IconSidebar`. For vertical pills, use `Tabs.Pill` with `orientation='vertical'`. |
 | `OptionsPanel`, `OptionsPanelSection` | Use `ContainerGroup` with `Container` children. Map the old panel `title` to `label` and render `help` separately. Add `es:max-w-lg` to a `Container` to retain the section width. |
 | `OptionsPanelHeader`, `OptionsPanelIntro` | `PageHeader`, `IntroCard` |

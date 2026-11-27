@@ -85,7 +85,7 @@ export const DemoGallery = ({ groups, settings }: { groups: [DemoGroup, ...DemoG
 									key={example.id}
 									className='es:min-w-0'
 								>
-									<section className='es:space-y-16 es:rounded-2xl es:border es:border-gray-300 es:bg-canvas es:p-16 es:sm:p-24'>
+									<section className='es:space-y-16 es:rounded-16 es:border es:border-gray-300 es:bg-canvas es:p-16 es:sm:p-24'>
 										<h3 className='es:text-lg es:font-medium es:text-gray-1600'>{example.title}</h3>
 										<div className={clsx('es:w-full es:min-w-0 es:space-y-16', !example.wide && 'es:max-w-xl', example.previewClassName)}>{example.content}</div>
 									</section>

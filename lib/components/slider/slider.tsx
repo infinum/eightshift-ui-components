@@ -298,7 +298,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 														key={index}
 														className={clsx(
 															'es:relative',
-															'es:size-3 es:place-self-center es:rounded-2xl',
+															'es:size-3 es:place-self-center es:rounded-16',
 															!disabled && isWithinActiveBar && 'es:bg-color-100',
 															!disabled && !isWithinActiveBar && 'es:bg-gray-900',
 															disabled && isWithinActiveBar && 'es:bg-gray-400',
@@ -335,7 +335,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 												!vertical && ['es:h-40 es:w-3', 'es:row-1'],
 												vertical && ['es:h-3 es:w-40', 'es:col-1'],
 												'es:z-20',
-												'es:static! es:rounded-md es:transition es:duration-300',
+												'es:static! es:rounded-6 es:transition es:duration-300',
 												'es:origin-center',
 												'es:ring-color-900 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
 												'es:transform-none!',
@@ -365,7 +365,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 															'es:bg-gray-100/80 es:text-gray-1100',
 															'es:backdrop-blur-xs',
 															'es:text-12 es:leading-none',
-															'es:rounded-lg es:px-8 es:py-4',
+															'es:rounded-8 es:px-8 es:py-4',
 															'es:text-center',
 															'es:line-clamp-1',
 															'es:flex es:items-center es:justify-center es:gap-4',
@@ -439,13 +439,13 @@ export const Slider = (props: Prettify<SliderProps>) => {
 											<div
 												key={index}
 												className={clsx(
-													'es:rounded-sm',
+													'es:rounded-4',
 													'es:transition es:duration-300 es:ease-spring-smooth',
 													!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 													!vertical && [
 														'es:row-1 es:h-24',
-														index === 0 && 'es:rounded-l-xl',
-														index === gridTemplate.length - 1 && 'es:rounded-r-xl',
+														index === 0 && 'es:rounded-l-12',
+														index === gridTemplate.length - 1 && 'es:rounded-r-12',
 														!isRange && [
 															startPoint === null && [firstStateValue > min && index < firstMarkerIndex && activeStyle, index > firstMarkerIndex && inactiveStyle],
 															startPoint !== null && [
@@ -459,8 +459,8 @@ export const Slider = (props: Prettify<SliderProps>) => {
 													],
 													vertical && [
 														'es:col-1 es:w-24',
-														index === 0 && 'es:rounded-t-xl',
-														index === gridTemplate.length - 1 && 'es:rounded-b-xl',
+														index === 0 && 'es:rounded-t-12',
+														index === gridTemplate.length - 1 && 'es:rounded-b-12',
 														!isRange && [
 															startPoint === null && [firstStateValue > min && index > firstMarkerIndex && activeStyle, index < lastMarkerIndex && inactiveStyle],
 															startPoint !== null && [

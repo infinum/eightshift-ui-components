@@ -78,7 +78,7 @@ export const DraggableListItemHandle = (props: Prettify<DraggableListItemHandleP
 		<button
 			className={
 				className ??
-				'es:relative es:h-24 es:w-8 es:items-center es:justify-center es:self-center es:rounded-sm es:border es:border-gray-400 es:bg-gray-100 es:transition es:after:absolute es:after:inset-0 es:after:m-auto es:after:h-16 es:after:w-px es:after:bg-gray-300 es:after:transition es:after:content-[""] es:hover:border-color-900 es:hover:bg-color-500 es:hover:after:bg-color-900'
+				'es:relative es:h-24 es:w-8 es:items-center es:justify-center es:self-center es:rounded-4 es:border es:border-gray-400 es:bg-gray-100 es:transition es:after:absolute es:after:inset-0 es:after:m-auto es:after:h-16 es:after:w-px es:after:bg-gray-300 es:after:transition es:after:content-[""] es:hover:border-color-900 es:hover:bg-color-500 es:hover:after:bg-color-900'
 			}
 			{...rest}
 			data-movable-handle

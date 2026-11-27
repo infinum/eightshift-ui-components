@@ -100,7 +100,7 @@ function NumberFieldsExample() {
 				noScrollToChange
 			/>
 			<Button
-				type='simple'
+				type='ghost'
 				disabled={gap === 24}
 				onPress={() => setGap(24)}
 			>

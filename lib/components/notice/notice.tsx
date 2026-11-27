@@ -106,7 +106,7 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 		<div
 			className={clsx(
 				'es:grid es:grid-cols-[auto_1fr] es:grid-rows-[auto_auto]',
-				'es:rounded-xl',
+				'es:rounded-12',
 				'es:bg-canvas',
 				'es:inset-ring',
 				'es:bg-linear-to-b es:from-35%',

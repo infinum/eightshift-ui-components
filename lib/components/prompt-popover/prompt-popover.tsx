@@ -146,7 +146,7 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 							{secondaryLabel}
 						</Button>
 						<Button
-							type='selected'
+							type='primary'
 							onPress={onPrimary ? (event) => onPrimary(close, event) : () => close()}
 							className={!verticalActions ? 'es:flex-1' : undefined}
 							{...primaryProps}

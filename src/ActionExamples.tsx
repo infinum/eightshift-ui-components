@@ -48,7 +48,7 @@ import {
 import type { DemoGroup } from './DemoGallery';
 
 const controlsClass = 'es:flex es:flex-wrap es:items-center es:gap-8';
-const panelClass = 'es:space-y-12 es:rounded-xl es:border es:border-gray-300 es:p-16';
+const panelClass = 'es:space-y-12 es:rounded-12 es:border es:border-gray-300 es:p-16';
 
 function Status({ children }: { children: ReactNode }) {
 	return (
@@ -79,16 +79,12 @@ function PublishingButtons() {
 			setStatus('Draft saved locally.');
 		}, 700);
 	};
-	const variants = [
-		['simple', 'Revisions', 'Viewing the latest revision.'],
-		['selectedSimple', 'Editor', 'Returned to the editor.'],
-		['ghost', 'Readability', 'Readability check: no issues found.'],
-		['selectedGhost', 'Show outline', 'Outline: Introduction → Waterfront route → Where to eat.'],
-		['selected', 'Apply suggestions', 'Editorial suggestions applied.'],
-		['danger', 'Move to trash', 'Draft moved to the local trash.'],
-		['dangerSimple', 'Discard edits', 'Unsaved edits discarded.'],
-		['dangerOutline', 'Remove schedule', 'Publishing schedule cleared.'],
-	] as const satisfies ReadonlyArray<readonly [ComponentProps<typeof Button>['type'], string, string]>;
+	const actions = [
+		{ type: 'ghost', label: 'Revisions', result: 'Viewing the latest revision.' },
+		{ type: 'secondary', label: 'Readability', result: 'Readability check: no issues found.' },
+		{ type: 'outline', label: 'Apply suggestions', result: 'Editorial suggestions applied.', icon: magicFill },
+		{ type: 'primary', label: 'Move to trash', result: 'Draft moved to the local trash.', className: 'es-uic-theme-red' },
+	] as const satisfies readonly (Pick<ComponentProps<typeof Button>, 'type' | 'icon' | 'className'> & { label: string; result: string })[];
 
 	return (
 		<>
@@ -110,6 +106,7 @@ function PublishingButtons() {
 					</Button>
 					<Button
 						size='large'
+						type='primary'
 						icon={newTab}
 						disabled={locked || pending}
 						onPress={() => setStatus('Post published in this preview.')}
@@ -126,7 +123,7 @@ function PublishingButtons() {
 								size='small'
 								aria-label={label}
 								aria-pressed={preview === label}
-								type={preview === label ? 'selectedOutline' : 'outline'}
+								type={preview === label ? 'primary' : 'outline'}
 								icon={icon}
 								onPress={() => setPreview(label)}
 							/>
@@ -134,13 +131,11 @@ function PublishingButtons() {
 					</ButtonGroup>
 				</div>
 				<div className={controlsClass}>
-					{variants.map(([type, label, result]) => (
+					{actions.map(({ label, result, ...appearance }) => (
 						<Button
-							key={type}
-							type={type}
-							flat={type === 'simple'}
+							key={label}
+							{...appearance}
 							size='small'
-							icon={type === 'selected' ? magicFill : undefined}
 							disabled={locked || pending}
 							onPress={() => setStatus(result)}
 						>
@@ -152,35 +147,24 @@ function PublishingButtons() {
 					{status} · {preview} preview
 				</Status>
 			</div>
-			<div className='es:space-y-12 es:rounded-xl es:bg-linear-to-br es:from-sky-800 es:via-teal-700 es:to-amber-300 es:p-16 es:text-white'>
+			<div className='es:space-y-12 es:rounded-12 es:bg-linear-to-br es:from-sky-800 es:via-teal-700 es:to-amber-300 es:p-16 es:text-white'>
 				<p className='es:font-medium'>Featured image controls</p>
 				<div className={controlsClass}>
-					<Button
-						type='glass'
+					<Button.Glass
+						tone='light'
 						onPress={() => setStatus('Cover crop opened.')}
 					>
 						Crop
-					</Button>
-					<Button
-						type='glassDark'
+					</Button.Glass>
+					<Button.Glass
+						tone='dark'
 						onPress={() => setStatus('Wide cover applied.')}
 					>
 						Fit to cover
-					</Button>
+					</Button.Glass>
 					<Button
-						type='selectedGlass'
-						onPress={() => setStatus('Caption shown on the cover.')}
-					>
-						Show caption
-					</Button>
-					<Button
-						type='dangerGlass'
-						onPress={() => setStatus('Cover removed from the draft.')}
-					>
-						Remove cover
-					</Button>
-					<Button
-						type='dangerGhost'
+						type='ghost'
+						className='es-uic-theme-red'
 						icon={trash}
 						aria-label='Remove image credit'
 						onPress={() => setStatus('Image credit removed.')}
@@ -465,7 +449,7 @@ function RevisionModals() {
 					actions={
 						<>
 							<Button
-								type='simple'
+								type='ghost'
 								slot='close'
 							>
 								Cancel
@@ -508,7 +492,8 @@ function MediaTooltips() {
 					placement='bottom'
 				>
 					<Button
-						type='dangerGhost'
+						type='ghost'
+						className='es-uic-theme-red'
 						icon={trash}
 						aria-label='Remove featured image'
 						onPress={() => setStatus('Featured image removed.')}
@@ -637,7 +622,8 @@ function ReviewChecklist() {
 						<Button
 							aria-label={`Remove task: ${title}`}
 							size='small'
-							type='dangerGhost'
+							type='ghost'
+							className='es-uic-theme-red'
 							icon={trash}
 							onPress={deleteItem}
 						/>
@@ -903,7 +889,7 @@ function DashboardLayout() {
 				{({ title, metric, pinned, updateData, deleteItem }, { itemRef }) => (
 					<div
 						ref={itemRef}
-						className='es:min-w-0 es:space-y-8 es:rounded-lg es:border es:border-gray-300 es:bg-gray-100 es:p-12'
+						className='es:min-w-0 es:space-y-8 es:rounded-8 es:border es:border-gray-300 es:bg-gray-100 es:p-12'
 					>
 						<div className='es:flex es:items-start es:justify-between es:gap-4'>
 							<p className='es:font-medium'>{title}</p>
@@ -920,7 +906,8 @@ function DashboardLayout() {
 							</Switch>
 							<Button
 								size='small'
-								type='dangerSimple'
+								type='ghost'
+								className='es-uic-theme-red'
 								icon={trash}
 								aria-label={`Remove widget: ${title}`}
 								onPress={deleteItem}

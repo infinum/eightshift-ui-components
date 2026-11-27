@@ -10,7 +10,7 @@ const inputClass = cva(
 		'es:leading-none',
 		'es:border-none!',
 		'es:w-fill',
-		'es:rounded-lg! es:focus:rounded-xl!',
+		'es:rounded-8! es:focus:rounded-12!',
 		'es:transition-plus',
 		'es:any-focus:outline-hidden',
 		'es:inset-ring',
@@ -32,7 +32,7 @@ const inputClass = cva(
 			},
 			multiline: {
 				false: 'es:py-8',
-				true: 'es:rounded-br-sm! es:py-12',
+				true: 'es:rounded-br-4! es:py-12',
 			},
 			disabled: {
 				false: 'es:selection:bg-gray-200 es:selection:text-color-1200',

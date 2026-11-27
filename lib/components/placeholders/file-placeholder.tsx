@@ -42,7 +42,7 @@ export const FilePlaceholder = (props: Prettify<FilePlaceholderProps>) => {
 			icon={
 				<div
 					className={clsx(
-						'es:w-fit es:rounded-xl es:p-8',
+						'es:w-fit es:rounded-12 es:p-8',
 						fileName && [
 							'es:bg-linear-to-br es:from-gray-200 es:to-gray-300',
 							'es:inset-ring es:inset-ring-gray-400/40',

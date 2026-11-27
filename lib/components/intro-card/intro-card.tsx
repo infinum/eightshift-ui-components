@@ -40,7 +40,7 @@ export const IntroCard = ({ icon, title, subtitle, className, iconClassName, lev
 		<div
 			className={clsx(
 				'es:relative es:overflow-clip',
-				'es:max-w-lg es:rounded-2xl es:px-24 es:py-20',
+				'es:max-w-lg es:rounded-16 es:px-24 es:py-20',
 				'es:bg-gray-200 es:inset-ring es:inset-ring-gray-1000/5',
 				!flat && 'es:shadow-xs es:shadow-black/5',
 				className,

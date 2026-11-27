@@ -1,4 +1,4 @@
-import { useState, type ComponentProps } from 'react';
+import { useState } from 'react';
 import { clsx } from 'clsx';
 import {
 	Button,
@@ -44,7 +44,7 @@ function PaletteExample() {
 				clearable
 			/>
 			<div
-				className='es:rounded-xl es:p-20'
+				className='es:rounded-12 es:p-20'
 				style={{ backgroundColor: palette.find(({ slug }) => slug === tone)?.color, color: tone && tone !== 'dune' ? '#fff' : '#172554' }}
 			>
 				Coastal field notes
@@ -65,7 +65,7 @@ function SolidExample() {
 				aria-label='Caption tint'
 			/>
 			<div
-				className='es:rounded-xl es:p-20'
+				className='es:rounded-12 es:p-20'
 				style={{ backgroundColor: tint }}
 			>
 				The coast at dusk
@@ -79,7 +79,7 @@ function GradientExample() {
 	return (
 		<VStack>
 			<div
-				className='es:rounded-xl es:p-24 es:text-white'
+				className='es:rounded-12 es:p-24 es:text-white'
 				style={{ background }}
 			>
 				Ocean conservation report
@@ -165,7 +165,7 @@ function SmartImageExample() {
 			<SmartImage
 				src={missing ? brokenImageUrl : mediaUrl}
 				alt='Illustrated coastline'
-				className='es:w-full es:rounded-xl'
+				className='es:w-full es:rounded-12'
 			>
 				{({ image, dominantColors, hasError, errorBadge }) => (
 					<VStack>
@@ -218,7 +218,7 @@ export function SmartImageLabExample() {
 						alt={label}
 						className={({ isDark }) =>
 							clsx(
-								'es:w-full es:rounded-xl es:border es:bg-gray-200 es:p-16 es:outline-8 es:-outline-offset-10 es:outline-(--es-img-colorful-dominant-color,var(--es-img-dominant-color))',
+								'es:w-full es:rounded-12 es:border es:bg-gray-200 es:p-16 es:outline-8 es:-outline-offset-10 es:outline-(--es-img-colorful-dominant-color,var(--es-img-dominant-color))',
 								isDark ? 'es:border-gray-200' : 'es:border-gray-1200',
 							)
 						}
@@ -236,10 +236,9 @@ function ImageShellLabCase({ src }: { src: string }) {
 			noUrlContent={<Button size='large'>Upload</Button>}
 		>
 			{({ isDark, dominantColors, isTransparent, hasError }) => {
-				let type: ComponentProps<typeof Button>['type'] = 'default';
-				if (!isTransparent && !hasError) {
-					type = isDark ? 'glass' : 'glassDark';
-				}
+				const tone = isDark ? 'light' : 'dark';
+				const MediaButton = isTransparent || hasError ? Button : Button.Glass;
+				const mediaButtonProps = isTransparent || hasError ? {} : ({ tone } as const);
 				const swatches = [
 					{ color: isDark ? '#000' : '#fff', isDark, label: isDark ? 'dark' : 'light' },
 					...(dominantColors ?? []).map((swatch) => ({ ...swatch, label: swatch.color })),
@@ -247,21 +246,26 @@ function ImageShellLabCase({ src }: { src: string }) {
 
 				return (
 					<>
-						<Button
+						<MediaButton
 							className='es:grow'
-							type={type}
+							{...mediaButtonProps}
 						>
 							Replace
-						</Button>
-						<Button
+						</MediaButton>
+						<MediaButton
 							className='es:grow'
-							type={type}
+							{...mediaButtonProps}
 						>
 							Remove
-						</Button>
+						</MediaButton>
 						<Popover.WithTrigger
-							triggerButtonIcon={info}
-							triggerButtonProps={{ type, 'aria-label': 'Image color analysis' }}
+							trigger={
+								<MediaButton
+									{...mediaButtonProps}
+									icon={info}
+									aria-label='Image color analysis'
+								/>
+							}
 							hidden={hasError}
 						>
 							<ul className='es:flex es:max-w-240 es:flex-wrap es:gap-8 es:p-8'>
@@ -269,7 +273,7 @@ function ImageShellLabCase({ src }: { src: string }) {
 									<li
 										key={swatch.label}
 										className={clsx(
-											'es:rounded-sm es:border es:border-dotted es:border-gray-400 es:px-4 es:py-2 es:font-mono es:text-xs',
+											'es:rounded-4 es:border es:border-dotted es:border-gray-400 es:px-4 es:py-2 es:font-mono es:text-xs',
 											swatch.isDark ? 'es:text-white' : 'es:text-black',
 										)}
 										style={{ backgroundColor: swatch.color }}
@@ -345,7 +349,7 @@ function IconExample() {
 				{matched.map((name) => (
 					<div
 						key={name}
-						className='es:flex es:min-w-0 es:items-center es:gap-8 es:rounded-lg es:bg-gray-100 es:p-8'
+						className='es:flex es:min-w-0 es:items-center es:gap-8 es:rounded-8 es:bg-gray-100 es:p-8'
 					>
 						<Icon icon={name} />
 						<code className='es:text-xs es:break-all'>{name}</code>

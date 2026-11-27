@@ -99,21 +99,21 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 				'es:not-has-any-icon:pl-14',
 				isSelected && [
 					'es:bg-color-100',
-					'es:rounded-2xl',
-					'es:before-selected:rounded-b-md',
-					'es:after-selected:rounded-t-md',
-					'es:focus-visible:rounded-3xl es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1100',
-					'es:pressed:rounded-4xl',
+					'es:rounded-16',
+					'es:before-selected:rounded-b-6',
+					'es:after-selected:rounded-t-6',
+					'es:focus-visible:rounded-24 es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1100',
+					'es:pressed:rounded-32',
 					'es:hover:bg-color-200 es:hover:text-color-1200',
 					'es:text-color-1200',
 				],
 				!isSelected && [
 					'es:bg-gray-100/90',
-					'es:rounded-md',
-					'es:first:rounded-t-xl es:last:rounded-b-xl',
-					'es:before-current:rounded-b-xl es:after-current:rounded-t-xl',
-					'es:hover:rounded-2xl es:pressed:rounded-3xl',
-					'es:focus-visible:rounded-2xl es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1600',
+					'es:rounded-6',
+					'es:first:rounded-t-12 es:last:rounded-b-12',
+					'es:before-current:rounded-b-12 es:after-current:rounded-t-12',
+					'es:hover:rounded-16 es:pressed:rounded-24',
+					'es:focus-visible:rounded-16 es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1600',
 					'es:hover:bg-gray-200/90 es:hover:text-color-1400',
 					'es:text-color-1600',
 				],
@@ -130,7 +130,7 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 				{props.selectIndicator ? (
 					<div
 						className={clsx(
-							'es:size-20 es:rounded-3xl es:transition',
+							'es:size-20 es:rounded-24 es:transition',
 							'es:flex es:shrink-0 es:items-center es:justify-center',
 							'es:ml-auto es:overflow-clip',
 							isSelected && 'es:bg-color-1100/15 es:text-color-1400',
@@ -227,7 +227,7 @@ export const SelectClearButton = ({ multi = false }: Prettify<SelectClearButtonP
 			aria-label={__('Clear value', 'eightshift-ui-components')}
 			className={clsx(
 				'es:flex es:items-center es:justify-center',
-				'es:rounded-md es:hover:rounded-lg es:pressed:rounded-xl',
+				'es:rounded-6 es:hover:rounded-8 es:pressed:rounded-12',
 				'es:text-gray-1000 es:hover:bg-red-700/4 es:hover:text-status-red-700 es:disabled:text-gray-400',
 				'es:h-28 es:px-4',
 				'es:focus-visible:ring-2 es:focus-visible:ring-color-900/50 es:any-focus:outline-hidden',

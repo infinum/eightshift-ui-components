@@ -275,7 +275,8 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 					</span>
 					<Button
 						size='small'
-						type='danger'
+						type='primary'
+						className='es-uic-theme-red'
 						disabled={!canRemoveSelected}
 						onPress={removeSelected}
 					>
@@ -336,7 +337,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 				{emptyState}
 
 				{!hideEmptyState ? (
-					<div className='es:flex es:flex-col es:items-center es:gap-8 es:rounded-md es:border es:border-dashed es:border-gray-400 es:p-16 es:text-center es:text-sm es:text-gray-500'>
+					<div className='es:flex es:flex-col es:items-center es:gap-8 es:rounded-6 es:border es:border-dashed es:border-gray-400 es:p-16 es:text-center es:text-sm es:text-gray-500'>
 						{!addButton ? (
 							<Button
 								onPress={() => addItem()}

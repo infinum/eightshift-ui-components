@@ -188,7 +188,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 		return (
 			<DecorativeTooltip
 				placement='left'
-				className='es:max-w-384! es:rounded-2xl! es:p-16!'
+				className='es:max-w-384! es:rounded-16! es:p-16!'
 				theme='light'
 				offset={7.5}
 				arrow
@@ -295,7 +295,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 						className: 'es:w-24',
 					}}
 					className='es:min-w-320 es:p-0!'
-					wrapperClassName='es:rounded-3xl'
+					wrapperClassName='es:rounded-24'
 				>
 					<Text className='es:block es:px-16 es:pt-12 es:pb-2 es:text-center es:text-base es:font-weight-450 es:text-gray-1000 es:font-roundness-100'>
 						{__('Responsive overrides', 'eightshift-ui-components')}
@@ -306,7 +306,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 							<div
 								className={clsx(
 									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-									'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+									'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 									innerContentAlign === 'start' && 'es:justify-items-start',
 									innerContentAlign === 'center' && 'es:justify-items-center',
 									innerContentAlign === 'end' && 'es:justify-items-end',
@@ -355,7 +355,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 								<div
 									className={clsx(
 										'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-6',
-										'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+										'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60 es:first:rounded-t-16 es:last:rounded-b-16',
 										innerContentAlign === 'start' && 'es:justify-items-start',
 										innerContentAlign === 'center' && 'es:justify-items-center',
 										innerContentAlign === 'end' && 'es:justify-items-end',
@@ -366,7 +366,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 									<DecorativeTooltip
 										placement='left'
 										theme='light'
-										className='es:max-w-384! es:rounded-2xl! es:p-16!'
+										className='es:max-w-384! es:rounded-16! es:p-16!'
 										offset={7.5}
 										arrow
 										text={
@@ -533,7 +533,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 							<div
 								className={clsx(
 									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-									'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+									'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 									innerContentAlign === 'start' && 'es:justify-items-start',
 									innerContentAlign === 'center' && 'es:justify-items-center',
 									innerContentAlign === 'end' && 'es:justify-items-end',

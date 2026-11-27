@@ -75,7 +75,7 @@ export const ColorSwatch = (props: Prettify<ColorSwatchProps>) => {
 			}}
 			className={() =>
 				clsx(
-					'es:size-24 es:rounded-5 es:border es:border-gray-400 es:transition-[border-radius] es:in-aria-expanded:rounded-2xl',
+					'es:size-24 es:rounded-5 es:border es:border-gray-400 es:transition-[border-radius] es:in-aria-expanded:rounded-16',
 					!hasVisibleColor && 'es:bg-white',
 					!flat && 'es:shadow-sm',
 					className,
@@ -84,7 +84,7 @@ export const ColorSwatch = (props: Prettify<ColorSwatchProps>) => {
 			colorName={!hasVisibleColor ? __('No color', 'eightshift-ui-components') : colorName}
 			color={color ?? undefined}
 		>
-			{!hasVisibleColor && <div className='es:m-auto es:h-full es:w-px es:rotate-45 es:rounded-md es:bg-red-500' />}
+			{!hasVisibleColor && <div className='es:m-auto es:h-full es:w-px es:rotate-45 es:rounded-6 es:bg-red-500' />}
 		</TypedReactAriaColorSwatch>
 	);
 };

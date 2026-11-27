@@ -170,7 +170,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 							<div
 								className={clsx(
 									'es:row-span-1 es:row-start-1 es:my-2 es:h-24 es:w-fill es:self-center',
-									'es:rounded-l-xl es:rounded-r-sm',
+									'es:rounded-l-12 es:rounded-r-4',
 									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
@@ -184,7 +184,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 							<div
 								className={clsx(
 									'es:row-span-1 es:row-start-1 es:my-2 es:h-24 es:w-fill es:self-center',
-									'es:rounded-l-sm es:rounded-r-xl',
+									'es:rounded-l-4 es:rounded-r-12',
 									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
@@ -198,7 +198,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 							<div
 								className={clsx(
 									'es:pointer-events-none es:col-start-1 es:row-start-1',
-									'es:my-2 es:h-24 es:w-fill es:self-center es:rounded-sm',
+									'es:my-2 es:h-24 es:w-fill es:self-center es:rounded-4',
 									'es:transition es:duration-300',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 									'es:mx-5',
@@ -241,7 +241,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 								<div
 									key={marker}
 									className={clsx(
-										'es:row-span-1 es:row-start-1 es:size-3 es:place-self-center es:rounded-2xl',
+										'es:row-span-1 es:row-start-1 es:size-3 es:place-self-center es:rounded-16',
 										!disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-color-100',
 										!disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-gray-900',
 										disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-gray-400',
@@ -273,7 +273,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 										aria-label={thumbLabels[index]}
 										isDisabled={(index === 0 && disableOffset) || (index === 1 && disableWidth)}
 										className={clsx(
-											'es:static! es:row-span-1 es:row-start-1 es:h-full es:w-4 es:rounded-md es:transition es:duration-300',
+											'es:static! es:row-span-1 es:row-start-1 es:h-full es:w-4 es:rounded-6 es:transition es:duration-300',
 											'es:origin-center',
 											'es:ring-color-900 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
 											'es:transform-none!',
@@ -303,7 +303,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 														'es:bg-gray-100/80 es:text-gray-1100',
 														'es:backdrop-blur-xs',
 														'es:text-12 es:leading-none',
-														'es:rounded-lg es:px-8 es:py-4',
+														'es:rounded-8 es:px-8 es:py-4',
 														'es:text-center',
 														'es:line-clamp-1',
 														'es:flex es:items-center es:justify-center es:gap-4',

@@ -24,54 +24,54 @@
 button.components-toggle-group-control-option-base,
 .editor-post-visibility__password-input,
 .editor-post-summary .components-button {
-	@apply es:rounded-md!;
+	@apply es:rounded-6!;
 }
 
 .components-button-group .components-button {
-	@apply es:first:rounded-l-md! es:last:rounded-r-md!;
+	@apply es:first:rounded-l-6! es:last:rounded-r-6!;
 }
 
 .components-popover__content,
 .components-guide {
-	@apply es:rounded-lg!;
+	@apply es:rounded-8!;
 }
 
 .block-editor-inserter__search {
-	@apply es:rounded-t-lg!;
+	@apply es:rounded-t-8!;
 }
 
 .media-menu-item.active {
-	@apply es:rounded-t-md!;
+	@apply es:rounded-t-6!;
 }
 
 /* Round the (contextual) toolbar */
 .block-editor-block-contextual-toolbar,
 .block-editor-block-parent-selector__button {
-	@apply es:rounded-lg! es:shadow-sm;
+	@apply es:rounded-8! es:shadow-sm;
 }
 
 /* Tweak inserter buttons */
 .block-editor-block-types-list .block-editor-block-types-list__item {
-	@apply es:rounded-lg! es:after:rounded-lg! es:any-icon:scale-125;
+	@apply es:rounded-8! es:after:rounded-8! es:any-icon:scale-125;
 }
 
 /* Tweak list view block icons */
 .block-editor-list-view-tree {
 	.block-editor-block-icon {
-		@apply es:rounded!;
+		@apply es:rounded-4!;
 	}
 
 	.block-editor-list-view-leaf > * {
-		@apply es:first:rounded-l-lg! es:last:rounded-r-lg!;
+		@apply es:first:rounded-l-8! es:last:rounded-r-8!;
 	}
 }
 
 /* Round off block icon in sidebar. */
 .block-editor-block-inspector .block-editor-block-card .block-editor-block-icon {
-	@apply es:rounded!;
+	@apply es:rounded-4!;
 }
 
 /* Make default inserter more rounded. */
 .block-editor-inserter__toggle {
-	@apply es:rounded-md!;
+	@apply es:rounded-6!;
 }

@@ -21,11 +21,13 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 - [Input](./docs/components/input.md) — text, search, multiline, numeric, and link inputs.
 - [List](./docs/components/list.md) — editable and reorderable lists.
 - [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
+- [Button](./docs/components/button.md) — variants, tints, and glass overlays.
 - [Popover](./docs/components/popover.md) — built-in triggers and custom anchoring.
 - [Tabs](./docs/components/tabs.md) — six designs with fixed orientations.
 
 ## Migration prompts
 
+- [Button](./docs/migrations/button.md) — replace legacy types with variants, tints, or `Button.Glass`.
 - [ComponentToggle](./docs/migrations/component-toggle.md) — use a `Toggle` and conditionally render the settings.
 - [ContainerPanel](./docs/migrations/container-panel.md) — migrate layout-only usages and review toggled or collapsible panels.
 - [ResponsiveLegacy](./docs/migrations/responsive-legacy.md) — migrate saved breakpoint values to `Responsive`.
@@ -46,11 +48,15 @@ Non-Tailwind theme and SVG marker classes are explicitly allowed by `better-tail
 
 The `es:` Tailwind utilities use a 1px spacing unit. For example, `es:p-16` sets 16px of padding. When migrating from the old scale, multiply numeric spacing values by four (`es:gap-4` → `es:gap-16`, `es:p-1.5` → `es:p-6`). Leave fractions like `es:w-1/2`, explicit values like `es:p-[1rem]`, and non-spacing utilities unchanged. Use an explicit `rem` value if the size should still scale with the root font size.
 
+## Corner radius
+
+The `es:rounded-*` scale uses numbers that match pixels at a 16px root font size. Replace the old names as follows: `xs` → `2`, `sm` → `4`, `md` → `6`, `lg` → `8`, `xl` → `12`, `2xl` → `16`, `3xl` → `24`, and `4xl` → `32`. The old `rounded-14` was an 18px alias; use `rounded-18`. The same mapping applies to directional utilities, such as `es:rounded-t-md` → `es:rounded-t-6`. `rounded-none`, `rounded-full`, and arbitrary values still work.
+
 ## Color themes
 
 The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. Use neither class to follow the system preference at the page level. Portaled overlays inherit from their portal container, not their trigger; use `<html>` to cover overlays that mount outside the themed subtree.
 
-The existing `es-uic-theme-*` presets take their hue from the corresponding Tailwind `500` color. Both scales use all 16 React Aria lightness stops. The colored scale also uses React Aria’s chroma progression. The `gray-*` scale and the monochrome preset stay neutral.
+All existing `es-uic-theme-*` presets remain available. The default uses React Aria’s turquoise seed, and Purple uses its indigo seed. Most other colored presets use the corresponding React Aria seeds; Mist, Mauve, Olive, and Slate keep their low-chroma Tailwind seeds. Both scales use all 16 React Aria lightness stops. The first five colored stops scale chroma by the seed’s lightness; the remaining stops use the seed’s chroma directly. The `gray-*` scale and the monochrome preset stay neutral.
 
 When migrating, replace `accent-*` with `color-*` and both `secondary-*` and `surface-*` with `gray-*`, using this shade mapping:
 
@@ -58,7 +64,7 @@ When migrating, replace `accent-*` with `color-*` and both `secondary-*` and `su
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | New shade | 100 | 200 | 300 | 400 | 500 | 900 | 1000 | 1100 | 1200 | 1400 | 1600 |
 
-To choose a custom hue, apply `es-uic-theme-custom` and set `--es-uic-tint` on the same element. Only the hue of this color is used:
+For a custom palette, apply `es-uic-theme-custom` and set `--es-uic-tint` on the same element. The ramp uses the seed’s hue and chroma, and its lightness moderates the first five stops:
 
 ```html
 <div class="es-uic-theme-custom" style="--es-uic-tint: oklch(0.6 0.16 125)">

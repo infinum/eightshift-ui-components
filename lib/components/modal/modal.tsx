@@ -106,7 +106,7 @@ const ModalInternal = (props: ModalProps) => {
 			<ReactAriaModal
 				className={({ isEntering, isExiting }) =>
 					clsx(
-						'es:w-full es:overflow-y-hidden es:rounded-3xl es:bg-canvas es:bg-linear-to-b es:from-color-400/3 es:to-color-400/1 es:text-left es:align-middle es:text-gray-1400 es:shadow-xl es:inset-ring es:inset-ring-gray-500/30',
+						'es:w-full es:overflow-y-hidden es:rounded-24 es:bg-canvas es:bg-linear-to-b es:from-color-400/3 es:to-color-400/1 es:text-left es:align-middle es:text-gray-1400 es:shadow-xl es:inset-ring es:inset-ring-gray-500/30',
 						width === 'default' && 'es:max-w-lg',
 						width === 'wide' && 'es:max-w-[80vw]',
 						isEntering && 'es:motion-preset-fade-sm es:motion-scale-in-95 es:motion-translate-y-in-[2rem] es:motion-ease-spring-smooth/scale',

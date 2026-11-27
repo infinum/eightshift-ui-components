@@ -12,66 +12,61 @@
 	color-scheme: only dark;
 }
 
-/* Presets supply a hue only. The shared chroma is the React Aria indigo seed. */
-:where(:root, .es-uic-theme-green, .es-uic-theme-blue, .es-uic-theme-mono, .es-uic-theme-orange, .es-uic-theme-purple, .es-uic-theme-red, .es-uic-theme-magenta, .es-uic-theme-mist, .es-uic-theme-mauve, .es-uic-theme-olive, .es-uic-theme-slate, .es-uic-theme-yellow, .es-uic-theme-custom) {
-	--es-uic-palette-chroma: 0.25049;
-}
-
 :root {
-	--es-uic-hue-source: theme(--color-teal-500);
+	--es-uic-default-tint: oklch(0.5 0.081146 205.114);
+	--es-uic-tint-seed: var(--es-uic-default-tint);
 }
 
 .es-uic-theme-green {
-	--es-uic-hue-source: theme(--color-green-500);
+	--es-uic-tint-seed: oklch(0.5 0.121276 155.372);
 }
 
 .es-uic-theme-blue {
-	--es-uic-hue-source: theme(--color-sky-500);
+	--es-uic-tint-seed: oklch(0.5 0.22049 266.315);
 }
 
 .es-uic-theme-mono {
-	--es-uic-hue-source: theme(--color-neutral-500);
-	--es-uic-palette-chroma: 0;
+	--es-uic-tint-seed: oklch(0.5 0 0);
 }
 
 .es-uic-theme-orange {
-	--es-uic-hue-source: theme(--color-orange-500);
+	--es-uic-tint-seed: oklch(0.7 0.150492 54);
 }
 
 .es-uic-theme-purple {
-	--es-uic-hue-source: theme(--color-indigo-500);
+	--es-uic-tint-seed: oklch(1 0.25049 284.23);
 }
 
 .es-uic-theme-red {
-	--es-uic-hue-source: theme(--color-rose-500);
+	--es-uic-tint-seed: oklch(0.6 0.181447 27.0726);
 }
 
 .es-uic-theme-magenta {
-	--es-uic-hue-source: theme(--color-fuchsia-500);
+	--es-uic-tint-seed: oklch(0.6 0.177717 347.813);
 }
 
 .es-uic-theme-mist {
-	--es-uic-hue-source: theme(--color-mist-500);
+	--es-uic-tint-seed: theme(--color-mist-500);
 }
 
 .es-uic-theme-mauve {
-	--es-uic-hue-source: theme(--color-mauve-500);
+	--es-uic-tint-seed: theme(--color-mauve-500);
 }
 
 .es-uic-theme-olive {
-	--es-uic-hue-source: theme(--color-olive-500);
+	--es-uic-tint-seed: theme(--color-olive-500);
 }
 
 .es-uic-theme-slate {
-	--es-uic-hue-source: theme(--color-slate-500);
+	--es-uic-tint-seed: theme(--color-slate-500);
 }
 
 .es-uic-theme-yellow {
-	--es-uic-hue-source: theme(--color-yellow-500);
+	--es-uic-tint-seed: oklch(0.8 0.128516 73.8032);
 }
 
 .es-uic-theme-custom {
-	--es-uic-hue-source: var(--es-uic-tint, theme(--color-teal-500));
+	--es-uic-tint-seed: var(--es-uic-tint, var(--es-uic-default-tint));
 }
 
 :root {
@@ -144,88 +139,88 @@
 	--es-uic-color-1500: var(--es-uic-gray-1500);
 	--es-uic-color-1600: var(--es-uic-gray-1600);
 
-	@supports (color: oklch(from red l c h)) {
-		--es-uic-color-100: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-100) calc(var(--es-uic-palette-chroma) * 0.5) h);
-		--es-uic-color-200: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-200) calc(var(--es-uic-palette-chroma) * 0.6) h);
-		--es-uic-color-300: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-300) calc(var(--es-uic-palette-chroma) * 0.7) h);
-		--es-uic-color-400: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-400) calc(var(--es-uic-palette-chroma) * 0.8) h);
-		--es-uic-color-500: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-500) calc(var(--es-uic-palette-chroma) * 0.9) h);
-		--es-uic-color-600: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-600) var(--es-uic-palette-chroma) h);
-		--es-uic-color-700: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-700) var(--es-uic-palette-chroma) h);
-		--es-uic-color-800: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-800) var(--es-uic-palette-chroma) h);
-		--es-uic-color-900: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-900) var(--es-uic-palette-chroma) h);
-		--es-uic-color-1000: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1000) var(--es-uic-palette-chroma) h);
-		--es-uic-color-1100: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1100) var(--es-uic-palette-chroma) h);
-		--es-uic-color-1200: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1200) var(--es-uic-palette-chroma) h);
-		--es-uic-color-1300: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1300) var(--es-uic-palette-chroma) h);
-		--es-uic-color-1400: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1400) var(--es-uic-palette-chroma) h);
-		--es-uic-color-1500: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1500) var(--es-uic-palette-chroma) h);
-		--es-uic-color-1600: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1600) var(--es-uic-palette-chroma) h);
+	@supports (color: oklch(from red l calc(l * c) h)) {
+		--es-uic-color-100: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-100) calc(l * c * 0.5) h);
+		--es-uic-color-200: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-200) calc(l * c * 0.6) h);
+		--es-uic-color-300: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-300) calc(l * c * 0.7) h);
+		--es-uic-color-400: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-400) calc(l * c * 0.8) h);
+		--es-uic-color-500: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-500) calc(l * c * 0.9) h);
+		--es-uic-color-600: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-600) c h);
+		--es-uic-color-700: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-700) c h);
+		--es-uic-color-800: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-800) c h);
+		--es-uic-color-900: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-900) c h);
+		--es-uic-color-1000: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1000) c h);
+		--es-uic-color-1100: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1100) c h);
+		--es-uic-color-1200: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1200) c h);
+		--es-uic-color-1300: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1300) c h);
+		--es-uic-color-1400: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1400) c h);
+		--es-uic-color-1500: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1500) c h);
+		--es-uic-color-1600: oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1600) c h);
 
 		@supports (color: light-dark(white, black)) {
 			--es-uic-color-100: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-100) calc(var(--es-uic-palette-chroma) * 0.5) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-100) calc(var(--es-uic-palette-chroma) * 0.5) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-100) calc(l * c * 0.5) h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-100) calc(l * c * 0.5) h)
 			);
 			--es-uic-color-200: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-200) calc(var(--es-uic-palette-chroma) * 0.6) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-200) calc(var(--es-uic-palette-chroma) * 0.6) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-200) calc(l * c * 0.6) h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-200) calc(l * c * 0.6) h)
 			);
 			--es-uic-color-300: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-300) calc(var(--es-uic-palette-chroma) * 0.7) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-300) calc(var(--es-uic-palette-chroma) * 0.7) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-300) calc(l * c * 0.7) h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-300) calc(l * c * 0.7) h)
 			);
 			--es-uic-color-400: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-400) calc(var(--es-uic-palette-chroma) * 0.8) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-400) calc(var(--es-uic-palette-chroma) * 0.8) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-400) calc(l * c * 0.8) h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-400) calc(l * c * 0.8) h)
 			);
 			--es-uic-color-500: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-500) calc(var(--es-uic-palette-chroma) * 0.9) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-500) calc(var(--es-uic-palette-chroma) * 0.9) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-500) calc(l * c * 0.9) h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-500) calc(l * c * 0.9) h)
 			);
 			--es-uic-color-600: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-600) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-600) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-600) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-600) c h)
 			);
 			--es-uic-color-700: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-700) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-700) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-700) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-700) c h)
 			);
 			--es-uic-color-800: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-800) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-800) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-800) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-800) c h)
 			);
 			--es-uic-color-900: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-900) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-900) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-900) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-900) c h)
 			);
 			--es-uic-color-1000: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1000) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1000) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1000) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-1000) c h)
 			);
 			--es-uic-color-1100: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1100) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1100) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1100) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-1100) c h)
 			);
 			--es-uic-color-1200: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1200) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1200) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1200) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-1200) c h)
 			);
 			--es-uic-color-1300: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1300) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1300) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1300) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-1300) c h)
 			);
 			--es-uic-color-1400: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1400) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1400) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1400) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-1400) c h)
 			);
 			--es-uic-color-1500: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1500) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1500) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1500) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-1500) c h)
 			);
 			--es-uic-color-1600: light-dark(
-				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1600) var(--es-uic-palette-chroma) h),
-				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1600) var(--es-uic-palette-chroma) h)
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-light-l-1600) c h),
+				oklch(from var(--es-uic-tint-seed) var(--es-uic-dark-l-1600) c h)
 			);
 		}
 	}

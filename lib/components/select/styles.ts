@@ -19,7 +19,7 @@ export const selectControlClass = cva(
 		'es:relative',
 		'es:flex es:items-center es:gap-px',
 		'es:leading-none',
-		'es:rounded-lg es:group-open:rounded-2xl es:hover:rounded-xl es:has-focus-visible:rounded-2xl',
+		'es:rounded-8 es:group-open:rounded-16 es:hover:rounded-12 es:has-focus-visible:rounded-16',
 		'es:transition-plus',
 		'es:any-focus:outline-hidden',
 		'es:inset-ring',

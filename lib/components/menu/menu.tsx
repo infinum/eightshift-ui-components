@@ -320,7 +320,7 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 			isDisabled={disabled}
 			className={clsx(
 				'es:flex es:min-h-40 es:min-w-176 es:items-center es:gap-6',
-				'es:rounded-xl es:px-12 es:py-4 es:text-sm es:transition es:select-none',
+				'es:rounded-12 es:px-12 es:py-4 es:text-sm es:transition es:select-none',
 				'es:any-focus:outline-hidden',
 				'es:icon:shrink-0',
 				!disabled && 'es:inset-ring-0',

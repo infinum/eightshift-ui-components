@@ -85,7 +85,7 @@ const RowControls = ({
 						aria-label={`${__('Reorder', 'eightshift-ui-components')}: ${label}`}
 						isDisabled={dragDisabled}
 						className={clsx(
-							'es:grid es:size-32 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-md es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-16',
+							'es:grid es:size-32 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-6 es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-16',
 							insetGrip && 'es:absolute es:inset-s-full es:w-12! es:focus:inset-s-0 es:focus:w-24!',
 							'es:group-focus-within/reorderable-row:opacity-100! es:group-hover/reorderable-row:opacity-100! es:focus:opacity-100! es:motion-safe:transition-opacity',
 							moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
@@ -105,7 +105,7 @@ const RowControls = ({
 				aria-label={__('Select', 'eightshift-ui-components')}
 				className='es:group/selection es:grid es:size-32 es:shrink-0 es:cursor-pointer es:place-items-center'
 			>
-				<span className='es:grid es:size-20 es:place-items-center es:rounded-sm es:inset-ring es:inset-ring-gray-400 es:group-focus-visible/selection:ring-2 es:group-focus-visible/selection:ring-color-900/40 es:group-selected/selection:bg-color-1000 es:group-selected/selection:text-white es:group-selected/selection:inset-ring-color-1100 es:icon:size-14'>
+				<span className='es:grid es:size-20 es:place-items-center es:rounded-4 es:inset-ring es:inset-ring-gray-400 es:group-focus-visible/selection:ring-2 es:group-focus-visible/selection:ring-color-900/40 es:group-selected/selection:bg-color-1000 es:group-selected/selection:text-white es:group-selected/selection:inset-ring-color-1100 es:icon:size-14'>
 					<span
 						aria-hidden='true'
 						className='es:invisible es:group-selected/selection:visible'
@@ -184,7 +184,7 @@ export const ReorderableGrid = <Item extends object>({
 			const row = rows[index];
 
 			return (
-				<div className='es:flex es:max-w-224 es:items-center es:gap-6 es:rounded-lg es:bg-color-200 es:px-10 es:py-6 es:text-sm es:font-medium es:text-color-1400 es:icon:size-16 es:icon:shrink-0'>
+				<div className='es:flex es:max-w-224 es:items-center es:gap-6 es:rounded-8 es:bg-color-200 es:px-10 es:py-6 es:text-sm es:font-medium es:text-color-1400 es:icon:size-16 es:icon:shrink-0'>
 					{reorderGrabberV}
 					<span className='es:truncate'>{row ? getLabel(row.item, index) : __('Reorder', 'eightshift-ui-components')}</span>
 				</div>
@@ -195,7 +195,7 @@ export const ReorderableGrid = <Item extends object>({
 				return (
 					<DropIndicator
 						target={target}
-						className='es:pointer-events-none es:shrink-0 es:rounded-2xl es:bg-color-200 es:inset-ring es:inset-ring-color-500'
+						className='es:pointer-events-none es:shrink-0 es:rounded-16 es:bg-color-200 es:inset-ring es:inset-ring-color-500'
 					>
 						<div
 							aria-hidden='true'
@@ -284,7 +284,7 @@ export const ReorderableGrid = <Item extends object>({
 							textValue={rowLabel}
 							data-reorderable-row
 							className={clsx(
-								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-xl es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
+								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-12 es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
 								mouseDrag &&
 									'es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:-mbe-(--reorder-row-gap) es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:h-0 es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:overflow-hidden es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:opacity-0',
 							)}

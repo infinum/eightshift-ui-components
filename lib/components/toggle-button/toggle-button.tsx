@@ -26,10 +26,10 @@ const componentClasses = cva(
 			},
 			selected: {
 				false: [
-					'es:btn-group-h:not-pressed:not-after-current:not-first:rounded-l-sm',
-					'es:btn-group-h:not-pressed:not-before-current:not-last:rounded-r-sm',
-					'es:btn-group-v:not-pressed:not-after-current:not-first:rounded-t-sm',
-					'es:btn-group-v:not-pressed:not-before-current:not-last:rounded-b-sm',
+					'es:btn-group-h:not-pressed:not-after-current:not-first:rounded-l-4',
+					'es:btn-group-h:not-pressed:not-before-current:not-last:rounded-r-4',
+					'es:btn-group-v:not-pressed:not-after-current:not-first:rounded-t-4',
+					'es:btn-group-v:not-pressed:not-before-current:not-last:rounded-b-4',
 				],
 				true: null,
 			},
@@ -60,12 +60,12 @@ const componentClasses = cva(
 			{
 				size: 'small',
 				selected: true,
-				class: 'es:rounded-xl',
+				class: 'es:rounded-12',
 			},
 			{
 				size: 'default',
 				selected: true,
-				class: 'es:rounded-14',
+				class: 'es:rounded-18',
 			},
 			{
 				size: 'large',
@@ -75,17 +75,17 @@ const componentClasses = cva(
 			{
 				size: 'small',
 				selected: false,
-				class: 'es:rounded-lg es:hover:rounded-10! es:pressed:rounded-xl!',
+				class: 'es:rounded-8 es:hover:rounded-10! es:pressed:rounded-12!',
 			},
 			{
 				size: 'default',
 				selected: false,
-				class: 'es:rounded-10 es:hover:rounded-xl! es:pressed:rounded-14!',
+				class: 'es:rounded-10 es:hover:rounded-12! es:pressed:rounded-18!',
 			},
 			{
 				size: 'large',
 				selected: false,
-				class: 'es:rounded-xl es:hover:rounded-2xl! es:pressed:rounded-18!',
+				class: 'es:rounded-12 es:hover:rounded-16! es:pressed:rounded-18!',
 			},
 			{
 				type: 'default',

@@ -15,3 +15,5 @@ body :is(#wpwrap) {
 		@apply es:bg-canvas!;
 	}
 }
+
+@import './radii.css';

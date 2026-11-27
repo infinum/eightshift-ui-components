@@ -14,7 +14,7 @@ const inputClass = cva(
 		'es:flex es:items-center',
 		'es:leading-none',
 		'es:w-fit',
-		'es:rounded-lg es:focus-within:rounded-xl',
+		'es:rounded-8 es:focus-within:rounded-12',
 		'es:transition-plus',
 		'es:inset-ring',
 		'es:focus-visible-within:ring-2 es:focus-visible-within:ring-color-900/30',

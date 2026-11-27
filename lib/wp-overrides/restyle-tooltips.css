@@ -2,5 +2,5 @@
 
 /* Nicer-looking Gutenberg tooltip. */
 .components-tooltip {
-	@apply es:px-4 es:py-2 es:text-white es:backdrop-blur-xl es:backdrop-brightness-105 es:backdrop-saturate-150 es:bg-[oklch(13%_0.028_261.692)]/70 es:border es:border-[oklch(27.8%_0.033_256.848)] es:shadow-md es:rounded-md! es:has-[>_:first-child]:text-[oklch(37.3%_0.034_259.733)] es:has-[>_:first-child]:bg-white/80 es:has-[>_:first-child]:border-[oklch(92.8%_0.006_264.531)];
+	@apply es:px-4 es:py-2 es:text-white es:backdrop-blur-xl es:backdrop-brightness-105 es:backdrop-saturate-150 es:bg-[oklch(13%_0.028_261.692)]/70 es:border es:border-[oklch(27.8%_0.033_256.848)] es:shadow-md es:rounded-6! es:has-[>_:first-child]:text-[oklch(37.3%_0.034_259.733)] es:has-[>_:first-child]:bg-white/80 es:has-[>_:first-child]:border-[oklch(92.8%_0.006_264.531)];
 }

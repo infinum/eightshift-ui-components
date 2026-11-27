@@ -7,3 +7,5 @@
 	@import "tailwindcss/theme.css" prefix(es);
 	@import "tailwindcss/utilities.css" prefix(es);
 }
+
+@import './radii.css';

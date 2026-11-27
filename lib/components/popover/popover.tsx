@@ -157,7 +157,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 			className={({ isEntering, isExiting }) =>
 				clsx(
 					'es:font-sans',
-					'es:rounded-2xl es:bg-linear-to-br es:from-gray-100/90 es:to-gray-100/90 es:shadow-xl es:inset-ring es:inset-ring-gray-900/15 es:outline-hidden',
+					'es:rounded-16 es:bg-linear-to-br es:from-gray-100/90 es:to-gray-100/90 es:shadow-xl es:inset-ring es:inset-ring-gray-900/15 es:outline-hidden',
 					'es:backdrop-blur-xl es:backdrop-brightness-110 es:backdrop-saturate-115',
 					'es:inset-shadow-sm es:inset-shadow-white/30',
 					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',

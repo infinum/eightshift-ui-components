@@ -55,11 +55,11 @@ const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden
 		<div
 			{...rest}
 			className={clsx(
-				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-2xl es:border es:border-gray-300 es:bg-gray-100 es:p-8',
+				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-16 es:border es:border-gray-300 es:bg-gray-100 es:p-8',
 				className,
 			)}
 		>
-			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-8 es:rounded-xl es:bg-canvas/50 es:px-8 es:py-16 es:font-mono es:text-sm es:text-gray-1100 es:inset-ring es:inset-ring-gray-200 es:icon:size-24 es:icon:text-gray-900'>
+			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-8 es:rounded-12 es:bg-canvas/50 es:px-8 es:py-16 es:font-mono es:text-sm es:text-gray-1100 es:inset-ring es:inset-ring-gray-200 es:icon:size-24 es:icon:text-gray-900'>
 				{icon}
 				<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
 			</div>
@@ -91,8 +91,8 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 					hasAnalysed && isTransparent && (transparencyInfo?.left || transparencyInfo?.right) && 'es:w-full!',
 					hasAnalysed && isTransparent && (transparencyInfo?.top || transparencyInfo?.bottom) && 'es:h-full!',
 					hasAnalysed && !isTransparent && 'es:aspect-3-2 es:w-full! es:object-cover',
-					hasAnalysed && 'es:h-fill! es:grow es:rounded-xl',
-					hasError && 'es:rounded-xl',
+					hasAnalysed && 'es:h-fill! es:grow es:rounded-12',
+					hasError && 'es:rounded-12',
 				)
 			}
 		>
@@ -102,7 +102,7 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 				return (
 					<div
 						className={clsx(
-							'es:relative es:isolate es:grid es:aspect-3-2 es:grid-cols-1 es:flex-col es:justify-between es:gap-y-8 es:overflow-clip es:rounded-2xl es:border es:transition',
+							'es:relative es:isolate es:grid es:aspect-3-2 es:grid-cols-1 es:flex-col es:justify-between es:gap-y-8 es:overflow-clip es:rounded-16 es:border es:transition',
 							!hasError && hasAnalysed ? 'es:border-gray-300' : 'es:border-gray-300/0',
 							!hasError && hasAnalysed && !isTransparent && 'es:group es:grid-rows-1',
 							((hasAnalysed && isTransparent) || hasError) && 'es:h-fit es:grid-rows-[minmax(0,1fr)_auto] es:p-8',

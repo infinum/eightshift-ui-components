@@ -103,24 +103,24 @@ const radioContainerClass = cva('es:flex es:items-center-safe es:gap-8', {
 		{
 			checked: false,
 			design: ['segmented', 'segmentedHorizontal'],
-			class: ['es:bg-canvas es:bg-linear-to-b es:from-gray-100/75 es:from-25% es:to-gray-200/50 es:inset-ring-gray-300/50', 'es:rounded-md es:hover:rounded-18'],
+			class: ['es:bg-canvas es:bg-linear-to-b es:from-gray-100/75 es:from-25% es:to-gray-200/50 es:inset-ring-gray-300/50', 'es:rounded-6 es:hover:rounded-18'],
 		},
 		{
 			checked: true,
 			design: ['segmented', 'segmentedHorizontal'],
-			class: 'es:rounded-3xl es:bg-gray-200 es:text-color-1400 es:inset-ring-color-1000/10',
+			class: 'es:rounded-24 es:bg-gray-200 es:text-color-1400 es:inset-ring-color-1000/10',
 		},
 		{
 			design: 'segmented',
 			checked: false,
 			class:
-				'es:group-first/radio-option:rounded-t-2xl es:group-last/radio-option:rounded-b-2xl es:group-before-current/radio-option:rounded-b-2xl es:group-after-current/radio-option:rounded-t-2xl',
+				'es:group-first/radio-option:rounded-t-16 es:group-last/radio-option:rounded-b-16 es:group-before-current/radio-option:rounded-b-16 es:group-after-current/radio-option:rounded-t-16',
 		},
 		{
 			design: 'segmentedHorizontal',
 			checked: false,
 			class:
-				'es:group-first/radio-option:rounded-l-2xl es:group-last/radio-option:rounded-r-2xl es:group-before-current/radio-option:rounded-r-2xl es:group-after-current/radio-option:rounded-l-2xl',
+				'es:group-first/radio-option:rounded-l-16 es:group-last/radio-option:rounded-r-16 es:group-before-current/radio-option:rounded-r-16 es:group-after-current/radio-option:rounded-l-16',
 		},
 	],
 	defaultVariants: {
