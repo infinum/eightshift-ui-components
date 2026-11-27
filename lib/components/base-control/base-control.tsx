@@ -125,7 +125,7 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 
 			{help && (
 				<Text
-					className={clsx('es:mt-1.5 es:inline-block es:text-sm es:font-normal es:text-secondary-500 es:font-roundness-0', !noHelpInset && 'es:pl-1')}
+					className={clsx('es:mt-1.5 es:inline-block es:text-sm es:font-normal es:text-gray-900 es:font-roundness-0', !noHelpInset && 'es:pl-1')}
 					slot='description'
 				>
 					{help}

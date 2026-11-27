@@ -217,7 +217,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 				</div>
 			}
 		>
-			<div className='es:flex es:size-7 es:items-center es:justify-center es:rounded-sm es:border es:border-accent-500/10 es:bg-accent-50 es:p-0.5 es:text-accent-800 es:shadow-sm es:shadow-accent-600/25 es:icon:size-5'>
+			<div className='es:flex es:size-7 es:items-center es:justify-center es:rounded-sm es:border es:border-color-900/10 es:bg-color-100 es:p-0.5 es:text-color-1200 es:shadow-sm es:shadow-color-1000/25 es:icon:size-5'>
 				<Icon
 					icon={`screen${upperFirst(defaultBreakpoint)}`}
 					fallback={play}
@@ -409,9 +409,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 								<div
 									className={clsx(
 										'es:flex es:size-7 es:items-center es:justify-center es:rounded-sm es:border es:p-0.5 es:shadow-sm es:transition-colors es:icon:size-5',
-										getBreakpointValue(breakpoint) === inheritValue
-											? 'es:border-secondary-200 es:bg-secondary-50 es:text-secondary-700'
-											: 'es:border-secondary-100 es:bg-white es:text-secondary-500',
+										getBreakpointValue(breakpoint) === inheritValue ? 'es:border-gray-300 es:bg-gray-100 es:text-gray-1100' : 'es:border-gray-200 es:bg-canvas es:text-gray-900',
 									)}
 								>
 									<Icon icon={`screen${upperFirst(breakpoint)}`} />

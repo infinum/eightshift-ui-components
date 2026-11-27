@@ -9,7 +9,7 @@ const outsideClasses = cva(
 		'es:flex es:shrink-0 es:items-center',
 		'es:rounded-full',
 		'es:transition es:duration-300',
-		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-accent-500/30 es:group-focus-visible:inset-ring-accent-500',
+		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-color-900/30 es:group-focus-visible:inset-ring-color-900',
 		'es:inset-ring',
 	],
 	{
@@ -32,32 +32,28 @@ const outsideClasses = cva(
 			{
 				checked: false,
 				disabled: false,
-				class: [
-					'es:bg-white es:bg-linear-to-r es:from-secondary-800/1 es:to-secondary-800/3 es:inset-ring-secondary-400',
-					'es:hover:bg-surface-100',
-					'es:group-hover:inset-ring-surface-400',
-				],
+				class: ['es:bg-canvas es:bg-linear-to-r es:from-gray-1200/1 es:to-gray-1200/3 es:inset-ring-gray-500', 'es:hover:bg-gray-200', 'es:group-hover:inset-ring-gray-500'],
 			},
 			{
 				checked: true,
 				disabled: false,
 				class: [
-					'es:bg-accent-500',
-					'es:bg-linear-to-r es:from-accent-800/0 es:to-accent-800/25',
-					'es:inset-ring-accent-800/30',
-					'es:inset-shadow-xs es:inset-shadow-accent-50/25',
-					'es:group-focus-visible:inset-ring-accent-800',
+					'es:bg-color-900',
+					'es:bg-linear-to-r es:from-color-1200/0 es:to-color-1200/25',
+					'es:inset-ring-color-1200/30',
+					'es:inset-shadow-xs es:inset-shadow-color-100/25',
+					'es:group-focus-visible:inset-ring-color-1200',
 				],
 			},
 			{
 				checked: false,
 				disabled: true,
-				class: ['es:bg-white es:inset-ring-secondary-300'],
+				class: ['es:bg-canvas es:inset-ring-gray-400'],
 			},
 			{
 				checked: true,
 				disabled: true,
-				class: ['es:bg-secondary-300 es:inset-ring-secondary-300'],
+				class: ['es:bg-gray-400 es:inset-ring-gray-400'],
 			},
 		],
 		defaultVariants: {
@@ -133,22 +129,22 @@ const thumbClasses = cva(['es:block es:rounded-full es:will-change-transform', '
 		{
 			checked: false,
 			disabled: false,
-			class: ['es:bg-secondary-500', 'es:group-hover:bg-surface-500'],
+			class: ['es:bg-gray-900', 'es:group-hover:bg-gray-900'],
 		},
 		{
 			checked: true,
 			disabled: false,
-			class: ['es:bg-accent-50', 'es:bg-linear-to-br es:from-white/10 es:to-white/20', 'es:shadow-xs es:shadow-accent-950/20'],
+			class: ['es:bg-color-100', 'es:bg-linear-to-br es:from-white/10 es:to-white/20', 'es:shadow-xs es:shadow-color-1600/20'],
 		},
 		{
 			checked: false,
 			disabled: true,
-			class: ['es:bg-secondary-400'],
+			class: ['es:bg-gray-500'],
 		},
 		{
 			checked: true,
 			disabled: true,
-			class: ['es:bg-white'],
+			class: ['es:bg-canvas'],
 		},
 	],
 	defaultVariants: {

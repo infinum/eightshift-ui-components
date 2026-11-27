@@ -200,7 +200,7 @@ function IconExample() {
 				{matched.map((name) => (
 					<div
 						key={name}
-						className='es:flex es:min-w-0 es:items-center es:gap-2 es:rounded-lg es:bg-secondary-50 es:p-2'
+						className='es:flex es:min-w-0 es:items-center es:gap-2 es:rounded-lg es:bg-gray-100 es:p-2'
 					>
 						<Icon icon={name} />
 						<code className='es:text-xs es:break-all'>{name}</code>

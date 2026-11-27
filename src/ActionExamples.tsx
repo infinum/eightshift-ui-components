@@ -48,13 +48,13 @@ import {
 import type { DemoGroup } from './DemoGallery';
 
 const controlsClass = 'es:flex es:flex-wrap es:items-center es:gap-2';
-const panelClass = 'es:space-y-3 es:rounded-xl es:border es:border-secondary-200 es:p-4';
+const panelClass = 'es:space-y-3 es:rounded-xl es:border es:border-gray-300 es:p-4';
 
 function Status({ children }: { children: ReactNode }) {
 	return (
 		<p
 			role='status'
-			className='es:text-sm es:text-secondary-700'
+			className='es:text-sm es:text-gray-1100'
 		>
 			{children}
 		</p>
@@ -903,7 +903,7 @@ function DashboardLayout() {
 				{({ title, metric, pinned, updateData, deleteItem }, { itemRef }) => (
 					<div
 						ref={itemRef}
-						className='es:min-w-0 es:space-y-2 es:rounded-lg es:border es:border-secondary-200 es:bg-secondary-50 es:p-3'
+						className='es:min-w-0 es:space-y-2 es:rounded-lg es:border es:border-gray-300 es:bg-gray-100 es:p-3'
 					>
 						<div className='es:flex es:items-start es:justify-between es:gap-1'>
 							<p className='es:font-medium'>{title}</p>

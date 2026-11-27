@@ -472,7 +472,7 @@ const SmartImage = (props: Prettify<SmartImageProps>) => {
 			<div className={clsx(!hasCustomErrorRenderer && 'es:flex es:flex-col es:items-center-safe es:justify-center es:gap-2 es:p-2', 'es:motion-preset-fade', errorClassName)}>
 				{!hasCustomErrorRenderer && (
 					<DecorativeTooltip text={__('Error loading image', 'eightshift-ui-components')}>
-						{cloneElement(imageError, { className: 'es:text-surface-600 es:size-8' })}
+						{cloneElement(imageError, { className: 'es:text-gray-1000 es:size-8' })}
 					</DecorativeTooltip>
 				)}
 
@@ -490,7 +490,7 @@ const SmartImage = (props: Prettify<SmartImageProps>) => {
 							errorBadge: (
 								<div className='es:flex es:size-full es:items-center es:justify-center'>
 									<DecorativeTooltip text={__('Error loading image', 'eightshift-ui-components')}>
-										{cloneElement(imageError, { className: 'es:text-surface-600 es:size-8' })}
+										{cloneElement(imageError, { className: 'es:text-gray-1000 es:size-8' })}
 									</DecorativeTooltip>
 								</div>
 							),

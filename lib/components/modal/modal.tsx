@@ -95,7 +95,7 @@ const ModalInternal = (props: ModalProps) => {
 				clsx(
 					'es:font-sans',
 					'es:fixed es:inset-0 es:z-9999 es:flex es:min-h-full es:items-center es:justify-center es:overflow-hidden es:p-4',
-					!noBackdrop && 'es:bg-accent-950/20 es:backdrop-blur-xs',
+					!noBackdrop && 'es:bg-color-1600/20 es:backdrop-blur-xs',
 					isEntering && 'es:motion-opacity-in es:motion-duration-150',
 					isExiting && 'es:motion-opacity-out es:motion-duration-150',
 					overlayClassName,
@@ -106,7 +106,7 @@ const ModalInternal = (props: ModalProps) => {
 			<ReactAriaModal
 				className={({ isEntering, isExiting }) =>
 					clsx(
-						'es:w-full es:overflow-y-hidden es:rounded-3xl es:bg-white es:bg-linear-to-b es:from-accent-300/3 es:to-accent-300/1 es:text-left es:align-middle es:text-surface-900 es:shadow-xl es:inset-ring es:inset-ring-surface-400/30',
+						'es:w-full es:overflow-y-hidden es:rounded-3xl es:bg-canvas es:bg-linear-to-b es:from-color-400/3 es:to-color-400/1 es:text-left es:align-middle es:text-gray-1400 es:shadow-xl es:inset-ring es:inset-ring-gray-500/30',
 						width === 'default' && 'es:max-w-lg',
 						width === 'wide' && 'es:max-w-[80vw]',
 						isEntering && 'es:motion-preset-fade-sm es:motion-scale-in-95 es:motion-translate-y-in-[2rem] es:motion-ease-spring-smooth/scale',
@@ -124,7 +124,7 @@ const ModalInternal = (props: ModalProps) => {
 							<HStack className={clsx(title && 'es:justify-between es:p-6 es:pb-3', headerClassName)}>
 								{title ? (
 									<Heading
-										className='es:my-0! es:text-3xl! es:font-weight-450 es:text-balance es:text-accent-800 es:font-roundness-100'
+										className='es:my-0! es:text-3xl! es:font-weight-450 es:text-balance es:text-color-1200 es:font-roundness-100'
 										slot='title'
 									>
 										{title}
@@ -137,7 +137,7 @@ const ModalInternal = (props: ModalProps) => {
 
 										{!noCloseButton ? (
 											<Button
-												className={clsx(!title && 'es:bg-surface-50/60 es:backdrop-blur-lg')}
+												className={clsx(!title && 'es:bg-gray-100/60 es:backdrop-blur-lg')}
 												onPress={close}
 												type='ghost'
 												size='small'

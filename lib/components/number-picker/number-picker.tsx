@@ -17,9 +17,9 @@ const inputClass = cva(
 		'es:rounded-lg es:focus-within:rounded-xl',
 		'es:transition-plus',
 		'es:inset-ring',
-		'es:focus-visible-within:ring-2 es:focus-visible-within:ring-accent-500/30',
-		'es:focus-visible-within:text-accent-950 es:focus-visible-within:inset-ring-accent-500',
-		'es:focus:placeholder:text-surface-400',
+		'es:focus-visible-within:ring-2 es:focus-visible-within:ring-color-900/30',
+		'es:focus-visible-within:text-color-1600 es:focus-visible-within:inset-ring-color-900',
+		'es:focus:placeholder:text-gray-500',
 		'es:text-13',
 	],
 	{
@@ -31,8 +31,8 @@ const inputClass = cva(
 				large: ['es:min-h-12', 'es:px-4 es:py-1.5'],
 			},
 			disabled: {
-				false: 'es:selection:bg-surface-100 es:selection:text-accent-800',
-				true: 'es:selection:bg-secondary-200 es:selection:text-secondary-600',
+				false: 'es:selection:bg-gray-200 es:selection:text-color-1200',
+				true: 'es:selection:bg-gray-300 es:selection:text-gray-1000',
 			},
 			flat: {
 				false: null,
@@ -49,13 +49,13 @@ const inputClass = cva(
 				disabled: false,
 				readOnly: false,
 				class: [
-					'es:bg-white',
-					'es:bg-linear-to-b es:from-secondary-100/0 es:from-25% es:to-secondary-100/50',
-					'es:hover:from-surface-100/0 es:hover:to-surface-100/50',
-					'es:inset-ring-secondary-400/50 es:focus-within:inset-ring-surface-400 es:hover:inset-ring-surface-300',
-					'es:inset-shadow-sm es:inset-shadow-secondary-100/50',
-					'es:hover:placeholder:text-surface-400',
-					'es:placeholder:text-secondary-400',
+					'es:bg-canvas',
+					'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
+					'es:hover:from-gray-200/0 es:hover:to-gray-200/50',
+					'es:inset-ring-gray-500/50 es:focus-within:inset-ring-gray-500 es:hover:inset-ring-gray-400',
+					'es:inset-shadow-sm es:inset-shadow-gray-200/50',
+					'es:hover:placeholder:text-gray-500',
+					'es:placeholder:text-gray-500',
 					'es:shadow-xs es:shadow-black/5',
 				],
 			},
@@ -64,16 +64,16 @@ const inputClass = cva(
 				disabled: false,
 				readOnly: false,
 				class: [
-					'es:inset-ring-secondary-100',
-					'es:focus-within:text-accent-950',
-					'es:placeholder:text-secondary-500/80',
-					'es:bg-secondary-100 es:focus-within:bg-surface-50',
-					'es:inset-ring-secondary-200/15 es:focus-within:inset-ring-surface-200 es:hover:inset-ring-secondary-200/65',
+					'es:inset-ring-gray-200',
+					'es:focus-within:text-color-1600',
+					'es:placeholder:text-gray-900/80',
+					'es:bg-gray-200 es:focus-within:bg-gray-100',
+					'es:inset-ring-gray-300/15 es:focus-within:inset-ring-gray-300 es:hover:inset-ring-gray-300/65',
 				],
 			},
-			{ disabled: true, class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-200'] },
-			{ readOnly: true, flat: false, class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-300'] },
-			{ readOnly: true, flat: true, class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-300/60'] },
+			{ disabled: true, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-300'] },
+			{ readOnly: true, flat: false, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400'] },
+			{ readOnly: true, flat: true, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400/60'] },
 		],
 		defaultVariants: { disabled: false, flat: false, size: 'default', readOnly: false },
 	},
@@ -198,7 +198,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{prefix ? (
 							<span
 								slot='prefix'
-								className='es:mr-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-surface-500'
+								className='es:mr-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
 							>
 								{prefix}
 							</span>
@@ -223,7 +223,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-4 es:text-current/80 es:group-focus-within:text-surface-500 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
+									'es:col-start-4 es:w-4 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
 									size === 'small' ? 'es:h-3' : 'es:h-3.5',
 								)}
 								slot='increment'
@@ -232,7 +232,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-4 es:text-current/80 es:group-focus-within:text-surface-500 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
+									'es:col-start-4 es:w-4 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
 									size === 'small' ? 'es:h-3' : 'es:h-3.5',
 								)}
 								slot='decrement'
@@ -243,7 +243,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{suffix ? (
 							<span
 								slot='suffix'
-								className='es:ml-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-surface-500'
+								className='es:ml-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
 							>
 								{suffix}
 							</span>

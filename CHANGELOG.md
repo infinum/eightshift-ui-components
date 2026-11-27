@@ -5,6 +5,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Color tokens now follow the system color scheme. Use `es-uic-light` or `es-uic-dark` to force a mode, or `es-uic-theme-custom` to generate a tint from one color. Existing tint presets keep their hues. The `color-*` and `gray-*` scales use all 16 React Aria shade stops.
+
 ### Breaking changes
 
 - [`Draggable`](./docs/components/draggable.md) no longer wraps each item by default. Attach `itemRef` to the item’s DOM root or pass `itemWrapper` to keep the wrapper.

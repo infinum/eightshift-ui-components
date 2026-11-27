@@ -266,7 +266,7 @@ export const MenuSection = (props: Prettify<MenuSectionProps>) => {
  * @see {@link Menu} for usage example.
  */
 export const MenuSeparator = ({ className }: Prettify<MenuSeparatorProps>) => {
-	return <ReactAriaSeparator className={clsx('es:-mx-1.5 es:my-1.5 es:h-px es:w-fill es:rounded-full es:bg-surface-500/15', className)} />;
+	return <ReactAriaSeparator className={clsx('es:-mx-1.5 es:my-1.5 es:h-px es:w-fill es:rounded-full es:bg-gray-900/15', className)} />;
 };
 
 /**
@@ -327,15 +327,15 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 				!disabled && 'es:focus-visible:inset-ring',
 				!disabled &&
 					!(danger || primary) &&
-					'es:hover:bg-surface-600/5 es:focus-visible:bg-secondary-950/5 es:focus-visible:inset-ring-secondary-950/10 es:contrast-more:focus-visible:bg-accent-800',
+					'es:hover:bg-gray-1000/5 es:focus-visible:bg-gray-1600/5 es:focus-visible:inset-ring-gray-1600/10 es:contrast-more:focus-visible:bg-color-1200',
 				!disabled &&
 					danger &&
-					'es:hover:bg-red-500/5 es:hover:text-red-900 es:focus-visible:bg-red-600/5 es:focus-visible:text-red-950 es:focus-visible:inset-ring-red-600/30 es:contrast-more:focus-visible:bg-red-800',
+					'es:hover:bg-red-500/5 es:hover:text-status-red-900 es:focus-visible:bg-red-600/5 es:focus-visible:text-status-red-950 es:focus-visible:inset-ring-red-600/30 es:contrast-more:focus-visible:bg-red-800',
 				!disabled &&
 					primary &&
-					'es:hover:bg-accent-600/6 es:hover:text-accent-900 es:focus-visible:bg-accent-600/5 es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-600/20 es:contrast-more:focus-visible:bg-accent-700',
+					'es:hover:bg-color-1000/6 es:hover:text-color-1400 es:focus-visible:bg-color-1000/5 es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-1000/20 es:contrast-more:focus-visible:bg-color-1100',
 				!disabled && 'es:contrast-more:focus-visible:text-white! es:contrast-more:focus-visible:icon:text-white!',
-				disabled ? 'es:text-surface-400' : 'es:text-surface-700',
+				disabled ? 'es:text-gray-500' : 'es:text-gray-1100',
 				className,
 			)}
 			onAction={onClick}
@@ -345,11 +345,11 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 				icon={itemIcon}
 				label={children}
 				subtitle={subtitle}
-				iconClassName={clsx(danger && 'es:not-contrast-more:icon:text-red-700!', primary && 'es:not-contrast-more:icon:text-accent-700!')}
+				iconClassName={clsx(danger && 'es:not-contrast-more:icon:text-status-red-700!', primary && 'es:not-contrast-more:icon:text-color-1100!')}
 				noColor
 			/>
 
-			{shortcut ? <div className='es:ml-auto es:shrink-0 es:pl-2 es:text-[0.6875rem] es:tracking-tight es:text-surface-400 es:contrast-more:text-current'>{shortcut}</div> : null}
+			{shortcut ? <div className='es:ml-auto es:shrink-0 es:pl-2 es:text-[0.6875rem] es:tracking-tight es:text-gray-500 es:contrast-more:text-current'>{shortcut}</div> : null}
 			{endIcon ? <div className={clsx('es:shrink-0 es:icon:shrink-0', !shortcut && 'es:ml-auto es:pl-2')}>{endIcon}</div> : null}
 		</ReactAriaMenuItem>
 	);
@@ -380,7 +380,7 @@ export const SubMenuItem = (props: Prettify<SubMenuItemProps>) => {
 	return (
 		<SubmenuTrigger>
 			{cloneElement(trigger, {
-				endIcon: <span className='es:text-surface-500 es:contrast-more:text-current es:icon:size-3! es:icon:stroke-2!'>{chevronRight}</span>,
+				endIcon: <span className='es:text-gray-900 es:contrast-more:text-current es:icon:size-3! es:icon:stroke-2!'>{chevronRight}</span>,
 			})}
 			<Popover
 				aria-label={ariaLabel ?? __('Submenu', 'eightshift-ui-components')}
@@ -427,7 +427,7 @@ export const MenuSectionHeader = (props: Prettify<MenuSectionHeaderProps>) => {
 				'es:mx-1 es:flex es:min-w-44 es:items-center es:gap-1.5 es:px-1 es:pt-1.5 es:pb-2 es:font-normal es:font-roundness-100 es:first:pt-2',
 				'es:text-13 es:select-none',
 				'es:icon:shrink-0',
-				'es:text-surface-500',
+				'es:text-gray-900',
 				className,
 			)}
 			isDisabled

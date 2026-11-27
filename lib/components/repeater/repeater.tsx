@@ -269,7 +269,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 					</div>
 					<span
 						role='status'
-						className='es:text-sm es:text-secondary-600'
+						className='es:text-sm es:text-gray-1000'
 					>
 						{sprintf(__('%d selected', 'eightshift-ui-components'), selectedRows.length)}
 					</span>
@@ -336,7 +336,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 				{emptyState}
 
 				{!hideEmptyState ? (
-					<div className='es:flex es:flex-col es:items-center es:gap-2 es:rounded-md es:border es:border-dashed es:border-secondary-300 es:p-4 es:text-center es:text-sm es:text-secondary-400'>
+					<div className='es:flex es:flex-col es:items-center es:gap-2 es:rounded-md es:border es:border-dashed es:border-gray-400 es:p-4 es:text-center es:text-sm es:text-gray-500'>
 						{!addButton ? (
 							<Button
 								onPress={() => addItem()}

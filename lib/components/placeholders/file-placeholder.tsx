@@ -44,13 +44,13 @@ export const FilePlaceholder = (props: Prettify<FilePlaceholderProps>) => {
 					className={clsx(
 						'es:w-fit es:rounded-xl es:p-2',
 						fileName && [
-							'es:bg-linear-to-br es:from-surface-100 es:to-surface-200',
-							'es:inset-ring es:inset-ring-surface-300/40',
-							'es:inset-shadow-xs es:inset-shadow-surface-50/50',
-							'es:text-surface-800',
+							'es:bg-linear-to-br es:from-gray-200 es:to-gray-300',
+							'es:inset-ring es:inset-ring-gray-400/40',
+							'es:inset-shadow-xs es:inset-shadow-gray-100/50',
+							'es:text-gray-1200',
 							!flat && 'es:shadow-xs es:shadow-black/5',
 						],
-						!fileName && 'es:bg-secondary-100 es:text-secondary-500',
+						!fileName && 'es:bg-gray-200 es:text-gray-900',
 					)}
 				>
 					{icon ?? file}

@@ -16,7 +16,7 @@ const checkboxClasses = cva(
 		'es:transition-plus es:duration-300 es:ease-spring-smooth',
 		'es:inset-ring',
 		'es:any-focus:outline-hidden',
-		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-accent-500/30',
+		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-color-900/30',
 	],
 	{
 		variants: {
@@ -47,32 +47,32 @@ const checkboxClasses = cva(
 				active: false,
 				disabled: false,
 				class: [
-					'es:bg-secondary-50 es:inset-ring-secondary-300/80',
+					'es:bg-gray-100 es:inset-ring-gray-400/80',
 					'es:from-black/1 es:to-black/5',
-					'es:hover:bg-surface-100 es:hover:inset-ring-surface-300/60',
+					'es:hover:bg-gray-200 es:hover:inset-ring-gray-400/60',
 					'es:inset-shadow-white/50',
-					'es:group-focus-visible:inset-ring-accent-500',
+					'es:group-focus-visible:inset-ring-color-900',
 				],
 			},
 			{
 				active: true,
 				disabled: false,
 				class: [
-					'es:bg-accent-600 es:text-white es:inset-ring-accent-800/5',
-					'es:from-accent-50/10 es:to-accent-50/2',
-					'es:inset-shadow-accent-50/35',
-					'es:group-focus-visible:inset-ring-accent-950',
+					'es:bg-color-1000 es:text-on-accent es:inset-ring-color-1200/5',
+					'es:from-color-100/10 es:to-color-100/2',
+					'es:inset-shadow-color-100/35',
+					'es:group-focus-visible:inset-ring-color-1600',
 				],
 			},
 			{
 				active: true,
 				disabled: true,
-				class: ['es:bg-secondary-400 es:text-white es:inset-ring-secondary-400'],
+				class: ['es:bg-gray-500 es:text-on-accent es:inset-ring-gray-500'],
 			},
 			{
 				active: false,
 				disabled: true,
-				class: ['es:bg-white es:text-secondary-50 es:inset-ring-secondary-300', 'es:bg-linear-to-b es:from-secondary-800/0 es:to-secondary-800/3'],
+				class: ['es:bg-canvas es:text-gray-100 es:inset-ring-gray-400', 'es:bg-linear-to-b es:from-gray-1200/0 es:to-gray-1200/3'],
 			},
 		],
 		defaultVariants: {
@@ -209,13 +209,13 @@ export const Checkbox = (props: Prettify<CheckboxProps>) => {
 						visible={Boolean(indeterminate)}
 						className='es:transition-none'
 					>
-						<div className={clsx('es:h-0.5 es:w-3 es:rounded-full es:bg-white', !disabled && 'es:shadow-xs es:shadow-accent-950/30')} />
+						<div className={clsx('es:h-0.5 es:w-3 es:rounded-full es:bg-on-accent', !disabled && 'es:shadow-xs es:shadow-color-1600/30')} />
 					</AnimatedVisibility>
 
 					<AnimatedVisibility
 						transition='scaleRotateFade'
 						visible={!indeterminate && Boolean(checked)}
-						className={clsx('es:transition-none es:icon:size-3.5 es:icon:stroke-[2.5]', !disabled && 'es:icon:drop-shadow-xs es:icon:drop-shadow-accent-950/30')}
+						className={clsx('es:transition-none es:icon:size-3.5 es:icon:stroke-[2.5]', !disabled && 'es:icon:drop-shadow-xs es:icon:drop-shadow-color-1600/30')}
 						noInitial
 					>
 						{check}

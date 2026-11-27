@@ -3,7 +3,7 @@
 
 :where(.es\:css-reset) {
 	@import "tailwindcss/preflight.css";
-	@apply es:font-sans es:selection:bg-accent-600/15 es:selection:text-accent-950;
+	@apply es:font-sans es:selection:bg-color-1000/15 es:selection:text-color-1600;
 }
 
 body,
@@ -12,6 +12,6 @@ body :is(#wpwrap) {
 	@import "tailwindcss/utilities.css" prefix(es);
 
 	&:has(.es\:css-reset) {
-		@apply es:bg-white!;
+		@apply es:bg-canvas!;
 	}
 }

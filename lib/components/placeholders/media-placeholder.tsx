@@ -44,13 +44,13 @@ export const MediaPlaceholder = (props: Prettify<MediaPlaceholderProps>) => {
 
 	const styleClassName = {
 		default: [
-			'es:rounded-2xl es:bg-surface-100 es:text-surface-700',
-			'es:inset-ring es:inset-ring-surface-300/60',
-			'es:bg-linear-to-b es:from-surface-600/2 es:to-surface-500/16 es:from-25%',
-			'es:inset-shadow-sm es:inset-shadow-surface-50/30',
+			'es:rounded-2xl es:bg-gray-200 es:text-gray-1100',
+			'es:inset-ring es:inset-ring-gray-400/60',
+			'es:bg-linear-to-b es:from-gray-1000/2 es:to-gray-900/16 es:from-25%',
+			'es:inset-shadow-sm es:inset-shadow-gray-100/30',
 			!flat && 'es:shadow-xs es:shadow-black/5',
 		],
-		simple: 'es:rounded-2xl es:inset-ring es:inset-ring-surface-200/75 es:bg-surface-50 es:text-surface-700 es:bg-linear-to-br es:from-surface-100/5 es:to-surface-100/40',
+		simple: 'es:rounded-2xl es:inset-ring es:inset-ring-gray-300/75 es:bg-gray-100 es:text-gray-1100 es:bg-linear-to-br es:from-gray-200/5 es:to-gray-200/40',
 	} satisfies Record<MediaPlaceholderStyle, string | Array<string | false | undefined>>;
 
 	const sizeClassName = {
@@ -67,7 +67,7 @@ export const MediaPlaceholder = (props: Prettify<MediaPlaceholderProps>) => {
 		<div className={clsx('es:flex es:flex-col es:items-center es:justify-center es:gap-2 es:overflow-hidden es:p-2', styleClassName[style], sizeClassName[size], className)}>
 			<div className='es:icon:size-7'>{icon ?? image}</div>
 
-			{helpText && <div className='es:text-sm es:text-secondary-500'>{helpText}</div>}
+			{helpText && <div className='es:text-sm es:text-gray-900'>{helpText}</div>}
 
 			{children && <div className='es:mt-2 es:flex es:items-center es:gap-x-2 es:gap-y-2.5 es:text-sm'>{children}</div>}
 		</div>

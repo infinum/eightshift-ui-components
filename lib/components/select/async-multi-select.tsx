@@ -481,7 +481,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 								const [selectedItem] = selectedItems;
 
 								if (!currentValueKeys.length || isPlaceholder) {
-									return <span className='es:pointer-events-none es:pr-6 es:text-sm es:text-surface-500 es:select-none'>{placeholder}</span>;
+									return <span className='es:pointer-events-none es:pr-6 es:text-sm es:text-gray-900 es:select-none'>{placeholder}</span>;
 								}
 
 								const activeItem = selectedItem ?? currentValue[0] ?? null;
@@ -521,7 +521,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 						</SelectValue>
 
 						<div
-							className={clsx('es:absolute es:inset-y-0 es:right-3 es:my-auto es:flex es:items-center', disabled ? 'es:text-secondary-300' : 'es:text-secondary-500')}
+							className={clsx('es:absolute es:inset-y-0 es:right-3 es:my-auto es:flex es:items-center', disabled ? 'es:text-gray-400' : 'es:text-gray-900')}
 							aria-hidden='true'
 						>
 							{!customDropdownArrow
@@ -555,11 +555,11 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 							slot: null,
 						}}
 						className='es:grid es:grid-cols-1 es:grid-rows-[auto_minmax(0,1fr)] es:p-0!'
-						wrapperClassName='es:w-(--select-width) es:min-w-72 es:px-1.5 es:h-fit es:from-surface-300/35 es:to-surface-300/35 es:overflow-clip es:rounded-20!'
+						wrapperClassName='es:w-(--select-width) es:min-w-72 es:px-1.5 es:h-fit es:from-gray-400/35 es:to-gray-400/35 es:overflow-clip es:rounded-20!'
 						hidden={Boolean(noReorder) || disabled || currentValue.length < 2}
 						style={getPopoverStyle(null)}
 					>
-						<span className='es:mt-2 es:mb-1 es:ml-3 es:text-sm es:font-normal es:text-surface-600 es:font-roundness-100'>{__('Item order', 'eightshift-ui-components')}</span>
+						<span className='es:mt-2 es:mb-1 es:ml-3 es:text-sm es:font-normal es:text-gray-1000 es:font-roundness-100'>{__('Item order', 'eightshift-ui-components')}</span>
 
 						<TypedDraggableList
 							items={currentValue}
@@ -604,9 +604,9 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 							'es:grid es:grid-cols-1 es:overflow-clip',
 							'es:grid-rows-[auto_minmax(0,1fr)]',
 							'es:has-last-selected:rounded-b-20!',
-							'es:inset-ring es:inset-ring-surface-500/10',
+							'es:inset-ring es:inset-ring-gray-900/10',
 							'es:inset-shadow-sm es:inset-shadow-white/30',
-							!list.items.length ? 'es:bg-surface-50/50' : 'es:bg-surface-300/50',
+							!list.items.length ? 'es:bg-gray-100/50' : 'es:bg-gray-400/50',
 							!list.items.length ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
 							!list.items.length ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
 							'es:backdrop-saturate-125',
@@ -636,10 +636,10 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 							<Input
 								placeholder={__('Search...', 'eightshift-ui-components')}
 								className={clsx(
-									'es:peer es:size-full es:h-9.5 es:pr-9 es:pl-3.5 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-surface-500 es:[&::-webkit-search-cancel-button]:hidden',
-									'es:m-1.5 es:rounded-3xl! es:border-none! es:bg-accent-900/8',
-									'es:inset-ring! es:inset-ring-accent-950/7 es:focus:inset-ring-accent-950/20',
-									'es:text-accent-950 es:placeholder:text-accent-700/50',
+									'es:peer es:size-full es:h-9.5 es:pr-9 es:pl-3.5 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-gray-900 es:[&::-webkit-search-cancel-button]:hidden',
+									'es:m-1.5 es:rounded-3xl! es:border-none! es:bg-color-1400/8',
+									'es:inset-ring! es:inset-ring-color-1600/7 es:focus:inset-ring-color-1600/20',
+									'es:text-color-1600 es:placeholder:text-color-1100/50',
 									'es:transition',
 								)}
 							/>
@@ -649,7 +649,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 								aria-label={__('Clear', 'eightshift-ui-components')}
 								className={clsx(
 									'es:absolute es:inset-y-0 es:right-3 es:my-auto es:border-none es:bg-transparent',
-									'es:flex es:size-7 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-surface-700 es:transition es:hover:bg-accent-50 es:hover:text-accent-800 es:focus:ring-2 es:focus:ring-accent-500/50 es:disabled:text-secondary-300 es:any-focus:outline-hidden',
+									'es:flex es:size-7 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-gray-1100 es:transition es:hover:bg-color-100 es:hover:text-color-1200 es:focus:ring-2 es:focus:ring-color-900/50 es:disabled:text-gray-400 es:any-focus:outline-hidden',
 									'es:peer-placeholder-shown:opacity-0',
 								)}
 							>
@@ -675,7 +675,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 									label={__('No results', 'eightshift-ui-components')}
 									subtitle={__('Try a different search term', 'eightshift-ui-components')}
 									className='es:mx-auto es:min-h-14 es:w-fit es:shrink-0 es:motion-preset-slide-up es:p-2 es:motion-ease-spring-bouncy es:motion-duration-200'
-									iconClassName='es:text-accent-700 es:icon:size-7!'
+									iconClassName='es:text-color-1100 es:icon:size-7!'
 									noColor
 								/>
 							)}

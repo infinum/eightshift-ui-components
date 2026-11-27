@@ -11,9 +11,9 @@
 
 /* Make block missing message nicer. */
 .wp-block-missing div.block-editor-warning {
-	@apply es:rounded-lg! es:border-secondary-300! es:bg-secondary-50/75! es:shadow! es:shadow-secondary-700/20!;
+	@apply es:rounded-lg! es:border-gray-400! es:bg-gray-100/75! es:shadow! es:shadow-gray-1100/20!;
 
 	& .block-editor-warning__message {
-		@apply es:text-secondary-950!;
+		@apply es:text-gray-1600!;
 	}
 }

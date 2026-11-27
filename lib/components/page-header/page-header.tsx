@@ -38,10 +38,10 @@ export const PageHeader = ({ children, sticky, title, className, actions, level 
 	}
 
 	return (
-		<div className={clsx('es:space-y-2.5', limitWidth && 'es:max-w-2xl', sticky && 'es:sticky es:top-0 es:z-10 es:bg-white', className)}>
+		<div className={clsx('es:space-y-2.5', limitWidth && 'es:max-w-2xl', sticky && 'es:sticky es:top-0 es:z-10 es:bg-canvas', className)}>
 			<div className='es:mb-10 es:flex es:flex-wrap es:items-center es:justify-between es:gap-x-8 es:gap-y-4'>
 				<Heading
-					className='es:m-0! es:text-2xl es:font-weight-450 es:text-surface-800 es:font-roundness-100'
+					className='es:m-0! es:text-2xl es:font-weight-450 es:text-gray-1200 es:font-roundness-100'
 					level={level}
 				>
 					{title}

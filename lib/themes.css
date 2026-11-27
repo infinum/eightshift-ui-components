@@ -1,446 +1,307 @@
-@reference './index.css';
 @reference 'tailwindcss/theme';
 
-.es-uic-theme-green {
-	--es-color-accent-50: theme(--color-green-50);
-	--es-color-accent-100: theme(--color-green-100);
-	--es-color-accent-200: theme(--color-green-200);
-	--es-color-accent-300: theme(--color-green-300);
-	--es-color-accent-400: theme(--color-green-400);
-	--es-color-accent-500: theme(--color-green-500);
-	--es-color-accent-600: theme(--color-green-600);
-	--es-color-accent-700: theme(--color-green-700);
-	--es-color-accent-800: theme(--color-green-800);
-	--es-color-accent-900: theme(--color-green-900);
-	--es-color-accent-950: theme(--color-green-950);
+:root {
+	color-scheme: light dark;
+}
 
-	--es-color-surface-50: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-green-600) 3%, theme(--color-neutral-950));
+.es-uic-light {
+	color-scheme: only light;
+}
+
+.es-uic-dark {
+	color-scheme: only dark;
+}
+
+/* Presets supply a hue only. The shared chroma is the React Aria indigo seed. */
+:where(:root, .es-uic-theme-green, .es-uic-theme-blue, .es-uic-theme-mono, .es-uic-theme-orange, .es-uic-theme-purple, .es-uic-theme-red, .es-uic-theme-magenta, .es-uic-theme-mist, .es-uic-theme-mauve, .es-uic-theme-olive, .es-uic-theme-slate, .es-uic-theme-yellow, .es-uic-theme-custom) {
+	--es-uic-palette-chroma: 0.25049;
+}
+
+:root {
+	--es-uic-hue-source: theme(--color-teal-500);
+}
+
+.es-uic-theme-green {
+	--es-uic-hue-source: theme(--color-green-500);
 }
 
 .es-uic-theme-blue {
-	--es-color-accent-50: theme(--color-sky-50);
-	--es-color-accent-100: theme(--color-sky-100);
-	--es-color-accent-200: theme(--color-sky-200);
-	--es-color-accent-300: theme(--color-sky-300);
-	--es-color-accent-400: theme(--color-sky-400);
-	--es-color-accent-500: theme(--color-sky-500);
-	--es-color-accent-600: theme(--color-sky-600);
-	--es-color-accent-700: theme(--color-sky-700);
-	--es-color-accent-800: theme(--color-sky-800);
-	--es-color-accent-900: theme(--color-sky-900);
-	--es-color-accent-950: theme(--color-sky-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-sky-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-sky-500);
 }
 
 .es-uic-theme-mono {
-	--es-color-accent-50: theme(--color-neutral-100);
-	--es-color-accent-100: theme(--color-neutral-200);
-	--es-color-accent-200: theme(--color-neutral-300);
-	--es-color-accent-300: theme(--color-neutral-400);
-	--es-color-accent-400: theme(--color-neutral-500);
-	--es-color-accent-500: theme(--color-neutral-600);
-	--es-color-accent-600: theme(--color-neutral-700);
-	--es-color-accent-700: theme(--color-neutral-800);
-	--es-color-accent-800: theme(--color-neutral-900);
-	--es-color-accent-900: theme(--color-neutral-950);
-	--es-color-accent-950: theme(--color-black);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-neutral-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-neutral-500);
+	--es-uic-palette-chroma: 0;
 }
 
 .es-uic-theme-orange {
-	--es-color-accent-50: theme(--color-orange-50);
-	--es-color-accent-100: theme(--color-orange-100);
-	--es-color-accent-200: theme(--color-orange-200);
-	--es-color-accent-300: theme(--color-orange-300);
-	--es-color-accent-400: theme(--color-orange-400);
-	--es-color-accent-500: theme(--color-orange-500);
-	--es-color-accent-600: theme(--color-orange-600);
-	--es-color-accent-700: theme(--color-orange-700);
-	--es-color-accent-800: theme(--color-orange-800);
-	--es-color-accent-900: theme(--color-orange-900);
-	--es-color-accent-950: theme(--color-orange-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-orange-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-orange-500);
 }
 
 .es-uic-theme-purple {
-	--es-color-accent-50: theme(--color-indigo-50);
-	--es-color-accent-100: theme(--color-indigo-100);
-	--es-color-accent-200: theme(--color-indigo-200);
-	--es-color-accent-300: theme(--color-indigo-300);
-	--es-color-accent-400: theme(--color-indigo-400);
-	--es-color-accent-500: theme(--color-indigo-500);
-	--es-color-accent-600: theme(--color-indigo-600);
-	--es-color-accent-700: theme(--color-indigo-700);
-	--es-color-accent-800: theme(--color-indigo-800);
-	--es-color-accent-900: theme(--color-indigo-900);
-	--es-color-accent-950: theme(--color-indigo-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-indigo-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-indigo-500);
 }
 
 .es-uic-theme-red {
-	--es-color-accent-50: theme(--color-rose-50);
-	--es-color-accent-100: theme(--color-rose-100);
-	--es-color-accent-200: theme(--color-rose-200);
-	--es-color-accent-300: theme(--color-rose-300);
-	--es-color-accent-400: theme(--color-rose-400);
-	--es-color-accent-500: theme(--color-rose-500);
-	--es-color-accent-600: theme(--color-rose-600);
-	--es-color-accent-700: theme(--color-rose-700);
-	--es-color-accent-800: theme(--color-rose-800);
-	--es-color-accent-900: theme(--color-rose-900);
-	--es-color-accent-950: theme(--color-rose-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-rose-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-rose-500);
 }
 
 .es-uic-theme-magenta {
-	--es-color-accent-50: theme(--color-fuchsia-50);
-	--es-color-accent-100: theme(--color-fuchsia-100);
-	--es-color-accent-200: theme(--color-fuchsia-200);
-	--es-color-accent-300: theme(--color-fuchsia-300);
-	--es-color-accent-400: theme(--color-fuchsia-400);
-	--es-color-accent-500: theme(--color-fuchsia-500);
-	--es-color-accent-600: theme(--color-fuchsia-600);
-	--es-color-accent-700: theme(--color-fuchsia-700);
-	--es-color-accent-800: theme(--color-fuchsia-800);
-	--es-color-accent-900: theme(--color-fuchsia-900);
-	--es-color-accent-950: theme(--color-fuchsia-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-fuchsia-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-fuchsia-500);
 }
 
 .es-uic-theme-mist {
-	--es-color-accent-50: theme(--color-mist-50);
-	--es-color-accent-100: theme(--color-mist-100);
-	--es-color-accent-200: theme(--color-mist-200);
-	--es-color-accent-300: theme(--color-mist-300);
-	--es-color-accent-400: theme(--color-mist-400);
-	--es-color-accent-500: theme(--color-mist-500);
-	--es-color-accent-600: theme(--color-mist-600);
-	--es-color-accent-700: theme(--color-mist-700);
-	--es-color-accent-800: theme(--color-mist-800);
-	--es-color-accent-900: theme(--color-mist-900);
-	--es-color-accent-950: theme(--color-mist-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-mist-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-mist-500);
 }
 
 .es-uic-theme-mauve {
-	--es-color-accent-50: theme(--color-mauve-50);
-	--es-color-accent-100: theme(--color-mauve-100);
-	--es-color-accent-200: theme(--color-mauve-200);
-	--es-color-accent-300: theme(--color-mauve-300);
-	--es-color-accent-400: theme(--color-mauve-400);
-	--es-color-accent-500: theme(--color-mauve-500);
-	--es-color-accent-600: theme(--color-mauve-600);
-	--es-color-accent-700: theme(--color-mauve-700);
-	--es-color-accent-800: theme(--color-mauve-800);
-	--es-color-accent-900: theme(--color-mauve-900);
-	--es-color-accent-950: theme(--color-mauve-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-mauve-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-mauve-500);
 }
 
 .es-uic-theme-olive {
-	--es-color-accent-50: theme(--color-olive-50);
-	--es-color-accent-100: theme(--color-olive-100);
-	--es-color-accent-200: theme(--color-olive-200);
-	--es-color-accent-300: theme(--color-olive-300);
-	--es-color-accent-400: theme(--color-olive-400);
-	--es-color-accent-500: theme(--color-olive-500);
-	--es-color-accent-600: theme(--color-olive-600);
-	--es-color-accent-700: theme(--color-olive-700);
-	--es-color-accent-800: theme(--color-olive-800);
-	--es-color-accent-900: theme(--color-olive-900);
-	--es-color-accent-950: theme(--color-olive-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-olive-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-olive-500);
 }
 
 .es-uic-theme-slate {
-	--es-color-accent-50: theme(--color-slate-50);
-	--es-color-accent-100: theme(--color-slate-100);
-	--es-color-accent-200: theme(--color-slate-200);
-	--es-color-accent-300: theme(--color-slate-300);
-	--es-color-accent-400: theme(--color-slate-400);
-	--es-color-accent-500: theme(--color-slate-500);
-	--es-color-accent-600: theme(--color-slate-600);
-	--es-color-accent-700: theme(--color-slate-700);
-	--es-color-accent-800: theme(--color-slate-800);
-	--es-color-accent-900: theme(--color-slate-900);
-	--es-color-accent-950: theme(--color-slate-950);
-
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
-
-	--es-color-surface-50: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-slate-600) 3%, theme(--color-neutral-950));
+	--es-uic-hue-source: theme(--color-slate-500);
 }
 
 .es-uic-theme-yellow {
-	--es-color-accent-50: theme(--color-yellow-50);
-	--es-color-accent-100: theme(--color-yellow-100);
-	--es-color-accent-200: theme(--color-yellow-200);
-	--es-color-accent-300: theme(--color-yellow-300);
-	--es-color-accent-400: theme(--color-yellow-400);
-	--es-color-accent-500: theme(--color-yellow-500);
-	--es-color-accent-600: theme(--color-yellow-600);
-	--es-color-accent-700: theme(--color-yellow-700);
-	--es-color-accent-800: theme(--color-yellow-800);
-	--es-color-accent-900: theme(--color-yellow-900);
-	--es-color-accent-950: theme(--color-yellow-950);
+	--es-uic-hue-source: theme(--color-yellow-500);
+}
 
-	--color-secondary-50: theme(--color-neutral-50);
-	--color-secondary-100: theme(--color-neutral-100);
-	--color-secondary-200: theme(--color-neutral-200);
-	--color-secondary-300: theme(--color-neutral-300);
-	--color-secondary-400: theme(--color-neutral-400);
-	--color-secondary-500: theme(--color-neutral-500);
-	--color-secondary-600: theme(--color-neutral-600);
-	--color-secondary-700: theme(--color-neutral-700);
-	--color-secondary-800: theme(--color-neutral-800);
-	--color-secondary-900: theme(--color-neutral-900);
-	--color-secondary-950: theme(--color-neutral-950);
+.es-uic-theme-custom {
+	--es-uic-hue-source: var(--es-uic-tint, theme(--color-teal-500));
+}
 
-	--es-color-surface-50: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-50));
-	--es-color-surface-100: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-100));
-	--es-color-surface-200: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-200));
-	--es-color-surface-300: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-300));
-	--es-color-surface-400: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-400));
-	--es-color-surface-500: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-500));
-	--es-color-surface-600: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-600));
-	--es-color-surface-700: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-700));
-	--es-color-surface-800: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-800));
-	--es-color-surface-900: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-900));
-	--es-color-surface-950: color-mix(in oklab, theme(--color-yellow-600) 3%, theme(--color-neutral-950));
+:root {
+	--es-uic-light-l-100: 98.1187%;
+	--es-uic-dark-l-100: 29.6725%;
+	--es-uic-light-l-200: 95.2045%;
+	--es-uic-dark-l-200: 35.3616%;
+	--es-uic-light-l-300: 91.1434%;
+	--es-uic-dark-l-300: 41.0821%;
+	--es-uic-light-l-400: 85.1751%;
+	--es-uic-dark-l-400: 46.9058%;
+	--es-uic-light-l-500: 79.1773%;
+	--es-uic-dark-l-500: 51.9076%;
+	--es-uic-light-l-600: 72.3297%;
+	--es-uic-dark-l-600: 57.9699%;
+	--es-uic-light-l-700: 67.0121%;
+	--es-uic-dark-l-700: 56.1347%;
+	--es-uic-light-l-800: 62.3039%;
+	--es-uic-dark-l-800: 59.2866%;
+	--es-uic-light-l-900: 57.9699%;
+	--es-uic-dark-l-900: 62.3039%;
+	--es-uic-light-l-1000: 51.9076%;
+	--es-uic-dark-l-1000: 67.0121%;
+	--es-uic-light-l-1100: 46.9058%;
+	--es-uic-dark-l-1100: 72.3297%;
+	--es-uic-light-l-1200: 41.0821%;
+	--es-uic-dark-l-1200: 79.1773%;
+	--es-uic-light-l-1300: 35.3616%;
+	--es-uic-dark-l-1300: 85.1751%;
+	--es-uic-light-l-1400: 29.6725%;
+	--es-uic-dark-l-1400: 91.1434%;
+	--es-uic-light-l-1500: 24.5366%;
+	--es-uic-dark-l-1500: 95.2045%;
+	--es-uic-light-l-1600: 16.6959%;
+	--es-uic-dark-l-1600: 100%;
+
+	--es-uic-gray-100: oklch(var(--es-uic-light-l-100) 0 0);
+	--es-uic-gray-200: oklch(var(--es-uic-light-l-200) 0 0);
+	--es-uic-gray-300: oklch(var(--es-uic-light-l-300) 0 0);
+	--es-uic-gray-400: oklch(var(--es-uic-light-l-400) 0 0);
+	--es-uic-gray-500: oklch(var(--es-uic-light-l-500) 0 0);
+	--es-uic-gray-600: oklch(var(--es-uic-light-l-600) 0 0);
+	--es-uic-gray-700: oklch(var(--es-uic-light-l-700) 0 0);
+	--es-uic-gray-800: oklch(var(--es-uic-light-l-800) 0 0);
+	--es-uic-gray-900: oklch(var(--es-uic-light-l-900) 0 0);
+	--es-uic-gray-1000: oklch(var(--es-uic-light-l-1000) 0 0);
+	--es-uic-gray-1100: oklch(var(--es-uic-light-l-1100) 0 0);
+	--es-uic-gray-1200: oklch(var(--es-uic-light-l-1200) 0 0);
+	--es-uic-gray-1300: oklch(var(--es-uic-light-l-1300) 0 0);
+	--es-uic-gray-1400: oklch(var(--es-uic-light-l-1400) 0 0);
+	--es-uic-gray-1500: oklch(var(--es-uic-light-l-1500) 0 0);
+	--es-uic-gray-1600: oklch(var(--es-uic-light-l-1600) 0 0);
+}
+
+:is(:root, .es-uic-theme-green, .es-uic-theme-blue, .es-uic-theme-mono, .es-uic-theme-orange, .es-uic-theme-purple, .es-uic-theme-red, .es-uic-theme-magenta, .es-uic-theme-mist, .es-uic-theme-mauve, .es-uic-theme-olive, .es-uic-theme-slate, .es-uic-theme-yellow, .es-uic-theme-custom) {
+	--es-uic-color-100: var(--es-uic-gray-100);
+	--es-uic-color-200: var(--es-uic-gray-200);
+	--es-uic-color-300: var(--es-uic-gray-300);
+	--es-uic-color-400: var(--es-uic-gray-400);
+	--es-uic-color-500: var(--es-uic-gray-500);
+	--es-uic-color-600: var(--es-uic-gray-600);
+	--es-uic-color-700: var(--es-uic-gray-700);
+	--es-uic-color-800: var(--es-uic-gray-800);
+	--es-uic-color-900: var(--es-uic-gray-900);
+	--es-uic-color-1000: var(--es-uic-gray-1000);
+	--es-uic-color-1100: var(--es-uic-gray-1100);
+	--es-uic-color-1200: var(--es-uic-gray-1200);
+	--es-uic-color-1300: var(--es-uic-gray-1300);
+	--es-uic-color-1400: var(--es-uic-gray-1400);
+	--es-uic-color-1500: var(--es-uic-gray-1500);
+	--es-uic-color-1600: var(--es-uic-gray-1600);
+
+	@supports (color: oklch(from red l c h)) {
+		--es-uic-color-100: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-100) calc(var(--es-uic-palette-chroma) * 0.5) h);
+		--es-uic-color-200: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-200) calc(var(--es-uic-palette-chroma) * 0.6) h);
+		--es-uic-color-300: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-300) calc(var(--es-uic-palette-chroma) * 0.7) h);
+		--es-uic-color-400: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-400) calc(var(--es-uic-palette-chroma) * 0.8) h);
+		--es-uic-color-500: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-500) calc(var(--es-uic-palette-chroma) * 0.9) h);
+		--es-uic-color-600: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-600) var(--es-uic-palette-chroma) h);
+		--es-uic-color-700: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-700) var(--es-uic-palette-chroma) h);
+		--es-uic-color-800: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-800) var(--es-uic-palette-chroma) h);
+		--es-uic-color-900: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-900) var(--es-uic-palette-chroma) h);
+		--es-uic-color-1000: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1000) var(--es-uic-palette-chroma) h);
+		--es-uic-color-1100: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1100) var(--es-uic-palette-chroma) h);
+		--es-uic-color-1200: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1200) var(--es-uic-palette-chroma) h);
+		--es-uic-color-1300: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1300) var(--es-uic-palette-chroma) h);
+		--es-uic-color-1400: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1400) var(--es-uic-palette-chroma) h);
+		--es-uic-color-1500: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1500) var(--es-uic-palette-chroma) h);
+		--es-uic-color-1600: oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1600) var(--es-uic-palette-chroma) h);
+
+		@supports (color: light-dark(white, black)) {
+			--es-uic-color-100: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-100) calc(var(--es-uic-palette-chroma) * 0.5) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-100) calc(var(--es-uic-palette-chroma) * 0.5) h)
+			);
+			--es-uic-color-200: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-200) calc(var(--es-uic-palette-chroma) * 0.6) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-200) calc(var(--es-uic-palette-chroma) * 0.6) h)
+			);
+			--es-uic-color-300: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-300) calc(var(--es-uic-palette-chroma) * 0.7) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-300) calc(var(--es-uic-palette-chroma) * 0.7) h)
+			);
+			--es-uic-color-400: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-400) calc(var(--es-uic-palette-chroma) * 0.8) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-400) calc(var(--es-uic-palette-chroma) * 0.8) h)
+			);
+			--es-uic-color-500: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-500) calc(var(--es-uic-palette-chroma) * 0.9) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-500) calc(var(--es-uic-palette-chroma) * 0.9) h)
+			);
+			--es-uic-color-600: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-600) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-600) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-700: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-700) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-700) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-800: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-800) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-800) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-900: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-900) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-900) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-1000: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1000) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1000) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-1100: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1100) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1100) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-1200: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1200) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1200) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-1300: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1300) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1300) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-1400: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1400) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1400) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-1500: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1500) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1500) var(--es-uic-palette-chroma) h)
+			);
+			--es-uic-color-1600: light-dark(
+				oklch(from var(--es-uic-hue-source) var(--es-uic-light-l-1600) var(--es-uic-palette-chroma) h),
+				oklch(from var(--es-uic-hue-source) var(--es-uic-dark-l-1600) var(--es-uic-palette-chroma) h)
+			);
+		}
+	}
+}
+
+:root {
+	--es-uic-canvas: white;
+	--es-uic-ink: black;
+	--es-uic-on-accent: white;
+	--es-uic-status-blue-100: theme(--color-blue-100);
+	--es-uic-status-blue-600: theme(--color-blue-600);
+	--es-uic-status-blue-700: theme(--color-blue-700);
+	--es-uic-status-blue-950: theme(--color-blue-950);
+	--es-uic-status-green-100: theme(--color-green-100);
+	--es-uic-status-green-600: theme(--color-green-600);
+	--es-uic-status-green-700: theme(--color-green-700);
+	--es-uic-status-green-950: theme(--color-green-950);
+	--es-uic-status-indigo-100: theme(--color-indigo-100);
+	--es-uic-status-indigo-600: theme(--color-indigo-600);
+	--es-uic-status-indigo-700: theme(--color-indigo-700);
+	--es-uic-status-indigo-900: theme(--color-indigo-900);
+	--es-uic-status-orange-100: theme(--color-orange-100);
+	--es-uic-status-orange-600: theme(--color-orange-600);
+	--es-uic-status-orange-700: theme(--color-orange-700);
+	--es-uic-status-orange-950: theme(--color-orange-950);
+	--es-uic-status-red-100: theme(--color-red-100);
+	--es-uic-status-red-50: theme(--color-red-50);
+	--es-uic-status-red-600: theme(--color-red-600);
+	--es-uic-status-red-700: theme(--color-red-700);
+	--es-uic-status-red-900: theme(--color-red-900);
+	--es-uic-status-red-950: theme(--color-red-950);
+}
+
+@supports (color: light-dark(white, black)) {
+	:root {
+		--es-uic-canvas: light-dark(white, oklch(0.17 0 0));
+		--es-uic-ink: light-dark(black, white);
+		--es-uic-on-accent: light-dark(white, black);
+		--es-uic-status-blue-100: light-dark(theme(--color-blue-100), theme(--color-blue-900));
+		--es-uic-status-blue-600: light-dark(theme(--color-blue-600), theme(--color-blue-400));
+		--es-uic-status-blue-700: light-dark(theme(--color-blue-700), theme(--color-blue-300));
+		--es-uic-status-blue-950: light-dark(theme(--color-blue-950), theme(--color-blue-50));
+		--es-uic-status-green-100: light-dark(theme(--color-green-100), theme(--color-green-900));
+		--es-uic-status-green-600: light-dark(theme(--color-green-600), theme(--color-green-400));
+		--es-uic-status-green-700: light-dark(theme(--color-green-700), theme(--color-green-300));
+		--es-uic-status-green-950: light-dark(theme(--color-green-950), theme(--color-green-50));
+		--es-uic-status-indigo-100: light-dark(theme(--color-indigo-100), theme(--color-indigo-900));
+		--es-uic-status-indigo-600: light-dark(theme(--color-indigo-600), theme(--color-indigo-400));
+		--es-uic-status-indigo-700: light-dark(theme(--color-indigo-700), theme(--color-indigo-300));
+		--es-uic-status-indigo-900: light-dark(theme(--color-indigo-900), theme(--color-indigo-100));
+		--es-uic-status-orange-100: light-dark(theme(--color-orange-100), theme(--color-orange-900));
+		--es-uic-status-orange-600: light-dark(theme(--color-orange-600), theme(--color-orange-400));
+		--es-uic-status-orange-700: light-dark(theme(--color-orange-700), theme(--color-orange-300));
+		--es-uic-status-orange-950: light-dark(theme(--color-orange-950), theme(--color-orange-50));
+		--es-uic-status-red-100: light-dark(theme(--color-red-100), theme(--color-red-900));
+		--es-uic-status-red-50: light-dark(theme(--color-red-50), theme(--color-red-950));
+		--es-uic-status-red-600: light-dark(theme(--color-red-600), theme(--color-red-400));
+		--es-uic-status-red-700: light-dark(theme(--color-red-700), theme(--color-red-300));
+		--es-uic-status-red-900: light-dark(theme(--color-red-900), theme(--color-red-100));
+		--es-uic-status-red-950: light-dark(theme(--color-red-950), theme(--color-red-50));
+
+		--es-uic-gray-100: light-dark(oklch(var(--es-uic-light-l-100) 0 0), oklch(var(--es-uic-dark-l-100) 0 0));
+		--es-uic-gray-200: light-dark(oklch(var(--es-uic-light-l-200) 0 0), oklch(var(--es-uic-dark-l-200) 0 0));
+		--es-uic-gray-300: light-dark(oklch(var(--es-uic-light-l-300) 0 0), oklch(var(--es-uic-dark-l-300) 0 0));
+		--es-uic-gray-400: light-dark(oklch(var(--es-uic-light-l-400) 0 0), oklch(var(--es-uic-dark-l-400) 0 0));
+		--es-uic-gray-500: light-dark(oklch(var(--es-uic-light-l-500) 0 0), oklch(var(--es-uic-dark-l-500) 0 0));
+		--es-uic-gray-600: light-dark(oklch(var(--es-uic-light-l-600) 0 0), oklch(var(--es-uic-dark-l-600) 0 0));
+		--es-uic-gray-700: light-dark(oklch(var(--es-uic-light-l-700) 0 0), oklch(var(--es-uic-dark-l-700) 0 0));
+		--es-uic-gray-800: light-dark(oklch(var(--es-uic-light-l-800) 0 0), oklch(var(--es-uic-dark-l-800) 0 0));
+		--es-uic-gray-900: light-dark(oklch(var(--es-uic-light-l-900) 0 0), oklch(var(--es-uic-dark-l-900) 0 0));
+		--es-uic-gray-1000: light-dark(oklch(var(--es-uic-light-l-1000) 0 0), oklch(var(--es-uic-dark-l-1000) 0 0));
+		--es-uic-gray-1100: light-dark(oklch(var(--es-uic-light-l-1100) 0 0), oklch(var(--es-uic-dark-l-1100) 0 0));
+		--es-uic-gray-1200: light-dark(oklch(var(--es-uic-light-l-1200) 0 0), oklch(var(--es-uic-dark-l-1200) 0 0));
+		--es-uic-gray-1300: light-dark(oklch(var(--es-uic-light-l-1300) 0 0), oklch(var(--es-uic-dark-l-1300) 0 0));
+		--es-uic-gray-1400: light-dark(oklch(var(--es-uic-light-l-1400) 0 0), oklch(var(--es-uic-dark-l-1400) 0 0));
+		--es-uic-gray-1500: light-dark(oklch(var(--es-uic-light-l-1500) 0 0), oklch(var(--es-uic-dark-l-1500) 0 0));
+		--es-uic-gray-1600: light-dark(oklch(var(--es-uic-light-l-1600) 0 0), oklch(var(--es-uic-dark-l-1600) 0 0));
+	}
 }

@@ -301,7 +301,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 				<Container>
 					<button
 						className={clsx(
-							'es:mx-auto es:block es:h-40 es:rounded-lg es:border es:border-secondary-300 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
+							'es:mx-auto es:block es:h-40 es:rounded-lg es:border es:border-gray-400 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
 							'es:mb-2',
 							squarePreview ? 'es:w-40' : 'es:w-full',
 						)}
@@ -347,7 +347,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 
 								return (
 									<div
-										className='es:pointer-events-none es:absolute es:-bottom-4.5 es:flex es:w-3 es:-translate-x-1/3 es:items-center es:justify-center es:rounded-sm es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-accent-600'
+										className='es:pointer-events-none es:absolute es:-bottom-4.5 es:flex es:w-3 es:-translate-x-1/3 es:items-center es:justify-center es:rounded-sm es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-color-1000'
 										style={{
 											backgroundColor: stops[index]?.color,
 											color: foregroundColor,
@@ -412,7 +412,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							{linearDirections.map(({ label, value, iconClass }) => (
 								<MenuItem
 									key={value}
-									icon={<div className={clsx('es:size-5 es:rounded-sm es:from-secondary-700 es:to-secondary-200', iconClass)} />}
+									icon={<div className={clsx('es:size-5 es:rounded-sm es:from-gray-1100 es:to-gray-300', iconClass)} />}
 									onClick={() => {
 										setGradientData({
 											...gradientData,

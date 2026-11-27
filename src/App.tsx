@@ -14,6 +14,7 @@ const groups: [DemoGroup, ...DemoGroup[]] = [...fieldGroups, ...actionGroups, co
 function App() {
 	const [controlTheme, setControlTheme] = useState('default');
 	const [useCustomFonts, setUseCustomFonts] = useState(true);
+	const [colorMode, setColorMode] = useState('system');
 
 	return (
 		<DemoGallery
@@ -24,6 +25,21 @@ function App() {
 					triggerButtonProps={{ 'aria-label': 'Demo settings' }}
 					className='es:space-y-3 es:p-4'
 				>
+					<OptionPicker.Segmented
+						label='Color mode'
+						value={colorMode}
+						onChange={(value) => {
+							setColorMode(String(value));
+							const { classList } = document.documentElement;
+							classList.toggle('es-uic-light', value === 'light');
+							classList.toggle('es-uic-dark', value === 'dark');
+						}}
+						options={[
+							{ value: 'system', label: 'System' },
+							{ value: 'light', label: 'Light' },
+							{ value: 'dark', label: 'Dark' },
+						]}
+					/>
 					<Toggle
 						label='Use custom fonts'
 						checked={useCustomFonts}

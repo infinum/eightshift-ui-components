@@ -101,7 +101,7 @@ export const ContextualHelp = (props: Prettify<ContextualHelpProps>) => {
 						icon={icon}
 						label={label}
 						subtitle={subtitle}
-						iconClassName='es:text-surface-500'
+						iconClassName='es:text-gray-900'
 						subtitleClassName='es:pt-0.75'
 						{...richLabelProps}
 					/>

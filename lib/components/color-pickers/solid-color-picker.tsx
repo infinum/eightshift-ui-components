@@ -82,16 +82,16 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 		'es:transition-plus',
 		'es:any-focus:outline-hidden',
 		'es:inset-ring!',
-		'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/30',
-		'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
-		'es:focus:placeholder:text-surface-400',
-		'es:inset-ring-secondary-100',
-		'es:focus:text-accent-950',
-		'es:text-secondary-900',
-		'es:placeholder:text-secondary-500/80',
-		'es:bg-secondary-100 es:focus:bg-surface-50',
-		'es:inset-ring-secondary-200/15 es:hover:inset-ring-secondary-200/65 es:focus:inset-ring-surface-200',
-		'es:selection:bg-surface-100 es:selection:text-accent-800',
+		'es:focus-visible:ring-2 es:focus-visible:ring-color-900/30',
+		'es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-900',
+		'es:focus:placeholder:text-gray-500',
+		'es:inset-ring-gray-200',
+		'es:focus:text-color-1600',
+		'es:text-gray-1400',
+		'es:placeholder:text-gray-900/80',
+		'es:bg-gray-200 es:focus:bg-gray-100',
+		'es:inset-ring-gray-300/15 es:hover:inset-ring-gray-300/65 es:focus:inset-ring-gray-300',
+		'es:selection:bg-gray-200 es:selection:text-color-1200',
 	);
 
 	return (
@@ -101,9 +101,9 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 				xChannel='saturation'
 				yChannel='lightness'
 				className={clsx(
-					'es:size-48 es:rounded-xl es:border es:border-secondary-300 es:shadow-sm es:transition',
-					'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-accent-500/50',
-					'es:disabled:bg-linear-to-r! es:disabled:from-white es:disabled:to-secondary-100',
+					'es:size-48 es:rounded-xl es:border es:border-gray-400 es:shadow-sm es:transition',
+					'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-color-900/50',
+					'es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200',
 				)}
 				onChange={applyColorChange}
 				onChangeEnd={onChangeEnd ? applyColorChangeEnd : undefined}
@@ -120,9 +120,9 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 			>
 				<SliderTrack
 					className={clsx(
-						'es:h-7 es:w-48 es:rounded-10 es:border es:border-secondary-300 es:shadow-sm',
-						'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-accent-500/50',
-						'es:disabled:bg-linear-to-r! es:disabled:from-white es:disabled:to-secondary-100',
+						'es:h-7 es:w-48 es:rounded-10 es:border es:border-gray-400 es:shadow-sm',
+						'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-color-900/50',
+						'es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200',
 					)}
 				>
 					<ColorThumb className='es:top-3.25 es:size-5 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible es:dragging:scale-110!' />
@@ -138,9 +138,9 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 				>
 					<SliderTrack
 						className={clsx(
-							'es:h-7 es:w-48 es:rounded-10 es:border es:border-secondary-300 es:shadow-sm',
-							'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-accent-500/50',
-							'es:disabled:bg-linear-to-r! es:disabled:from-white es:disabled:to-secondary-100',
+							'es:h-7 es:w-48 es:rounded-10 es:border es:border-gray-400 es:shadow-sm',
+							'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-color-900/50',
+							'es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200',
 						)}
 						style={() => {
 							const startColor = color.clone().withChannelValue('alpha', 0).toString('hsla');
@@ -170,19 +170,19 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							'es:transition-plus',
 							'es:any-focus:outline-hidden',
 							'es:inset-ring',
-							'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/30',
-							'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
-							'es:focus:placeholder:text-surface-400',
+							'es:focus-visible:ring-2 es:focus-visible:ring-color-900/30',
+							'es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-900',
+							'es:focus:placeholder:text-gray-500',
 							'es:h-8',
 							'es:px-3',
 							'es:font-mono es:text-12',
-							'es:bg-white',
-							'es:bg-linear-to-b es:from-secondary-100/0 es:from-25% es:to-secondary-100/50',
-							'es:hover:from-surface-100/0 es:hover:to-surface-100/50',
-							'es:inset-ring-secondary-400/50 es:hover:inset-ring-surface-300 es:focus:inset-ring-surface-400',
-							'es:inset-shadow-sm es:inset-shadow-secondary-100/50',
-							'es:hover:placeholder:text-surface-400',
-							'es:placeholder:text-secondary-400',
+							'es:bg-canvas',
+							'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
+							'es:hover:from-gray-200/0 es:hover:to-gray-200/50',
+							'es:inset-ring-gray-500/50 es:hover:inset-ring-gray-400 es:focus:inset-ring-gray-500',
+							'es:inset-shadow-sm es:inset-shadow-gray-200/50',
+							'es:hover:placeholder:text-gray-500',
+							'es:placeholder:text-gray-500',
 							'es:shadow-xs es:shadow-black/5',
 							'es:rounded-lg! es:focus:rounded-xl!',
 							'es:border-none!',
@@ -292,7 +292,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							<BaseControl
 								icon={
 									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-surface-400), var(--es-color-accent-500))'
+										gradient='linear-gradient(to right, var(--es-uic-gray-500), var(--es-uic-color-900))'
 										className='es:size-5!'
 										flat
 									/>
@@ -312,7 +312,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							<BaseControl
 								icon={
 									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-secondary-50), var(--es-color-secondary-100), var(--es-color-secondary-200), var(--es-color-secondary-300), var(--es-color-secondary-400), var(--es-color-secondary-500), var(--es-color-secondary-600), var(--es-color-secondary-700), var(--es-color-secondary-800), var(--es-color-secondary-900))'
+										gradient='linear-gradient(to right, var(--es-uic-gray-100), var(--es-uic-gray-200), var(--es-uic-gray-300), var(--es-uic-gray-400), var(--es-uic-gray-500), var(--es-uic-gray-900), var(--es-uic-gray-1000), var(--es-uic-gray-1100), var(--es-uic-gray-1200), var(--es-uic-gray-1400))'
 										className='es:size-5!'
 										flat
 									/>
@@ -357,7 +357,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							<BaseControl
 								icon={
 									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-surface-400), var(--es-color-accent-500))'
+										gradient='linear-gradient(to right, var(--es-uic-gray-500), var(--es-uic-color-900))'
 										className='es:size-5!'
 										flat
 									/>
@@ -377,7 +377,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							<BaseControl
 								icon={
 									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-secondary-50), var(--es-color-secondary-100), var(--es-color-secondary-200), var(--es-color-secondary-300), var(--es-color-secondary-400), var(--es-color-secondary-500), var(--es-color-secondary-600), var(--es-color-secondary-700), var(--es-color-secondary-800), var(--es-color-secondary-900))'
+										gradient='linear-gradient(to right, var(--es-uic-gray-100), var(--es-uic-gray-200), var(--es-uic-gray-300), var(--es-uic-gray-400), var(--es-uic-gray-500), var(--es-uic-gray-900), var(--es-uic-gray-1000), var(--es-uic-gray-1100), var(--es-uic-gray-1200), var(--es-uic-gray-1400))'
 										className='es:size-5!'
 										flat
 									/>

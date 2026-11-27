@@ -203,9 +203,9 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				arrow
 				text={
 					<>
-						<span className='es:block es:text-14 es:leading-none es:font-medium es:text-surface-600 es:font-roundness-100'>{__('Default', 'eightshift-ui-components')}</span>
+						<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000 es:font-roundness-100'>{__('Default', 'eightshift-ui-components')}</span>
 
-						<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-surface-500 es:tabular-nums es:font-roundness-50'>
+						<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
 							{!firstMobileFirstOverride && !lastDesktopFirstOverride ? __('Always applied, regardless of browser width.', 'eightshift-ui-components') : null}
 
 							{firstMobileFirstOverride && !isDesktopFirst
@@ -263,7 +263,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 					</>
 				}
 			>
-				<div className='es:mx-0.5 es:text-accent-700 es:icon:size-6'>
+				<div className='es:mx-0.5 es:text-color-1100 es:icon:size-6'>
 					<Icon
 						icon={overrideIcon}
 						fallback={<Icon icon={`screen${upperFirst(fallbackBreakpoint)}`} />}
@@ -386,7 +386,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<div
 					className={clsx(
 						'es:grid es:items-center es:gap-x-2 es:transition-[grid-template-columns,margin-block-end] es:duration-200',
-						detailsVisible && 'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						detailsVisible && 'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -416,7 +416,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<AnimatedVisibility
 					className={clsx(
 						'es:mb-0.5 es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
-						'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -469,7 +469,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 						<div
 							className={clsx(
 								'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
-								'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-surface-200/60',
+								'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-gray-300/60',
 								!isDesktopFirst && 'es:last:rounded-b-2xl',
 								isDesktopFirst && 'es:first:rounded-t-2xl',
 								innerContentAlign === 'start' && 'es:justify-items-start',
@@ -487,11 +487,11 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 								arrow
 								text={
 									<>
-										<span className='es:block es:text-14 es:leading-none es:font-medium es:text-surface-600 es:font-roundness-100'>
+										<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000 es:font-roundness-100'>
 											{breakpointUiData?.[realBreakpointName]?.label ?? upperFirst(realBreakpointName)}
 										</span>
 
-										<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-surface-500 es:tabular-nums es:font-roundness-50'>
+										<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
 											{!isDesktopFirst ? (
 												<>
 													{!belowOverride && value[breakpoint] !== undefined
@@ -610,7 +610,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 									</>
 								}
 							>
-								<div className={clsx('es:mx-0.5 es:transition-colors es:icon:size-6', value[breakpoint] !== undefined ? 'es:text-surface-600' : 'es:text-surface-300')}>
+								<div className={clsx('es:mx-0.5 es:transition-colors es:icon:size-6', value[breakpoint] !== undefined ? 'es:text-gray-1000' : 'es:text-gray-400')}>
 									<Icon
 										icon={breakpointUiData?.[realBreakpointName]?.icon}
 										fallback={<Icon icon={`screen${upperFirst(realBreakpointName)}`} />}
@@ -650,7 +650,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<div
 					className={clsx(
 						'es:grid es:items-center es:gap-x-2 es:transition-[grid-template-columns,margin-block-start] es:duration-150',
-						detailsVisible && 'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:transition-plus es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						detailsVisible && 'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-color-1000/25 es:transition-plus es:first:rounded-t-2xl es:last:rounded-b-2xl',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -680,7 +680,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<AnimatedVisibility
 					className={clsx(
 						'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2 es:pt-1',
-						'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',

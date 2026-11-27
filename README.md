@@ -42,6 +42,28 @@ Bun loads `lib/style.css` to sort classes using the `es:` prefix and project uti
 
 Non-Tailwind theme and SVG marker classes are explicitly allowed by `better-tailwindcss/no-unknown-classes` in `oxlint.config.ts`. Extend that list only for classes defined or consumed by the project, not for unknown `es:` utilities.
 
+## Color themes
+
+The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. Use neither class to follow the system preference at the page level. Portaled overlays inherit from their portal container, not their trigger; use `<html>` to cover overlays that mount outside the themed subtree.
+
+The existing `es-uic-theme-*` presets take their hue from the corresponding Tailwind `500` color. Both scales use all 16 React Aria lightness stops. The colored scale also uses React Aria’s chroma progression. The `gray-*` scale and the monochrome preset stay neutral.
+
+When migrating, replace `accent-*` with `color-*` and both `secondary-*` and `surface-*` with `gray-*`, using this shade mapping:
+
+| Old shade | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| New shade | 100 | 200 | 300 | 400 | 500 | 900 | 1000 | 1100 | 1200 | 1400 | 1600 |
+
+To choose a custom hue, apply `es-uic-theme-custom` and set `--es-uic-tint` on the same element. Only the hue of this color is used:
+
+```html
+<div class="es-uic-theme-custom" style="--es-uic-tint: oklch(0.6 0.16 125)">
+  <!-- Accent utilities use hue 125. -->
+</div>
+```
+
+Use `es:bg-canvas` and `es:text-ink` for adaptive surfaces and text. Literal utilities such as `es:bg-white` remain the same in both modes.
+
 ## UI font
 
 The library defaults to system fonts. To enable [Allo](https://allo.joshpuckett.me/) for sans-serif text or [DM Mono](https://fontsource.org/fonts/dm-mono) for monospace text, import either stylesheet once in the host app:

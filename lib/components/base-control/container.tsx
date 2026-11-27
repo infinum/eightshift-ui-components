@@ -86,25 +86,22 @@ const containerClasses = cva('es:inset-ring', {
 		{
 			accent: false,
 			elevated: false,
-			class: [
-				'es:bg-white es:bg-linear-to-b es:from-secondary-50/75 es:from-25% es:to-secondary-100/50 es:inset-ring-secondary-200/50',
-				'es:inset-shadow-sm es:inset-shadow-white/30',
-			],
+			class: ['es:bg-canvas es:bg-linear-to-b es:from-gray-100/75 es:from-25% es:to-gray-200/50 es:inset-ring-gray-300/50', 'es:inset-shadow-sm es:inset-shadow-white/30'],
 		},
 		{
 			accent: true,
 			elevated: false,
-			class: 'es:bg-surface-100/80 es:text-accent-900 es:inset-ring-surface-200',
+			class: 'es:bg-gray-200/80 es:text-color-1400 es:inset-ring-gray-300',
 		},
 		{
 			accent: false,
 			elevated: true,
-			class: 'es:bg-secondary-100 es:inset-shadow-white/50 es:inset-ring-secondary-200',
+			class: 'es:bg-gray-200 es:inset-shadow-white/50 es:inset-ring-gray-300',
 		},
 		{
 			accent: true,
 			elevated: true,
-			class: ['es:bg-surface-100 es:bg-linear-to-r es:from-accent-400/10 es:to-accent-400/12', 'es:text-accent-900 es:inset-shadow-white/50 es:inset-ring-accent-600/10'],
+			class: ['es:bg-gray-200 es:bg-linear-to-r es:from-color-500/10 es:to-color-500/12', 'es:text-color-1400 es:inset-shadow-white/50 es:inset-ring-color-1000/10'],
 		},
 	],
 	defaultVariants: {
@@ -258,7 +255,7 @@ const ContainerGroupBase = <T extends ElementType = 'div'>(props: ContainerGroup
 
 	return (
 		<div className={wrapClassName}>
-			<span className='es:mb-1 es:ml-2 es:inline-block es:text-12 es:font-normal es:text-surface-600 es:font-roundness-100'>{label}</span>
+			<span className='es:mb-1 es:ml-2 es:inline-block es:text-12 es:font-normal es:text-gray-1000 es:font-roundness-100'>{label}</span>
 			{inner}
 		</div>
 	);

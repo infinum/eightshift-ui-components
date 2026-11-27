@@ -34,8 +34,8 @@ export const DemoGallery = ({ groups, settings }: { groups: [DemoGroup, ...DemoG
 		<main className='es:mx-auto es:w-full es:max-w-6xl es:space-y-6 es:p-4 es:sm:p-8'>
 			<header className='es:flex es:items-start es:justify-between es:gap-4'>
 				<div className='es:space-y-1'>
-					<h1 className='es:text-3xl es:font-medium es:text-secondary-950'>Eightshift UI Components</h1>
-					<p className='es:text-sm es:text-secondary-700'>Interactive examples for testing components and their states.</p>
+					<h1 className='es:text-3xl es:font-medium es:text-gray-1600'>Eightshift UI Components</h1>
+					<p className='es:text-sm es:text-gray-1100'>Interactive examples for testing components and their states.</p>
 				</div>
 				{settings}
 			</header>
@@ -63,8 +63,8 @@ export const DemoGallery = ({ groups, settings }: { groups: [DemoGroup, ...DemoG
 						className='es:min-w-0 es:space-y-4'
 					>
 						<div className='es:space-y-1'>
-							<h2 className='es:text-xl es:font-medium es:text-secondary-950'>{title}</h2>
-							<p className='es:text-sm es:text-secondary-700'>{description}</p>
+							<h2 className='es:text-xl es:font-medium es:text-gray-1600'>{title}</h2>
+							<p className='es:text-sm es:text-gray-1100'>{description}</p>
 						</div>
 						<Tabs
 							selectedKey={id === activeGroup.id ? activeExample.id : examples[0].id}
@@ -85,8 +85,8 @@ export const DemoGallery = ({ groups, settings }: { groups: [DemoGroup, ...DemoG
 									key={example.id}
 									className='es:min-w-0'
 								>
-									<section className='es:space-y-4 es:rounded-2xl es:border es:border-secondary-200 es:bg-white es:p-4 es:sm:p-6'>
-										<h3 className='es:text-lg es:font-medium es:text-secondary-950'>{example.title}</h3>
+									<section className='es:space-y-4 es:rounded-2xl es:border es:border-gray-300 es:bg-canvas es:p-4 es:sm:p-6'>
+										<h3 className='es:text-lg es:font-medium es:text-gray-1600'>{example.title}</h3>
 										<div className={clsx('es:w-full es:min-w-0 es:space-y-4', !example.wide && 'es:max-w-xl', example.previewClassName)}>{example.content}</div>
 									</section>
 								</TabPanel>

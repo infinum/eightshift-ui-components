@@ -102,10 +102,10 @@ export const Spacer = (props: Prettify<SpacerProps>) => {
 					icon={icon}
 					label={label}
 					subtitle={subtitle}
-					className='es:shrink-0 es:text-secondary-500'
+					className='es:shrink-0 es:text-gray-900'
 				/>
 
-				{border && <div className='es:h-px es:w-full es:bg-surface-300 es:leading-3' />}
+				{border && <div className='es:h-px es:w-full es:bg-gray-400 es:leading-3' />}
 			</div>
 		);
 	}
@@ -114,7 +114,7 @@ export const Spacer = (props: Prettify<SpacerProps>) => {
 		return (
 			<div className={className}>
 				{size !== 'px' && <div className={spaceClass} />}
-				<div className={clsx('es:bg-surface-500/15', vertical ? 'es:h-full es:w-px' : 'es:h-px es:w-full')} />
+				<div className={clsx('es:bg-gray-900/15', vertical ? 'es:h-full es:w-px' : 'es:h-px es:w-full')} />
 				{size !== 'px' && <div className={spaceClass} />}
 			</div>
 		);

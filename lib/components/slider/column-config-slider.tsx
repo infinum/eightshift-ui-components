@@ -173,8 +173,8 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									'es:rounded-l-xl es:rounded-r-sm',
 									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-									!disabled && ['es:bg-surface-200', 'es:bg-linear-to-b es:from-surface-700/0 es:from-25% es:to-surface-700/5', 'es:inset-ring es:inset-ring-surface-300/20'],
-									disabled && 'es:bg-secondary-200',
+									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
+									disabled && 'es:bg-gray-300',
 									!disableOffset && 'es:mr-1.25',
 									value[0] < 2 && 'es:hidden',
 								)}
@@ -187,8 +187,8 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									'es:rounded-l-sm es:rounded-r-xl',
 									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-									!disabled && ['es:bg-surface-200', 'es:bg-linear-to-b es:from-surface-700/0 es:from-25% es:to-surface-700/5', 'es:inset-ring es:inset-ring-surface-300/20'],
-									disabled && 'es:bg-secondary-200',
+									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
+									disabled && 'es:bg-gray-300',
 									!disableWidth && 'es:ml-1.25',
 									value[1] === columns && 'es:hidden',
 								)}
@@ -205,11 +205,11 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									value[0] === 1 && 'es:ml-1.75',
 									value[1] === columns && 'es:mr-1.75',
 									!disabled && [
-										'es:bg-accent-500 es:bg-linear-to-b es:from-accent-100/15 es:from-25% es:to-accent-100/0',
-										'es:inset-ring es:inset-ring-accent-700/10',
-										'es:inset-shadow-sm es:inset-shadow-accent-50/30',
+										'es:bg-color-900 es:bg-linear-to-b es:from-color-200/15 es:from-25% es:to-color-200/0',
+										'es:inset-ring es:inset-ring-color-1100/10',
+										'es:inset-shadow-sm es:inset-shadow-color-100/30',
 									],
-									disabled && 'es:bg-secondary-400',
+									disabled && 'es:bg-gray-500',
 								)}
 								style={{
 									gridColumn: `${value[0]} / span ${value[1] - value[0] + 1}`,
@@ -223,7 +223,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 										'es:row-span-1 es:row-start-1 es:place-self-center es:select-none',
 										'es:icon:size-2 es:icon:stroke-3',
 										'es:transition es:duration-300 es:ease-spring-smooth',
-										marker >= value[0] - 1 && marker < value[1] ? 'es:text-accent-900' : 'es:text-surface-400',
+										marker >= value[0] - 1 && marker < value[1] ? 'es:text-color-1400' : 'es:text-gray-500',
 										disabled && 'es:opacity-0',
 										!disableOffset && index === 0 && value[0] === 2 && 'es:-translate-x-px',
 										!disableWidth && index === columns - 1 && value[1] === columns - 1 && 'es:translate-x-px',
@@ -242,10 +242,10 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									key={marker}
 									className={clsx(
 										'es:row-span-1 es:row-start-1 es:size-0.75 es:place-self-center es:rounded-2xl',
-										!disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-accent-50',
-										!disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-surface-500',
-										disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-secondary-300',
-										disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-secondary-400',
+										!disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-color-100',
+										!disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-gray-900',
+										disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-gray-400',
+										disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-gray-500',
 										showOuterAsGutter && (index === 0 || index === columns - 1) && 'es:hidden',
 									)}
 									style={{ gridColumn: index + 1 }}
@@ -275,13 +275,13 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 										className={clsx(
 											'es:static! es:row-span-1 es:row-start-1 es:h-full es:w-1 es:rounded-md es:transition es:duration-300',
 											'es:origin-center',
-											'es:ring-accent-500 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
+											'es:ring-color-900 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
 											'es:transform-none!',
-											'es:disabled:bg-secondary-400 es:dragging:bg-accent-600',
-											'es:outline-offset-2 es:outline-accent-500/40 es:focus-visible:outline-2',
-											'es:bg-accent-500',
-											'es:hover:ring-accent-600',
-											'es:dragging:bg-accent-600 es:dragging:ring-accent-600',
+											'es:disabled:bg-gray-500 es:dragging:bg-color-1000',
+											'es:outline-offset-2 es:outline-color-900/40 es:focus-visible:outline-2',
+											'es:bg-color-900',
+											'es:hover:ring-color-1000',
+											'es:dragging:bg-color-1000 es:dragging:ring-color-1000',
 											!disabled && 'es:hover:not-dragging:cursor-grab',
 											index === 0 && disableOffset && 'es:hidden',
 											index === 1 && disableWidth && 'es:hidden',
@@ -300,7 +300,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 												<motion.div
 													className={clsx(
 														'es:absolute es:bottom-12 es:h-6 es:w-fit es:min-w-5 es:-translate-x-1/2 es:text-nowrap',
-														'es:bg-surface-50/80 es:text-surface-700',
+														'es:bg-gray-100/80 es:text-gray-1100',
 														'es:backdrop-blur-xs',
 														'es:text-12 es:leading-none',
 														'es:rounded-lg es:px-2 es:py-1',
@@ -358,7 +358,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
  * <ColumnConfigSliderOutput />
  */
 export const ColumnConfigSliderOutput = ({ showOuterAsGutter }: Prettify<ColumnConfigSliderOutputProps>) => (
-	<ReactAriaSliderOutput className={clsx('es:text-xs es:text-secondary-600 es:tabular-nums')}>
+	<ReactAriaSliderOutput className={clsx('es:text-xs es:text-gray-1000 es:tabular-nums')}>
 		{({ state }) => {
 			const columns = state.getThumbMaxValue(1);
 			const offset = parseInt(state.getThumbValueLabel(0), 10);

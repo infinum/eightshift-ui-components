@@ -98,24 +98,24 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 				'es:px-3 es:py-1.75',
 				'es:not-has-any-icon:pl-3.5',
 				isSelected && [
-					'es:bg-accent-50',
+					'es:bg-color-100',
 					'es:rounded-2xl',
 					'es:before-selected:rounded-b-md',
 					'es:after-selected:rounded-t-md',
-					'es:focus-visible:rounded-3xl es:focus-visible:bg-white/90 es:focus-visible:text-accent-700',
+					'es:focus-visible:rounded-3xl es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1100',
 					'es:pressed:rounded-4xl',
-					'es:hover:bg-accent-100 es:hover:text-accent-800',
-					'es:text-accent-800',
+					'es:hover:bg-color-200 es:hover:text-color-1200',
+					'es:text-color-1200',
 				],
 				!isSelected && [
-					'es:bg-surface-50/90',
+					'es:bg-gray-100/90',
 					'es:rounded-md',
 					'es:first:rounded-t-xl es:last:rounded-b-xl',
 					'es:before-current:rounded-b-xl es:after-current:rounded-t-xl',
 					'es:hover:rounded-2xl es:pressed:rounded-3xl',
-					'es:focus-visible:rounded-2xl es:focus-visible:bg-white/90 es:focus-visible:text-accent-950',
-					'es:hover:bg-surface-100/90 es:hover:text-accent-900',
-					'es:text-accent-950',
+					'es:focus-visible:rounded-2xl es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1600',
+					'es:hover:bg-gray-200/90 es:hover:text-color-1400',
+					'es:text-color-1600',
 				],
 				'es:any-focus:outline-hidden',
 			)
@@ -133,8 +133,8 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 							'es:size-5 es:rounded-3xl es:transition',
 							'es:flex es:shrink-0 es:items-center es:justify-center',
 							'es:ml-auto es:overflow-clip',
-							isSelected && 'es:bg-accent-700/15 es:text-accent-900',
-							!isSelected && 'es:bg-surface-800/7',
+							isSelected && 'es:bg-color-1100/15 es:text-color-1400',
+							!isSelected && 'es:bg-gray-1200/7',
 						)}
 					>
 						<AnimatedVisibility
@@ -228,9 +228,9 @@ export const SelectClearButton = ({ multi = false }: Prettify<SelectClearButtonP
 			className={clsx(
 				'es:flex es:items-center es:justify-center',
 				'es:rounded-md es:hover:rounded-lg es:pressed:rounded-xl',
-				'es:text-secondary-600 es:hover:bg-red-700/4 es:hover:text-red-700 es:disabled:text-secondary-300',
+				'es:text-gray-1000 es:hover:bg-red-700/4 es:hover:text-status-red-700 es:disabled:text-gray-400',
 				'es:h-7 es:px-1',
-				'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/50 es:any-focus:outline-hidden',
+				'es:focus-visible:ring-2 es:focus-visible:ring-color-900/50 es:any-focus:outline-hidden',
 				'es:transition-plus',
 				isEmpty ? 'es:hidden' : 'es:flex',
 			)}

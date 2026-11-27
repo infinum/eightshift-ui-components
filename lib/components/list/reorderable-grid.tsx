@@ -85,7 +85,7 @@ const RowControls = ({
 						aria-label={`${__('Reorder', 'eightshift-ui-components')}: ${label}`}
 						isDisabled={dragDisabled}
 						className={clsx(
-							'es:grid es:size-8 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-md es:text-secondary-500 es:hover:bg-secondary-100 es:focus-visible:ring-2 es:focus-visible:ring-accent-500/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-4',
+							'es:grid es:size-8 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-md es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-4',
 							insetGrip && 'es:absolute es:inset-s-full es:w-3! es:focus:inset-s-0 es:focus:w-6!',
 							'es:group-focus-within/reorderable-row:opacity-100! es:group-hover/reorderable-row:opacity-100! es:focus:opacity-100! es:motion-safe:transition-opacity',
 							moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
@@ -105,7 +105,7 @@ const RowControls = ({
 				aria-label={__('Select', 'eightshift-ui-components')}
 				className='es:group/selection es:grid es:size-8 es:shrink-0 es:cursor-pointer es:place-items-center'
 			>
-				<span className='es:grid es:size-5 es:place-items-center es:rounded-sm es:inset-ring es:inset-ring-secondary-300 es:group-focus-visible/selection:ring-2 es:group-focus-visible/selection:ring-accent-500/40 es:group-selected/selection:bg-accent-600 es:group-selected/selection:text-white es:group-selected/selection:inset-ring-accent-700 es:icon:size-3.5'>
+				<span className='es:grid es:size-5 es:place-items-center es:rounded-sm es:inset-ring es:inset-ring-gray-400 es:group-focus-visible/selection:ring-2 es:group-focus-visible/selection:ring-color-900/40 es:group-selected/selection:bg-color-1000 es:group-selected/selection:text-white es:group-selected/selection:inset-ring-color-1100 es:icon:size-3.5'>
 					<span
 						aria-hidden='true'
 						className='es:invisible es:group-selected/selection:visible'
@@ -184,7 +184,7 @@ export const ReorderableGrid = <Item extends object>({
 			const row = rows[index];
 
 			return (
-				<div className='es:flex es:max-w-56 es:items-center es:gap-1.5 es:rounded-lg es:bg-accent-100 es:px-2.5 es:py-1.5 es:text-sm es:font-medium es:text-accent-900 es:icon:size-4 es:icon:shrink-0'>
+				<div className='es:flex es:max-w-56 es:items-center es:gap-1.5 es:rounded-lg es:bg-color-200 es:px-2.5 es:py-1.5 es:text-sm es:font-medium es:text-color-1400 es:icon:size-4 es:icon:shrink-0'>
 					{reorderGrabberV}
 					<span className='es:truncate'>{row ? getLabel(row.item, index) : __('Reorder', 'eightshift-ui-components')}</span>
 				</div>
@@ -195,7 +195,7 @@ export const ReorderableGrid = <Item extends object>({
 				return (
 					<DropIndicator
 						target={target}
-						className='es:pointer-events-none es:shrink-0 es:rounded-2xl es:bg-accent-100 es:inset-ring es:inset-ring-accent-400'
+						className='es:pointer-events-none es:shrink-0 es:rounded-2xl es:bg-color-200 es:inset-ring es:inset-ring-color-500'
 					>
 						<div
 							aria-hidden='true'
@@ -209,7 +209,7 @@ export const ReorderableGrid = <Item extends object>({
 			return (
 				<DropIndicator
 					target={target}
-					className='es:relative es:z-10 es:h-0 es:outline-hidden es:drop-target:after:absolute es:drop-target:after:inset-x-0 es:drop-target:after:-top-px es:drop-target:after:h-0.5 es:drop-target:after:rounded-full es:drop-target:after:bg-accent-500'
+					className='es:relative es:z-10 es:h-0 es:outline-hidden es:drop-target:after:absolute es:drop-target:after:inset-x-0 es:drop-target:after:-top-px es:drop-target:after:h-0.5 es:drop-target:after:rounded-full es:drop-target:after:bg-color-900'
 				/>
 			);
 		},
@@ -284,7 +284,7 @@ export const ReorderableGrid = <Item extends object>({
 							textValue={rowLabel}
 							data-reorderable-row
 							className={clsx(
-								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-xl es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-accent-500/40',
+								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-xl es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
 								mouseDrag &&
 									'es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:-mbe-(--reorder-row-gap) es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:h-0 es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:overflow-hidden es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:opacity-0',
 							)}

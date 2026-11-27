@@ -55,11 +55,11 @@ const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden
 		<div
 			{...rest}
 			className={clsx(
-				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-2 es:overflow-clip es:rounded-2xl es:border es:border-surface-200 es:bg-surface-50 es:p-2',
+				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-2 es:overflow-clip es:rounded-2xl es:border es:border-gray-300 es:bg-gray-100 es:p-2',
 				className,
 			)}
 		>
-			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-2 es:rounded-xl es:bg-white/50 es:px-2 es:py-4 es:font-mono es:text-sm es:text-surface-700 es:inset-ring es:inset-ring-surface-100 es:icon:size-6 es:icon:text-surface-500'>
+			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-2 es:rounded-xl es:bg-canvas/50 es:px-2 es:py-4 es:font-mono es:text-sm es:text-gray-1100 es:inset-ring es:inset-ring-gray-200 es:icon:size-6 es:icon:text-gray-900'>
 				{icon}
 				<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
 			</div>
@@ -103,11 +103,11 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 					<div
 						className={clsx(
 							'es:relative es:isolate es:grid es:aspect-3-2 es:grid-cols-1 es:flex-col es:justify-between es:gap-y-2 es:overflow-clip es:rounded-2xl es:border es:transition',
-							!hasError && hasAnalysed ? 'es:border-secondary-200' : 'es:border-secondary-200/0',
+							!hasError && hasAnalysed ? 'es:border-gray-300' : 'es:border-gray-300/0',
 							!hasError && hasAnalysed && !isTransparent && 'es:group es:grid-rows-1',
 							((hasAnalysed && isTransparent) || hasError) && 'es:h-fit es:grid-rows-[minmax(0,1fr)_auto] es:p-2',
-							!hasError && !hasAnalysed && 'es:shimmer-dark es:bg-surface-100',
-							hasError && 'es:border-surface-100 es:bg-surface-50',
+							!hasError && !hasAnalysed && 'es:shimmer-dark es:bg-gray-200',
+							hasError && 'es:border-gray-200 es:bg-gray-100',
 							className,
 						)}
 						style={

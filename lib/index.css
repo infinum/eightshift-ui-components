@@ -41,43 +41,6 @@
 	--aspect-3-2: 3 / 2;
 	--aspect-cinema: 21 / 9;
 
-	/* Theme colors */
-	--color-secondary-50: var(--es-color-neutral-50);
-	--color-secondary-100: var(--es-color-neutral-100);
-	--color-secondary-200: var(--es-color-neutral-200);
-	--color-secondary-300: var(--es-color-neutral-300);
-	--color-secondary-400: var(--es-color-neutral-400);
-	--color-secondary-500: var(--es-color-neutral-500);
-	--color-secondary-600: var(--es-color-neutral-600);
-	--color-secondary-700: var(--es-color-neutral-700);
-	--color-secondary-800: var(--es-color-neutral-800);
-	--color-secondary-900: var(--es-color-neutral-900);
-	--color-secondary-950: var(--es-color-neutral-950);
-
-	--color-accent-50: var(--es-color-teal-50);
-	--color-accent-100: var(--es-color-teal-100);
-	--color-accent-200: var(--es-color-teal-200);
-	--color-accent-300: var(--es-color-teal-300);
-	--color-accent-400: var(--es-color-teal-400);
-	--color-accent-500: var(--es-color-teal-500);
-	--color-accent-600: var(--es-color-teal-600);
-	--color-accent-700: var(--es-color-teal-700);
-	--color-accent-800: var(--es-color-teal-800);
-	--color-accent-900: var(--es-color-teal-900);
-	--color-accent-950: var(--es-color-teal-950);
-
-	--color-surface-50: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-50));
-	--color-surface-100: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-100));
-	--color-surface-200: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-200));
-	--color-surface-300: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-300));
-	--color-surface-400: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-400));
-	--color-surface-500: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-500));
-	--color-surface-600: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-600));
-	--color-surface-700: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-700));
-	--color-surface-800: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-800));
-	--color-surface-900: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-900));
-	--color-surface-950: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-950));
-
 	/* Easings */
 
 	--ease-spring-smooth: var(--motion-spring-smooth);
@@ -99,6 +62,71 @@
 	--transition-property-plus-m: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events, border-radius, font-variation-settings, margin;
 	--transition-property-plus-size: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events, border-radius, font-variation-settings, width, height;
 }
+
+@theme inline {
+	--color-gray-*: initial;
+	--color-color-100: var(--es-uic-color-100);
+	--color-color-200: var(--es-uic-color-200);
+	--color-color-300: var(--es-uic-color-300);
+	--color-color-400: var(--es-uic-color-400);
+	--color-color-500: var(--es-uic-color-500);
+	--color-color-600: var(--es-uic-color-600);
+	--color-color-700: var(--es-uic-color-700);
+	--color-color-800: var(--es-uic-color-800);
+	--color-color-900: var(--es-uic-color-900);
+	--color-color-1000: var(--es-uic-color-1000);
+	--color-color-1100: var(--es-uic-color-1100);
+	--color-color-1200: var(--es-uic-color-1200);
+	--color-color-1300: var(--es-uic-color-1300);
+	--color-color-1400: var(--es-uic-color-1400);
+	--color-color-1500: var(--es-uic-color-1500);
+	--color-color-1600: var(--es-uic-color-1600);
+	--color-gray-100: var(--es-uic-gray-100);
+	--color-gray-200: var(--es-uic-gray-200);
+	--color-gray-300: var(--es-uic-gray-300);
+	--color-gray-400: var(--es-uic-gray-400);
+	--color-gray-500: var(--es-uic-gray-500);
+	--color-gray-600: var(--es-uic-gray-600);
+	--color-gray-700: var(--es-uic-gray-700);
+	--color-gray-800: var(--es-uic-gray-800);
+	--color-gray-900: var(--es-uic-gray-900);
+	--color-gray-1000: var(--es-uic-gray-1000);
+	--color-gray-1100: var(--es-uic-gray-1100);
+	--color-gray-1200: var(--es-uic-gray-1200);
+	--color-gray-1300: var(--es-uic-gray-1300);
+	--color-gray-1400: var(--es-uic-gray-1400);
+	--color-gray-1500: var(--es-uic-gray-1500);
+	--color-gray-1600: var(--es-uic-gray-1600);
+
+	--color-status-blue-100: var(--es-uic-status-blue-100);
+	--color-status-blue-600: var(--es-uic-status-blue-600);
+	--color-status-blue-700: var(--es-uic-status-blue-700);
+	--color-status-blue-950: var(--es-uic-status-blue-950);
+	--color-status-green-100: var(--es-uic-status-green-100);
+	--color-status-green-600: var(--es-uic-status-green-600);
+	--color-status-green-700: var(--es-uic-status-green-700);
+	--color-status-green-950: var(--es-uic-status-green-950);
+	--color-status-indigo-100: var(--es-uic-status-indigo-100);
+	--color-status-indigo-600: var(--es-uic-status-indigo-600);
+	--color-status-indigo-700: var(--es-uic-status-indigo-700);
+	--color-status-indigo-900: var(--es-uic-status-indigo-900);
+	--color-status-orange-100: var(--es-uic-status-orange-100);
+	--color-status-orange-600: var(--es-uic-status-orange-600);
+	--color-status-orange-700: var(--es-uic-status-orange-700);
+	--color-status-orange-950: var(--es-uic-status-orange-950);
+	--color-status-red-100: var(--es-uic-status-red-100);
+	--color-status-red-50: var(--es-uic-status-red-50);
+	--color-status-red-600: var(--es-uic-status-red-600);
+	--color-status-red-700: var(--es-uic-status-red-700);
+	--color-status-red-900: var(--es-uic-status-red-900);
+	--color-status-red-950: var(--es-uic-status-red-950);
+
+	--color-canvas: var(--es-uic-canvas);
+	--color-ink: var(--es-uic-ink);
+	--color-on-accent: var(--es-uic-on-accent);
+}
+
+@custom-variant overridable (:where(&));
 
 @custom-variant focus-visible {
 	&:is(:focus-visible:not(:focus), [data-rac][data-focus-visible]) {
@@ -257,7 +285,7 @@
 }
 
 @utility accent-text-shadow {
-	text-shadow: 0 1px 0 color-mix(in oklab, var(--es-color-accent-900) 25%, transparent);
+	text-shadow: 0 1px 0 color-mix(in oklab, var(--es-uic-color-1400) 25%, transparent);
 }
 
 @keyframes es-uic-shimmer {

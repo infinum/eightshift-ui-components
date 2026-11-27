@@ -81,10 +81,10 @@ const inputClass = cva(
 		'es:transition-plus',
 		'es:any-focus:outline-hidden',
 		'es:inset-ring!',
-		'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/30',
-		'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
+		'es:focus-visible:ring-2 es:focus-visible:ring-color-900/30',
+		'es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-900',
 		'es:pr-10 es:placeholder-shown:pr-0',
-		'es:focus:placeholder:text-surface-400',
+		'es:focus:placeholder:text-gray-500',
 		'es:font-normal es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0',
 	],
 	{
@@ -113,13 +113,13 @@ const inputClass = cva(
 				flat: false,
 				disabled: false,
 				class: [
-					'es:bg-white',
-					'es:bg-linear-to-b es:from-secondary-100/0 es:from-25% es:to-secondary-100/50',
-					'es:hover:from-surface-100/0 es:hover:to-surface-100/50',
-					'es:inset-ring-secondary-400/50 es:hover:inset-ring-surface-300 es:focus:inset-ring-surface-400',
-					'es:inset-shadow-sm es:inset-shadow-secondary-100/50',
-					'es:hover:placeholder:text-surface-400',
-					'es:placeholder:text-secondary-400',
+					'es:bg-canvas',
+					'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
+					'es:hover:from-gray-200/0 es:hover:to-gray-200/50',
+					'es:inset-ring-gray-500/50 es:hover:inset-ring-gray-400 es:focus:inset-ring-gray-500',
+					'es:inset-shadow-sm es:inset-shadow-gray-200/50',
+					'es:hover:placeholder:text-gray-500',
+					'es:placeholder:text-gray-500',
 					'es:shadow-xs! es:shadow-black/5',
 				],
 			},
@@ -127,17 +127,17 @@ const inputClass = cva(
 				flat: true,
 				disabled: false,
 				class: [
-					'es:inset-ring-secondary-100',
-					'es:focus:text-accent-950',
-					'es:placeholder:text-secondary-500/80',
-					'es:bg-secondary-100 es:focus:bg-surface-50',
-					'es:inset-ring-secondary-200/15 es:hover:inset-ring-secondary-200/65 es:focus:inset-ring-surface-200',
+					'es:inset-ring-gray-200',
+					'es:focus:text-color-1600',
+					'es:placeholder:text-gray-900/80',
+					'es:bg-gray-200 es:focus:bg-gray-100',
+					'es:inset-ring-gray-300/15 es:hover:inset-ring-gray-300/65 es:focus:inset-ring-gray-300',
 					'es:shadow-none!',
 				],
 			},
 			{
 				disabled: true,
-				class: ['es:bg-white es:text-secondary-400 es:inset-ring-secondary-200'],
+				class: ['es:bg-canvas es:text-gray-500 es:inset-ring-gray-300'],
 			},
 		],
 		defaultVariants: { disabled: false, flat: false, inline: false },
@@ -260,7 +260,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 			allowsCustomValue
 			allowsEmptyCollection
 			isDisabled={disabled}
-			className='es:selection:bg-surface-100 es:selection:text-accent-800'
+			className='es:selection:bg-gray-200 es:selection:text-color-1200'
 		>
 			<BaseControl
 				icon={icon}
@@ -287,15 +287,15 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							onPress={() => {
 								onChange?.({ url: undefined, isAnchor: false });
 							}}
-							className='es:rounded-xs es:transition-plus es:focus-visible:rounded-md es:focus-visible:bg-surface-200 es:focus-visible:text-accent-900 es:any-focus:outline-hidden'
+							className='es:rounded-xs es:transition-plus es:focus-visible:rounded-md es:focus-visible:bg-gray-300 es:focus-visible:text-color-1400 es:any-focus:outline-hidden'
 						>
 							{!(shouldShowSuggestions && suggestionList.isLoading) ? (
 								<Tooltip text={__('Clear', 'eightshift-ui-components')}>
 									<div
 										className={clsx(
 											'es:opacity-0 es:group-focus-within:opacity-100 es:group-hover:opacity-100 es:focus-visible:opacity-100',
-											'es:flex es:size-8 es:items-center es:justify-center es:rounded-md es:text-secondary-600 es:backdrop-blur-sm es:transition',
-											'es:hover:bg-red-600/5 es:hover:text-red-600',
+											'es:flex es:size-8 es:items-center es:justify-center es:rounded-md es:text-gray-1000 es:backdrop-blur-sm es:transition',
+											'es:hover:bg-red-600/5 es:hover:text-status-red-600',
 											'es:icon:size-6',
 										)}
 									>
@@ -320,9 +320,9 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							'es:min-w-72 es:rounded-xl es:outline-hidden',
 							'es:has-first-selected:rounded-t-18!',
 							'es:has-last-selected:rounded-b-18!',
-							'es:inset-ring es:inset-ring-surface-500/10',
+							'es:inset-ring es:inset-ring-gray-900/10',
 							'es:inset-shadow-sm es:inset-shadow-white/50',
-							noResults ? 'es:bg-surface-50/50' : 'es:bg-surface-50/65',
+							noResults ? 'es:bg-gray-100/50' : 'es:bg-gray-100/65',
 							noResults ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
 							noResults ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
 							'es:backdrop-saturate-125',
@@ -347,7 +347,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							label={__('No results', 'eightshift-ui-components')}
 							subtitle={__('Try a different search term', 'eightshift-ui-components')}
 							className='es:mx-auto es:w-fit es:flex-col es:items-center es:gap-2.5 es:p-4'
-							iconClassName='es:text-accent-50 es:bg-linear-to-br es:from-accent-600 es:to-accent-700 es:p-2 es:rounded-full es:icon:size-7!'
+							iconClassName='es:text-color-100 es:bg-linear-to-br es:from-color-1000 es:to-color-1100 es:p-2 es:rounded-full es:icon:size-7!'
 							labelClassName='es:mx-auto'
 							subtitleClassName='es:mx-auto'
 							fullSizeSubtitle
@@ -379,11 +379,11 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 											className={clsx(
 												'es:transition-plus',
 												'es:px-2 es:py-2.5',
-												'es:rounded-sm es:bg-accent-900/4 es:first:rounded-t-lg es:last:rounded-b-lg es:before-current:rounded-b-lg es:after-current:rounded-t-lg',
-												'es:focus-visible:rounded-2xl es:focus-visible:bg-surface-200/65 es:focus-visible:text-accent-950',
-												'es:hover:rounded-2xl es:hover:bg-surface-200/50 es:hover:text-accent-900',
+												'es:rounded-sm es:bg-color-1400/4 es:first:rounded-t-lg es:last:rounded-b-lg es:before-current:rounded-b-lg es:after-current:rounded-t-lg',
+												'es:focus-visible:rounded-2xl es:focus-visible:bg-gray-300/65 es:focus-visible:text-color-1600',
+												'es:hover:rounded-2xl es:hover:bg-gray-300/50 es:hover:text-color-1400',
 												'es:pressed:rounded-3xl!',
-												'es:text-surface-950',
+												'es:text-gray-1600',
 											)}
 											textValue={itemUrl}
 										>
@@ -393,7 +393,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 												subtitle={itemUrl.replace(location.origin, '').replace(/\/$/, '')}
 												className='es:select-none'
 												subtitleClassName='es:font-normal! es:font-roundness-100!'
-												iconClassName='es:p-1 es:text-accent-900 es:bg-surface-50/65 es:rounded-md'
+												iconClassName='es:p-1 es:text-color-1400 es:bg-gray-100/65 es:rounded-md'
 												noColor
 											/>
 										</ListBoxItem>
@@ -404,27 +404,27 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							{keyboardShortcuts ? (
 								<div className='es:flex es:flex-wrap es:items-center es:justify-end-safe es:gap-x-4 es:gap-y-0.5 es:px-2.5 es:pt-0.5 es:pb-2'>
 									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											&darr;
 										</kbd>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											&uarr;
 										</kbd>
-										<span className='es:text-12 es:font-normal es:text-surface-700 es:font-roundness-100 es:text-box-trim'>{__('Navigate', 'eightshift-ui-components')}</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Navigate', 'eightshift-ui-components')}</span>
 									</div>
 
 									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											&crarr;
 										</kbd>
-										<span className='es:text-12 es:font-normal es:text-surface-700 es:font-roundness-100 es:text-box-trim'>{__('Select', 'eightshift-ui-components')}</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Select', 'eightshift-ui-components')}</span>
 									</div>
 
 									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:h-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:px-0.75 es:font-sans es:text-10 es:font-weight-450 es:text-surface-600 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:h-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:px-0.75 es:font-sans es:text-10 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											Esc
 										</kbd>
-										<span className='es:text-12 es:font-normal es:text-surface-700 es:font-roundness-100 es:text-box-trim'>{__('Hide', 'eightshift-ui-components')}</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Hide', 'eightshift-ui-components')}</span>
 									</div>
 								</div>
 							) : null}

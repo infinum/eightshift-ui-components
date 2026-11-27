@@ -157,7 +157,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 			className={({ isEntering, isExiting }) =>
 				clsx(
 					'es:font-sans',
-					'es:rounded-2xl es:bg-linear-to-br es:from-surface-50/90 es:to-surface-50/90 es:shadow-xl es:inset-ring es:inset-ring-surface-500/15 es:outline-hidden',
+					'es:rounded-2xl es:bg-linear-to-br es:from-gray-100/90 es:to-gray-100/90 es:shadow-xl es:inset-ring es:inset-ring-gray-900/15 es:outline-hidden',
 					'es:backdrop-blur-xl es:backdrop-brightness-110 es:backdrop-saturate-115',
 					'es:inset-shadow-sm es:inset-shadow-white/30',
 					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
@@ -182,7 +182,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 						height={12}
 						viewBox='0 0 12 12'
 						className={clsx(
-							'es:block es:fill-surface-50 es:stroke-surface-500/10 es:stroke-1',
+							'es:block es:fill-gray-100 es:stroke-gray-900/10 es:stroke-1',
 							'es:group-placement-top:-translate-y-px',
 							'es:group-placement-bottom:translate-y-px es:group-placement-bottom:rotate-180',
 							'es:group-placement-left:-translate-x-px es:group-placement-left:-rotate-90',

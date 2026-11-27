@@ -16,7 +16,7 @@ const radioClasses = cva(
 		'es:transition-plus es:duration-300 es:ease-spring-smooth',
 		'es:inset-ring',
 		'es:any-focus:outline-hidden',
-		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-accent-500/30',
+		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-color-900/30',
 	],
 	{
 		variants: {
@@ -39,32 +39,32 @@ const radioClasses = cva(
 				checked: false,
 				disabled: false,
 				class: [
-					'es:bg-secondary-50 es:inset-ring-secondary-300/60',
+					'es:bg-gray-100 es:inset-ring-gray-400/60',
 					'es:from-black/1 es:to-black/5',
-					'es:hover:bg-surface-100 es:hover:inset-ring-surface-300/60',
+					'es:hover:bg-gray-200 es:hover:inset-ring-gray-400/60',
 					'es:inset-shadow-white/50',
-					'es:group-focus-visible:inset-ring-accent-500',
+					'es:group-focus-visible:inset-ring-color-900',
 				],
 			},
 			{
 				checked: true,
 				disabled: false,
 				class: [
-					'es:bg-accent-600 es:text-white es:inset-ring-accent-800/5',
-					'es:from-accent-50/10 es:to-accent-50/2',
-					'es:inset-shadow-accent-50/35',
-					'es:group-focus-visible:inset-ring-accent-950',
+					'es:bg-color-1000 es:text-on-accent es:inset-ring-color-1200/5',
+					'es:from-color-100/10 es:to-color-100/2',
+					'es:inset-shadow-color-100/35',
+					'es:group-focus-visible:inset-ring-color-1600',
 				],
 			},
 			{
 				checked: true,
 				disabled: true,
-				class: ['es:bg-secondary-400 es:text-white es:inset-ring-secondary-400'],
+				class: ['es:bg-gray-500 es:text-on-accent es:inset-ring-gray-500'],
 			},
 			{
 				checked: false,
 				disabled: true,
-				class: ['es:bg-white es:text-secondary-50 es:inset-ring-secondary-300', 'es:bg-linear-to-b es:from-secondary-800/0 es:to-secondary-800/3'],
+				class: ['es:bg-canvas es:text-gray-100 es:inset-ring-gray-400', 'es:bg-linear-to-b es:from-gray-1200/0 es:to-gray-1200/3'],
 			},
 		],
 		defaultVariants: {
@@ -103,12 +103,12 @@ const radioContainerClass = cva('es:flex es:items-center-safe es:gap-2', {
 		{
 			checked: false,
 			design: ['segmented', 'segmentedHorizontal'],
-			class: ['es:bg-white es:bg-linear-to-b es:from-secondary-50/75 es:from-25% es:to-secondary-100/50 es:inset-ring-secondary-200/50', 'es:rounded-md es:hover:rounded-18'],
+			class: ['es:bg-canvas es:bg-linear-to-b es:from-gray-100/75 es:from-25% es:to-gray-200/50 es:inset-ring-gray-300/50', 'es:rounded-md es:hover:rounded-18'],
 		},
 		{
 			checked: true,
 			design: ['segmented', 'segmentedHorizontal'],
-			class: 'es:rounded-3xl es:bg-surface-100 es:text-accent-900 es:inset-ring-accent-600/10',
+			class: 'es:rounded-3xl es:bg-gray-200 es:text-color-1400 es:inset-ring-color-1000/10',
 		},
 		{
 			design: 'segmented',
@@ -228,7 +228,7 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 								className={clsx('es:icon:size-3 es:icon:stroke-2', disabled && 'es:opacity-55')}
 								noInitial
 							>
-								<div className={clsx('es:size-2 es:rounded-full es:bg-accent-50', !disabled && 'es:shadow-xs es:shadow-accent-950/30')} />
+								<div className={clsx('es:size-2 es:rounded-full es:bg-color-100', !disabled && 'es:shadow-xs es:shadow-color-1600/30')} />
 							</AnimatedVisibility>
 						</div>
 
@@ -237,7 +237,7 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 								icon={alignEnd && icon}
 								label={label}
 								subtitle={subtitle}
-								className={clsx(labelClassName, disabled && 'es:text-secondary-300')}
+								className={clsx(labelClassName, disabled && 'es:text-gray-400')}
 								inlineSubtitle={inlineSubtitle}
 								fullSizeSubtitle
 								noColor

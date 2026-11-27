@@ -29,9 +29,9 @@ import {
 import { animationGeneric, columnGuttersLr, dropdownClose, fieldLabel, group, layoutAlt, newTab, options, previewResponsive, responsive, verticalSpacing } from '../lib/icons';
 import type { DemoGroup } from './DemoGallery';
 
-const muted = 'es:text-sm es:text-secondary-700';
-const frame = 'es:min-w-0 es:rounded-xl es:border es:border-secondary-200 es:bg-secondary-50 es:p-4';
-const previewHeading = 'es:text-xl es:font-medium es:text-secondary-950';
+const muted = 'es:text-sm es:text-gray-1100';
+const frame = 'es:min-w-0 es:rounded-xl es:border es:border-gray-300 es:bg-gray-100 es:p-4';
+const previewHeading = 'es:text-xl es:font-medium es:text-gray-1600';
 
 function BlockPreview({ label, children }: { label: string; children: ReactNode }) {
 	return (
@@ -39,7 +39,7 @@ function BlockPreview({ label, children }: { label: string; children: ReactNode 
 			aria-label={label}
 			className={`${frame} es:space-y-2`}
 		>
-			<p className='es:text-xs es:font-medium es:text-secondary-700'>{label}</p>
+			<p className='es:text-xs es:font-medium es:text-gray-1100'>{label}</p>
 			{children}
 		</section>
 	);
@@ -141,7 +141,7 @@ function BaseControlExample() {
 					aria-describedby={`${selectId}-help`}
 					value={days}
 					onChange={(event) => setDays(event.target.value)}
-					className='es:rounded-md es:border es:border-secondary-300 es:bg-white es:p-2'
+					className='es:rounded-md es:border es:border-gray-400 es:bg-canvas es:p-2'
 				>
 					<option value='1'>1 day</option>
 					<option value='3'>3 days</option>
@@ -187,7 +187,7 @@ function VisibilityExample() {
 					noInitial
 					transition='slideFade'
 				>
-					<p className='es:rounded-lg es:bg-accent-100 es:p-3 es:text-sm es:text-accent-950'>The outdoor pool is closed on Monday for maintenance.</p>
+					<p className='es:rounded-lg es:bg-color-200 es:p-3 es:text-sm es:text-color-1600'>The outdoor pool is closed on Monday for maintenance.</p>
 				</AnimatedVisibility>
 				<p className={muted}>Regular hours: 7 am–8 pm.</p>
 			</BlockPreview>
@@ -440,7 +440,7 @@ function GalleryPreview({ value }: { value: ResponsiveValue }) {
 								{['Print shop', 'Kiln room', 'Gallery'].map((room) => (
 									<li
 										key={room}
-										className='es:rounded-md es:bg-accent-100 es:px-2 es:py-3 es:text-xs es:wrap-break-word es:text-accent-950'
+										className='es:rounded-md es:bg-color-200 es:px-2 es:py-3 es:text-xs es:wrap-break-word es:text-color-1600'
 									>
 										{room}
 									</li>
@@ -522,11 +522,11 @@ function ColumnOutputExample() {
 						<span
 							key={index}
 							aria-hidden='true'
-							className='es:h-2 es:rounded-sm es:bg-secondary-200'
+							className='es:h-2 es:rounded-sm es:bg-gray-300'
 						/>
 					))}
 					<blockquote
-						className='es:min-w-0 es:rounded-md es:bg-accent-100 es:p-2 es:text-sm es:wrap-break-word es:text-accent-950'
+						className='es:min-w-0 es:rounded-md es:bg-color-200 es:p-2 es:text-sm es:wrap-break-word es:text-color-1600'
 						style={{ gridColumn: `${start} / span ${span}` }}
 					>
 						“A garden is never quite finished.”

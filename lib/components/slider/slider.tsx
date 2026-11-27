@@ -189,7 +189,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 						{actions}
 
 						{!inputField || (inputField && isRange) ? (
-							<ReactAriaSliderOutput className='es:text-xs es:text-secondary-600 es:tabular-nums'>
+							<ReactAriaSliderOutput className='es:text-xs es:text-gray-1000 es:tabular-nums'>
 								{({ state }) => state.values.map((_, index) => state.getThumbValueLabel(index)).join(' – ')}
 							</ReactAriaSliderOutput>
 						) : null}
@@ -299,10 +299,10 @@ export const Slider = (props: Prettify<SliderProps>) => {
 														className={clsx(
 															'es:relative',
 															'es:size-0.75 es:place-self-center es:rounded-2xl',
-															!disabled && isWithinActiveBar && 'es:bg-accent-50',
-															!disabled && !isWithinActiveBar && 'es:bg-surface-500',
-															disabled && isWithinActiveBar && 'es:bg-secondary-300',
-															disabled && !isWithinActiveBar && 'es:bg-secondary-400',
+															!disabled && isWithinActiveBar && 'es:bg-color-100',
+															!disabled && !isWithinActiveBar && 'es:bg-gray-900',
+															disabled && isWithinActiveBar && 'es:bg-gray-400',
+															disabled && !isWithinActiveBar && 'es:bg-gray-500',
 															stateValues.includes(dotValue) && 'es:opacity-0',
 														)}
 													>
@@ -312,7 +312,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 																!vertical && 'es:top-5 es:-translate-x-1/4 es:-rotate-90 es:text-end',
 																vertical && 'es:left-5 es:-translate-y-1/4 es:text-start',
 																'es:text-10 es:tracking-wide es:tabular-nums es:select-none',
-																isWithinActiveBar ? 'es:text-surface-400' : 'es:text-surface-300',
+																isWithinActiveBar ? 'es:text-gray-500' : 'es:text-gray-400',
 																disabled && 'es:opacity-0',
 															)}
 														>
@@ -337,13 +337,13 @@ export const Slider = (props: Prettify<SliderProps>) => {
 												'es:z-20',
 												'es:static! es:rounded-md es:transition es:duration-300',
 												'es:origin-center',
-												'es:ring-accent-500 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
+												'es:ring-color-900 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
 												'es:transform-none!',
-												'es:disabled:bg-secondary-400 es:dragging:bg-accent-600',
-												'es:outline-offset-2 es:outline-accent-500/40 es:focus-visible:outline-2',
-												'es:bg-accent-500',
-												'es:hover:ring-accent-600',
-												'es:dragging:bg-accent-600 es:dragging:ring-accent-600',
+												'es:disabled:bg-gray-500 es:dragging:bg-color-1000',
+												'es:outline-offset-2 es:outline-color-900/40 es:focus-visible:outline-2',
+												'es:bg-color-900',
+												'es:hover:ring-color-1000',
+												'es:dragging:bg-color-1000 es:dragging:ring-color-1000',
 												!disabled && 'es:hover:not-dragging:cursor-grab',
 												'es:justify-self-center',
 												!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
@@ -362,7 +362,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 															'es:absolute es:h-6 es:w-fit es:min-w-5 es:text-nowrap',
 															!vertical && 'es:bottom-12 es:-translate-x-1/2',
 															vertical && 'es:left-12 es:-translate-y-1/2',
-															'es:bg-surface-50/80 es:text-surface-700',
+															'es:bg-gray-100/80 es:text-gray-1100',
 															'es:backdrop-blur-xs',
 															'es:text-12 es:leading-none',
 															'es:rounded-lg es:px-2 es:py-1',
@@ -392,22 +392,22 @@ export const Slider = (props: Prettify<SliderProps>) => {
 											'es:transition es:duration-300',
 											!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 											!disabled && [
-												'es:bg-accent-500 es:from-accent-100/15 es:to-accent-100/0 es:from-25%',
+												'es:bg-color-900 es:from-color-200/15 es:to-color-200/0 es:from-25%',
 												vertical ? 'es:bg-linear-to-r' : 'es:bg-linear-to-b',
-												'es:inset-ring es:inset-ring-accent-700/10',
-												'es:inset-shadow-sm es:inset-shadow-accent-50/30',
+												'es:inset-ring es:inset-ring-color-1100/10',
+												'es:inset-shadow-sm es:inset-shadow-color-100/30',
 											],
-											disabled && 'es:bg-secondary-400',
+											disabled && 'es:bg-gray-500',
 										];
 
 										const inactiveStyle = [
 											!disabled && [
-												'es:bg-surface-200',
+												'es:bg-gray-300',
 												vertical ? 'es:bg-linear-to-r' : 'es:bg-linear-to-b',
-												'es:from-surface-700/0 es:to-surface-700/5 es:from-25%',
-												'es:inset-ring es:inset-ring-surface-300/20',
+												'es:from-gray-1100/0 es:to-gray-1100/5 es:from-25%',
+												'es:inset-ring es:inset-ring-gray-400/20',
 											],
-											disabled && 'es:bg-secondary-200',
+											disabled && 'es:bg-gray-300',
 										];
 
 										if (noActiveHighlight) {

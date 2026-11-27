@@ -295,7 +295,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 								}
 
 								if (!currentValue) {
-									return <span className='es:pointer-events-none es:pr-6 es:text-sm es:text-surface-500 es:select-none'>{placeholder}</span>;
+									return <span className='es:pointer-events-none es:pr-6 es:text-sm es:text-gray-900 es:select-none'>{placeholder}</span>;
 								}
 
 								const selectedIcon = selectedItem?.icon ?? null;
@@ -313,7 +313,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 						</SelectValue>
 
 						<div
-							className={clsx('es:absolute es:inset-y-0 es:right-3 es:my-auto es:flex es:items-center', disabled ? 'es:text-secondary-300' : 'es:text-secondary-500')}
+							className={clsx('es:absolute es:inset-y-0 es:right-3 es:my-auto es:flex es:items-center', disabled ? 'es:text-gray-400' : 'es:text-gray-900')}
 							aria-hidden='true'
 						>
 							{!customDropdownArrow
@@ -347,9 +347,9 @@ export const Select = (props: Prettify<SelectProps>) => {
 							searchable ? 'es:grid-rows-[auto_minmax(0,1fr)]' : 'es:grid-rows-1',
 							!searchable && !options.length ? 'es:has-first-selected:rounded-t-20!' : null,
 							'es:has-last-selected:rounded-b-20!',
-							'es:inset-ring es:inset-ring-surface-500/10',
+							'es:inset-ring es:inset-ring-gray-900/10',
 							'es:inset-shadow-sm es:inset-shadow-white/30',
-							searchable && !options.length ? 'es:bg-surface-50/50' : 'es:bg-surface-300/50',
+							searchable && !options.length ? 'es:bg-gray-100/50' : 'es:bg-gray-400/50',
 							searchable && !options.length ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
 							searchable && !options.length ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
 							'es:backdrop-saturate-125',
@@ -382,10 +382,10 @@ export const Select = (props: Prettify<SelectProps>) => {
 								<Input
 									placeholder={__('Search...', 'eightshift-ui-components')}
 									className={clsx(
-										'es:peer es:size-full es:h-9.5 es:pr-9 es:pl-3.5 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-surface-500 es:[&::-webkit-search-cancel-button]:hidden',
-										'es:m-1.5 es:rounded-3xl! es:border-none! es:bg-accent-900/8',
-										'es:inset-ring! es:inset-ring-accent-950/7 es:focus:inset-ring-accent-950/20',
-										'es:text-accent-950 es:placeholder:text-accent-700/50',
+										'es:peer es:size-full es:h-9.5 es:pr-9 es:pl-3.5 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-gray-900 es:[&::-webkit-search-cancel-button]:hidden',
+										'es:m-1.5 es:rounded-3xl! es:border-none! es:bg-color-1400/8',
+										'es:inset-ring! es:inset-ring-color-1600/7 es:focus:inset-ring-color-1600/20',
+										'es:text-color-1600 es:placeholder:text-color-1100/50',
 										'es:transition',
 									)}
 								/>
@@ -395,7 +395,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 									aria-label={__('Clear', 'eightshift-ui-components')}
 									className={clsx(
 										'es:absolute es:inset-y-0 es:right-3 es:my-auto es:border-none es:bg-transparent',
-										'es:flex es:size-7 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-surface-700 es:transition es:hover:bg-accent-50 es:hover:text-accent-800 es:focus:ring-2 es:focus:ring-accent-500/50 es:disabled:text-secondary-300 es:any-focus:outline-hidden',
+										'es:flex es:size-7 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-gray-1100 es:transition es:hover:bg-color-100 es:hover:text-color-1200 es:focus:ring-2 es:focus:ring-color-900/50 es:disabled:text-gray-400 es:any-focus:outline-hidden',
 										'es:peer-placeholder-shown:opacity-0',
 									)}
 								>
@@ -411,7 +411,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 										label={__('No results', 'eightshift-ui-components')}
 										subtitle={__('Try a different search term', 'eightshift-ui-components')}
 										className='es:mx-auto es:min-h-14 es:w-fit es:shrink-0 es:motion-preset-slide-up es:p-2 es:motion-ease-spring-bouncy es:motion-duration-200'
-										iconClassName='es:text-accent-700 es:icon:size-7!'
+										iconClassName='es:text-color-1100 es:icon:size-7!'
 										noColor
 									/>
 								)}
@@ -450,7 +450,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 									label={__('No results', 'eightshift-ui-components')}
 									subtitle={__('Try a different search term', 'eightshift-ui-components')}
 									className='es:mx-auto es:min-h-14 es:w-fit es:motion-preset-slide-up es:p-2 es:motion-ease-spring-bouncy es:motion-duration-200'
-									iconClassName='es:text-accent-700 es:icon:size-7!'
+									iconClassName='es:text-color-1100 es:icon:size-7!'
 									noColor
 								/>
 							)}

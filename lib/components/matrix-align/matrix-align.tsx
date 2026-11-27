@@ -150,9 +150,9 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 					'aria-label': ariaLabel,
 					tooltip: triggerTooltip,
 				}}
-				wrapperClassName='es:from-surface-300/30 es:to-surface-300/30 es:p-0.5'
+				wrapperClassName='es:from-gray-400/30 es:to-gray-400/30 es:p-0.5'
 			>
-				<div className='es:rounded-t-xl es:rounded-b-md es:bg-accent-50/60 es:inset-ring es:inset-ring-accent-800/3'>
+				<div className='es:rounded-t-xl es:rounded-b-md es:bg-color-100/60 es:inset-ring es:inset-ring-color-1200/3'>
 					<RadioGroup
 						aria-label={isStringValue(tooltip) ? tooltip : __('Position', 'eightshift-ui-components')}
 						value={value}
@@ -173,8 +173,8 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 										clsx(
 											'es:size-6 es:rounded-sm es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
 											isSelected &&
-												'es:rounded-xl es:bg-accent-500 es:bg-linear-to-b es:from-accent-700/5 es:from-25% es:to-accent-700/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-accent-50/25 es:inset-ring-accent-700',
-											!isSelected && 'es:bg-surface-300 es:inset-ring-surface-400/20 es:hover:rounded-md es:hover:bg-surface-400 es:focus-visible:rounded-lg es:pressed:rounded-xl',
+												'es:rounded-xl es:bg-color-900 es:bg-linear-to-b es:from-color-1100/5 es:from-25% es:to-color-1100/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-color-100/25 es:inset-ring-color-1100',
+											!isSelected && 'es:bg-gray-400 es:inset-ring-gray-500/20 es:hover:rounded-md es:hover:bg-gray-500 es:focus-visible:rounded-lg es:pressed:rounded-xl',
 										)
 									}
 								/>
@@ -183,7 +183,7 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 					</RadioGroup>
 				</div>
 
-				<div className='es:pt-1.5 es:pb-1 es:text-center es:text-12 es:text-surface-600'>{currentItemLabel}</div>
+				<div className='es:pt-1.5 es:pb-1 es:text-center es:text-12 es:text-gray-1000'>{currentItemLabel}</div>
 			</TypedTriggeredPopover>
 		</BaseControl>
 	);
