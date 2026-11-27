@@ -45,6 +45,8 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- Reduced the default toggle track to 33×20px and replaced toggle gradients with solid fills and radio-style inset shading. On press, the thumb stretches into a rounded rectangle toward the center of the track, or evenly in both directions when centered. The checked thumb has a track-colored rim.
+
 - Restyled checkbox and radio indicators: both are 18px, with 5px checkbox corners, inner shading on enabled controls, no hover treatment, and a subtle 98% press scale. Checkmarks draw in and radio dots scale and fade, respecting reduced motion.
 - Updated demo app and added a single-page component lab for comparing variants and states.
 

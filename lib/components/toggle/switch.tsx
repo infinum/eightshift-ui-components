@@ -9,7 +9,7 @@ const outsideClasses = cva(
 		'es:flex es:shrink-0 es:items-center',
 		'es:rounded-full',
 		'es:transition es:duration-300',
-		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-color-900/30 es:group-focus-visible:inset-ring-color-900',
+		'es:outline-offset-2 es:outline-color-900 es:group-focus-visible:outline-2 es:group-focus-visible:outline-solid es:forced-colors:outline-[Highlight]',
 		'es:inset-ring',
 	],
 	{
@@ -17,7 +17,7 @@ const outsideClasses = cva(
 			size: {
 				small: 'es:h-12 es:w-20 es:p-2',
 				medium: 'es:h-18 es:w-30 es:p-3',
-				default: 'es:h-24 es:w-40 es:p-4',
+				default: 'es:h-20 es:w-33 es:p-3',
 			},
 			checked: {
 				false: null,
@@ -32,17 +32,18 @@ const outsideClasses = cva(
 			{
 				checked: false,
 				disabled: false,
-				class: ['es:bg-canvas es:bg-linear-to-r es:from-gray-1200/1 es:to-gray-1200/3 es:inset-ring-gray-500', 'es:hover:bg-gray-200', 'es:group-hover:inset-ring-gray-500'],
+				class: [
+					'es:bg-gray-100 es:inset-ring-transparent es:forced-colors:inset-ring-gray-500',
+					'es:inset-shadow-[0_0_0_1px_var(--es-uic-gray-500),0_2px_0_light-dark(#fff,#fff6),0_-4px_2px_light-dark(oklch(30%_0_0/0.08),transparent),0_3px_2px_light-dark(transparent,#ffffff1a)] es:forced-colors:inset-shadow-none',
+				],
 			},
 			{
 				checked: true,
 				disabled: false,
 				class: [
 					'es:bg-color-900',
-					'es:bg-linear-to-r es:from-color-1200/0 es:to-color-1200/25',
-					'es:inset-ring-color-1200/30',
-					'es:inset-shadow-xs es:inset-shadow-color-100/25',
-					'es:group-focus-visible:inset-ring-color-1200',
+					'es:inset-ring-transparent',
+					'es:inset-shadow-[0_-1px_0_oklch(from_var(--es-uic-color-900)_45%_c_h),0_0_0_1px_var(--es-uic-color-900),0_2px_0_light-dark(#fff5,#fff8)] es:forced-colors:inset-shadow-none',
 				],
 			},
 			{
@@ -64,95 +65,119 @@ const outsideClasses = cva(
 	},
 );
 
-const thumbClasses = cva(['es:block es:rounded-full es:will-change-transform', 'es:shrink-0', 'es:no-webkit-highlight', 'es:transition es:duration-400 es:ease-spring-bouncy'], {
-	variants: {
-		checked: {
-			false: 'es:not-pressed:scale-90',
-			true: 'es:scale-110',
-		},
-		size: {
-			small: 'es:size-8',
-			medium: 'es:size-12',
-			default: 'es:size-16',
-		},
-		disabled: {
-			false: null,
-			true: null,
-		},
-		indeterminate: {
-			false: null,
-			true: null,
-		},
-	},
-	compoundVariants: [
-		{
-			checked: true,
-			indeterminate: false,
-			size: 'small',
-			class: 'es:translate-x-8',
-		},
-		{
-			checked: true,
-			indeterminate: false,
-			size: 'medium',
-			class: 'es:translate-x-12',
-		},
-		{
-			checked: true,
-			indeterminate: false,
-			size: 'default',
-			class: 'es:translate-x-16',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			size: 'small',
-			class: 'es:translate-x-4',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			size: 'medium',
-			class: 'es:translate-x-6',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			size: 'default',
-			class: 'es:translate-x-8',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			class: 'es:scale-100',
-		},
-		{
-			checked: false,
-			disabled: false,
-			class: ['es:bg-gray-900', 'es:group-hover:bg-gray-900'],
-		},
-		{
-			checked: true,
-			disabled: false,
-			class: ['es:bg-color-100', 'es:bg-linear-to-br es:from-white/10 es:to-white/20', 'es:shadow-xs es:shadow-color-1600/20'],
-		},
-		{
-			checked: false,
-			disabled: true,
-			class: ['es:bg-gray-500'],
-		},
-		{
-			checked: true,
-			disabled: true,
-			class: ['es:bg-canvas'],
-		},
+const thumbClasses = cva(
+	[
+		'es:block es:rounded-[50%] es:will-change-transform',
+		'es:shrink-0',
+		'es:no-webkit-highlight',
+		'es:transition-[color,background-color,box-shadow,scale,translate,border-radius] es:duration-400 es:ease-spring-bouncy',
+		'es:scale-[calc(var(--es-uic-switch-thumb-scale)*var(--es-uic-switch-thumb-stretch))_var(--es-uic-switch-thumb-scale)] es:[--es-uic-switch-thumb-stretch:1]',
 	],
-	defaultVariants: {
-		disabled: false,
-		checked: false,
-		size: 'default',
+	{
+		variants: {
+			checked: {
+				false: 'es:[--es-uic-switch-thumb-scale:0.9]',
+				true: 'es:[--es-uic-switch-thumb-scale:1.1]',
+			},
+			size: {
+				small: 'es:size-8',
+				medium: 'es:size-12',
+				default: 'es:size-14',
+			},
+			disabled: {
+				false: 'es:motion-safe:group-pressed:rounded-[38%] es:motion-safe:group-pressed:[--es-uic-switch-thumb-stretch:1.2]',
+				true: null,
+			},
+			indeterminate: {
+				false: null,
+				true: null,
+			},
+		},
+		compoundVariants: [
+			{
+				checked: true,
+				indeterminate: false,
+				size: 'small',
+				class: 'es:translate-x-8 es:rtl:-translate-x-8',
+			},
+			{
+				checked: true,
+				indeterminate: false,
+				size: 'medium',
+				class: 'es:translate-x-12 es:rtl:-translate-x-12',
+			},
+			{
+				checked: true,
+				indeterminate: false,
+				size: 'default',
+				class: 'es:translate-x-13 es:rtl:-translate-x-13',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				size: 'small',
+				class: 'es:translate-x-4 es:rtl:-translate-x-4',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				size: 'medium',
+				class: 'es:translate-x-6 es:rtl:-translate-x-6',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				size: 'default',
+				class: 'es:translate-x-7 es:rtl:-translate-x-7',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				class: 'es:origin-center es:[--es-uic-switch-thumb-scale:1]',
+			},
+			{
+				checked: false,
+				indeterminate: false,
+				class: 'es:origin-left es:rtl:origin-right',
+			},
+			{
+				checked: true,
+				indeterminate: false,
+				class: 'es:origin-right es:rtl:origin-left',
+			},
+			{
+				checked: true,
+				indeterminate: true,
+				class: 'es:origin-left es:rtl:origin-right',
+			},
+			{
+				checked: false,
+				disabled: false,
+				class: 'es:bg-gray-900',
+			},
+			{
+				checked: true,
+				disabled: false,
+				class: 'es:bg-color-100 es:shadow-xs es:ring-1 es:shadow-color-1600/20 es:ring-color-900',
+			},
+			{
+				checked: false,
+				disabled: true,
+				class: ['es:bg-gray-500'],
+			},
+			{
+				checked: true,
+				disabled: true,
+				class: ['es:bg-canvas'],
+			},
+		],
+		defaultVariants: {
+			disabled: false,
+			checked: false,
+			size: 'default',
+		},
 	},
-});
+);
 
 type SwitchSize = NonNullable<VariantProps<typeof outsideClasses>['size']>;
 
