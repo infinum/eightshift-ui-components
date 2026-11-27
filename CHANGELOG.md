@@ -19,6 +19,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 | Removed API | Replacement |
 | --- | --- |
+| `ToggleButton` types `default` and `simple` | Use `primary` (now the default) and `ghost`, respectively. See the [ToggleButton guide](./docs/components/button.md#togglebutton). |
 | Legacy `Button` types | Use `primary`, `secondary`, `ghost`, or `outline`; apply tint classes for color and use `Button.Glass` for image overlays. See the [migration guide](./docs/components/button.md#migrating-from-older-button-types). |
 | `Tabs` design props (`type`, `vertical`, `flat`) | Use [`Tabs` or a named variant](./docs/components/tabs.md): `Tabs.Segmented`, `Tabs.Pill`, `Tabs.Sidebar`, or `Tabs.IconSidebar`. For vertical pills, use `Tabs.Pill` with `orientation='vertical'`. |
 | `OptionsPanel`, `OptionsPanelSection` | Use `ContainerGroup` with `Container` children. Map the old panel `title` to `label` and render `help` separately. Add `es:max-w-lg` to a `Container` to retain the section width. |

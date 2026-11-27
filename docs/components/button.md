@@ -30,4 +30,10 @@ Small buttons with both a label and an `icon` use a 16px icon. Icon-only buttons
 
 For an AI-assisted migration, use the [copyable migration prompt](../migrations/button.md).
 
+## ToggleButton
+
+`ToggleButton` uses the same four visual variants as `Button`, but defaults to `primary`. Both components share the same sizing, corner radii, icon sizing, and layout behavior. In the unselected state, each variant matches its Button counterpart. Selected `primary` and `secondary` share the same strong accent fill. Selected `ghost` and `outline` use the primary fill’s lightness and hue with 50% more OKLCH chroma, and both get a tinted inset rim: full opacity for `outline` and 15% opacity for `ghost`. Use `selected` and `onChange` to control selection.
+
+When migrating, replace `type='default'` with `type='primary'` (or omit it) and replace `type='simple'` with `type='ghost'`.
+
 `ButtonGroup` connects adjacent buttons by default (`type='segmented'`), with rounded corners only at the ends. Selected buttons sit above the shared seams, and keyboard focus remains visible above adjacent buttons. Use `type='split'` to keep buttons separate. Both layouts support horizontal and vertical keyboard navigation. Compare all four combinations under **Actions & feedback → ButtonGroup** in the Component Lab (`?tab=component-lab#lab-actions`).

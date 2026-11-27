@@ -8,7 +8,7 @@ import { FilePickerShellLabExample, SmartImageLabExample } from './VisualExample
 const rowClass = 'es:flex es:flex-wrap es:items-center es:gap-8';
 const gridClass = 'es:grid es:gap-12 es:sm:grid-cols-2';
 const buttonTypes = ['primary', 'secondary', 'ghost', 'outline'] as const satisfies NonNullable<ComponentProps<typeof Button>['type']>[];
-const toggleButtonTypes = ['default', 'simple', 'ghost', 'outline'] as const;
+
 const buttonSizes = ['small', 'default', 'large'] as const;
 
 function ButtonMatrix() {
@@ -153,7 +153,7 @@ function ButtonGroupMatrix() {
 	);
 }
 
-function ToggleButtonExample({ type, initial }: { type: (typeof toggleButtonTypes)[number]; initial: boolean }) {
+function ToggleButtonExample({ type, initial }: { type: (typeof buttonTypes)[number]; initial: boolean }) {
 	const [selected, setSelected] = useState(initial);
 	return (
 		<ToggleButton
@@ -169,7 +169,7 @@ function ToggleButtonExample({ type, initial }: { type: (typeof toggleButtonType
 function ToggleButtonMatrix() {
 	return (
 		<div className={gridClass}>
-			{toggleButtonTypes.map((type) => (
+			{buttonTypes.map((type) => (
 				<div
 					key={type}
 					className='es:space-y-4'
