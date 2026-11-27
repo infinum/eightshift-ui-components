@@ -6,16 +6,32 @@ import { SelectionIndicator, Tab as ReactAriaTab, TabList as ReactAriaTabList, T
 import { Notice } from '../notice/notice';
 import type { Prettify } from '../../utilities/types';
 
-type TabsType = 'basic' | 'segmented' | 'pill' | 'pillVertical' | 'sidebar' | 'iconSidebar';
+type TabsDesign = 'basic' | 'segmented' | 'pill' | 'sidebar' | 'iconSidebar';
+type Orientation = NonNullable<ComponentPropsWithoutRef<typeof ReactAriaTabs>['orientation']>;
 
 type TabsProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTabs>, 'orientation' | 'children' | 'className'> & {
 	children?: ReactNode;
 	/** Classes to pass to the tabs container. */
 	className?: string;
-	/** Design of the tabs. Defaults to `basic`. */
-	type?: TabsType;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
+};
+
+type TabAlignment = 'start' | 'center' | 'end';
+
+type AlignedTabsProps = TabsProps & {
+	/** Aligns horizontal tabs within the strip, or a vertical pill strip beside its panel. Defaults to `start`. */
+	align?: TabAlignment;
+};
+
+type SegmentedTabsProps = TabsProps & {
+	/** Stretch the strip and segments across the available width. Defaults to `true`. */
+	fullWidth?: boolean;
+};
+
+type PillTabsProps = AlignedTabsProps & {
+	/** Direction of the pill strip and arrow-key navigation. Defaults to `horizontal`. */
+	orientation?: Orientation;
 };
 
 type TabListProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTabList>, 'children' | 'className'> & {
@@ -70,17 +86,15 @@ const isNamedElement = <Props,>(child: ReactNode, name: string): child is NamedE
 const listStyles = {
 	basic: 'es:border-b es:border-secondary-200',
 	segmented: 'es:gap-1 es:rounded-2xl es:bg-secondary-100 es:p-1',
-	pill: 'es:gap-1 es:py-1',
-	pillVertical: 'es:flex-col es:items-start es:gap-1',
+	pill: 'es:gap-1',
 	sidebar: 'es:flex-col es:gap-1',
 	iconSidebar: 'es:flex-col es:items-stretch es:gap-3',
 };
 
 const tabStyles = {
 	basic: 'es:flex-col es:gap-1.5 es:px-3 es:pt-2 es:pb-3 es:selected:text-accent-800',
-	segmented: 'es:grow es:gap-1.5 es:rounded-xl es:px-4 es:py-2',
+	segmented: 'es:gap-1.5 es:rounded-xl es:px-4 es:py-2',
 	pill: 'es:gap-1.5 es:rounded-full es:px-4 es:py-2',
-	pillVertical: 'es:gap-1.5 es:rounded-full es:px-4 es:py-2',
 	sidebar: 'es:justify-start es:gap-2.5 es:rounded-xl es:px-3 es:py-2.5 es:text-start',
 	iconSidebar: 'es:flex-col es:gap-1.5 es:rounded-xl es:px-2 es:py-2 es:selected:text-accent-800',
 };
@@ -89,44 +103,41 @@ const indicatorStyles = {
 	basic: 'es:inset-x-0 es:bottom-0 es:h-0.75 es:bg-accent-600',
 	segmented: 'es:inset-0 es:rounded-xl es:bg-white es:shadow-sm',
 	pill: 'es:inset-0 es:rounded-full es:bg-secondary-200',
-	pillVertical: 'es:inset-0 es:rounded-full es:bg-secondary-200',
 	sidebar: 'es:inset-0 es:rounded-xl es:bg-secondary-100',
 	iconSidebar: 'es:inset-0 es:rounded-full es:bg-accent-100',
 };
 
-const TabDesign = createContext<TabsType>('basic');
+// Keep foreground layers above the indicator even while it crosses neighboring tabs.
+const tabForeground = 'es:relative es:z-10 es:group-disabled:opacity-45';
 
-const TabIndicator = ({ design }: { design: TabsType }) => (
+const stripAlignment = {
+	horizontal: { start: 'es:justify-start', center: 'es:justify-center-safe', end: 'es:justify-end-safe' },
+	vertical: { start: 'es:self-start', center: 'es:self-center', end: 'es:self-end' },
+};
+
+const TabDesign = createContext<{ design: TabsDesign; align: TabAlignment; fullWidth: boolean }>({ design: 'basic', align: 'start', fullWidth: true });
+
+const TabIndicator = ({ design }: { design: TabsDesign }) => (
 	<SelectionIndicator
 		className={clsx(
-			'es:pointer-events-none es:absolute es:z-0 es:motion-safe:transition-[translate,width,height] es:motion-safe:duration-250 es:motion-safe:ease-out es:forced-colors:bg-[Highlight] es:forced-colors:forced-color-adjust-none',
+			'es:pointer-events-none es:absolute es:z-0 es:group-disabled:opacity-45 es:motion-safe:transition-[translate,width,height] es:motion-safe:duration-250 es:motion-safe:ease-out es:forced-colors:bg-[Highlight] es:forced-colors:forced-color-adjust-none',
 			indicatorStyles[design],
 		)}
 	/>
 );
 
-/**
- * Main tab container.
- *
- * @component
- * @param {TabsProps} props - Component props.
- *
- * @returns {JSX.Element} The Tabs component.
- *
- * @example
- * <Tabs>
- * 	<TabList>
- * 		<Tab>Tab 1</Tab>
- * 		<Tab>Tab 2</Tab>
- * 	</TabList>
- * 	<TabPanel>Content 1</TabPanel>
- * 	<TabPanel>Content 2</TabPanel>
- * </Tabs>
- */
-export const Tabs = (props: Prettify<TabsProps>) => {
-	const { children, className, hidden, type = 'basic', ...rest } = props;
+const TabsRoot = ({
+	children,
+	className,
+	hidden,
+	design,
+	orientation = 'horizontal',
+	align = 'start',
+	fullWidth = true,
+	...rest
+}: PillTabsProps & SegmentedTabsProps & { design: TabsDesign }) => {
 	const baseId = useId();
-	const vertical = type === 'pillVertical' || type === 'sidebar' || type === 'iconSidebar';
+	const vertical = orientation === 'vertical';
 
 	if (hidden) {
 		return null;
@@ -197,15 +208,16 @@ export const Tabs = (props: Prettify<TabsProps>) => {
 	}
 
 	return (
-		<TabDesign.Provider value={type}>
+		<TabDesign.Provider value={{ design, align, fullWidth }}>
 			<ReactAriaTabs
 				{...rest}
-				orientation={vertical ? 'vertical' : 'horizontal'}
+				orientation={orientation}
 				className={clsx(
-					'es:min-w-0',
-					vertical && 'es:grid es:items-start es:gap-4',
-					type === 'iconSidebar' && 'es:grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)]',
-					(type === 'sidebar' || type === 'pillVertical') && 'es:grid-cols-[minmax(0,clamp(6rem,27%,13rem))_minmax(0,1fr)]',
+					// Low specificity lets callers override the default with ordinary gap utilities.
+					'es:min-w-0 es:[:where(&)]:gap-4',
+					vertical ? 'es:grid es:items-start' : 'es:flex es:flex-col',
+					design === 'iconSidebar' && 'es:grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)]',
+					vertical && design !== 'iconSidebar' && 'es:grid-cols-[minmax(0,clamp(6rem,27%,13rem))_minmax(0,1fr)]',
 					className,
 				)}
 			>
@@ -215,7 +227,51 @@ export const Tabs = (props: Prettify<TabsProps>) => {
 	);
 };
 
-Tabs.displayName = 'Tabs';
+const BasicTabs = (props: Prettify<AlignedTabsProps>) => (
+	<TabsRoot
+		{...props}
+		design='basic'
+		orientation='horizontal'
+	/>
+);
+
+BasicTabs.displayName = 'Tabs';
+
+/** Basic underline tabs. Use a named variant for other designs. */
+export const Tabs = Object.assign(BasicTabs, {
+	/** Horizontal tabs on a tinted strip with a raised selection indicator. */
+	Segmented: (props: Prettify<SegmentedTabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='segmented'
+			orientation='horizontal'
+		/>
+	),
+	/** Rounded selection highlight, horizontal by default. */
+	Pill: ({ orientation = 'horizontal', ...props }: Prettify<PillTabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='pill'
+			orientation={orientation}
+		/>
+	),
+	/** Vertical navigation with an optional subtitle on each tab. */
+	Sidebar: (props: Prettify<TabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='sidebar'
+			orientation='vertical'
+		/>
+	),
+	/** Compact vertical navigation with a highlight behind the active icon. */
+	IconSidebar: (props: Prettify<TabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='iconSidebar'
+			orientation='vertical'
+		/>
+	),
+});
 
 /**
  * Container for tabs within the Tabs component.
@@ -230,12 +286,22 @@ Tabs.displayName = 'Tabs';
 export const TabList = (props: Prettify<TabListProps>) => {
 	const { children, 'aria-label': ariaLabel, className, ...other } = props;
 
-	const design = useContext(TabDesign);
+	const { design, align, fullWidth } = useContext(TabDesign);
 
 	return (
 		<ReactAriaTabList
 			aria-label={ariaLabel ?? __('tabs', 'eightshift-ui-components')}
-			className={clsx('es:flex es:min-w-0', listStyles[design], ['basic', 'segmented', 'pill'].includes(design) && 'es:overflow-x-auto', className)}
+			className={({ orientation }) =>
+				clsx(
+					'es:isolate es:flex es:min-w-0',
+					listStyles[design],
+					orientation === 'horizontal' && 'es:overflow-x-auto',
+					(design === 'basic' || design === 'pill') && stripAlignment[orientation][align],
+					design === 'pill' && (orientation === 'vertical' ? 'es:flex-col es:items-start' : 'es:py-1'),
+					design === 'segmented' && !fullWidth && 'es:w-fit es:max-w-full es:self-start',
+					className,
+				)
+			}
 			{...other}
 		>
 			{children}
@@ -256,17 +322,41 @@ TabList.displayName = 'TabList';
  * @see {@link Tabs} for usage example.
  */
 export const Tab = (props: Prettify<TabProps>) => {
-	const { children, disabled, className, badgeClassName, icon, label, subtitle, badge, invisible, ...other } = props;
-	const design = useContext(TabDesign);
+	const { children, disabled, className, badgeClassName, icon, label, subtitle, badge, invisible, onFocus, ...other } = props;
+	const { design, fullWidth } = useContext(TabDesign);
 	const iconSidebar = design === 'iconSidebar';
+	const cursorClass = other.href ? 'es:cursor-pointer es:disabled:cursor-default' : 'es:cursor-default';
 
 	return (
 		<ReactAriaTab
 			{...other}
 			isDisabled={disabled || invisible}
+			onFocus={(event) => {
+				const tab = event.currentTarget;
+				const list = tab.parentElement;
+
+				// React Aria may leave a partially visible tab clipped. Scroll only the strip.
+				if (list?.dataset.orientation === 'horizontal' && list.scrollWidth > list.clientWidth) {
+					const tabBounds = tab.getBoundingClientRect();
+					const left = list.getBoundingClientRect().left + list.clientLeft;
+					const right = left + list.clientWidth;
+
+					if (tabBounds.left < left) {
+						list.scrollBy({ left: tabBounds.left - left, behavior: 'instant' });
+					} else if (tabBounds.right > right) {
+						list.scrollBy({ left: tabBounds.right - right, behavior: 'instant' });
+					}
+				}
+
+				onFocus?.(event);
+			}}
 			className={clsx(
-				'es:group es:relative es:isolate es:flex es:min-h-9 es:shrink-0 es:cursor-pointer es:items-center es:justify-center es:text-sm es:font-medium es:text-secondary-700 es:outline-hidden es:hover:text-secondary-950 es:focus-visible:inset-ring-2 es:focus-visible:inset-ring-accent-600 es:disabled:cursor-default es:disabled:opacity-45',
+				'es:group es:relative es:flex es:min-h-9 es:shrink-0 es:items-center es:justify-center es:text-sm es:font-medium es:text-secondary-700 es:outline-none es:hover:text-secondary-950',
+				cursorClass,
+				'es:focus-visible:after:pointer-events-none es:focus-visible:after:absolute es:focus-visible:after:inset-0 es:focus-visible:after:z-20 es:focus-visible:after:rounded-[inherit] es:focus-visible:after:outline-2 es:focus-visible:after:-outline-offset-2 es:focus-visible:after:outline-accent-600 es:forced-colors:focus-visible:after:outline-[CanvasText]',
 				tabStyles[design],
+				design === 'segmented' && fullWidth && 'es:grow',
+				design === 'basic' && 'es:focus-visible:after:bottom-0.75',
 				design === 'basic' || iconSidebar ? 'es:forced-colors:selected:text-[Highlight]' : 'es:forced-colors:selected:text-[HighlightText]',
 				invisible && 'es:hidden',
 				className,
@@ -276,17 +366,15 @@ export const Tab = (props: Prettify<TabProps>) => {
 			{iconSidebar && (
 				<span className='es:relative es:grid es:h-11 es:w-16 es:place-items-center'>
 					<TabIndicator design={design} />
-					<span className='es:relative es:z-10 es:forced-colors:group-selected:text-[HighlightText] es:icon:size-6'>{icon}</span>
+					<span className={clsx(tabForeground, 'es:forced-colors:group-selected:text-[HighlightText] es:icon:size-6')}>{icon}</span>
 				</span>
 			)}
-			{!iconSidebar && icon && (
-				<span className={clsx('es:relative es:z-10 es:shrink-0', design === 'basic' || design === 'sidebar' ? 'es:icon:size-5' : 'es:icon:size-4')}>{icon}</span>
-			)}
-			<span className={clsx('es:relative es:z-10 es:min-w-0', design !== 'sidebar' && design !== 'iconSidebar' && 'es:whitespace-nowrap')}>
+			{!iconSidebar && icon && <span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' || design === 'sidebar' ? 'es:icon:size-5' : 'es:icon:size-4')}>{icon}</span>}
+			<span className={clsx(tabForeground, 'es:min-w-0', design !== 'sidebar' && design !== 'iconSidebar' && 'es:whitespace-nowrap')}>
 				{label ?? children}
 				{design === 'sidebar' && subtitle && <span className='es:block es:text-xs es:font-normal es:text-secondary-600'>{subtitle}</span>}
 			</span>
-			{badge != null && <span className={clsx('es:relative es:z-10 es:rounded-full es:bg-secondary-100 es:px-1.5 es:text-xs', badgeClassName)}>{badge}</span>}
+			{badge != null && <span className={clsx(tabForeground, 'es:rounded-full es:bg-secondary-100 es:px-1.5 es:text-xs', badgeClassName)}>{badge}</span>}
 		</ReactAriaTab>
 	);
 };

@@ -279,21 +279,22 @@ function DisclosureExample() {
 function TabsExample() {
 	const [showVenue, setShowVenue] = useState(true);
 	const variants = [
-		['basic', 'Basic'],
-		['segmented', 'Segmented'],
-		['pill', 'Pill horizontal'],
-		['pillVertical', 'Pill vertical'],
-		['sidebar', 'Sidebar'],
-		['iconSidebar', 'Icon sidebar'],
+		[Tabs, 'Basic', { align: 'center' }],
+		[Tabs.Segmented, 'Segmented'],
+		[Tabs.Segmented, 'Segmented compact', { fullWidth: false }],
+		[Tabs.Pill, 'Pill horizontal', { align: 'end' }],
+		[Tabs.Pill, 'Pill vertical', { orientation: 'vertical', align: 'end' }],
+		[Tabs.Sidebar, 'Sidebar'],
+		[Tabs.IconSidebar, 'Icon sidebar'],
 	] as const;
 	return (
 		<div className='es:space-y-6'>
-			{variants.map(([type, name]) => (
+			{variants.map(([Variant, name, variantProps]) => (
 				<BlockPreview
-					key={type}
+					key={name}
 					label={name}
 				>
-					<Tabs type={type}>
+					<Variant {...variantProps}>
 						<TabList aria-label={`${name} event card inspector`}>
 							<Tab
 								label='Content'
@@ -311,13 +312,13 @@ function TabsExample() {
 								disabled
 							/>
 						</TabList>
-						<TabPanel className='es:pt-3'>
+						<TabPanel>
 							<BlockPreview label='Event card preview'>
 								<p className={previewHeading}>Saturday printmaking workshop</p>
 								<p className={muted}>Saturday, 10 am{showVenue && ' · Paper Mill Studio'}</p>
 							</BlockPreview>
 						</TabPanel>
-						<TabPanel className='es:pt-3'>
+						<TabPanel>
 							<Toggle
 								label='Show venue in the event card'
 								checked={showVenue}
@@ -326,7 +327,7 @@ function TabsExample() {
 							<p className={muted}>Switch back to Content to see the card.</p>
 						</TabPanel>
 						<TabPanel>Registration is managed by the ticket provider.</TabPanel>
-					</Tabs>
+					</Variant>
 				</BlockPreview>
 			))}
 		</div>
@@ -353,7 +354,7 @@ function SettingsExample() {
 					</Button>
 				}
 			/>
-			<Tabs type='sidebar'>
+			<Tabs.Sidebar>
 				<TabList aria-label='Journal settings sections'>
 					<Tab label='General' />
 					<Tab label='Search' />
@@ -388,7 +389,7 @@ function SettingsExample() {
 						</Container>
 					</ContainerGroup>
 				</TabPanel>
-			</Tabs>
+			</Tabs.Sidebar>
 			<p
 				role='status'
 				className={muted}

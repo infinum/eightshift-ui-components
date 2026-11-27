@@ -1,31 +1,37 @@
 # Tabs
 
-Choose a design with `Tabs`’s `type` prop. The design sets both the visual treatment and keyboard navigation direction.
+Use `Tabs` for basic underline tabs, or choose a named variant. Only `Tabs.Pill` accepts `orientation`; the other variants have a fixed direction for layout and keyboard navigation.
 
-| `type` | Orientation | Selected indicator |
+| Component | Orientation | Selected indicator |
 | --- | --- | --- |
-| `basic` (default) | Horizontal | Accent underline below the icon and label |
-| `segmented` | Horizontal | Raised segment in a tinted strip |
-| `pill` | Horizontal | Rounded highlight behind the label |
-| `pillVertical` | Vertical | Rounded highlight behind the label |
-| `sidebar` | Vertical | Subtle row highlight; supports a subtitle |
-| `iconSidebar` | Vertical | Accent backplate behind the icon, above the label |
+| `Tabs` | Horizontal | Accent underline below the icon and label |
+| `Tabs.Segmented` | Horizontal | Raised segment in a tinted strip |
+| `Tabs.Pill` | Horizontal by default; set `orientation='vertical'` for vertical pills | Rounded highlight behind the label |
+| `Tabs.Sidebar` | Vertical | Subtle row highlight; supports a subtitle |
+| `Tabs.IconSidebar` | Vertical | Accent backplate behind the icon, above the label |
 
-All six variants animate the selected indicator and respect reduced motion. Tabs can have text and an optional icon. Supply an icon for `iconSidebar` to get the backplate treatment shown in the demo.
+All layouts animate the selected indicator and respect reduced motion. Keyboard focus is drawn inside the tab, above the selection indicator, so it stays visible at the edges of a horizontally scrolling tab strip. Tabs can have text and an optional icon. Supply an icon for `iconSidebar` to get the backplate treatment shown in the demo.
+
+Panel-switching tabs use the default cursor. Enabled tabs with an `href` use the pointer cursor.
+
+All layouts use the same gap between the strip and the active panel. Override it on the Tabs root with a class such as `className='es:gap-0'`.
+
+- `Tabs` and `Tabs.Pill` accept `align='start' | 'center' | 'end'`. For horizontal tabs, alignment positions the tabs within the strip; `start` is left in left-to-right layouts. For vertical pills, it positions the whole strip at the top (`start`), middle (`center`), or bottom (`end`) beside the panel. The default is `start`.
+- `Tabs.Segmented` fills the available width by default. Set `fullWidth={false}` to fit the strip to its tabs; it still scrolls if the tabs need more room.
 
 ```tsx
-<Tabs type='sidebar'>
+<Tabs.Sidebar>
 	<TabList aria-label='Settings'>
 		<Tab id='general' label='General' subtitle='Site identity' />
 		<Tab id='publishing' label='Publishing' subtitle='Editorial defaults' />
 	</TabList>
 	<TabPanel>General settings</TabPanel>
 	<TabPanel>Publishing settings</TabPanel>
-</Tabs>
+</Tabs.Sidebar>
 ```
 
 ## Migration
 
-Remove `vertical` and `flat`. Replace `underline` and `underlineSecondary` with `basic`. For the old `pill`, use `pill` horizontally or `pillVertical` vertically. For `pillCompact`, `bubble`, or `chips`, pick the closest new design: `segmented` for a horizontal strip, `pill` for horizontal pills, or `sidebar` for vertical rows.
+Remove `type`, `vertical`, and `flat`. Replace `basic`, `underline`, and `underlineSecondary` with `<Tabs>`. Use `<Tabs.Segmented>`, `<Tabs.Sidebar>`, or `<Tabs.IconSidebar>` for the corresponding designs. Replace `pill` with `<Tabs.Pill>` and `pillVertical` (or `pill` with `vertical`) with `<Tabs.Pill orientation='vertical'>`. For `pillCompact`, `bubble`, or `chips`, choose the closest named variant.
 
 The `Tabs` / `TabList` / `Tab` / `TabPanel` composition and selection props are unchanged. Panels still match tabs in order.
