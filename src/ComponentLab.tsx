@@ -1,5 +1,5 @@
 import { useState, type ComponentProps, type ReactNode } from 'react';
-import { Button, Checkbox, Input, Notice, Switch, Toggle, ToggleButton } from '../lib';
+import { Button, ButtonGroup, Checkbox, Input, Notice, Switch, Toggle, ToggleButton } from '../lib';
 import { options, save } from '../lib/icons';
 import type { DemoGroup } from './DemoGallery';
 import { AsyncSelectStatesLab, CheckboxPickerLab, LocalSelectStatesLab, MenuItemsLab, PickerActionsLab } from './OptionPickerLab';
@@ -99,6 +99,57 @@ function ButtonMatrix() {
 				<Button.Glass disabled>Disabled glass</Button.Glass>
 			</div>
 		</>
+	);
+}
+
+function ButtonGroupExample({ type, vertical }: { type: 'segmented' | 'split'; vertical: boolean }) {
+	const [selected, setSelected] = useState('Start');
+	const orientation = vertical ? 'Vertical' : 'Horizontal';
+	const label = `${orientation} ${type}`;
+
+	return (
+		<div className='es:space-y-4'>
+			<h5 className='es:font-mono es:text-xs'>{label}</h5>
+			<ButtonGroup
+				type={type}
+				vertical={vertical}
+				aria-label={label}
+				className='es:w-fit'
+			>
+				{['Start', 'Center', 'End'].map((position) => (
+					<ToggleButton
+						key={position}
+						selected={selected === position}
+						onChange={() => setSelected(position)}
+					>
+						{position}
+					</ToggleButton>
+				))}
+			</ButtonGroup>
+		</div>
+	);
+}
+
+function ButtonGroupMatrix() {
+	return (
+		<div className={gridClass}>
+			<ButtonGroupExample
+				type='segmented'
+				vertical={false}
+			/>
+			<ButtonGroupExample
+				type='split'
+				vertical={false}
+			/>
+			<ButtonGroupExample
+				type='segmented'
+				vertical
+			/>
+			<ButtonGroupExample
+				type='split'
+				vertical
+			/>
+		</div>
 	);
 }
 
@@ -334,6 +385,7 @@ const matrices = new Map<string, LabEntry[]>([
 		'button',
 		[
 			{ id: 'button', title: 'Button', content: <ButtonMatrix /> },
+			{ id: 'button-group', title: 'ButtonGroup', content: <ButtonGroupMatrix /> },
 			{ id: 'toggle-button', title: 'ToggleButton', content: <ToggleButtonMatrix /> },
 		],
 	],
@@ -369,7 +421,7 @@ const matrices = new Map<string, LabEntry[]>([
 ]);
 
 const componentNames = new Map([
-	['button', 'ButtonGroup'],
+	['button', 'Publishing buttons'],
 	['checbox', 'OptionPicker.Checkboxes'],
 	['radio', 'OptionPicker.Radios & Segmented'],
 	['matrix-align', 'OptionPicker.Alignment'],

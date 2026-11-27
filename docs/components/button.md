@@ -30,4 +30,4 @@ Small buttons with both a label and an `icon` use a 16px icon. Icon-only buttons
 
 For an AI-assisted migration, use the [copyable migration prompt](../migrations/button.md).
 
-`ButtonGroup` and `ToggleButton` are unchanged.
+`ButtonGroup` connects adjacent buttons by default (`type='segmented'`), with rounded corners only at the ends. Selected buttons sit above the shared seams, and keyboard focus remains visible above adjacent buttons. Use `type='split'` to keep buttons separate. Both layouts support horizontal and vertical keyboard navigation. Compare all four combinations under **Actions & feedback → ButtonGroup** in the Component Lab (`?tab=component-lab#lab-actions`).

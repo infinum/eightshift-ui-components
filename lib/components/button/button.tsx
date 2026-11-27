@@ -352,8 +352,16 @@ export const ButtonGroup = (props: Prettify<ButtonGroupProps>) => {
 		<Toolbar
 			className={clsx(
 				'es:flex',
-				type === 'segmented' && !vertical && 'es:gap-2',
-				type === 'segmented' && vertical && 'es:flex-col es:gap-3',
+				type === 'segmented' && [
+					'es:isolate es:gap-0 es:*:relative es:[&_button]:scale-none! es:[&_button]:shadow-none!',
+					'es:*:[:focus-within]:z-10 es:[&>:where([aria-pressed=true],:has(>button[aria-pressed=true]))]:z-1',
+				],
+				type === 'segmented' &&
+					!vertical &&
+					'es:[&>:not(:first-child)_button]:rounded-s-none! es:[&>:not(:last-child)]:-me-px es:[&>:not(:last-child)_button]:rounded-e-none! es:[&>button:not(:first-child)]:rounded-s-none! es:[&>button:not(:last-child)]:rounded-e-none!',
+				type === 'segmented' &&
+					vertical &&
+					'es:flex-col es:[&>:not(:first-child)_button]:rounded-t-none! es:[&>:not(:last-child)]:-mb-px es:[&>:not(:last-child)_button]:rounded-b-none! es:[&>button:not(:first-child)]:rounded-t-none! es:[&>button:not(:last-child)]:rounded-b-none!',
 				type === 'segmented' && !vertical && 'es-button-group-h',
 				type === 'segmented' && vertical && 'es-button-group-v',
 				type === 'split' && !vertical && 'es:gap-5',
