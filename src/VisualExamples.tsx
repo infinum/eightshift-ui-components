@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
+import { clsx } from 'clsx';
 import {
 	Button,
 	ColorPicker,
@@ -10,11 +11,12 @@ import {
 	ImagePlaceholder,
 	Input,
 	MediaPlaceholder,
+	Popover,
 	SmartImage,
 	SolidColorPicker,
 	VStack,
 } from '../lib';
-import { color, eyedropper, file, gradient, Icon, iconGeneric, imageLazyLoad, solidCircleFilled } from '../lib/icons';
+import { color, eyedropper, file, gradient, Icon, iconGeneric, imageLazyLoad, info, solidCircleFilled, upload } from '../lib/icons';
 import { iconLoaders } from '../lib/icons/generated-icon-loaders';
 import type { DemoGroup } from './DemoGallery';
 
@@ -25,6 +27,7 @@ const palette = [
 ];
 const coastline = 'linear-gradient(110deg, #172554 0%, #0e7490 100%)';
 const mediaUrl = new URL('./assets/demo-coast.svg', import.meta.url).href;
+const brokenImageUrl = 'data:image/png,invalid';
 const icons = Object.keys(iconLoaders).sort((a, b) => a.localeCompare(b));
 
 function PaletteExample() {
@@ -160,7 +163,7 @@ function SmartImageExample() {
 		<VStack>
 			<Button onPress={() => setMissing(!missing)}>{missing ? 'Restore cover artwork' : 'Simulate a missing cover'}</Button>
 			<SmartImage
-				src={missing ? new URL('./missing-cover.svg', mediaUrl).href : mediaUrl}
+				src={missing ? brokenImageUrl : mediaUrl}
 				alt='Illustrated coastline'
 				className='es:w-full es:rounded-xl'
 			>
@@ -181,6 +184,148 @@ function SmartImageExample() {
 				)}
 			</SmartImage>
 		</VStack>
+	);
+}
+
+const originalAssetBase = 'https://raw.githubusercontent.com/thi-ng/umbrella/develop/assets/';
+const originalImageCases = [
+	['Resize comparison · JPG', 'pixel/resize-bicubic.jpg'],
+	['Normal map · JPG', 'examples/pixel-normal-map.jpg'],
+	['Pixel sorting · PNG', 'examples/pixel-sorting.png'],
+	['Poisson image · AVIF', 'examples/poisson-image.avif'],
+	['Unbiased normals · PNG', 'examples/unbiased-normals.png'],
+	['ASCII raymarch · JPG', 'examples/ascii-raymarch.jpg'],
+	['Geometry · JPG', 'examples/geom-extra-hiccup.jpg'],
+	['Bitmap font · GIF', 'examples/bitmap-font.gif'],
+	['Ellipse proximity · PNG', 'examples/ellipse-proximity.png'],
+	['Banner · SVG', 'banners/thing-rdom.svg'],
+].map(([label, path]) => ({ label, src: `${originalAssetBase}${path}` }));
+
+const mediaCasesClass = 'es:grid es:gap-16 es:sm:grid-cols-2';
+const mediaCaseClass = 'es:min-w-0 es:space-y-8';
+
+export function SmartImageLabExample() {
+	return (
+		<div className={mediaCasesClass}>
+			{[...originalImageCases, { label: 'Empty source', src: '' }].map(({ label, src }) => (
+				<figure
+					key={label}
+					className={mediaCaseClass}
+				>
+					<figcaption>{label}</figcaption>
+					<SmartImage
+						src={src}
+						alt={label}
+						className={({ isDark }) =>
+							clsx(
+								'es:w-full es:rounded-xl es:border es:bg-gray-200 es:p-16 es:outline-8 es:-outline-offset-10 es:outline-(--es-img-colorful-dominant-color,var(--es-img-dominant-color))',
+								isDark ? 'es:border-gray-200' : 'es:border-gray-1200',
+							)
+						}
+					/>
+				</figure>
+			))}
+		</div>
+	);
+}
+
+function ImageShellLabCase({ src }: { src: string }) {
+	return (
+		<FilePickerShell.Image
+			url={src}
+			noUrlContent={<Button size='large'>Upload</Button>}
+		>
+			{({ isDark, dominantColors, isTransparent, hasError }) => {
+				let type: ComponentProps<typeof Button>['type'] = 'default';
+				if (!isTransparent && !hasError) {
+					type = isDark ? 'glass' : 'glassDark';
+				}
+				const swatches = [
+					{ color: isDark ? '#000' : '#fff', isDark, label: isDark ? 'dark' : 'light' },
+					...(dominantColors ?? []).map((swatch) => ({ ...swatch, label: swatch.color })),
+				];
+
+				return (
+					<>
+						<Button
+							className='es:grow'
+							type={type}
+						>
+							Replace
+						</Button>
+						<Button
+							className='es:grow'
+							type={type}
+						>
+							Remove
+						</Button>
+						<Popover.WithTrigger
+							triggerButtonIcon={info}
+							triggerButtonProps={{ type, 'aria-label': 'Image color analysis' }}
+							hidden={hasError}
+						>
+							<ul className='es:flex es:max-w-240 es:flex-wrap es:gap-8 es:p-8'>
+								{swatches.map((swatch) => (
+									<li
+										key={swatch.label}
+										className={clsx(
+											'es:rounded-sm es:border es:border-dotted es:border-gray-400 es:px-4 es:py-2 es:font-mono es:text-xs',
+											swatch.isDark ? 'es:text-white' : 'es:text-black',
+										)}
+										style={{ backgroundColor: swatch.color }}
+									>
+										{swatch.label}
+									</li>
+								))}
+							</ul>
+						</Popover.WithTrigger>
+					</>
+				);
+			}}
+		</FilePickerShell.Image>
+	);
+}
+
+export function FilePickerShellLabExample() {
+	const cases = [
+		{ label: 'Broken image', src: brokenImageUrl },
+		{ label: 'Photo · JPG', src: 'https://picsum.photos/600/400.jpg' },
+		{ label: 'Transparent logo · PNG', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Wikimedia_Commons_logo_white.png/500px-Wikimedia_Commons_logo_white.png' },
+		...originalImageCases,
+	];
+
+	return (
+		<div className={mediaCasesClass}>
+			<div className={mediaCaseClass}>
+				<h5>Attached file</h5>
+				<FilePickerShell.File url='myfile.json'>
+					<Button className='es:grow'>Replace</Button>
+					<Button className='es:grow'>Remove</Button>
+				</FilePickerShell.File>
+			</div>
+			<div className={mediaCaseClass}>
+				<h5>Empty file shell</h5>
+				<FilePickerShell.File
+					noUrlContent={
+						<Button
+							size='large'
+							icon={upload}
+						>
+							Upload
+						</Button>
+					}
+				/>
+			</div>
+			{cases.map(({ label, src }) => (
+				<div
+					key={label}
+					className={mediaCaseClass}
+				>
+					<h5>{label}</h5>
+					<ImageShellLabCase src={src} />
+				</div>
+			))}
+		</div>
 	);
 }
 

@@ -40,7 +40,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
-- Updated demo app.
+- Updated demo app and added a single-page component lab for comparing variants and states.
 
 - Added opt-in batch selection and removal to `List.Editable` with `allowBatchSelection`.
 

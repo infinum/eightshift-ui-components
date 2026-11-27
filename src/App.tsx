@@ -7,9 +7,11 @@ import { fieldGroups } from './FieldExamples';
 import { actionGroups } from './ActionExamples';
 import { layoutGroups } from './LayoutExamples';
 import { visualGroups } from './VisualExamples';
+import { createComponentLabGroup } from './ComponentLab';
 
 const [colorExamples, mediaExamples, iconExamples] = visualGroups;
-const groups: [DemoGroup, ...DemoGroup[]] = [...fieldGroups, ...actionGroups, colorExamples, ...layoutGroups, mediaExamples, iconExamples];
+const exampleGroups: [DemoGroup, ...DemoGroup[]] = [...fieldGroups, ...actionGroups, colorExamples, ...layoutGroups, mediaExamples, iconExamples];
+const groups: [DemoGroup, ...DemoGroup[]] = [...exampleGroups, createComponentLabGroup(exampleGroups)];
 
 function App() {
 	const [controlTheme, setControlTheme] = useState('default');

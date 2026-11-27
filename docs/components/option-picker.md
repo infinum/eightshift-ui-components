@@ -31,6 +31,8 @@ import { OptionPicker } from '@eightshift/ui-components';
 
 Pass `action={<Button onPress={reset}>Reset</Button>}` to any standalone picker to render an independent action next to its label. It also works with `inline` and without a visible label. The existing `actions` prop still works; `action` takes precedence when both are provided. `Submenu` and `MenuItems` do not have an action slot.
 
+In the demo, open **Component Lab** (`?tab=component-lab`) for `MenuItems` composition, checkbox bulk selection with a locked option, inline and stacked actions, and disabled, loading, and no-results dropdowns.
+
 ## Migrating from OptionSelect
 
 | Removed `OptionSelect` `type` | Replacement |
