@@ -219,11 +219,11 @@ export const Menu = (props: Prettify<MenuProps>) => {
 					...nestedPopoverProps,
 				}}
 				{...otherPopoverProps}
-				className={clsx('es:p-6 es:any-focus:outline-hidden', !manualWidth && 'es:w-224', manualWidth && 'es:max-w-320', popoverClassName)}
+				className={clsx('es:p-4 es:any-focus:outline-hidden', !manualWidth && 'es:w-224', manualWidth && 'es:max-w-320', popoverClassName)}
 				wrapperClassName={clsx(!hasSubmenuItems && 'es:overflow-y-auto', popoverWrapperClassName)}
 			>
 				<ReactAriaMenu
-					className='es:outline-hidden'
+					className='es:flex es:flex-col es:gap-px es:outline-hidden'
 					{...other}
 					{...keepOpenProps}
 				>
@@ -252,7 +252,7 @@ export const MenuSection = (props: Prettify<MenuSectionProps>) => {
 	return (
 		<>
 			<MenuSectionHeader hidden={!label}>{label}</MenuSectionHeader>
-			<ReactAriaMenuSection className='es:flex es:flex-col es:gap-4'>{children}</ReactAriaMenuSection>
+			<ReactAriaMenuSection className='es:flex es:flex-col es:gap-px'>{children}</ReactAriaMenuSection>
 			<MenuSeparator className='es:last:hidden' />
 		</>
 	);
@@ -319,22 +319,21 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 			aria-label={ariaLabel}
 			isDisabled={disabled}
 			className={clsx(
-				'es:flex es:min-h-40 es:min-w-176 es:items-center es:gap-6',
-				'es:rounded-12 es:px-12 es:py-4 es:text-sm es:transition es:select-none',
+				'es:flex es:min-w-176 es:items-center es:gap-6',
+				'es:rounded-[calc(var(--es-radius-12)-4px)] es:text-sm es:transition es:select-none',
+				subtitle && 'es:px-8 es:py-4',
+				!subtitle && 'es:p-8',
 				'es:any-focus:outline-hidden',
 				'es:icon:shrink-0',
-				!disabled && 'es:inset-ring-0',
-				!disabled && 'es:focus-visible:inset-ring',
+				!disabled && !danger && !primary && 'es:[--es-uic-menu-item-highlight:var(--es-uic-color-1100)]',
+				!disabled && danger && 'es:[--es-uic-menu-item-highlight:var(--es-uic-status-red-700)] es:[--es-uic-menu-item-icon:var(--es-uic-menu-item-highlight)]',
+				!disabled && !danger && primary && 'es:[--es-uic-menu-item-highlight:var(--es-uic-status-green-700)] es:[--es-uic-menu-item-icon:var(--es-uic-menu-item-highlight)]',
+				!disabled && 'es:inset-ring-0 es:focus-visible:inset-ring es:forced-colors:focus-visible:outline-solid',
+				!disabled && 'es:aria-expanded:bg-gray-300 es:aria-expanded:focus-visible:inset-ring-gray-900/35',
 				!disabled &&
-					!(danger || primary) &&
-					'es:hover:bg-gray-1000/5 es:focus-visible:bg-gray-1600/5 es:focus-visible:inset-ring-gray-1600/10 es:contrast-more:focus-visible:bg-color-1200',
+					'es:not-aria-expanded:hover:bg-(--es-uic-menu-item-highlight) es:not-aria-expanded:hover:text-on-accent es:not-aria-expanded:hover:[--es-uic-menu-item-detail:currentColor]',
 				!disabled &&
-					danger &&
-					'es:hover:bg-red-500/5 es:hover:text-status-red-900 es:focus-visible:bg-red-600/5 es:focus-visible:text-status-red-950 es:focus-visible:inset-ring-red-600/30 es:contrast-more:focus-visible:bg-red-800',
-				!disabled &&
-					primary &&
-					'es:hover:bg-color-1000/6 es:hover:text-color-1400 es:focus-visible:bg-color-1000/5 es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-1000/20 es:contrast-more:focus-visible:bg-color-1100',
-				!disabled && 'es:contrast-more:focus-visible:text-white! es:contrast-more:focus-visible:icon:text-white!',
+					'es:not-aria-expanded:focus-visible:bg-(--es-uic-menu-item-highlight) es:not-aria-expanded:focus-visible:text-on-accent es:not-aria-expanded:focus-visible:inset-ring-on-accent/35 es:not-aria-expanded:focus-visible:[--es-uic-menu-item-detail:currentColor]',
 				disabled ? 'es:text-gray-500' : 'es:text-gray-1100',
 				className,
 			)}
@@ -345,11 +344,17 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 				icon={itemIcon}
 				label={children}
 				subtitle={subtitle}
-				iconClassName={clsx(danger && 'es:not-contrast-more:icon:text-status-red-700!', primary && 'es:not-contrast-more:icon:text-color-1100!')}
+				labelClassName='es:leading-16'
+				subtitleClassName='es:leading-14'
+				iconClassName='es:icon:size-16! es:icon:text-(--es-uic-menu-item-detail,var(--es-uic-menu-item-icon,currentColor))'
 				noColor
 			/>
 
-			{shortcut ? <div className='es:ml-auto es:shrink-0 es:pl-8 es:text-[0.6875rem] es:tracking-tight es:text-gray-500 es:contrast-more:text-current'>{shortcut}</div> : null}
+			{shortcut ? (
+				<div className='es:ml-auto es:shrink-0 es:pl-8 es:text-[0.6875rem] es:tracking-tight es:text-(--es-uic-menu-item-detail,var(--es-uic-gray-500)) es:contrast-more:text-current'>
+					{shortcut}
+				</div>
+			) : null}
 			{endIcon ? <div className={clsx('es:shrink-0 es:icon:shrink-0', !shortcut && 'es:ml-auto es:pl-8')}>{endIcon}</div> : null}
 		</ReactAriaMenuItem>
 	);
@@ -380,17 +385,19 @@ export const SubMenuItem = (props: Prettify<SubMenuItemProps>) => {
 	return (
 		<SubmenuTrigger>
 			{cloneElement(trigger, {
-				endIcon: <span className='es:text-gray-900 es:contrast-more:text-current es:icon:size-12! es:icon:stroke-2!'>{chevronRight}</span>,
+				endIcon: (
+					<span className='es:text-(--es-uic-menu-item-detail,var(--es-uic-gray-900)) es:contrast-more:text-current es:icon:size-12! es:icon:stroke-2!'>{chevronRight}</span>
+				),
 			})}
 			<Popover
 				aria-label={ariaLabel ?? __('Submenu', 'eightshift-ui-components')}
 				offset={-1}
 				{...popoverProps}
-				className={clsx('es:font-sans', 'es:any-focus:outline-hidden', !manualWidth && 'es:w-224', manualWidth && 'es:max-w-320', popoverProps?.className)}
+				className={clsx('es:font-sans', 'es:p-4 es:any-focus:outline-hidden', !manualWidth && 'es:w-224', manualWidth && 'es:max-w-320', popoverProps?.className)}
 			>
 				<ReactAriaMenu
 					aria-label={ariaLabel ?? __('Submenu', 'eightshift-ui-components')}
-					className='es:any-focus:outline-hidden'
+					className='es:flex es:flex-col es:gap-px es:any-focus:outline-hidden'
 					{...keepOpenProps}
 				>
 					{children}
@@ -424,8 +431,8 @@ export const MenuSectionHeader = (props: Prettify<MenuSectionHeaderProps>) => {
 		<ReactAriaMenuItem
 			{...other}
 			className={clsx(
-				'es:mx-4 es:flex es:min-w-176 es:items-center es:gap-6 es:px-4 es:pt-6 es:pb-8 es:font-normal es:font-roundness-100 es:first:pt-8',
-				'es:text-13 es:select-none',
+				'es:mx-4 es:flex es:min-w-176 es:items-center es:gap-6 es:px-4 es:pt-6 es:pb-8 es:font-roundness-100 es:first:pt-8',
+				'es:text-12 es:font-semibold es:select-none',
 				'es:icon:shrink-0',
 				'es:text-gray-900',
 				className,

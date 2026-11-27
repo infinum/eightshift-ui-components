@@ -157,9 +157,10 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 			className={({ isEntering, isExiting }) =>
 				clsx(
 					'es:font-sans',
-					'es:rounded-16 es:bg-linear-to-br es:from-gray-100/90 es:to-gray-100/90 es:shadow-xl es:inset-ring es:inset-ring-gray-900/15 es:outline-hidden',
-					'es:backdrop-blur-xl es:backdrop-brightness-110 es:backdrop-saturate-115',
-					'es:inset-shadow-sm es:inset-shadow-white/30',
+					'es:[--es-uic-popover-edge:light-dark(rgb(0_0_0/0.06),rgb(255_255_255/0.2))] es:[--es-uic-popover-surface:light-dark(color-mix(in_oklab,var(--es-uic-canvas)_90%,transparent),color-mix(in_oklab,var(--es-uic-gray-100)_85%,transparent))]',
+					'es:rounded-12 es:bg-(--es-uic-popover-surface) es:outline es:outline-(--es-uic-popover-edge) es:forced-colors:outline-[CanvasText]',
+					'es:drop-shadow-[0_8px_20px_light-dark(rgb(0_0_0/0.12),rgb(0_0_0/0.5))] es:forced-colors:drop-shadow-none',
+					'es:backdrop-blur-md es:forced-colors:backdrop-blur-none',
 					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 					'es:placement-left:origin-right es:placement-right:origin-left',
 					'es:motion-ease-spring-bouncy',
@@ -182,7 +183,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 						height={12}
 						viewBox='0 0 12 12'
 						className={clsx(
-							'es:block es:fill-gray-100 es:stroke-gray-900/10 es:stroke-1',
+							'es:block es:fill-(--es-uic-popover-surface) es:stroke-(--es-uic-popover-edge) es:stroke-1 es:forced-colors:fill-[Canvas] es:forced-colors:stroke-[CanvasText]',
 							'es:group-placement-top:-translate-y-px',
 							'es:group-placement-bottom:translate-y-px es:group-placement-bottom:rotate-180',
 							'es:group-placement-left:-translate-x-px es:group-placement-left:-rotate-90',
@@ -194,7 +195,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 				</OverlayArrow>
 			)}
 			<Dialog
-				className={clsx('es:p-4 es:text-sm es:outline-hidden', className)}
+				className={clsx('es:text-sm es:outline-hidden es:overridable:p-12', className)}
 				aria-label={ariaLabel}
 				{...other}
 			>

@@ -97,6 +97,7 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 		hidden,
 		hideSecondary,
 		popoverProps,
+		wrapperClassName,
 		...rest
 	} = props;
 
@@ -112,11 +113,14 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 		<TypedTriggeredPopover
 			className='es:w-240! es:p-12!'
 			triggerButtonIcon={triggerButtonIcon}
-			triggerButtonProps={{ 'aria-label': triggerAriaLabel, tooltip, className: typeClassName, ...triggerButtonProps }}
-			wrapperClassName={typeClassName}
+			triggerButtonProps={{ type: 'primary', 'aria-label': triggerAriaLabel, tooltip, className: typeClassName, ...triggerButtonProps }}
 			showArrow
 			{...rest}
 			{...popoverProps}
+			wrapperClassName={clsx(
+				'es:bg-linear-to-b es:from-color-900/0 es:to-color-900/8 es:forced-colors:bg-none',
+				popoverProps?.wrapperClassName ?? wrapperClassName ?? typeClassName,
+			)}
 		>
 			{({ close }) => (
 				<>
@@ -124,7 +128,9 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 						label={label}
 						subtitle={subtitle}
 						icon={icon}
-						labelClassName={children ? 'es:text-sm' : undefined}
+						iconBackplate
+						iconClassName='es:self-start'
+						labelClassName={clsx(children && 'es:text-sm', subtitle && 'es:mt-3')}
 						noColor
 					/>
 

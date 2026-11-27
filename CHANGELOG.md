@@ -45,6 +45,10 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- Prompt popovers use a subtle theme gradient and a top-aligned, tinted icon backplate, also available through `RichLabel`’s `iconBackplate` option. Titles have a 3px top margin when a subtitle is present. The built-in trigger and confirm buttons default to `primary`, and Cancel defaults to `outline`. These styles remain overridable.
+
+- Restyled shared popover surfaces with 12px corners, a subtle outline and drop shadow, and a blurred backdrop with 90% background opacity in light mode and 85% in dark mode. Popovers default to 12px of inner padding; menus and submenus use 4px. Menu items have a 1px gap and use 8px horizontal padding and 8px vertical padding (4px with a subtitle), with 16px icons, tighter line heights, and corners 4px tighter than the default popover. Menu items use solid highlights on hover and keyboard focus: accent for regular items, green for primary, and red for danger. Primary and danger icons are tinted at rest. Menu section titles use 12px semibold text. Submenu triggers stay gray while their submenu is open. Checkbox menu items use the same thicker checkmark as checkboxes, and radio menu items have a larger dot.
+
 - Reduced the default toggle track to 33×20px and replaced toggle gradients with solid fills and radio-style inset shading. On press, the thumb stretches into a rounded rectangle toward the center of the track, or evenly in both directions when centered. The checked thumb has a track-colored rim.
 
 - Restyled checkbox and radio indicators: both are 18px, with 5px checkbox corners, inner shading on enabled controls, no hover treatment, and a subtle 98% press scale. Checkmarks draw in and radio dots scale and fade, respecting reduced motion.

@@ -4,6 +4,8 @@ import { type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 
 export type RichLabelProps<T extends ElementType = 'div'> = {
 	/** Icon to display. */
 	icon?: ReactNode;
+	/** Adds a rounded, theme-tinted backplate behind the leading icon. Defaults to `false`. */
+	iconBackplate?: boolean;
 	/** Icon to display at the end of the label. */
 	endIcon?: ReactNode;
 	/** Label to display. */
@@ -52,6 +54,7 @@ export type RichLabelProps<T extends ElementType = 'div'> = {
 export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T>) => {
 	const {
 		icon,
+		iconBackplate,
 		endIcon,
 		label,
 		subtitle,
@@ -78,11 +81,24 @@ export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T
 	const ComponentToRender = as ?? 'div';
 	const labelBaseClassName = 'es:font-normal es:font-roundness-100';
 	const subtitleBaseClassName = 'es:font-normal es:font-roundness-100';
+	const leadingIcon = icon && (
+		<span
+			className={clsx(
+				'es:icon:size-20',
+				(!contentsOnly || iconBackplate) && 'es:shrink-0',
+				!iconBackplate && 'es:not-contrast-more:opacity-85',
+				iconBackplate && 'es:inline-grid es:size-32 es:place-items-center es:rounded-8 es:bg-color-200 es:text-color-1400',
+				iconClassName,
+			)}
+		>
+			{icon}
+		</span>
+	);
 
 	if (contentsOnly) {
 		return (
 			<>
-				{icon && <span className={clsx('es:not-contrast-more:opacity-85 es:icon:size-20', iconClassName)}>{icon}</span>}
+				{leadingIcon}
 				{label && <span className={clsx('es:text-balance', labelBaseClassName, labelClassName)}>{label}</span>}
 				{subtitle && <span className={clsx('es:text-xs es:text-balance es:not-contrast-more:opacity-65', subtitleBaseClassName, subtitleClassName)}>{subtitle}</span>}
 				{endIcon && <span className={clsx('es:ml-auto es:not-contrast-more:opacity-85 es:icon:size-20', iconClassName)}>{endIcon}</span>}
@@ -95,7 +111,7 @@ export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T
 			className={clsx('es:flex es:items-center es:gap-7 es:text-sm', fullWidth && 'es:grow', noColorClassName, className)}
 			{...rest}
 		>
-			{icon && <span className={clsx('es:shrink-0 es:icon:size-20', 'es:not-contrast-more:opacity-85', iconClassName)}>{icon}</span>}
+			{leadingIcon}
 
 			{(label || subtitle) && (
 				<div className={clsx('es:flex es:items-start es:text-start es:text-balance', inlineSubtitle ? 'es:gap-6' : 'es:flex-col', labelSubtitleWrapClassName)}>
