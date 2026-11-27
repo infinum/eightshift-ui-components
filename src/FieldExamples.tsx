@@ -248,30 +248,69 @@ function ButtonPickerExample() {
 	);
 }
 
-function RadioPickersExample() {
-	const [source, setSource] = useState('latest');
-	const [layout, setLayout] = useState('grid');
+const radioPickerExamples = [
+	{
+		Picker: OptionPicker.Radios,
+		label: 'Post source · Horizontal radios',
+		vertical: false,
+		options: [
+			{ label: 'Latest posts', value: 'latest' },
+			{ label: 'Curated posts', value: 'curated' },
+		],
+	},
+	{
+		Picker: OptionPicker.Radios,
+		label: 'Post order · Vertical radios',
+		vertical: true,
+		options: [
+			{ label: 'Newest first', value: 'newest', subtitle: 'Put recent posts at the top.' },
+			{ label: 'Oldest first', value: 'oldest', subtitle: 'Read posts in publication order.' },
+		],
+	},
+	{
+		Picker: OptionPicker.Segmented,
+		label: 'Post layout · Horizontal cards',
+		vertical: false,
+		options: [
+			{ label: 'Grid', value: 'grid', subtitle: 'Show posts in cards.' },
+			{ label: 'List', value: 'list', subtitle: 'Show posts in rows.' },
+		],
+	},
+	{
+		Picker: OptionPicker.Segmented,
+		label: 'Post summary · Vertical cards',
+		vertical: true,
+		options: [
+			{ label: 'Excerpt', value: 'excerpt', subtitle: 'Show a short preview of each post.' },
+			{ label: 'Title only', value: 'title', subtitle: 'Keep the layout compact.' },
+		],
+	},
+] as const;
+
+function RadioPickerExample({ Picker, label, vertical, options }: (typeof radioPickerExamples)[number]) {
+	const [value, setValue] = useState<string>(options[0].value);
 
 	return (
+		<Picker
+			label={label}
+			wrapperProps={{ 'aria-label': label }}
+			vertical={vertical}
+			value={value}
+			onChange={(next) => setValue(String(next))}
+			options={[...options]}
+		/>
+	);
+}
+
+function RadioPickersExample() {
+	return (
 		<VStack>
-			<OptionPicker.Radios
-				label='Post source'
-				value={source}
-				onChange={(value) => setSource(String(value))}
-				options={[
-					{ label: 'Latest posts', value: 'latest', subtitle: 'Update the list whenever a post is published.' },
-					{ label: 'Curated posts', value: 'curated', subtitle: 'Keep a hand-picked set of posts in this block.' },
-				]}
-			/>
-			<OptionPicker.Segmented
-				label='Post layout'
-				value={layout}
-				onChange={(value) => setLayout(String(value))}
-				options={[
-					{ label: 'Grid', value: 'grid' },
-					{ label: 'List', value: 'list' },
-				]}
-			/>
+			{radioPickerExamples.map((example) => (
+				<RadioPickerExample
+					key={example.label}
+					{...example}
+				/>
+			))}
 		</VStack>
 	);
 }

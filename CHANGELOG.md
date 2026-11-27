@@ -40,10 +40,12 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Deprecated
 
+- Deprecated `flat` on `Checkbox`, `RadioButton`, and `RadioButtonGroup`. It is accepted but ignored; remove it to use the standard appearance.
 - Deprecated `ResponsiveLegacy`. It remains available; see the [migration prompt for `Responsive`](./docs/migrations/responsive-legacy.md).
 
 ### Other changes
 
+- Restyled checkbox and radio indicators: both are 18px, with 5px checkbox corners, inner shading on enabled controls, no hover treatment, and a subtle 98% press scale. Checkmarks draw in and radio dots scale and fade, respecting reduced motion.
 - Updated demo app and added a single-page component lab for comparing variants and states.
 
 - Added opt-in batch selection and removal to `List.Editable` with `allowBatchSelection`.

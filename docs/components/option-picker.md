@@ -7,7 +7,7 @@ Use `OptionPicker` to choose one or more options. Use `Buttons`, `Radios`, or `M
 | One | `OptionPicker.Select` | `OptionPicker.SelectAsync` |
 | Multiple | `OptionPicker.MultiSelect` | `OptionPicker.MultiSelectAsync` |
 
-Use `OptionPicker.Checkboxes` when multiple choices should stay visible, such as notification preferences. Pass an array of selected values via `value` and enable `selectAll` to add a bulk checkbox. It shows a mixed state when only some enabled options are selected and leaves disabled options unchanged. Use `OptionPicker.Segmented` for a single choice presented as a segmented radio group.
+Use `OptionPicker.Checkboxes` when multiple choices should stay visible, such as notification preferences. Pass an array of selected values via `value` and enable `selectAll` to add a bulk checkbox. It shows a mixed state when only some enabled options are selected and leaves disabled options unchanged. Use `OptionPicker.Radios` for plain radio indicators or `OptionPicker.Segmented` for bordered radio cards. Both are horizontal by default; pass `vertical` for a stacked layout. Plain horizontal radios have a 16px gap between options. The radio examples (`?tab=radio`) and Component Lab show all four combinations. Each card can show a label and subtitle; the selected card uses a muted theme tint on its background and a stronger tinted border.
 
 Use `OptionPicker.Alignment` to pick a position from a built-in `3x3` or `2x2` grid. It replaces `MatrixAlign` with the same props.
 

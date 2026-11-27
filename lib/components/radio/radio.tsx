@@ -1,139 +1,14 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
 import { Label, RadioButton as ReactAriaRadioButton, RadioField, RadioGroup } from 'react-aria-components';
-import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
+import { selectionIndicator } from '../selection-indicator';
 import { BaseControl } from '../base-control/base-control';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 
-const radioClasses = cva(
-	[
-		'es:size-20 es:shrink-0',
-		'es:grid es:grid-cols-1 es:grid-rows-1 es:place-items-center',
-		'es:*:col-start-1 es:*:row-start-1',
-		'es:rounded-full',
-		'es:transition-plus es:duration-300 es:ease-spring-smooth',
-		'es:inset-ring',
-		'es:any-focus:outline-hidden',
-		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-color-900/30',
-	],
-	{
-		variants: {
-			disabled: {
-				true: 'es:cursor-not-allowed',
-				false: 'es:bg-linear-to-b es:from-25% es:inset-shadow-xs',
-			},
-			flat: {
-				true: null,
-				false: null,
-			},
-			checked: {
-				true: null,
-				false: null,
-			},
-		},
-		compoundVariants: [
-			{ flat: false, disabled: false, class: 'es:shadow-xs es:shadow-black/5' },
-			{
-				checked: false,
-				disabled: false,
-				class: [
-					'es:bg-gray-100 es:inset-ring-gray-400/60',
-					'es:from-black/1 es:to-black/5',
-					'es:hover:bg-gray-200 es:hover:inset-ring-gray-400/60',
-					'es:inset-shadow-white/50',
-					'es:group-focus-visible:inset-ring-color-900',
-				],
-			},
-			{
-				checked: true,
-				disabled: false,
-				class: [
-					'es:bg-color-1000 es:text-on-accent es:inset-ring-color-1200/5',
-					'es:from-color-100/10 es:to-color-100/2',
-					'es:inset-shadow-color-100/35',
-					'es:group-focus-visible:inset-ring-color-1600',
-				],
-			},
-			{
-				checked: true,
-				disabled: true,
-				class: ['es:bg-gray-500 es:text-on-accent es:inset-ring-gray-500'],
-			},
-			{
-				checked: false,
-				disabled: true,
-				class: ['es:bg-canvas es:text-gray-100 es:inset-ring-gray-400', 'es:bg-linear-to-b es:from-gray-1200/0 es:to-gray-1200/3'],
-			},
-		],
-		defaultVariants: {
-			flat: false,
-			checked: false,
-			disabled: false,
-		},
-	},
-);
-
-const radioContainerClass = cva('es:flex es:items-center-safe es:gap-8', {
-	variants: {
-		design: {
-			default: 'es:py-6',
-			segmented: null,
-			segmentedHorizontal: null,
-		},
-		flat: {
-			true: null,
-			false: null,
-		},
-		checked: {
-			true: null,
-			false: null,
-		},
-		disabled: {
-			true: null,
-			false: null,
-		},
-	},
-	compoundVariants: [
-		{
-			design: ['segmented', 'segmentedHorizontal'],
-			class: ['es:min-h-52 es:w-fill es:px-12 es:py-8 es:inset-ring', 'es:transition-plus es:duration-300'],
-		},
-		{
-			checked: false,
-			design: ['segmented', 'segmentedHorizontal'],
-			class: ['es:bg-canvas es:bg-linear-to-b es:from-gray-100/75 es:from-25% es:to-gray-200/50 es:inset-ring-gray-300/50', 'es:rounded-6 es:hover:rounded-18'],
-		},
-		{
-			checked: true,
-			design: ['segmented', 'segmentedHorizontal'],
-			class: 'es:rounded-24 es:bg-gray-200 es:text-color-1400 es:inset-ring-color-1000/10',
-		},
-		{
-			design: 'segmented',
-			checked: false,
-			class:
-				'es:group-first/radio-option:rounded-t-16 es:group-last/radio-option:rounded-b-16 es:group-before-current/radio-option:rounded-b-16 es:group-after-current/radio-option:rounded-t-16',
-		},
-		{
-			design: 'segmentedHorizontal',
-			checked: false,
-			class:
-				'es:group-first/radio-option:rounded-l-16 es:group-last/radio-option:rounded-r-16 es:group-before-current/radio-option:rounded-r-16 es:group-after-current/radio-option:rounded-l-16',
-		},
-	],
-	defaultVariants: {
-		design: 'default',
-		flat: false,
-		checked: false,
-		disabled: false,
-	},
-});
-
 type RadioButtonGroupOrientation = 'horizontal' | 'vertical';
 type RadioButtonGroupDesign = 'default' | 'segmented';
-type InternalRadioButtonDesign = NonNullable<VariantProps<typeof radioContainerClass>['design']>;
+type InternalRadioButtonDesign = RadioButtonGroupDesign | 'segmentedHorizontal';
 
 type RadioButtonProps = Omit<
 	Omit<ComponentPropsWithoutRef<typeof RadioField>, 'style' | 'render'> &
@@ -154,10 +29,10 @@ type RadioButtonProps = Omit<
 	labelClassName?: string;
 	/** Whether the label should be aligned to the end. */
 	alignEnd?: boolean;
+	/** @deprecated Remove this prop. It no longer changes the appearance. */
+	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the subtitle is shown after the label instead of below it. */
 	inlineSubtitle?: boolean;
 	design?: InternalRadioButtonDesign;
@@ -173,10 +48,10 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 		className,
 		labelClassName,
 		design = 'default',
-		flat,
 		alignEnd,
 		children,
 		inlineSubtitle,
+		flat: _flat,
 		hidden,
 		style,
 		render,
@@ -190,6 +65,8 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 		return null;
 	}
 
+	const segmented = design !== 'default';
+
 	return (
 		<RadioField
 			isDisabled={disabled}
@@ -197,8 +74,20 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 			{...rest}
 		>
 			<ReactAriaRadioButton
-				className={({ isSelected }) =>
-					clsx(radioContainerClass({ design, flat, disabled, checked: isSelected }), className, !flat && design !== 'default' && 'es:shadow-xs es:shadow-black/5')
+				className={({ isSelected, isDisabled }) =>
+					clsx(
+						'es:flex es:gap-8',
+						!segmented && 'es:items-center-safe es:py-6',
+						segmented &&
+							'es:min-h-52 es:min-w-0 es:items-start es:rounded-12 es:p-12 es:inset-ring es:motion-safe:transition-colors es:forced-colors:border es:forced-colors:border-[ButtonBorder]',
+						design === 'segmentedHorizontal' && 'es:flex-1',
+						segmented && (!isSelected || isDisabled) && 'es:bg-canvas es:inset-ring-gray-300',
+						segmented &&
+							isSelected &&
+							!isDisabled &&
+							'es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-color-100)_35%)] es:inset-ring-color-500 es:forced-colors:border-[Highlight]',
+						className,
+					)
 				}
 				style={style}
 				render={render}
@@ -206,14 +95,15 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 				onHoverChange={onHoverChange}
 				onHoverEnd={onHoverEnd}
 			>
-				{({ isSelected }) => (
+				{(state) => (
 					<>
 						{alignEnd && (label || subtitle || icon) ? (
 							<RichLabel
 								icon={icon}
 								label={label}
 								subtitle={subtitle}
-								className={clsx(subtitle && 'es:mt-5', labelClassName)}
+								className={clsx(!segmented && subtitle && 'es:mt-5', labelClassName)}
+								labelSubtitleWrapClassName={segmented ? 'es:min-w-0 es:gap-y-4 es:leading-18' : undefined}
 								inlineSubtitle={inlineSubtitle}
 								fullWidth
 								fullSizeSubtitle
@@ -221,15 +111,16 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 							/>
 						) : null}
 
-						<div className={radioClasses({ disabled, flat: design !== 'default' ? true : flat, checked: isSelected })}>
-							<AnimatedVisibility
-								transition='scaleFade'
-								visible={isSelected}
-								className={clsx('es:icon:size-12 es:icon:stroke-2', disabled && 'es:opacity-55')}
-								noInitial
-							>
-								<div className={clsx('es:size-8 es:rounded-full es:bg-color-100', !disabled && 'es:shadow-xs es:shadow-color-1600/30')} />
-							</AnimatedVisibility>
+						<div
+							aria-hidden='true'
+							className={clsx(selectionIndicator(state, state.isSelected), 'es:rounded-full')}
+						>
+							<span
+								className={clsx(
+									'es:size-6 es:rounded-full es:bg-current es:duration-200 es:motion-safe:transition-[scale,opacity]',
+									!state.isSelected && 'es:scale-0 es:opacity-0',
+								)}
+							/>
 						</div>
 
 						{!alignEnd ? (
@@ -237,7 +128,8 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 								icon={alignEnd && icon}
 								label={label}
 								subtitle={subtitle}
-								className={clsx(labelClassName, disabled && 'es:text-gray-400')}
+								className={clsx(labelClassName, (segmented ? state.isDisabled : disabled) && 'es:text-gray-400')}
+								labelSubtitleWrapClassName={segmented ? 'es:min-w-0 es:gap-y-4 es:leading-18' : undefined}
 								inlineSubtitle={inlineSubtitle}
 								fullSizeSubtitle
 								noColor
@@ -295,7 +187,7 @@ type RadioButtonGroupProps = Omit<ComponentPropsWithoutRef<typeof RadioGroup>, '
 	className?: string;
 	/** Additional classes to add to the label container. */
 	labelClassName?: string;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
+	/** @deprecated Remove this prop. It no longer changes the appearance. */
 	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
@@ -339,9 +231,9 @@ export const RadioButtonGroup = (props: Prettify<RadioButtonGroupProps>) => {
 		value,
 		onChange,
 		children,
-		flat,
 		className,
 		labelClassName,
+		flat: _flat,
 		hidden,
 		...rest
 	} = props;
@@ -360,8 +252,7 @@ export const RadioButtonGroup = (props: Prettify<RadioButtonGroupProps>) => {
 		const radioChild = child as RadioButtonChildElement;
 
 		return cloneElement(radioChild, {
-			flat,
-			design: orientation === 'horizontal' ? 'segmentedHorizontal' : design,
+			design: orientation === 'horizontal' && design === 'segmented' ? 'segmentedHorizontal' : design,
 			key: radioChild.props.value ?? radioChild.key ?? index,
 		});
 	});
@@ -385,7 +276,16 @@ export const RadioButtonGroup = (props: Prettify<RadioButtonGroupProps>) => {
 				labelAs={Label}
 				className={labelClassName}
 			>
-				<div className={clsx(orientation === 'horizontal' && 'es:flex es:items-stretch es:gap-3', orientation === 'vertical' && 'es:flex es:flex-col es:gap-3')}>
+				<div
+					className={clsx(
+						'es:flex',
+						orientation === 'horizontal' && 'es:items-stretch',
+						orientation === 'vertical' && 'es:flex-col',
+						orientation === 'horizontal' && design === 'default' && 'es:gap-x-16',
+						design === 'segmented' && 'es:gap-8',
+						orientation === 'vertical' && design === 'default' && 'es:gap-3',
+					)}
+				>
 					{mappedChildren}
 				</div>
 			</BaseControl>
