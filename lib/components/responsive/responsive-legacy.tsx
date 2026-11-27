@@ -180,12 +180,12 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 	const renderDefaultTooltip = () => (
 		<DecorativeTooltip
 			placement='left'
-			className='es:p-3'
+			className='es:p-12'
 			theme='light'
 			offset={7.5}
 			arrow
 			text={
-				<div className='es:max-w-64 es:p-1'>
+				<div className='es:max-w-256 es:p-4'>
 					<span className='es:block es:font-semibold es:text-balance es:tabular-nums'>{__('Default', 'eightshift-ui-components')}</span>
 
 					<span className='es:block es:text-balance es:tabular-nums'>
@@ -194,7 +194,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 					</span>
 
 					{globalOverride ? (
-						<div className='es:mx-auto es:mt-2'>
+						<div className='es:mx-auto es:mt-8'>
 							<BreakpointPreview
 								blocks={[
 									{
@@ -217,7 +217,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 				</div>
 			}
 		>
-			<div className='es:flex es:size-7 es:items-center es:justify-center es:rounded-sm es:border es:border-color-900/10 es:bg-color-100 es:p-0.5 es:text-color-1200 es:shadow-sm es:shadow-color-1000/25 es:icon:size-5'>
+			<div className='es:flex es:size-28 es:items-center es:justify-center es:rounded-sm es:border es:border-color-900/10 es:bg-color-100 es:p-2 es:text-color-1200 es:shadow-sm es:shadow-color-1000/25 es:icon:size-20'>
 				<Icon
 					icon={`screen${upperFirst(defaultBreakpoint)}`}
 					fallback={play}
@@ -264,12 +264,12 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 			{!inline ? (
 				<div
 					className={clsx(
-						'es:grid es:items-center es:gap-x-2 es:transition-[grid-template-columns,margin-block-end] es:duration-150',
+						'es:grid es:items-center es:gap-x-8 es:transition-[grid-template-columns,margin-block-end] es:duration-150',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
 						innerContentAlign === 'stretch' && 'es:justify-items-stretch',
-						detailsVisible ? 'es:mb-2 es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)]' : 'es:grid-cols-[minmax(0,0rem)_minmax(0,1fr)_minmax(0,2.25rem)]',
+						detailsVisible ? 'es:mb-8 es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)]' : 'es:grid-cols-[minmax(0,0rem)_minmax(0,1fr)_minmax(0,2.25rem)]',
 					)}
 					key={defaultBreakpoint}
 				>
@@ -288,7 +288,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 			{inline ? (
 				<AnimatedVisibility
 					className={clsx(
-						'es:mb-2 es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
+						'es:mb-8 es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -312,7 +312,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 
 			<AnimatedVisibility
 				visible={detailsVisible}
-				className='es:space-y-2'
+				className='es:space-y-8'
 			>
 				{breakpoints.map((breakpoint, index) => {
 					const isOverrideSet = getBreakpointValue(breakpoint) !== inheritValue;
@@ -327,7 +327,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 					return (
 						<div
 							className={clsx(
-								'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
+								'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
 								innerContentAlign === 'start' && 'es:justify-items-start',
 								innerContentAlign === 'center' && 'es:justify-items-center',
 								innerContentAlign === 'end' && 'es:justify-items-end',
@@ -341,7 +341,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 								offset={7.5}
 								arrow
 								text={
-									<div className='es:max-w-96 es:p-1'>
+									<div className='es:max-w-384 es:p-4'>
 										<span className='es:block es:font-semibold'>{upperFirst(breakpoint)}</span>
 
 										<span className='es:block es:text-balance es:tabular-nums'>
@@ -361,11 +361,11 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 										</span>
 
 										{(aboveOverride && !isOverrideSet) || !aboveOverride ? (
-											<span className='es:mt-2 es:block es:font-medium es:italic'>{__('Not set', 'eightshift-ui-components')}</span>
+											<span className='es:mt-8 es:block es:font-medium es:italic'>{__('Not set', 'eightshift-ui-components')}</span>
 										) : null}
 
 										{aboveOverride && isOverrideSet ? (
-											<div className='es:mx-auto es:mt-2'>
+											<div className='es:mx-auto es:mt-8'>
 												<BreakpointPreview
 													blocks={[
 														belowOverride
@@ -408,7 +408,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 							>
 								<div
 									className={clsx(
-										'es:flex es:size-7 es:items-center es:justify-center es:rounded-sm es:border es:p-0.5 es:shadow-sm es:transition-colors es:icon:size-5',
+										'es:flex es:size-28 es:items-center es:justify-center es:rounded-sm es:border es:p-2 es:shadow-sm es:transition-colors es:icon:size-20',
 										getBreakpointValue(breakpoint) === inheritValue ? 'es:border-gray-300 es:bg-gray-100 es:text-gray-1100' : 'es:border-gray-200 es:bg-canvas es:text-gray-900',
 									)}
 								>

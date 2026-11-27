@@ -45,7 +45,7 @@ export const Checkboxes = <Value extends OptionValue>({
 			<div
 				role='group'
 				aria-label={getOptionAriaLabel(ariaLabel, fieldProps.label)}
-				className='es:flex es:flex-col es:gap-2'
+				className='es:flex es:flex-col es:gap-8'
 			>
 				{selectAll && (
 					<Checkbox

@@ -188,7 +188,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 		return (
 			<DecorativeTooltip
 				placement='left'
-				className='es:max-w-96! es:rounded-2xl! es:p-4!'
+				className='es:max-w-384! es:rounded-2xl! es:p-16!'
 				theme='light'
 				offset={7.5}
 				arrow
@@ -196,7 +196,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 					<>
 						<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000 es:font-roundness-100'>{__('Default', 'eightshift-ui-components')}</span>
 
-						<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
+						<span className='es:mt-4 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
 							{!firstMobileFirstOverride && !lastDesktopFirstOverride ? __('Always applied, regardless of browser width.', 'eightshift-ui-components') : null}
 
 							{firstMobileFirstOverride && !isDesktopFirst
@@ -208,7 +208,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 								: null}
 						</span>
 
-						<div className='es:mx-auto es:mt-5'>
+						<div className='es:mx-auto es:mt-20'>
 							{firstMobileFirstOverride && !isDesktopFirst ? (
 								<BreakpointPreview
 									blocks={[
@@ -252,7 +252,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 					</>
 				}
 			>
-				<div className='es:mx-0.5 es:text-color-1100 es:icon:size-6'>
+				<div className='es:mx-2 es:text-color-1100 es:icon:size-24'>
 					<Icon
 						icon={overrideIcon}
 						fallback={<Icon icon={`screen${upperFirst(fallbackBreakpoint)}`} />}
@@ -288,25 +288,25 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 					triggerButtonIcon={cloneElement(
 						// SAFETY: dropdownCaretAlt is an internal JSX icon element.
 						dropdownCaretAlt as ReactElement,
-						{ className: 'es:size-5!' },
+						{ className: 'es:size-20!' },
 					)}
 					triggerButtonProps={{
 						tooltip: __('Responsive overrides', 'eightshift-ui-components'),
-						className: 'es:w-6',
+						className: 'es:w-24',
 					}}
-					className='es:min-w-80 es:p-0!'
+					className='es:min-w-320 es:p-0!'
 					wrapperClassName='es:rounded-3xl'
 				>
-					<Text className='es:block es:px-4 es:pt-3 es:pb-0.5 es:text-center es:text-base es:font-weight-450 es:text-gray-1000 es:font-roundness-100'>
+					<Text className='es:block es:px-16 es:pt-12 es:pb-2 es:text-center es:text-base es:font-weight-450 es:text-gray-1000 es:font-roundness-100'>
 						{__('Responsive overrides', 'eightshift-ui-components')}
 					</Text>
 
-					<div className='es:mt-1 es:space-y-0.5 es:px-2'>
+					<div className='es:mt-4 es:space-y-2 es:px-8'>
 						{!isDesktopFirst ? (
 							<div
 								className={clsx(
-									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
-									'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
+									'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
 									innerContentAlign === 'start' && 'es:justify-items-start',
 									innerContentAlign === 'center' && 'es:justify-items-center',
 									innerContentAlign === 'end' && 'es:justify-items-end',
@@ -354,8 +354,8 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 							return (
 								<div
 									className={clsx(
-										'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-1.5',
-										'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-gray-300/60 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+										'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-6',
+										'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60 es:first:rounded-t-2xl es:last:rounded-b-2xl',
 										innerContentAlign === 'start' && 'es:justify-items-start',
 										innerContentAlign === 'center' && 'es:justify-items-center',
 										innerContentAlign === 'end' && 'es:justify-items-end',
@@ -366,7 +366,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 									<DecorativeTooltip
 										placement='left'
 										theme='light'
-										className='es:max-w-96! es:rounded-2xl! es:p-4!'
+										className='es:max-w-384! es:rounded-2xl! es:p-16!'
 										offset={7.5}
 										arrow
 										text={
@@ -375,7 +375,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 													{breakpointUiData?.[realBreakpointName]?.label ?? upperFirst(realBreakpointName)}
 												</span>
 
-												<span className='es:mt-1 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
+												<span className='es:mt-4 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
 													{!isDesktopFirst ? (
 														<>
 															{!belowOverride && value[breakpoint] !== undefined
@@ -412,11 +412,11 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 												</span>
 
 												{value[breakpoint] === undefined ? (
-													<span className='es:mt-2 es:block es:text-sm es:leading-none es:font-normal es:font-roundness-0'>{__('Not set', 'eightshift-ui-components')}</span>
+													<span className='es:mt-8 es:block es:text-sm es:leading-none es:font-normal es:font-roundness-0'>{__('Not set', 'eightshift-ui-components')}</span>
 												) : null}
 
 												{value[breakpoint] !== undefined ? (
-													<div className='es:mx-auto es:mt-5'>
+													<div className='es:mx-auto es:mt-20'>
 														{!isDesktopFirst ? (
 															<BreakpointPreview
 																dotsStart={Boolean(belowOverride)}
@@ -494,7 +494,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 											</>
 										}
 									>
-										<div className={clsx('es:mx-0.5 es:transition-colors es:icon:size-6', value[breakpoint] !== undefined ? 'es:text-gray-1000' : 'es:text-gray-400')}>
+										<div className={clsx('es:mx-2 es:transition-colors es:icon:size-24', value[breakpoint] !== undefined ? 'es:text-gray-1000' : 'es:text-gray-400')}>
 											<Icon
 												icon={breakpointUiData?.[realBreakpointName]?.icon}
 												fallback={<Icon icon={`screen${upperFirst(realBreakpointName)}`} />}
@@ -532,8 +532,8 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 						{isDesktopFirst ? (
 							<div
 								className={clsx(
-									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
-									'es:rounded-sm es:bg-canvas/50 es:p-1.5 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
+									'es:rounded-sm es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
 									innerContentAlign === 'start' && 'es:justify-items-start',
 									innerContentAlign === 'center' && 'es:justify-items-center',
 									innerContentAlign === 'end' && 'es:justify-items-end',
@@ -562,7 +562,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 					</div>
 
 					<ContainerGroup
-						wrapClassName='es:m-2 es:mt-4'
+						wrapClassName='es:m-8 es:mt-16'
 						label={__('Breakpoints', 'eightshift-ui-components')}
 					>
 						<Container lessSpaceEnd>

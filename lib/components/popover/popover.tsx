@@ -194,7 +194,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 				</OverlayArrow>
 			)}
 			<Dialog
-				className={clsx('es:p-1 es:text-sm es:outline-hidden', className)}
+				className={clsx('es:p-4 es:text-sm es:outline-hidden', className)}
 				aria-label={ariaLabel}
 				{...other}
 			>

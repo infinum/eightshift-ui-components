@@ -14,7 +14,7 @@ All layouts animate the selected indicator and respect reduced motion. Keyboard 
 
 Panel-switching tabs use the default cursor. Enabled tabs with an `href` use the pointer cursor.
 
-All layouts use `es:overridable:gap-4` between the strip and the active panel. Override it on the Tabs root with a plain gap utility such as `className='es:gap-0'`; no `!important` is needed.
+All layouts use `es:overridable:gap-16` between the strip and the active panel. Override it on the Tabs root with a plain gap utility such as `className='es:gap-0'`; no `!important` is needed.
 
 - `Tabs` and `Tabs.Pill` accept `align='start' | 'center' | 'end'`. For horizontal tabs, alignment positions the tabs within the strip; `start` is left in left-to-right layouts. For vertical pills, it positions the whole strip at the top (`start`), middle (`center`), or bottom (`end`) beside the panel. The default is `start`.
 - `Tabs.Segmented` fills the available width by default. Set `fullWidth={false}` to fit the strip to its tabs; it still scrolls if the tabs need more room.

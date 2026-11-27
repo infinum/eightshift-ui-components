@@ -97,7 +97,7 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 
 	return (
 		<div className={className}>
-			<div className={clsx('es:flex es:items-center es:gap-1', !inline && 'es:mb-1.5', labelContainerClassName)}>
+			<div className={clsx('es:flex es:items-center es:gap-4', !inline && 'es:mb-6', labelContainerClassName)}>
 				{(label || icon || subtitle) && (
 					<TypedRichLabel
 						icon={icon}
@@ -111,21 +111,21 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 				)}
 
 				{actionContent && (
-					<div className={clsx('es:flex es:items-center es:gap-1', inline && 'es:mr-auto es:ml-1', !inline && 'es:ml-auto')}>
+					<div className={clsx('es:flex es:items-center es:gap-4', inline && 'es:mr-auto es:ml-4', !inline && 'es:ml-auto')}>
 						{/* Keep action buttons independent of any surrounding Select trigger. */}
 						<ButtonContext.Provider value={null}>{actionContent}</ButtonContext.Provider>
 					</div>
 				)}
 
-				{inline && <div className={clsx('es:ml-auto es:flex es:items-center es:gap-1', controlContainerClassName)}>{children}</div>}
+				{inline && <div className={clsx('es:ml-auto es:flex es:items-center es:gap-4', controlContainerClassName)}>{children}</div>}
 			</div>
 
-			{!inline && hasMultipleChildren && <div className={clsx('es:space-y-1', controlContainerClassName)}>{children}</div>}
+			{!inline && hasMultipleChildren && <div className={clsx('es:space-y-4', controlContainerClassName)}>{children}</div>}
 			{!inline && !hasMultipleChildren && children}
 
 			{help && (
 				<Text
-					className={clsx('es:mt-1.5 es:inline-block es:text-sm es:font-normal es:text-gray-900 es:font-roundness-0', !noHelpInset && 'es:pl-1')}
+					className={clsx('es:mt-6 es:inline-block es:text-sm es:font-normal es:text-gray-900 es:font-roundness-0', !noHelpInset && 'es:pl-4')}
 					slot='description'
 				>
 					{help}

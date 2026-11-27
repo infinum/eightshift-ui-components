@@ -15,14 +15,14 @@ const componentClasses = cva(
 		'es:shrink-0',
 		'es:text-box-trim',
 		'es:leading-none',
-		'es:icon:size-5',
+		'es:icon:size-20',
 	],
 	{
 		variants: {
 			size: {
-				small: 'es:gap-0.75',
-				default: 'es:gap-1.25',
-				large: 'es:gap-1.5',
+				small: 'es:gap-3',
+				default: 'es:gap-5',
+				large: 'es:gap-6',
 			},
 			selected: {
 				false: [
@@ -219,68 +219,68 @@ const componentClasses = cva(
 			{
 				size: 'small',
 				iconOnly: false,
-				class: 'es:h-8 es:min-w-8',
+				class: 'es:h-32 es:min-w-32',
 			},
 			{
 				size: 'small',
 				iconOnly: true,
-				class: 'es:size-8',
+				class: 'es:size-32',
 			},
 			{
 				size: 'small',
 				hasIcon: false,
 				iconOnly: false,
-				class: 'es:px-2',
+				class: 'es:px-8',
 			},
 			{
 				size: 'small',
 				hasIcon: true,
 				iconOnly: false,
-				class: 'es:px-1.5',
+				class: 'es:px-6',
 			},
 			{
 				size: 'default',
 				iconOnly: false,
-				class: 'es:h-9 es:min-w-9',
+				class: 'es:h-36 es:min-w-36',
 			},
 			{
 				size: 'default',
 				iconOnly: true,
-				class: 'es:size-9',
+				class: 'es:size-36',
 			},
 			{
 				size: 'default',
 				hasIcon: false,
 				iconOnly: false,
-				class: 'es:px-2.5',
+				class: 'es:px-10',
 			},
 			{
 				size: 'default',
 				hasIcon: true,
 				iconOnly: false,
-				class: 'es:px-2',
+				class: 'es:px-8',
 			},
 			{
 				size: 'large',
 				iconOnly: false,
-				class: 'es:h-10 es:min-w-10',
+				class: 'es:h-40 es:min-w-40',
 			},
 			{
 				size: 'large',
 				iconOnly: true,
-				class: 'es:size-10',
+				class: 'es:size-40',
 			},
 			{
 				size: 'large',
 				hasIcon: false,
 				iconOnly: false,
-				class: 'es:px-3',
+				class: 'es:px-12',
 			},
 			{
 				size: 'large',
 				hasIcon: true,
 				iconOnly: false,
-				class: 'es:px-2.5',
+				class: 'es:px-10',
 			},
 		],
 		defaultVariants: {

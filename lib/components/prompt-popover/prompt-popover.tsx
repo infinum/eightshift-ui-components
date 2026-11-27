@@ -110,7 +110,7 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 
 	return (
 		<TypedTriggeredPopover
-			className='es:w-60! es:p-3!'
+			className='es:w-240! es:p-12!'
 			triggerButtonIcon={triggerButtonIcon}
 			triggerButtonProps={{ 'aria-label': triggerAriaLabel, tooltip, className: typeClassName, ...triggerButtonProps }}
 			wrapperClassName={typeClassName}
@@ -128,10 +128,10 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 						noColor
 					/>
 
-					{children && <div className='es:mt-3'>{children}</div>}
+					{children && <div className='es:mt-12'>{children}</div>}
 
 					<StackComponent
-						className='es:mt-3'
+						className='es:mt-12'
 						noWrap
 					>
 						{additionalActions}

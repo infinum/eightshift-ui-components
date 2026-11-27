@@ -41,7 +41,7 @@ function PaletteExample() {
 				clearable
 			/>
 			<div
-				className='es:rounded-xl es:p-5'
+				className='es:rounded-xl es:p-20'
 				style={{ backgroundColor: palette.find(({ slug }) => slug === tone)?.color, color: tone && tone !== 'dune' ? '#fff' : '#172554' }}
 			>
 				Coastal field notes
@@ -62,7 +62,7 @@ function SolidExample() {
 				aria-label='Caption tint'
 			/>
 			<div
-				className='es:rounded-xl es:p-5'
+				className='es:rounded-xl es:p-20'
 				style={{ backgroundColor: tint }}
 			>
 				The coast at dusk
@@ -76,7 +76,7 @@ function GradientExample() {
 	return (
 		<VStack>
 			<div
-				className='es:rounded-xl es:p-6 es:text-white'
+				className='es:rounded-xl es:p-24 es:text-white'
 				style={{ background }}
 			>
 				Ocean conservation report
@@ -196,11 +196,11 @@ function IconExample() {
 				onChange={setQuery}
 			/>
 			<p role='status'>{matched.length} icons</p>
-			<div className='es:grid es:w-full es:grid-cols-1 es:gap-2 es:sm:grid-cols-2 es:lg:grid-cols-3'>
+			<div className='es:grid es:w-full es:grid-cols-1 es:gap-8 es:sm:grid-cols-2 es:lg:grid-cols-3'>
 				{matched.map((name) => (
 					<div
 						key={name}
-						className='es:flex es:min-w-0 es:items-center es:gap-2 es:rounded-lg es:bg-gray-100 es:p-2'
+						className='es:flex es:min-w-0 es:items-center es:gap-8 es:rounded-lg es:bg-gray-100 es:p-8'
 					>
 						<Icon icon={name} />
 						<code className='es:text-xs es:break-all'>{name}</code>

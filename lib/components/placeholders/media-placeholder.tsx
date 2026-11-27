@@ -55,8 +55,8 @@ export const MediaPlaceholder = (props: Prettify<MediaPlaceholderProps>) => {
 
 	const sizeClassName = {
 		auto: '',
-		default: 'es:size-20',
-		large: 'es:size-40',
+		default: 'es:size-80',
+		large: 'es:size-160',
 		fullWidth: 'es:w-full',
 		fullHeight: 'es:h-full',
 		full: 'es:size-full',
@@ -64,12 +64,12 @@ export const MediaPlaceholder = (props: Prettify<MediaPlaceholderProps>) => {
 	} satisfies Record<MediaPlaceholderSize, string>;
 
 	return (
-		<div className={clsx('es:flex es:flex-col es:items-center es:justify-center es:gap-2 es:overflow-hidden es:p-2', styleClassName[style], sizeClassName[size], className)}>
-			<div className='es:icon:size-7'>{icon ?? image}</div>
+		<div className={clsx('es:flex es:flex-col es:items-center es:justify-center es:gap-8 es:overflow-hidden es:p-8', styleClassName[style], sizeClassName[size], className)}>
+			<div className='es:icon:size-28'>{icon ?? image}</div>
 
 			{helpText && <div className='es:text-sm es:text-gray-900'>{helpText}</div>}
 
-			{children && <div className='es:mt-2 es:flex es:items-center es:gap-x-2 es:gap-y-2.5 es:text-sm'>{children}</div>}
+			{children && <div className='es:mt-8 es:flex es:items-center es:gap-x-8 es:gap-y-10 es:text-sm'>{children}</div>}
 		</div>
 	);
 };

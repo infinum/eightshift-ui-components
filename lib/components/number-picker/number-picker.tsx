@@ -25,10 +25,10 @@ const inputClass = cva(
 	{
 		variants: {
 			size: {
-				small: ['es:min-h-8', 'es:px-2.5 es:py-1'],
-				medium: ['es:min-h-9', 'es:px-3 es:py-1'],
-				default: ['es:min-h-10', 'es:px-3 es:py-1.5'],
-				large: ['es:min-h-12', 'es:px-4 es:py-1.5'],
+				small: ['es:min-h-32', 'es:px-10 es:py-4'],
+				medium: ['es:min-h-36', 'es:px-12 es:py-4'],
+				default: ['es:min-h-40', 'es:px-12 es:py-6'],
+				large: ['es:min-h-48', 'es:px-16 es:py-6'],
 			},
 			disabled: {
 				false: 'es:selection:bg-gray-200 es:selection:text-color-1200',
@@ -193,12 +193,12 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 				help={help}
 				inline={inline}
 			>
-				<div className='es:flex es:gap-1'>
+				<div className='es:flex es:gap-4'>
 					<Group className={clsx(inputClass({ disabled, flat, size, readOnly }), className)}>
 						{prefix ? (
 							<span
 								slot='prefix'
-								className='es:mr-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
+								className='es:mr-4 es:-translate-y-px es:leading-none es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
 							>
 								{prefix}
 							</span>
@@ -212,8 +212,8 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 
 						<ButtonGroup
 							className={clsx(
-								'es:hidden es:origin-left es:gap-0! es:pl-0.5 es:transition es:transition-discrete es:duration-300 es:ease-spring-smooth',
-								'es:starting:translate-x-2 es:starting:opacity-0',
+								'es:hidden es:origin-left es:gap-0! es:pl-2 es:transition es:transition-discrete es:duration-300 es:ease-spring-smooth',
+								'es:starting:translate-x-8 es:starting:opacity-0',
 								'es:translate-x-0 es:opacity-100',
 								!disabled && !readOnly && 'es:group-focus-within:flex es:group-hover:flex',
 								disabled && 'es:hidden',
@@ -223,8 +223,8 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-4 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
-									size === 'small' ? 'es:h-3' : 'es:h-3.5',
+									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
+									size === 'small' ? 'es:h-12' : 'es:h-14',
 								)}
 								slot='increment'
 								icon={chevronUp}
@@ -232,8 +232,8 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-4 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
-									size === 'small' ? 'es:h-3' : 'es:h-3.5',
+									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
+									size === 'small' ? 'es:h-12' : 'es:h-14',
 								)}
 								slot='decrement'
 								icon={chevronDown}
@@ -243,7 +243,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{suffix ? (
 							<span
 								slot='suffix'
-								className='es:ml-1 es:-translate-y-px es:leading-none es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
+								className='es:ml-4 es:-translate-y-px es:leading-none es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
 							>
 								{suffix}
 							</span>

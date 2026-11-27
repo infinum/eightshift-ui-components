@@ -9,7 +9,7 @@ import type { Prettify } from '../../utilities/types';
 
 const radioClasses = cva(
 	[
-		'es:size-5 es:shrink-0',
+		'es:size-20 es:shrink-0',
 		'es:grid es:grid-cols-1 es:grid-rows-1 es:place-items-center',
 		'es:*:col-start-1 es:*:row-start-1',
 		'es:rounded-full',
@@ -75,10 +75,10 @@ const radioClasses = cva(
 	},
 );
 
-const radioContainerClass = cva('es:flex es:items-center-safe es:gap-2', {
+const radioContainerClass = cva('es:flex es:items-center-safe es:gap-8', {
 	variants: {
 		design: {
-			default: 'es:py-1.5',
+			default: 'es:py-6',
 			segmented: null,
 			segmentedHorizontal: null,
 		},
@@ -98,7 +98,7 @@ const radioContainerClass = cva('es:flex es:items-center-safe es:gap-2', {
 	compoundVariants: [
 		{
 			design: ['segmented', 'segmentedHorizontal'],
-			class: ['es:min-h-13 es:w-fill es:px-3 es:py-2 es:inset-ring', 'es:transition-plus es:duration-300'],
+			class: ['es:min-h-52 es:w-fill es:px-12 es:py-8 es:inset-ring', 'es:transition-plus es:duration-300'],
 		},
 		{
 			checked: false,
@@ -213,7 +213,7 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 								icon={icon}
 								label={label}
 								subtitle={subtitle}
-								className={clsx(subtitle && 'es:mt-1.25', labelClassName)}
+								className={clsx(subtitle && 'es:mt-5', labelClassName)}
 								inlineSubtitle={inlineSubtitle}
 								fullWidth
 								fullSizeSubtitle
@@ -225,10 +225,10 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 							<AnimatedVisibility
 								transition='scaleFade'
 								visible={isSelected}
-								className={clsx('es:icon:size-3 es:icon:stroke-2', disabled && 'es:opacity-55')}
+								className={clsx('es:icon:size-12 es:icon:stroke-2', disabled && 'es:opacity-55')}
 								noInitial
 							>
-								<div className={clsx('es:size-2 es:rounded-full es:bg-color-100', !disabled && 'es:shadow-xs es:shadow-color-1600/30')} />
+								<div className={clsx('es:size-8 es:rounded-full es:bg-color-100', !disabled && 'es:shadow-xs es:shadow-color-1600/30')} />
 							</AnimatedVisibility>
 						</div>
 
@@ -385,7 +385,7 @@ export const RadioButtonGroup = (props: Prettify<RadioButtonGroupProps>) => {
 				labelAs={Label}
 				className={labelClassName}
 			>
-				<div className={clsx(orientation === 'horizontal' && 'es:flex es:items-stretch es:gap-0.75', orientation === 'vertical' && 'es:flex es:flex-col es:gap-0.75')}>
+				<div className={clsx(orientation === 'horizontal' && 'es:flex es:items-stretch es:gap-3', orientation === 'vertical' && 'es:flex es:flex-col es:gap-3')}>
 					{mappedChildren}
 				</div>
 			</BaseControl>

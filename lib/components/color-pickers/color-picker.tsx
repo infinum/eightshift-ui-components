@@ -159,7 +159,7 @@ export const ColorPicker = (props: Prettify<ColorPickerProps>) => {
 			{...itemProps}
 			endIcon={
 				<ColorSwatch
-					className='es:size-5!'
+					className='es:size-20!'
 					color={color}
 					flat
 				/>
@@ -233,16 +233,16 @@ export const ColorPicker = (props: Prettify<ColorPickerProps>) => {
 						{type === 'default' || icon ? (
 							<ColorSwatch
 								color={currentColor}
-								className='es:size-6!'
+								className='es:size-24!'
 								flat
 							/>
 						) : null}
 						{!icon && type !== 'default' ? (
-							<div className='es:relative es:size-6 es:icon:absolute es:icon:inset-0 es:icon:size-full'>
+							<div className='es:relative es:size-24 es:icon:absolute es:icon:inset-0 es:icon:size-full'>
 								{menuTriggerIcon}
 								<ColorSwatch
 									color={currentColor}
-									className='es:absolute es:-bottom-0.5 es:left-0 es:h-2!'
+									className='es:absolute es:-bottom-2 es:left-0 es:h-8!'
 									flat
 								/>
 							</div>
@@ -264,7 +264,7 @@ export const ColorPicker = (props: Prettify<ColorPickerProps>) => {
 							selected={value === undefined}
 							endIcon={
 								<ColorSwatch
-									className='es:size-5!'
+									className='es:size-20!'
 									flat
 								/>
 							}

@@ -74,9 +74,9 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 	const valueInputClassName = clsx(
 		'es:leading-none',
 		'es:border-none!',
-		'es:max-w-14',
-		'es:min-h-9',
-		'es:px-3',
+		'es:max-w-56',
+		'es:min-h-36',
+		'es:px-12',
 		'es:font-mono es:text-12',
 		'es:rounded-lg es:focus:rounded-xl es:aria-[controls]:rounded-xl',
 		'es:transition-plus',
@@ -95,13 +95,13 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 	);
 
 	return (
-		<div className='es:flex es:flex-col es:items-center es:gap-2'>
+		<div className='es:flex es:flex-col es:items-center es:gap-8'>
 			<ColorArea
 				value={color}
 				xChannel='saturation'
 				yChannel='lightness'
 				className={clsx(
-					'es:size-48 es:rounded-xl es:border es:border-gray-400 es:shadow-sm es:transition',
+					'es:size-192 es:rounded-xl es:border es:border-gray-400 es:shadow-sm es:transition',
 					'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-color-900/50',
 					'es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200',
 				)}
@@ -109,7 +109,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 				onChangeEnd={onChangeEnd ? applyColorChangeEnd : undefined}
 				isDisabled={disabled}
 			>
-				<ColorThumb className='es:size-5 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible es:dragging:scale-110!' />
+				<ColorThumb className='es:size-20 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible es:dragging:scale-110!' />
 			</ColorArea>
 
 			<ColorSlider
@@ -120,12 +120,12 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 			>
 				<SliderTrack
 					className={clsx(
-						'es:h-7 es:w-48 es:rounded-10 es:border es:border-gray-400 es:shadow-sm',
+						'es:h-28 es:w-192 es:rounded-10 es:border es:border-gray-400 es:shadow-sm',
 						'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-color-900/50',
 						'es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200',
 					)}
 				>
-					<ColorThumb className='es:top-3.25 es:size-5 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible es:dragging:scale-110!' />
+					<ColorThumb className='es:top-13 es:size-20 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible es:dragging:scale-110!' />
 				</SliderTrack>
 			</ColorSlider>
 
@@ -138,7 +138,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 				>
 					<SliderTrack
 						className={clsx(
-							'es:h-7 es:w-48 es:rounded-10 es:border es:border-gray-400 es:shadow-sm',
+							'es:h-28 es:w-192 es:rounded-10 es:border es:border-gray-400 es:shadow-sm',
 							'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-color-900/50',
 							'es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200',
 						)}
@@ -151,12 +151,12 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							};
 						}}
 					>
-						<ColorThumb className='es:top-3.25 es:size-5 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible' />
+						<ColorThumb className='es:top-13 es:size-20 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible' />
 					</SliderTrack>
 				</ColorSlider>
 			) : null}
 
-			<div className='es:flex es:items-center es:justify-center es:gap-0.75'>
+			<div className='es:flex es:items-center es:justify-center es:gap-3'>
 				<ColorField
 					value={color}
 					onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
@@ -166,15 +166,15 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 					<Input
 						className={clsx(
 							'es:leading-none',
-							'es:w-20',
+							'es:w-80',
 							'es:transition-plus',
 							'es:any-focus:outline-hidden',
 							'es:inset-ring',
 							'es:focus-visible:ring-2 es:focus-visible:ring-color-900/30',
 							'es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-900',
 							'es:focus:placeholder:text-gray-500',
-							'es:h-8',
-							'es:px-3',
+							'es:h-32',
+							'es:px-12',
 							'es:font-mono es:text-12',
 							'es:bg-canvas',
 							'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
@@ -192,11 +192,11 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 
 				<Popover.WithTrigger
 					triggerButtonIcon={dropdownCaretAlt}
-					className='es:w-52 es:p-3'
+					className='es:w-208 es:p-12'
 					triggerButtonProps={{
 						disabled,
 						tooltip: __('Advanced color options', 'eightshift-ui-components'),
-						className: 'es:w-6 es:h-8 es:icon:size-4.5!',
+						className: 'es:w-24 es:h-32 es:icon:size-18!',
 					}}
 					hidden={noAdvancedOptions}
 				>
@@ -210,7 +210,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										color='#ff0000'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -229,7 +229,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										color='#00ff00'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -248,7 +248,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										color='#0000ff'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -262,7 +262,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 
 					<BaseControl
 						label='HSL'
-						className='es:mt-3'
+						className='es:mt-12'
 					>
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsla' : 'hsl')}
@@ -273,7 +273,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										gradient='linear-gradient(to right, red, yellow, lime, cyan, blue, magenta)'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -293,7 +293,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										gradient='linear-gradient(to right, var(--es-uic-gray-500), var(--es-uic-color-900))'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -313,7 +313,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										gradient='linear-gradient(to right, var(--es-uic-gray-100), var(--es-uic-gray-200), var(--es-uic-gray-300), var(--es-uic-gray-400), var(--es-uic-gray-500), var(--es-uic-gray-900), var(--es-uic-gray-1000), var(--es-uic-gray-1100), var(--es-uic-gray-1200), var(--es-uic-gray-1400))'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -327,7 +327,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 
 					<BaseControl
 						label='HSB'
-						className='es:mt-3'
+						className='es:mt-12'
 					>
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsba' : 'hsb')}
@@ -338,7 +338,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										gradient='linear-gradient(to right, red, yellow, lime, cyan, blue, magenta)'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -358,7 +358,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										gradient='linear-gradient(to right, var(--es-uic-gray-500), var(--es-uic-color-900))'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}
@@ -378,7 +378,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 								icon={
 									<ColorSwatch
 										gradient='linear-gradient(to right, var(--es-uic-gray-100), var(--es-uic-gray-200), var(--es-uic-gray-300), var(--es-uic-gray-400), var(--es-uic-gray-500), var(--es-uic-gray-900), var(--es-uic-gray-1000), var(--es-uic-gray-1100), var(--es-uic-gray-1200), var(--es-uic-gray-1400))'
-										className='es:size-5!'
+										className='es:size-20!'
 										flat
 									/>
 								}

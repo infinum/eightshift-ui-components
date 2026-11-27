@@ -175,7 +175,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 			step={step}
 			isDisabled={disabled}
 			orientation={vertical ? 'vertical' : 'horizontal'}
-			className={clsx('es:w-full', markerEntries.some((entry) => Boolean(entry[1])) && 'es:pb-3.5')}
+			className={clsx('es:w-full', markerEntries.some((entry) => Boolean(entry[1])) && 'es:pb-14')}
 			onChangeEnd={onChangeEnd}
 			{...other}
 		>
@@ -210,10 +210,10 @@ export const Slider = (props: Prettify<SliderProps>) => {
 				labelAs={Label}
 				className={labelClassName}
 			>
-				<div className={clsx('es:flex es:items-center es:gap-2.5 es:space-y-0!', vertical && 'es:flex-col')}>
+				<div className={clsx('es:flex es:items-center es:gap-10 es:space-y-0!', vertical && 'es:flex-col')}>
 					{before ? <HStack>{before}</HStack> : null}
 
-					<ReactAriaSliderTrack className={clsx('es:isolate', vertical && 'es:mx-auto es:h-48', !vertical && 'es:grow')}>
+					<ReactAriaSliderTrack className={clsx('es:isolate', vertical && 'es:mx-auto es:h-192', !vertical && 'es:grow')}>
 						{({ state }) => {
 							const stateValues = state.values.filter(isNumberValue);
 							const firstStateValue = stateValues[0] ?? min;
@@ -269,8 +269,8 @@ export const Slider = (props: Prettify<SliderProps>) => {
 										<div
 											className={clsx(
 												'es:flex es:justify-between',
-												!vertical && ['es:w-fill es:self-center', 'es:row-1 es:mx-0.75'],
-												vertical && ['es:flex es:h-fill es:flex-col es:justify-self-center', 'es:col-1 es:my-0.75'],
+												!vertical && ['es:w-fill es:self-center', 'es:row-1 es:mx-3'],
+												vertical && ['es:flex es:h-fill es:flex-col es:justify-self-center', 'es:col-1 es:my-3'],
 											)}
 											style={{
 												gridColumn: vertical ? undefined : `1 / span ${gridTemplate.length}`,
@@ -298,7 +298,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 														key={index}
 														className={clsx(
 															'es:relative',
-															'es:size-0.75 es:place-self-center es:rounded-2xl',
+															'es:size-3 es:place-self-center es:rounded-2xl',
 															!disabled && isWithinActiveBar && 'es:bg-color-100',
 															!disabled && !isWithinActiveBar && 'es:bg-gray-900',
 															disabled && isWithinActiveBar && 'es:bg-gray-400',
@@ -309,8 +309,8 @@ export const Slider = (props: Prettify<SliderProps>) => {
 														<span
 															className={clsx(
 																'es:absolute es:transition',
-																!vertical && 'es:top-5 es:-translate-x-1/4 es:-rotate-90 es:text-end',
-																vertical && 'es:left-5 es:-translate-y-1/4 es:text-start',
+																!vertical && 'es:top-20 es:-translate-x-1/4 es:-rotate-90 es:text-end',
+																vertical && 'es:left-20 es:-translate-y-1/4 es:text-start',
 																'es:text-10 es:tracking-wide es:tabular-nums es:select-none',
 																isWithinActiveBar ? 'es:text-gray-500' : 'es:text-gray-400',
 																disabled && 'es:opacity-0',
@@ -332,8 +332,8 @@ export const Slider = (props: Prettify<SliderProps>) => {
 											onHoverEnd={() => setHoveredThumbs((previous) => previous.filter((entry) => entry !== index))}
 											aria-label={thumbLabels?.[index]}
 											className={clsx(
-												!vertical && ['es:h-10 es:w-0.75', 'es:row-1'],
-												vertical && ['es:h-0.75 es:w-10', 'es:col-1'],
+												!vertical && ['es:h-40 es:w-3', 'es:row-1'],
+												vertical && ['es:h-3 es:w-40', 'es:col-1'],
 												'es:z-20',
 												'es:static! es:rounded-md es:transition es:duration-300',
 												'es:origin-center',
@@ -359,18 +359,18 @@ export const Slider = (props: Prettify<SliderProps>) => {
 												{state.focusedThumb === index || hoveredThumbs.includes(index) ? (
 													<motion.div
 														className={clsx(
-															'es:absolute es:h-6 es:w-fit es:min-w-5 es:text-nowrap',
-															!vertical && 'es:bottom-12 es:-translate-x-1/2',
-															vertical && 'es:left-12 es:-translate-y-1/2',
+															'es:absolute es:h-24 es:w-fit es:min-w-20 es:text-nowrap',
+															!vertical && 'es:bottom-48 es:-translate-x-1/2',
+															vertical && 'es:left-48 es:-translate-y-1/2',
 															'es:bg-gray-100/80 es:text-gray-1100',
 															'es:backdrop-blur-xs',
 															'es:text-12 es:leading-none',
-															'es:rounded-lg es:px-2 es:py-1',
+															'es:rounded-lg es:px-8 es:py-4',
 															'es:text-center',
 															'es:line-clamp-1',
-															'es:flex es:items-center es:justify-center es:gap-1',
+															'es:flex es:items-center es:justify-center es:gap-4',
 															'es:shadow-sm',
-															'es:icon:size-2 es:icon:stroke-3',
+															'es:icon:size-8 es:icon:stroke-3',
 														)}
 														initial={{ y: 2, opacity: 0, scale: 0.85 }}
 														animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -443,7 +443,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 													'es:transition es:duration-300 es:ease-spring-smooth',
 													!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 													!vertical && [
-														'es:row-1 es:h-6',
+														'es:row-1 es:h-24',
 														index === 0 && 'es:rounded-l-xl',
 														index === gridTemplate.length - 1 && 'es:rounded-r-xl',
 														!isRange && [
@@ -458,7 +458,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 														isRange && [index > firstMarkerIndex && index < lastMarkerIndex && activeStyle, (index < firstMarkerIndex || index > lastMarkerIndex) && inactiveStyle],
 													],
 													vertical && [
-														'es:col-1 es:w-6',
+														'es:col-1 es:w-24',
 														index === 0 && 'es:rounded-t-xl',
 														index === gridTemplate.length - 1 && 'es:rounded-b-xl',
 														!isRange && [

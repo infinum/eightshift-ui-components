@@ -3,10 +3,10 @@ import { cva } from 'class-variance-authority';
 export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
 	variants: {
 		size: {
-			small: ['es:min-h-8', 'es:px-2.5'],
-			medium: ['es:min-h-9', 'es:px-3'],
-			default: ['es:min-h-10', 'es:px-3'],
-			large: ['es:min-h-12', 'es:px-4'],
+			small: ['es:min-h-32', 'es:px-10'],
+			medium: ['es:min-h-36', 'es:px-12'],
+			default: ['es:min-h-40', 'es:px-12'],
+			large: ['es:min-h-48', 'es:px-16'],
 		},
 	},
 	defaultVariants: {
@@ -34,11 +34,11 @@ export const selectControlClass = cva(
 				true: 'es:selection:bg-gray-300 es:selection:text-gray-1000',
 			},
 			clearable: {
-				true: 'es:pr-8',
+				true: 'es:pr-32',
 				false: null,
 			},
 			hasMinWidth: {
-				true: 'es:min-w-48',
+				true: 'es:min-w-192',
 				false: null,
 			},
 			inline: {

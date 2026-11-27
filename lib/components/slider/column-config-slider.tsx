@@ -159,23 +159,23 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 				}
 				labelAs={Label}
 				className={labelClassName}
-				controlContainerClassName='es:flex es:items-center es:gap-2.5 es:space-y-0!'
+				controlContainerClassName='es:flex es:items-center es:gap-10 es:space-y-0!'
 			>
 				<ReactAriaSliderTrack
-					className='es:isolate es:grid es:h-10 es:w-full es:grid-rows-1 es:has-dragging:cursor-grabbing'
+					className='es:isolate es:grid es:h-40 es:w-full es:grid-rows-1 es:has-dragging:cursor-grabbing'
 					style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
 				>
 					{({ state }) => (
 						<>
 							<div
 								className={clsx(
-									'es:row-span-1 es:row-start-1 es:my-0.5 es:h-6 es:w-fill es:self-center',
+									'es:row-span-1 es:row-start-1 es:my-2 es:h-24 es:w-fill es:self-center',
 									'es:rounded-l-xl es:rounded-r-sm',
 									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
 									disabled && 'es:bg-gray-300',
-									!disableOffset && 'es:mr-1.25',
+									!disableOffset && 'es:mr-5',
 									value[0] < 2 && 'es:hidden',
 								)}
 								style={{ gridColumn: `1 / span ${Math.max(0, value[0] - 1)}` }}
@@ -183,13 +183,13 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 
 							<div
 								className={clsx(
-									'es:row-span-1 es:row-start-1 es:my-0.5 es:h-6 es:w-fill es:self-center',
+									'es:row-span-1 es:row-start-1 es:my-2 es:h-24 es:w-fill es:self-center',
 									'es:rounded-l-sm es:rounded-r-xl',
 									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
 									disabled && 'es:bg-gray-300',
-									!disableWidth && 'es:ml-1.25',
+									!disableWidth && 'es:ml-5',
 									value[1] === columns && 'es:hidden',
 								)}
 								style={{ gridColumn: `${value[1] + 1} / span ${columns - value[1]}` }}
@@ -198,12 +198,12 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 							<div
 								className={clsx(
 									'es:pointer-events-none es:col-start-1 es:row-start-1',
-									'es:my-0.5 es:h-6 es:w-fill es:self-center es:rounded-sm',
+									'es:my-2 es:h-24 es:w-fill es:self-center es:rounded-sm',
 									'es:transition es:duration-300',
 									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-									'es:mx-1.25',
-									value[0] === 1 && 'es:ml-1.75',
-									value[1] === columns && 'es:mr-1.75',
+									'es:mx-5',
+									value[0] === 1 && 'es:ml-7',
+									value[1] === columns && 'es:mr-7',
 									!disabled && [
 										'es:bg-color-900 es:bg-linear-to-b es:from-color-200/15 es:from-25% es:to-color-200/0',
 										'es:inset-ring es:inset-ring-color-1100/10',
@@ -221,7 +221,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									key={marker}
 									className={clsx(
 										'es:row-span-1 es:row-start-1 es:place-self-center es:select-none',
-										'es:icon:size-2 es:icon:stroke-3',
+										'es:icon:size-8 es:icon:stroke-3',
 										'es:transition es:duration-300 es:ease-spring-smooth',
 										marker >= value[0] - 1 && marker < value[1] ? 'es:text-color-1400' : 'es:text-gray-500',
 										disabled && 'es:opacity-0',
@@ -241,7 +241,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 								<div
 									key={marker}
 									className={clsx(
-										'es:row-span-1 es:row-start-1 es:size-0.75 es:place-self-center es:rounded-2xl',
+										'es:row-span-1 es:row-start-1 es:size-3 es:place-self-center es:rounded-2xl',
 										!disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-color-100',
 										!disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-gray-900',
 										disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-gray-400',
@@ -273,7 +273,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 										aria-label={thumbLabels[index]}
 										isDisabled={(index === 0 && disableOffset) || (index === 1 && disableWidth)}
 										className={clsx(
-											'es:static! es:row-span-1 es:row-start-1 es:h-full es:w-1 es:rounded-md es:transition es:duration-300',
+											'es:static! es:row-span-1 es:row-start-1 es:h-full es:w-4 es:rounded-md es:transition es:duration-300',
 											'es:origin-center',
 											'es:ring-color-900 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
 											'es:transform-none!',
@@ -299,16 +299,16 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 											{index === state.focusedThumb ? (
 												<motion.div
 													className={clsx(
-														'es:absolute es:bottom-12 es:h-6 es:w-fit es:min-w-5 es:-translate-x-1/2 es:text-nowrap',
+														'es:absolute es:bottom-48 es:h-24 es:w-fit es:min-w-20 es:-translate-x-1/2 es:text-nowrap',
 														'es:bg-gray-100/80 es:text-gray-1100',
 														'es:backdrop-blur-xs',
 														'es:text-12 es:leading-none',
-														'es:rounded-lg es:px-2 es:py-1',
+														'es:rounded-lg es:px-8 es:py-4',
 														'es:text-center',
 														'es:line-clamp-1',
-														'es:flex es:items-center es:justify-center es:gap-1',
+														'es:flex es:items-center es:justify-center es:gap-4',
 														'es:shadow-sm',
-														showOuterAsGutter && 'es:icon:size-2 es:icon:stroke-3',
+														showOuterAsGutter && 'es:icon:size-8 es:icon:stroke-3',
 													)}
 													initial={{ y: 2, opacity: 0, scale: 0.85 }}
 													animate={{ y: 0, opacity: 1, scale: 1 }}

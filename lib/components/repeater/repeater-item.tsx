@@ -76,7 +76,7 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 						hidden={noMenuButton}
 						triggerIcon={moreH}
 						triggerProps={{
-							className: 'es:icon:size-5 es:icon:shrink-0',
+							className: 'es:icon:size-20 es:icon:shrink-0',
 							size: 'small',
 							type: 'ghost',
 						}}
@@ -113,7 +113,7 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 						onPress={toggleOpen}
 						tooltip={tooltip}
 						disabled={disabled}
-						className={clsx('es:icon:size-5 es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
+						className={clsx('es:icon:size-20 es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
 						size='small'
 					/>
 				</div>

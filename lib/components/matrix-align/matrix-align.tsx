@@ -150,7 +150,7 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 					'aria-label': ariaLabel,
 					tooltip: triggerTooltip,
 				}}
-				wrapperClassName='es:from-gray-400/30 es:to-gray-400/30 es:p-0.5'
+				wrapperClassName='es:from-gray-400/30 es:to-gray-400/30 es:p-2'
 			>
 				<div className='es:rounded-t-xl es:rounded-b-md es:bg-color-100/60 es:inset-ring es:inset-ring-color-1200/3'>
 					<RadioGroup
@@ -158,7 +158,7 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 						value={value}
 						onChange={onChange}
 						orientation='horizontal'
-						className={clsx('es:mx-auto es:grid es:w-fit es:gap-1', size === '2x2' && 'es:grid-cols-2 es:p-5', size === '3x3' && 'es:grid-cols-3 es:p-3')}
+						className={clsx('es:mx-auto es:grid es:w-fit es:gap-4', size === '2x2' && 'es:grid-cols-2 es:p-20', size === '3x3' && 'es:grid-cols-3 es:p-12')}
 					>
 						{sizeOptions.map(({ value: itemValue, label: itemLabel }) => (
 							<RadioField
@@ -171,7 +171,7 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 								<RadioButton
 									className={({ isSelected }) =>
 										clsx(
-											'es:size-6 es:rounded-sm es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
+											'es:size-24 es:rounded-sm es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
 											isSelected &&
 												'es:rounded-xl es:bg-color-900 es:bg-linear-to-b es:from-color-1100/5 es:from-25% es:to-color-1100/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-color-100/25 es:inset-ring-color-1100',
 											!isSelected && 'es:bg-gray-400 es:inset-ring-gray-500/20 es:hover:rounded-md es:hover:bg-gray-500 es:focus-visible:rounded-lg es:pressed:rounded-xl',
@@ -183,7 +183,7 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 					</RadioGroup>
 				</div>
 
-				<div className='es:pt-1.5 es:pb-1 es:text-center es:text-12 es:text-gray-1000'>{currentItemLabel}</div>
+				<div className='es:pt-6 es:pb-4 es:text-center es:text-12 es:text-gray-1000'>{currentItemLabel}</div>
 			</TypedTriggeredPopover>
 		</BaseControl>
 	);

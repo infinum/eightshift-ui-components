@@ -76,7 +76,7 @@ const RowControls = ({
 	const dragHandle = (
 		<span className={clsx('es:flex es:shrink-0 es:items-center', selecting && 'es:hidden!')}>
 			{!moveMenuInItem && moveMenu}
-			<span className={clsx(insetGrip && 'es:relative es:h-8 es:w-0 es:focus-within:w-6')}>
+			<span className={clsx(insetGrip && 'es:relative es:h-32 es:w-0 es:focus-within:w-24')}>
 				<ButtonContext.Provider value={buttonContext}>
 					<Button
 						hidden={selecting}
@@ -85,8 +85,8 @@ const RowControls = ({
 						aria-label={`${__('Reorder', 'eightshift-ui-components')}: ${label}`}
 						isDisabled={dragDisabled}
 						className={clsx(
-							'es:grid es:size-8 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-md es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-4',
-							insetGrip && 'es:absolute es:inset-s-full es:w-3! es:focus:inset-s-0 es:focus:w-6!',
+							'es:grid es:size-32 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-md es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-16',
+							insetGrip && 'es:absolute es:inset-s-full es:w-12! es:focus:inset-s-0 es:focus:w-24!',
 							'es:group-focus-within/reorderable-row:opacity-100! es:group-hover/reorderable-row:opacity-100! es:focus:opacity-100! es:motion-safe:transition-opacity',
 							moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
 							!moveMenuInItem && 'es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!',
@@ -103,9 +103,9 @@ const RowControls = ({
 			<Checkbox
 				slot='selection'
 				aria-label={__('Select', 'eightshift-ui-components')}
-				className='es:group/selection es:grid es:size-8 es:shrink-0 es:cursor-pointer es:place-items-center'
+				className='es:group/selection es:grid es:size-32 es:shrink-0 es:cursor-pointer es:place-items-center'
 			>
-				<span className='es:grid es:size-5 es:place-items-center es:rounded-sm es:inset-ring es:inset-ring-gray-400 es:group-focus-visible/selection:ring-2 es:group-focus-visible/selection:ring-color-900/40 es:group-selected/selection:bg-color-1000 es:group-selected/selection:text-white es:group-selected/selection:inset-ring-color-1100 es:icon:size-3.5'>
+				<span className='es:grid es:size-20 es:place-items-center es:rounded-sm es:inset-ring es:inset-ring-gray-400 es:group-focus-visible/selection:ring-2 es:group-focus-visible/selection:ring-color-900/40 es:group-selected/selection:bg-color-1000 es:group-selected/selection:text-white es:group-selected/selection:inset-ring-color-1100 es:icon:size-14'>
 					<span
 						aria-hidden='true'
 						className='es:invisible es:group-selected/selection:visible'
@@ -184,7 +184,7 @@ export const ReorderableGrid = <Item extends object>({
 			const row = rows[index];
 
 			return (
-				<div className='es:flex es:max-w-56 es:items-center es:gap-1.5 es:rounded-lg es:bg-color-200 es:px-2.5 es:py-1.5 es:text-sm es:font-medium es:text-color-1400 es:icon:size-4 es:icon:shrink-0'>
+				<div className='es:flex es:max-w-224 es:items-center es:gap-6 es:rounded-lg es:bg-color-200 es:px-10 es:py-6 es:text-sm es:font-medium es:text-color-1400 es:icon:size-16 es:icon:shrink-0'>
 					{reorderGrabberV}
 					<span className='es:truncate'>{row ? getLabel(row.item, index) : __('Reorder', 'eightshift-ui-components')}</span>
 				</div>
@@ -209,7 +209,7 @@ export const ReorderableGrid = <Item extends object>({
 			return (
 				<DropIndicator
 					target={target}
-					className='es:relative es:z-10 es:h-0 es:outline-hidden es:drop-target:after:absolute es:drop-target:after:inset-x-0 es:drop-target:after:-top-px es:drop-target:after:h-0.5 es:drop-target:after:rounded-full es:drop-target:after:bg-color-900'
+					className='es:relative es:z-10 es:h-0 es:outline-hidden es:drop-target:after:absolute es:drop-target:after:inset-x-0 es:drop-target:after:-top-px es:drop-target:after:h-2 es:drop-target:after:rounded-full es:drop-target:after:bg-color-900'
 				/>
 			);
 		},
@@ -299,7 +299,7 @@ export const ReorderableGrid = <Item extends object>({
 									}}
 									layout={reducedMotion ? false : 'position'}
 									transition={{ layout: { type: 'spring', stiffness: 430, damping: 36 } }}
-									className={clsx('es:flex es:items-start es:gap-1 es:motion-safe:transition-opacity', isDragging && 'es:opacity-50')}
+									className={clsx('es:flex es:items-start es:gap-4 es:motion-safe:transition-opacity', isDragging && 'es:opacity-50')}
 								>
 									<RowControls
 										label={rowLabel}

@@ -41,14 +41,14 @@ export const DraggableListItem = (props: Prettify<DraggableListItemProps>) => {
 
 	return (
 		<HStack
-			className={clsx('es:group es:w-fill es:pl-1', className)}
+			className={clsx('es:group es:w-fill es:pl-4', className)}
 			{...rest}
 		>
 			<RichLabel
 				icon={icon}
 				label={label}
 				subtitle={subtitle}
-				className={clsx('es:mr-auto es:min-h-9', labelContainerClassName)}
+				className={clsx('es:mr-auto es:min-h-36', labelContainerClassName)}
 				iconClassName={iconClassName}
 				labelClassName={labelClassName}
 				subtitleClassName={subtitleClassName}
@@ -78,7 +78,7 @@ export const DraggableListItemHandle = (props: Prettify<DraggableListItemHandleP
 		<button
 			className={
 				className ??
-				'es:relative es:h-6 es:w-2 es:items-center es:justify-center es:self-center es:rounded-sm es:border es:border-gray-400 es:bg-gray-100 es:transition es:after:absolute es:after:inset-0 es:after:m-auto es:after:h-4 es:after:w-px es:after:bg-gray-300 es:after:transition es:after:content-[""] es:hover:border-color-900 es:hover:bg-color-500 es:hover:after:bg-color-900'
+				'es:relative es:h-24 es:w-8 es:items-center es:justify-center es:self-center es:rounded-sm es:border es:border-gray-400 es:bg-gray-100 es:transition es:after:absolute es:after:inset-0 es:after:m-auto es:after:h-16 es:after:w-px es:after:bg-gray-300 es:after:transition es:after:content-[""] es:hover:border-color-900 es:hover:bg-color-500 es:hover:after:bg-color-900'
 			}
 			{...rest}
 			data-movable-handle

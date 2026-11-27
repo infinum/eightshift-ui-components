@@ -114,16 +114,16 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 				flat ? 'es:shadow-2xs' : 'es:shadow-sm',
 				currentStyle.className,
 				'es:icon:shrink-0',
-				'es:selection:p-2',
+				'es:selection:p-8',
 				currentStyle.selectionClassName,
-				icon || currentStyle.icon ? 'es:gap-x-2 es:py-3 es:pr-3 es:pl-2.5' : 'es:px-3.5 es:py-3',
+				icon || currentStyle.icon ? 'es:gap-x-8 es:py-12 es:pr-12 es:pl-10' : 'es:px-14 es:py-12',
 				className,
 			)}
 		>
 			{(icon || currentStyle.icon) && (
 				<div
 					className={clsx(
-						'es:col-span-1 es:col-start-1 es:row-span-2 es:row-start-1 es:shrink-0 es:icon:size-6',
+						'es:col-span-1 es:col-start-1 es:row-span-2 es:row-start-1 es:shrink-0 es:icon:size-24',
 						alignIconToTitle ? 'es:self-baseline' : 'es:self-center-safe',
 						currentStyle.iconColorClassName,
 					)}
@@ -148,7 +148,7 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 			{subtitle && (
 				<span
 					className={clsx(
-						'es:col-span-2 es:col-start-2 es:pt-0.75 es:text-xs es:text-balance',
+						'es:col-span-2 es:col-start-2 es:pt-3 es:text-xs es:text-balance',
 						'es:font-normal es:font-roundness-0',
 						currentStyle.subtitleColorClassName,
 						label ? 'es:self-start' : 'es:row-span-2 es:self-center-safe',

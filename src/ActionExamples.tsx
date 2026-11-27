@@ -47,8 +47,8 @@ import {
 } from '../lib/icons';
 import type { DemoGroup } from './DemoGallery';
 
-const controlsClass = 'es:flex es:flex-wrap es:items-center es:gap-2';
-const panelClass = 'es:space-y-3 es:rounded-xl es:border es:border-gray-300 es:p-4';
+const controlsClass = 'es:flex es:flex-wrap es:items-center es:gap-8';
+const panelClass = 'es:space-y-12 es:rounded-xl es:border es:border-gray-300 es:p-16';
 
 function Status({ children }: { children: ReactNode }) {
 	return (
@@ -152,7 +152,7 @@ function PublishingButtons() {
 					{status} · {preview} preview
 				</Status>
 			</div>
-			<div className='es:space-y-3 es:rounded-xl es:bg-linear-to-br es:from-sky-800 es:via-teal-700 es:to-amber-300 es:p-4 es:text-white'>
+			<div className='es:space-y-12 es:rounded-xl es:bg-linear-to-br es:from-sky-800 es:via-teal-700 es:to-amber-300 es:p-16 es:text-white'>
 				<p className='es:font-medium'>Featured image controls</p>
 				<div className={controlsClass}>
 					<Button
@@ -322,7 +322,7 @@ function PublishingDetails() {
 				placement='bottom start'
 				showArrow
 			>
-				<div className='es:space-y-3'>
+				<div className='es:space-y-12'>
 					<p>Audience: Waterfront Weekly subscribers</p>
 					<Checkbox
 						checked={notify}
@@ -384,7 +384,7 @@ function PublishingPrompts() {
 					aria-label='Review checklist'
 					showArrow
 				>
-					<ul className='es:list-disc es:space-y-1 es:ps-4'>
+					<ul className='es:list-disc es:space-y-4 es:ps-16'>
 						<li>Headline and byline reviewed</li>
 						<li>Cover image credit verified</li>
 						<li>Excerpt needs approval</li>
@@ -426,7 +426,7 @@ function RevisionModals() {
 					width='wide'
 					actions={<Button slot='close'>Done</Button>}
 				>
-					<div className='es:grid es:gap-4 es:sm:grid-cols-2'>
+					<div className='es:grid es:gap-16 es:sm:grid-cols-2'>
 						<Notice
 							label='Previous · 09:12'
 							subtitle='Start at the marina and walk east along the quay.'
@@ -627,7 +627,7 @@ function ReviewChecklist() {
 				onChange={setItems}
 			>
 				{({ title, complete, updateData, deleteItem }) => (
-					<div className='es:flex es:items-center es:justify-between es:gap-2'>
+					<div className='es:flex es:items-center es:justify-between es:gap-8'>
 						<Switch
 							checked={complete}
 							onChange={(value) => updateData({ complete: value })}
@@ -873,9 +873,9 @@ const dashboardLayouts = [
 	{ label: 'Vertical', value: 'vertical' },
 ] as const;
 const dashboardLayoutClasses = {
-	grid: 'es:grid es:grid-cols-2 es:gap-2 es:sm:grid-cols-3',
-	horizontal: 'es:flex es:gap-2 es:overflow-x-auto',
-	vertical: 'es:flex es:flex-col es:gap-2',
+	grid: 'es:grid es:grid-cols-2 es:gap-8 es:sm:grid-cols-3',
+	horizontal: 'es:flex es:gap-8 es:overflow-x-auto',
+	vertical: 'es:flex es:flex-col es:gap-8',
 };
 
 function DashboardLayout() {
@@ -903,9 +903,9 @@ function DashboardLayout() {
 				{({ title, metric, pinned, updateData, deleteItem }, { itemRef }) => (
 					<div
 						ref={itemRef}
-						className='es:min-w-0 es:space-y-2 es:rounded-lg es:border es:border-gray-300 es:bg-gray-100 es:p-3'
+						className='es:min-w-0 es:space-y-8 es:rounded-lg es:border es:border-gray-300 es:bg-gray-100 es:p-12'
 					>
-						<div className='es:flex es:items-start es:justify-between es:gap-1'>
+						<div className='es:flex es:items-start es:justify-between es:gap-4'>
 							<p className='es:font-medium'>{title}</p>
 							<DraggableHandle />
 						</div>

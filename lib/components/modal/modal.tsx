@@ -94,7 +94,7 @@ const ModalInternal = (props: ModalProps) => {
 			className={({ isEntering, isExiting }) =>
 				clsx(
 					'es:font-sans',
-					'es:fixed es:inset-0 es:z-9999 es:flex es:min-h-full es:items-center es:justify-center es:overflow-hidden es:p-4',
+					'es:fixed es:inset-0 es:z-9999 es:flex es:min-h-full es:items-center es:justify-center es:overflow-hidden es:p-16',
 					!noBackdrop && 'es:bg-color-1600/20 es:backdrop-blur-xs',
 					isEntering && 'es:motion-opacity-in es:motion-duration-150',
 					isExiting && 'es:motion-opacity-out es:motion-duration-150',
@@ -116,12 +116,12 @@ const ModalInternal = (props: ModalProps) => {
 				}
 			>
 				<Dialog
-					className={clsx('es:relative es:text-sm es:outline-hidden', (!title || headerActions) && 'es:pt-8')}
+					className={clsx('es:relative es:text-sm es:outline-hidden', (!title || headerActions) && 'es:pt-32')}
 					aria-label={ariaLabel}
 				>
 					{({ close }) => (
 						<>
-							<HStack className={clsx(title && 'es:justify-between es:p-6 es:pb-3', headerClassName)}>
+							<HStack className={clsx(title && 'es:justify-between es:p-24 es:pb-12', headerClassName)}>
 								{title ? (
 									<Heading
 										className='es:my-0! es:text-3xl! es:font-weight-450 es:text-balance es:text-color-1200 es:font-roundness-100'
@@ -132,7 +132,7 @@ const ModalInternal = (props: ModalProps) => {
 								) : null}
 
 								{!noCloseButton || headerActions ? (
-									<HStack className={clsx(!title && 'es:absolute es:top-3 es:right-3 es:z-20')}>
+									<HStack className={clsx(!title && 'es:absolute es:top-12 es:right-12 es:z-20')}>
 										{headerActions}
 
 										{!noCloseButton ? (
@@ -151,10 +151,10 @@ const ModalInternal = (props: ModalProps) => {
 							</HStack>
 
 							{children ? (
-								<div className={clsx('es:max-h-[70vh] es:space-y-2.5 es:overflow-y-auto es:px-6', !actions && 'es:mb-6', contentContainerClassName)}>{children}</div>
+								<div className={clsx('es:max-h-[70vh] es:space-y-10 es:overflow-y-auto es:px-24', !actions && 'es:mb-24', contentContainerClassName)}>{children}</div>
 							) : null}
 
-							{actions ? <HStack className={clsx('es:justify-end es:px-6 es:py-4', actionsClassName)}>{actions}</HStack> : null}
+							{actions ? <HStack className={clsx('es:justify-end es:px-24 es:py-16', actionsClassName)}>{actions}</HStack> : null}
 						</>
 					)}
 				</Dialog>

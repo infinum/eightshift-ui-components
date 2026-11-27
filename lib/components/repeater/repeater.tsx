@@ -256,7 +256,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 			className='es:w-full'
 		>
 			{selectionActive && (
-				<div className='es:flex es:flex-wrap es:items-center es:gap-2'>
+				<div className='es:flex es:flex-wrap es:items-center es:gap-8'>
 					<div className='es:shrink-0'>
 						<Checkbox
 							label={__('Select all', 'eightshift-ui-components')}
@@ -286,7 +286,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 			<ReorderableGrid
 				rows={rows}
 				label={getListLabel(label)}
-				className={clsx('es:flex es:flex-col es:gap-0.75', className)}
+				className={clsx('es:flex es:flex-col es:gap-3', className)}
 				onReorder={onChange}
 				itemControlsPlacement='custom'
 				moveMenuInItem
@@ -336,13 +336,13 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 				{emptyState}
 
 				{!hideEmptyState ? (
-					<div className='es:flex es:flex-col es:items-center es:gap-2 es:rounded-md es:border es:border-dashed es:border-gray-400 es:p-4 es:text-center es:text-sm es:text-gray-500'>
+					<div className='es:flex es:flex-col es:items-center es:gap-8 es:rounded-md es:border es:border-dashed es:border-gray-400 es:p-16 es:text-center es:text-sm es:text-gray-500'>
 						{!addButton ? (
 							<Button
 								onPress={() => addItem()}
 								size='small'
 								icon={add}
-								className='es:icon:size-4'
+								className='es:icon:size-16'
 								disabled={addDisabled}
 							>
 								{__('Add item', 'eightshift-ui-components')}

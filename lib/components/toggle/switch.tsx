@@ -15,9 +15,9 @@ const outsideClasses = cva(
 	{
 		variants: {
 			size: {
-				small: 'es:h-3 es:w-5 es:p-0.5',
-				medium: 'es:h-4.5 es:w-7.5 es:p-0.75',
-				default: 'es:h-6 es:w-10 es:p-1',
+				small: 'es:h-12 es:w-20 es:p-2',
+				medium: 'es:h-18 es:w-30 es:p-3',
+				default: 'es:h-24 es:w-40 es:p-4',
 			},
 			checked: {
 				false: null,
@@ -71,9 +71,9 @@ const thumbClasses = cva(['es:block es:rounded-full es:will-change-transform', '
 			true: 'es:scale-110',
 		},
 		size: {
-			small: 'es:size-2',
-			medium: 'es:size-3',
-			default: 'es:size-4',
+			small: 'es:size-8',
+			medium: 'es:size-12',
+			default: 'es:size-16',
 		},
 		disabled: {
 			false: null,
@@ -89,37 +89,37 @@ const thumbClasses = cva(['es:block es:rounded-full es:will-change-transform', '
 			checked: true,
 			indeterminate: false,
 			size: 'small',
-			class: 'es:translate-x-2',
+			class: 'es:translate-x-8',
 		},
 		{
 			checked: true,
 			indeterminate: false,
 			size: 'medium',
-			class: 'es:translate-x-3',
+			class: 'es:translate-x-12',
 		},
 		{
 			checked: true,
 			indeterminate: false,
 			size: 'default',
-			class: 'es:translate-x-4',
+			class: 'es:translate-x-16',
 		},
 		{
 			checked: false,
 			indeterminate: true,
 			size: 'small',
-			class: 'es:translate-x-1',
+			class: 'es:translate-x-4',
 		},
 		{
 			checked: false,
 			indeterminate: true,
 			size: 'medium',
-			class: 'es:translate-x-1.5',
+			class: 'es:translate-x-6',
 		},
 		{
 			checked: false,
 			indeterminate: true,
 			size: 'default',
-			class: 'es:translate-x-2',
+			class: 'es:translate-x-8',
 		},
 		{
 			checked: false,
@@ -230,7 +230,7 @@ export const Switch = (props: Prettify<SwitchProps>) => {
 			{...rest}
 		>
 			<SwitchButton
-				className='es:group es:flex es:items-center es:justify-between es:gap-2.5 es:any-focus:outline-hidden'
+				className='es:group es:flex es:items-center es:justify-between es:gap-10 es:any-focus:outline-hidden'
 				style={style}
 				render={render}
 				onHoverStart={onHoverStart}

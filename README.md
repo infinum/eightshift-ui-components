@@ -42,6 +42,10 @@ Bun loads `lib/style.css` to sort classes using the `es:` prefix and project uti
 
 Non-Tailwind theme and SVG marker classes are explicitly allowed by `better-tailwindcss/no-unknown-classes` in `oxlint.config.ts`. Extend that list only for classes defined or consumed by the project, not for unknown `es:` utilities.
 
+## Spacing
+
+The `es:` Tailwind utilities use a 1px spacing unit. For example, `es:p-16` sets 16px of padding. When migrating from the old scale, multiply numeric spacing values by four (`es:gap-4` → `es:gap-16`, `es:p-1.5` → `es:p-6`). Leave fractions like `es:w-1/2`, explicit values like `es:p-[1rem]`, and non-spacing utilities unchanged. Use an explicit `rem` value if the size should still scale with the root font size.
+
 ## Color themes
 
 The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. Use neither class to follow the system preference at the page level. Portaled overlays inherit from their portal container, not their trigger; use `<html>` to cover overlays that mount outside the themed subtree.

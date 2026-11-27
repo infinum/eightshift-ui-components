@@ -219,7 +219,7 @@ export const Menu = (props: Prettify<MenuProps>) => {
 					...nestedPopoverProps,
 				}}
 				{...otherPopoverProps}
-				className={clsx('es:p-1.5 es:any-focus:outline-hidden', !manualWidth && 'es:w-56', manualWidth && 'es:max-w-80', popoverClassName)}
+				className={clsx('es:p-6 es:any-focus:outline-hidden', !manualWidth && 'es:w-224', manualWidth && 'es:max-w-320', popoverClassName)}
 				wrapperClassName={clsx(!hasSubmenuItems && 'es:overflow-y-auto', popoverWrapperClassName)}
 			>
 				<ReactAriaMenu
@@ -252,7 +252,7 @@ export const MenuSection = (props: Prettify<MenuSectionProps>) => {
 	return (
 		<>
 			<MenuSectionHeader hidden={!label}>{label}</MenuSectionHeader>
-			<ReactAriaMenuSection className='es:flex es:flex-col es:gap-1'>{children}</ReactAriaMenuSection>
+			<ReactAriaMenuSection className='es:flex es:flex-col es:gap-4'>{children}</ReactAriaMenuSection>
 			<MenuSeparator className='es:last:hidden' />
 		</>
 	);
@@ -266,7 +266,7 @@ export const MenuSection = (props: Prettify<MenuSectionProps>) => {
  * @see {@link Menu} for usage example.
  */
 export const MenuSeparator = ({ className }: Prettify<MenuSeparatorProps>) => {
-	return <ReactAriaSeparator className={clsx('es:-mx-1.5 es:my-1.5 es:h-px es:w-fill es:rounded-full es:bg-gray-900/15', className)} />;
+	return <ReactAriaSeparator className={clsx('es:-mx-6 es:my-6 es:h-px es:w-fill es:rounded-full es:bg-gray-900/15', className)} />;
 };
 
 /**
@@ -319,8 +319,8 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 			aria-label={ariaLabel}
 			isDisabled={disabled}
 			className={clsx(
-				'es:flex es:min-h-10 es:min-w-44 es:items-center es:gap-1.5',
-				'es:rounded-xl es:px-3 es:py-1 es:text-sm es:transition es:select-none',
+				'es:flex es:min-h-40 es:min-w-176 es:items-center es:gap-6',
+				'es:rounded-xl es:px-12 es:py-4 es:text-sm es:transition es:select-none',
 				'es:any-focus:outline-hidden',
 				'es:icon:shrink-0',
 				!disabled && 'es:inset-ring-0',
@@ -349,8 +349,8 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 				noColor
 			/>
 
-			{shortcut ? <div className='es:ml-auto es:shrink-0 es:pl-2 es:text-[0.6875rem] es:tracking-tight es:text-gray-500 es:contrast-more:text-current'>{shortcut}</div> : null}
-			{endIcon ? <div className={clsx('es:shrink-0 es:icon:shrink-0', !shortcut && 'es:ml-auto es:pl-2')}>{endIcon}</div> : null}
+			{shortcut ? <div className='es:ml-auto es:shrink-0 es:pl-8 es:text-[0.6875rem] es:tracking-tight es:text-gray-500 es:contrast-more:text-current'>{shortcut}</div> : null}
+			{endIcon ? <div className={clsx('es:shrink-0 es:icon:shrink-0', !shortcut && 'es:ml-auto es:pl-8')}>{endIcon}</div> : null}
 		</ReactAriaMenuItem>
 	);
 };
@@ -380,13 +380,13 @@ export const SubMenuItem = (props: Prettify<SubMenuItemProps>) => {
 	return (
 		<SubmenuTrigger>
 			{cloneElement(trigger, {
-				endIcon: <span className='es:text-gray-900 es:contrast-more:text-current es:icon:size-3! es:icon:stroke-2!'>{chevronRight}</span>,
+				endIcon: <span className='es:text-gray-900 es:contrast-more:text-current es:icon:size-12! es:icon:stroke-2!'>{chevronRight}</span>,
 			})}
 			<Popover
 				aria-label={ariaLabel ?? __('Submenu', 'eightshift-ui-components')}
 				offset={-1}
 				{...popoverProps}
-				className={clsx('es:font-sans', 'es:any-focus:outline-hidden', !manualWidth && 'es:w-56', manualWidth && 'es:max-w-80', popoverProps?.className)}
+				className={clsx('es:font-sans', 'es:any-focus:outline-hidden', !manualWidth && 'es:w-224', manualWidth && 'es:max-w-320', popoverProps?.className)}
 			>
 				<ReactAriaMenu
 					aria-label={ariaLabel ?? __('Submenu', 'eightshift-ui-components')}
@@ -424,7 +424,7 @@ export const MenuSectionHeader = (props: Prettify<MenuSectionHeaderProps>) => {
 		<ReactAriaMenuItem
 			{...other}
 			className={clsx(
-				'es:mx-1 es:flex es:min-w-44 es:items-center es:gap-1.5 es:px-1 es:pt-1.5 es:pb-2 es:font-normal es:font-roundness-100 es:first:pt-2',
+				'es:mx-4 es:flex es:min-w-176 es:items-center es:gap-6 es:px-4 es:pt-6 es:pb-8 es:font-normal es:font-roundness-100 es:first:pt-8',
 				'es:text-13 es:select-none',
 				'es:icon:shrink-0',
 				'es:text-gray-900',

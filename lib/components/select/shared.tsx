@@ -91,12 +91,12 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 		className={({ isSelected }) =>
 			clsx(
 				'es:select-none',
-				'es:min-h-11',
-				'es:scroll-m-2 es:scroll-p-2',
-				'es:flex es:items-center-safe es:gap-2',
+				'es:min-h-44',
+				'es:scroll-m-8 es:scroll-p-8',
+				'es:flex es:items-center-safe es:gap-8',
 				'es:transition-plus es:duration-400 es:ease-out',
-				'es:px-3 es:py-1.75',
-				'es:not-has-any-icon:pl-3.5',
+				'es:px-12 es:py-7',
+				'es:not-has-any-icon:pl-14',
 				isSelected && [
 					'es:bg-color-100',
 					'es:rounded-2xl',
@@ -130,7 +130,7 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 				{props.selectIndicator ? (
 					<div
 						className={clsx(
-							'es:size-5 es:rounded-3xl es:transition',
+							'es:size-20 es:rounded-3xl es:transition',
 							'es:flex es:shrink-0 es:items-center es:justify-center',
 							'es:ml-auto es:overflow-clip',
 							isSelected && 'es:bg-color-1100/15 es:text-color-1400',
@@ -140,7 +140,7 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 						<AnimatedVisibility
 							transition='scaleRotateFade'
 							visible={isSelected}
-							className='es:transition-none es:icon:size-3 es:icon:stroke-[1.5]'
+							className='es:transition-none es:icon:size-12 es:icon:stroke-[1.5]'
 							noInitial
 						>
 							{check}
@@ -229,7 +229,7 @@ export const SelectClearButton = ({ multi = false }: Prettify<SelectClearButtonP
 				'es:flex es:items-center es:justify-center',
 				'es:rounded-md es:hover:rounded-lg es:pressed:rounded-xl',
 				'es:text-gray-1000 es:hover:bg-red-700/4 es:hover:text-status-red-700 es:disabled:text-gray-400',
-				'es:h-7 es:px-1',
+				'es:h-28 es:px-4',
 				'es:focus-visible:ring-2 es:focus-visible:ring-color-900/50 es:any-focus:outline-hidden',
 				'es:transition-plus',
 				isEmpty ? 'es:hidden' : 'es:flex',

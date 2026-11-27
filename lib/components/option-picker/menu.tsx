@@ -54,7 +54,7 @@ type SubmenuProps = MenuItemsProps &
 		wrapperProps?: Partial<Omit<ComponentPropsWithoutRef<typeof SubMenuItem>, 'children'>>;
 	};
 
-const getNotSetLabel = () => <span className='es:leading-3 es:opacity-50'>{__('Not set', 'eightshift-ui-components')}</span>;
+const getNotSetLabel = () => <span className='es:leading-12 es:opacity-50'>{__('Not set', 'eightshift-ui-components')}</span>;
 
 const getTriggerIcon = (currentItem: MenuOption | undefined, icon: ReactNode, noTriggerLabel?: boolean, noTriggerIcon?: boolean) => {
 	if (noTriggerIcon) {

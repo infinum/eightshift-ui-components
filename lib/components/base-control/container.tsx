@@ -12,19 +12,19 @@ const containerClasses = cva('es:inset-ring', {
 			true: 'es:rounded-full',
 		},
 		compact: {
-			false: 'es:min-h-13 es:py-2',
-			true: 'es:min-h-9 es:py-1',
+			false: 'es:min-h-52 es:py-8',
+			true: 'es:min-h-36 es:py-4',
 		},
 		centered: {
 			true: 'es:flex es:items-center',
 		},
 		lessSpaceStart: {
-			true: 'es:pl-2',
-			false: 'es:pl-3',
+			true: 'es:pl-8',
+			false: 'es:pl-12',
 		},
 		lessSpaceEnd: {
-			true: 'es:pr-2',
-			false: 'es:pr-3',
+			true: 'es:pr-8',
+			false: 'es:pr-12',
 		},
 		accent: {
 			true: null,
@@ -243,7 +243,7 @@ const ContainerGroupBase = <T extends ElementType = 'div'>(props: ContainerGroup
 			{...rest}
 			// SAFETY: The forwarded Element ref targets the element selected by the polymorphic `as` prop.
 			ref={ref as never}
-			className={clsx('es:flex es:gap-0.5', !horizontal && 'es:flex-col', className)}
+			className={clsx('es:flex es:gap-2', !horizontal && 'es:flex-col', className)}
 		>
 			{processedChildren}
 		</ComponentToRender>
@@ -255,7 +255,7 @@ const ContainerGroupBase = <T extends ElementType = 'div'>(props: ContainerGroup
 
 	return (
 		<div className={wrapClassName}>
-			<span className='es:mb-1 es:ml-2 es:inline-block es:text-12 es:font-normal es:text-gray-1000 es:font-roundness-100'>{label}</span>
+			<span className='es:mb-4 es:ml-8 es:inline-block es:text-12 es:font-normal es:text-gray-1000 es:font-roundness-100'>{label}</span>
 			{inner}
 		</div>
 	);

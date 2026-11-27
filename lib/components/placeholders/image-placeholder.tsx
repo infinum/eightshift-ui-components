@@ -62,8 +62,8 @@ export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
 
 	const sizeClassName = {
 		auto: '',
-		default: 'es:size-20',
-		large: 'es:size-40',
+		default: 'es:size-80',
+		large: 'es:size-160',
 		fullWidth: 'es:w-full',
 		fullHeight: 'es:h-full',
 		full: 'es:size-full',
@@ -96,7 +96,7 @@ export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
 
 			<div
 				className={clsx(
-					'es:place-self-center es:justify-self-center es:transition es:[animation-fill-mode:forwards] es:icon:size-7',
+					'es:place-self-center es:justify-self-center es:transition es:[animation-fill-mode:forwards] es:icon:size-28',
 					!hasUrl ? 'es:motion-preset-fade-sm es:motion-scale-in-90 es:motion-ease-spring-snappy/scale' : 'es:invisible',
 				)}
 			>

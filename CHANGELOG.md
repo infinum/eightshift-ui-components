@@ -9,6 +9,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ### Breaking changes
 
+- The `es:` Tailwind spacing unit is now 1px. Multiply old numeric spacing values by four to retain the same dimensions at a 16px root font size (for example, `es:gap-4` becomes `es:gap-16`).
+
 - [`Draggable`](./docs/components/draggable.md) no longer wraps each item by default. Attach `itemRef` to the item’s DOM root or pass `itemWrapper` to keep the wrapper.
 
 The old component exports below were removed. Update imports and JSX as follows:

@@ -9,7 +9,7 @@ import type { Prettify } from '../../utilities/types';
 
 const checkboxClasses = cva(
 	[
-		'es:size-5 es:shrink-0',
+		'es:size-20 es:shrink-0',
 		'es:grid es:grid-cols-1 es:grid-rows-1 es:place-items-center',
 		'es:*:col-start-1 es:*:row-start-1',
 		'es:rounded-sm',
@@ -176,7 +176,7 @@ export const Checkbox = (props: Prettify<CheckboxProps>) => {
 			{...other}
 		>
 			<CheckboxButton
-				className={clsx('es:group es:flex es:w-fill es:items-center es:gap-2', className)}
+				className={clsx('es:group es:flex es:w-fill es:items-center es:gap-8', className)}
 				style={style}
 				render={render}
 				onHoverStart={onHoverStart}
@@ -209,13 +209,13 @@ export const Checkbox = (props: Prettify<CheckboxProps>) => {
 						visible={Boolean(indeterminate)}
 						className='es:transition-none'
 					>
-						<div className={clsx('es:h-0.5 es:w-3 es:rounded-full es:bg-on-accent', !disabled && 'es:shadow-xs es:shadow-color-1600/30')} />
+						<div className={clsx('es:h-2 es:w-12 es:rounded-full es:bg-on-accent', !disabled && 'es:shadow-xs es:shadow-color-1600/30')} />
 					</AnimatedVisibility>
 
 					<AnimatedVisibility
 						transition='scaleRotateFade'
 						visible={!indeterminate && Boolean(checked)}
-						className={clsx('es:transition-none es:icon:size-3.5 es:icon:stroke-[2.5]', !disabled && 'es:icon:drop-shadow-xs es:icon:drop-shadow-color-1600/30')}
+						className={clsx('es:transition-none es:icon:size-14 es:icon:stroke-[2.5]', !disabled && 'es:icon:drop-shadow-xs es:icon:drop-shadow-color-1600/30')}
 						noInitial
 					>
 						{check}
@@ -227,7 +227,7 @@ export const Checkbox = (props: Prettify<CheckboxProps>) => {
 						icon={icon}
 						label={label}
 						subtitle={subtitle}
-						className={clsx(subtitle && 'es:mt-1.25', labelClassName)}
+						className={clsx(subtitle && 'es:mt-5', labelClassName)}
 						inlineSubtitle={inlineSubtitle}
 						fullSizeSubtitle
 						noColor

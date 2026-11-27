@@ -30,14 +30,14 @@ import { animationGeneric, columnGuttersLr, dropdownClose, fieldLabel, group, la
 import type { DemoGroup } from './DemoGallery';
 
 const muted = 'es:text-sm es:text-gray-1100';
-const frame = 'es:min-w-0 es:rounded-xl es:border es:border-gray-300 es:bg-gray-100 es:p-4';
+const frame = 'es:min-w-0 es:rounded-xl es:border es:border-gray-300 es:bg-gray-100 es:p-16';
 const previewHeading = 'es:text-xl es:font-medium es:text-gray-1600';
 
 function BlockPreview({ label, children }: { label: string; children: ReactNode }) {
 	return (
 		<section
 			aria-label={label}
-			className={`${frame} es:space-y-2`}
+			className={`${frame} es:space-y-8`}
 		>
 			<p className='es:text-xs es:font-medium es:text-gray-1100'>{label}</p>
 			{children}
@@ -61,7 +61,7 @@ function StackExample() {
 						<p className={previewHeading}>What’s on at the library</p>
 						<HStack
 							noWrap={!wrap}
-							className='es:w-full es:max-w-78 es:overflow-x-auto es:py-1'
+							className='es:w-full es:max-w-312 es:overflow-x-auto es:py-4'
 						>
 							{['All events', 'Workshops', 'Book clubs', 'Family events'].map((item) => (
 								<ToggleButton
@@ -141,7 +141,7 @@ function BaseControlExample() {
 					aria-describedby={`${selectId}-help`}
 					value={days}
 					onChange={(event) => setDays(event.target.value)}
-					className='es:rounded-md es:border es:border-gray-400 es:bg-canvas es:p-2'
+					className='es:rounded-md es:border es:border-gray-400 es:bg-canvas es:p-8'
 				>
 					<option value='1'>1 day</option>
 					<option value='3'>3 days</option>
@@ -187,7 +187,7 @@ function VisibilityExample() {
 					noInitial
 					transition='slideFade'
 				>
-					<p className='es:rounded-lg es:bg-color-200 es:p-3 es:text-sm es:text-color-1600'>The outdoor pool is closed on Monday for maintenance.</p>
+					<p className='es:rounded-lg es:bg-color-200 es:p-12 es:text-sm es:text-color-1600'>The outdoor pool is closed on Monday for maintenance.</p>
 				</AnimatedVisibility>
 				<p className={muted}>Regular hours: 7 am–8 pm.</p>
 			</BlockPreview>
@@ -288,7 +288,7 @@ function TabsExample() {
 		[Tabs.IconSidebar, 'Icon sidebar'],
 	] as const;
 	return (
-		<div className='es:space-y-6'>
+		<div className='es:space-y-24'>
 			{variants.map(([Variant, name, variantProps]) => (
 				<BlockPreview
 					key={name}
@@ -422,25 +422,25 @@ function getGalleryPicker({ breakpoint, handleChange, currentValue }: Responsive
 function GalleryPreview({ value }: { value: ResponsiveValue }) {
 	return (
 		<BlockPreview label='Studio tour gallery preview'>
-			<div className='es:grid es:gap-3 es:sm:grid-cols-3'>
+			<div className='es:grid es:gap-12 es:sm:grid-cols-3'>
 				{(['mobile', 'tablet', 'desktop'] as const).map((device) => {
 					const columns = Number((device === 'desktop' && value.desktop) || (device !== 'mobile' && value.tablet) || value['_default'] || '1');
 					return (
 						<div
 							key={device}
-							className='es:min-w-0 es:space-y-2'
+							className='es:min-w-0 es:space-y-8'
 						>
 							<p className='es:text-sm es:font-medium es:capitalize'>
 								{device} · {columns} {columns === 1 ? 'column' : 'columns'}
 							</p>
 							<ul
-								className='es:grid es:gap-1'
+								className='es:grid es:gap-4'
 								style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
 							>
 								{['Print shop', 'Kiln room', 'Gallery'].map((room) => (
 									<li
 										key={room}
-										className='es:rounded-md es:bg-color-200 es:px-2 es:py-3 es:text-xs es:wrap-break-word es:text-color-1600'
+										className='es:rounded-md es:bg-color-200 es:px-8 es:py-12 es:text-xs es:wrap-break-word es:text-color-1600'
 									>
 										{room}
 									</li>
@@ -517,16 +517,16 @@ function ColumnOutputExample() {
 				onChange={setRange}
 			/>
 			<BlockPreview label='Article grid preview'>
-				<div className='es:grid es:grid-cols-12 es:gap-1'>
+				<div className='es:grid es:grid-cols-12 es:gap-4'>
 					{Array.from({ length: 12 }, (_, index) => (
 						<span
 							key={index}
 							aria-hidden='true'
-							className='es:h-2 es:rounded-sm es:bg-gray-300'
+							className='es:h-8 es:rounded-sm es:bg-gray-300'
 						/>
 					))}
 					<blockquote
-						className='es:min-w-0 es:rounded-md es:bg-color-200 es:p-2 es:text-sm es:wrap-break-word es:text-color-1600'
+						className='es:min-w-0 es:rounded-md es:bg-color-200 es:p-8 es:text-sm es:wrap-break-word es:text-color-1600'
 						style={{ gridColumn: `${start} / span ${span}` }}
 					>
 						“A garden is never quite finished.”

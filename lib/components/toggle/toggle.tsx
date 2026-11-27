@@ -67,7 +67,7 @@ export const Toggle = (props: Prettify<ToggleProps>) => {
 				icon={icon}
 				label={label}
 				subtitle={subtitle}
-				className={clsx('es:py-2', labelClassName)}
+				className={clsx('es:py-8', labelClassName)}
 				fullWidth
 			/>
 		</Switch>

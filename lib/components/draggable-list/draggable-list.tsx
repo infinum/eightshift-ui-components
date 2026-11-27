@@ -131,7 +131,7 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 					<Container
 						accent={dragging}
 						elevated={dragging}
-						className={clsx(itemControlsPlacement !== 'custom' && 'es:flex es:items-center es:gap-1', itemClassName)}
+						className={clsx(itemControlsPlacement !== 'custom' && 'es:flex es:items-center es:gap-4', itemClassName)}
 					>
 						{itemControlsPlacement === 'custom' && children(getItemContext(item, index), controls)}
 						{itemControlsPlacement !== 'custom' && (

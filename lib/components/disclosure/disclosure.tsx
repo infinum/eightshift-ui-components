@@ -121,7 +121,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 				<>
 					<div
 						className={clsx(
-							'es:flex es:items-center es:gap-1 es:py-1 es:pr-1.25 es:pl-2.5',
+							'es:flex es:items-center es:gap-4 es:py-4 es:pr-5 es:pl-10',
 							standalone && 'es:rounded-xl',
 							!standalone && 'es:rounded-md es:group-first:rounded-t-xl es:group-after-current:rounded-t-xl',
 							'es:inset-ring',
@@ -148,7 +148,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 						{actions && !keepActionsOnExpand ? (
 							<AnimatedVisibility
 								visible={!isOpen}
-								className='es:flex es:shrink-0 es:gap-1'
+								className='es:flex es:shrink-0 es:gap-4'
 								transition='scaleFade'
 								decreaseBounce
 								noInitial
@@ -157,7 +157,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 							</AnimatedVisibility>
 						) : null}
 
-						{actions && keepActionsOnExpand ? <div className='es:flex es:shrink-0 es:gap-1'>{actions}</div> : null}
+						{actions && keepActionsOnExpand ? <div className='es:flex es:shrink-0 es:gap-4'>{actions}</div> : null}
 
 						{customOpenButton
 							? customOpenButton({
@@ -190,9 +190,9 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 					<DisclosurePanel
 						className={clsx(
 							'es:h-(--disclosure-panel-height)',
-							'es:-translate-y-2 es:opacity-0',
+							'es:-translate-y-8 es:opacity-0',
 							!isOpen && 'es:rounded-t-xl',
-							isOpen && 'es:mb-1 es:translate-y-1 es:rounded-t-md es:opacity-100 es:*:motion-preset-fade-sm es:*:motion-delay-75',
+							isOpen && 'es:mb-4 es:translate-y-4 es:rounded-t-md es:opacity-100 es:*:motion-preset-fade-sm es:*:motion-delay-75',
 							'es:origin-top',
 							'es:rounded-b-xl es:bg-canvas es:inset-ring es:inset-ring-gray-300',
 							'es:inset-shadow-sm es:inset-shadow-color-1000/5',
@@ -202,7 +202,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 						)}
 					>
 						<DisclosureGroupStateContext.Provider value={null}>
-							<div className={clsx('es:flex es:flex-col es:gap-2.5 es:px-3 es:py-3.5', contentWrapClassName)}>{children}</div>
+							<div className={clsx('es:flex es:flex-col es:gap-10 es:px-12 es:py-14', contentWrapClassName)}>{children}</div>
 						</DisclosureGroupStateContext.Provider>
 					</DisclosurePanel>
 				</>
@@ -220,6 +220,6 @@ export const DisclosureGroup = ({ allowsMultipleExpanded = true, className, ...p
 	<AriaDisclosureGroup
 		{...props}
 		allowsMultipleExpanded={allowsMultipleExpanded}
-		className={clsx('es:space-y-0.75', className)}
+		className={clsx('es:space-y-3', className)}
 	/>
 );

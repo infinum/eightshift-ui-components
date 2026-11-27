@@ -295,7 +295,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 								}
 
 								if (!currentValue) {
-									return <span className='es:pointer-events-none es:pr-6 es:text-sm es:text-gray-900 es:select-none'>{placeholder}</span>;
+									return <span className='es:pointer-events-none es:pr-24 es:text-sm es:text-gray-900 es:select-none'>{placeholder}</span>;
 								}
 
 								const selectedIcon = selectedItem?.icon ?? null;
@@ -305,7 +305,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 										icon={selectedIcon ? <Icon icon={selectedIcon} /> : null}
 										label={selectedItem?.label}
 										subtitle={selectedItem?.subtitle}
-										className={clsx('es:w-full es:grow es:pr-6', disabled && 'es:pointer-events-none es:grayscale')}
+										className={clsx('es:w-full es:grow es:pr-24', disabled && 'es:pointer-events-none es:grayscale')}
 										iconClassName='es:pointer-events-none es:select-none'
 									/>
 								);
@@ -313,12 +313,12 @@ export const Select = (props: Prettify<SelectProps>) => {
 						</SelectValue>
 
 						<div
-							className={clsx('es:absolute es:inset-y-0 es:right-3 es:my-auto es:flex es:items-center', disabled ? 'es:text-gray-400' : 'es:text-gray-900')}
+							className={clsx('es:absolute es:inset-y-0 es:right-12 es:my-auto es:flex es:items-center', disabled ? 'es:text-gray-400' : 'es:text-gray-900')}
 							aria-hidden='true'
 						>
 							{!customDropdownArrow
 								? cloneElement(dropdownCaret, {
-										className: 'es:w-4 es:stroke-[1.2] es:group-aria-expanded:-scale-y-100 es:transition-transform es:duration-200',
+										className: 'es:w-16 es:stroke-[1.2] es:group-aria-expanded:-scale-y-100 es:transition-transform es:duration-200',
 									})
 								: null}
 
@@ -340,7 +340,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 					className={({ isEntering, isExiting }) =>
 						clsx(
 							'es:font-sans',
-							'es:w-(--select-width) es:min-w-72',
+							'es:w-(--select-width) es:min-w-288',
 							'es:outline-hidden',
 							searchable ? 'es:rounded-t-3xl es:rounded-b-xl' : 'es:rounded-2xl',
 							'es:grid es:grid-cols-1 es:overflow-clip',
@@ -382,8 +382,8 @@ export const Select = (props: Prettify<SelectProps>) => {
 								<Input
 									placeholder={__('Search...', 'eightshift-ui-components')}
 									className={clsx(
-										'es:peer es:size-full es:h-9.5 es:pr-9 es:pl-3.5 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-gray-900 es:[&::-webkit-search-cancel-button]:hidden',
-										'es:m-1.5 es:rounded-3xl! es:border-none! es:bg-color-1400/8',
+										'es:peer es:size-full es:h-38 es:pr-36 es:pl-14 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-gray-900 es:[&::-webkit-search-cancel-button]:hidden',
+										'es:m-6 es:rounded-3xl! es:border-none! es:bg-color-1400/8',
 										'es:inset-ring! es:inset-ring-color-1600/7 es:focus:inset-ring-color-1600/20',
 										'es:text-color-1600 es:placeholder:text-color-1100/50',
 										'es:transition',
@@ -394,8 +394,8 @@ export const Select = (props: Prettify<SelectProps>) => {
 									slot='clear'
 									aria-label={__('Clear', 'eightshift-ui-components')}
 									className={clsx(
-										'es:absolute es:inset-y-0 es:right-3 es:my-auto es:border-none es:bg-transparent',
-										'es:flex es:size-7 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-gray-1100 es:transition es:hover:bg-color-100 es:hover:text-color-1200 es:focus:ring-2 es:focus:ring-color-900/50 es:disabled:text-gray-400 es:any-focus:outline-hidden',
+										'es:absolute es:inset-y-0 es:right-12 es:my-auto es:border-none es:bg-transparent',
+										'es:flex es:size-28 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-gray-1100 es:transition es:hover:bg-color-100 es:hover:text-color-1200 es:focus:ring-2 es:focus:ring-color-900/50 es:disabled:text-gray-400 es:any-focus:outline-hidden',
 										'es:peer-placeholder-shown:opacity-0',
 									)}
 								>
@@ -404,14 +404,14 @@ export const Select = (props: Prettify<SelectProps>) => {
 							</SearchField>
 
 							<ListBox
-								className='es:h-full es:space-y-0.75 es:overflow-y-auto es:rounded-t-xl es:p-1.5 es:pt-0 es:any-focus:outline-hidden'
+								className='es:h-full es:space-y-3 es:overflow-y-auto es:rounded-t-xl es:p-6 es:pt-0 es:any-focus:outline-hidden'
 								renderEmptyState={() => (
 									<RichLabel
 										icon={searchEmpty}
 										label={__('No results', 'eightshift-ui-components')}
 										subtitle={__('Try a different search term', 'eightshift-ui-components')}
-										className='es:mx-auto es:min-h-14 es:w-fit es:shrink-0 es:motion-preset-slide-up es:p-2 es:motion-ease-spring-bouncy es:motion-duration-200'
-										iconClassName='es:text-color-1100 es:icon:size-7!'
+										className='es:mx-auto es:min-h-56 es:w-fit es:shrink-0 es:motion-preset-slide-up es:p-8 es:motion-ease-spring-bouncy es:motion-duration-200'
+										iconClassName='es:text-color-1100 es:icon:size-28!'
 										noColor
 									/>
 								)}
@@ -421,9 +421,9 @@ export const Select = (props: Prettify<SelectProps>) => {
 										{(item) => (
 											<ListBoxSection
 												id={item.key}
-												className='es:flex es:flex-col es:gap-0.75'
+												className='es:flex es:flex-col es:gap-3'
 											>
-												<Header className='es:px-2.5 es:pt-3 es:pb-1 es:select-none'>
+												<Header className='es:px-10 es:pt-12 es:pb-4 es:select-none'>
 													<RichLabel
 														icon={item.icon}
 														label={item.label}
@@ -443,14 +443,14 @@ export const Select = (props: Prettify<SelectProps>) => {
 						</Autocomplete>
 					) : (
 						<ListBox
-							className='es:h-full es:space-y-0.75 es:overflow-y-auto es:rounded-t-xl es:p-1.5 es:any-focus:outline-hidden'
+							className='es:h-full es:space-y-3 es:overflow-y-auto es:rounded-t-xl es:p-6 es:any-focus:outline-hidden'
 							renderEmptyState={() => (
 								<RichLabel
 									icon={searchEmpty}
 									label={__('No results', 'eightshift-ui-components')}
 									subtitle={__('Try a different search term', 'eightshift-ui-components')}
-									className='es:mx-auto es:min-h-14 es:w-fit es:motion-preset-slide-up es:p-2 es:motion-ease-spring-bouncy es:motion-duration-200'
-									iconClassName='es:text-color-1100 es:icon:size-7!'
+									className='es:mx-auto es:min-h-56 es:w-fit es:motion-preset-slide-up es:p-8 es:motion-ease-spring-bouncy es:motion-duration-200'
+									iconClassName='es:text-color-1100 es:icon:size-28!'
 									noColor
 								/>
 							)}
@@ -460,9 +460,9 @@ export const Select = (props: Prettify<SelectProps>) => {
 									{(item) => (
 										<ListBoxSection
 											id={item.key}
-											className='es:flex es:flex-col es:gap-0.75'
+											className='es:flex es:flex-col es:gap-3'
 										>
-											<Header className='es:px-2.5 es:pt-3 es:pb-1 es:select-none'>
+											<Header className='es:px-10 es:pt-12 es:pb-4 es:select-none'>
 												<RichLabel
 													icon={item.icon}
 													label={item.label}

@@ -162,17 +162,17 @@ const gradientTypes: Array<{ label: string; value: GradientType; icon: JSX.Eleme
 	{
 		label: __('Linear'),
 		value: 'linear',
-		icon: <div className='es:size-4 es:rounded-full es:bg-linear-to-br es:from-current' />,
+		icon: <div className='es:size-16 es:rounded-full es:bg-linear-to-br es:from-current' />,
 	},
 	{
 		label: __('Radial'),
 		value: 'radial',
-		icon: <div className='es:size-4 es:rounded-full es:bg-radial es:from-current/75 es:to-current/10' />,
+		icon: <div className='es:size-16 es:rounded-full es:bg-radial es:from-current/75 es:to-current/10' />,
 	},
 	{
 		label: __('Conic'),
 		value: 'conic',
-		icon: <div className='es:size-4 es:rounded-full es:bg-conic es:from-current' />,
+		icon: <div className='es:size-16 es:rounded-full es:bg-conic es:from-current' />,
 	},
 ] as const;
 
@@ -296,21 +296,21 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 	const conicPosition = isStringValue(gradientData.position) ? gradientData.position : 'center center';
 
 	return (
-		<div className='es:w-full es:space-y-2.5'>
+		<div className='es:w-full es:space-y-10'>
 			<ContainerGroup>
 				<Container>
 					<button
 						className={clsx(
-							'es:mx-auto es:block es:h-40 es:rounded-lg es:border es:border-gray-400 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
-							'es:mb-2',
-							squarePreview ? 'es:w-40' : 'es:w-full',
+							'es:mx-auto es:block es:h-160 es:rounded-lg es:border es:border-gray-400 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
+							'es:mb-8',
+							squarePreview ? 'es:w-160' : 'es:w-full',
 						)}
 						style={{ backgroundImage: outputGradient }}
 						onClick={() => setSquarePreview((previousValue) => !previousValue)}
 						aria-label={__('Toggle preview size', 'eightshift-ui-components')}
 					/>
 
-					<div className='es:mb-5'>
+					<div className='es:mb-20'>
 						<Slider
 							aria-label={__('Stop positions', 'eightshift-ui-components')}
 							min={0}
@@ -347,7 +347,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 
 								return (
 									<div
-										className='es:pointer-events-none es:absolute es:-bottom-4.5 es:flex es:w-3 es:-translate-x-1/3 es:items-center es:justify-center es:rounded-sm es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-color-1000'
+										className='es:pointer-events-none es:absolute es:-bottom-18 es:flex es:w-12 es:-translate-x-1/3 es:items-center es:justify-center es:rounded-sm es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-color-1000'
 										style={{
 											backgroundColor: stops[index]?.color,
 											color: foregroundColor,
@@ -412,7 +412,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							{linearDirections.map(({ label, value, iconClass }) => (
 								<MenuItem
 									key={value}
-									icon={<div className={clsx('es:size-5 es:rounded-sm es:from-gray-1100 es:to-gray-300', iconClass)} />}
+									icon={<div className={clsx('es:size-20 es:rounded-sm es:from-gray-1100 es:to-gray-300', iconClass)} />}
 									onClick={() => {
 										setGradientData({
 											...gradientData,
@@ -569,12 +569,12 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 									<Popover.WithTrigger
 										triggerButtonIcon={
 											<ColorSwatch
-												className='es:size-5.5 es:rounded-full es:border es:border-white es:ring-1 es:ring-black'
+												className='es:size-22 es:rounded-full es:border es:border-white es:ring-1 es:ring-black'
 												color={color}
 											/>
 										}
 										triggerButtonProps={{ size: 'small', type: 'ghost', className: 'es:p-0!' }}
-										className='es:p-2.5'
+										className='es:p-10'
 									>
 										<SolidColorPicker
 											value={color}

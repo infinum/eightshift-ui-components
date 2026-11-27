@@ -83,20 +83,20 @@ const inputClass = cva(
 		'es:inset-ring!',
 		'es:focus-visible:ring-2 es:focus-visible:ring-color-900/30',
 		'es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-900',
-		'es:pr-10 es:placeholder-shown:pr-0',
+		'es:pr-40 es:placeholder-shown:pr-0',
 		'es:focus:placeholder:text-gray-500',
 		'es:font-normal es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0',
 	],
 	{
 		variants: {
 			size: {
-				small: ['es:min-h-8', 'es:px-2.5 es:py-2'],
-				medium: ['es:min-h-9', 'es:px-3 es:py-2'],
-				default: ['es:min-h-10', 'es:px-3 es:py-2'],
-				large: ['es:min-h-12', 'es:px-4 es:py-2'],
+				small: ['es:min-h-32', 'es:px-10 es:py-8'],
+				medium: ['es:min-h-36', 'es:px-12 es:py-8'],
+				default: ['es:min-h-40', 'es:px-12 es:py-8'],
+				large: ['es:min-h-48', 'es:px-16 es:py-8'],
 			},
 			inline: {
-				true: 'es:min-w-48',
+				true: 'es:min-w-192',
 				false: '',
 			},
 			flat: {
@@ -279,7 +279,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 
 					<AnimatedVisibility
 						visible={!disabled && url.length > 0}
-						className='es:absolute es:inset-y-1 es:right-1'
+						className='es:absolute es:inset-y-4 es:right-4'
 						transition='scaleFade'
 					>
 						<ReactAriaButton
@@ -294,9 +294,9 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 									<div
 										className={clsx(
 											'es:opacity-0 es:group-focus-within:opacity-100 es:group-hover:opacity-100 es:focus-visible:opacity-100',
-											'es:flex es:size-8 es:items-center es:justify-center es:rounded-md es:text-gray-1000 es:backdrop-blur-sm es:transition',
+											'es:flex es:size-32 es:items-center es:justify-center es:rounded-md es:text-gray-1000 es:backdrop-blur-sm es:transition',
 											'es:hover:bg-red-600/5 es:hover:text-status-red-600',
-											'es:icon:size-6',
+											'es:icon:size-24',
 										)}
 									>
 										{removeIcon}
@@ -304,7 +304,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 								</Tooltip>
 							) : null}
 
-							{shouldShowSuggestions && suggestionList.isLoading ? <Spinner className='es:m-1.5 es:size-5! es:spinner-4!' /> : null}
+							{shouldShowSuggestions && suggestionList.isLoading ? <Spinner className='es:m-6 es:size-20! es:spinner-4!' /> : null}
 						</ReactAriaButton>
 					</AnimatedVisibility>
 				</Group>
@@ -317,7 +317,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 						clsx(
 							'es:font-sans',
 							'es:w-(--trigger-width)',
-							'es:min-w-72 es:rounded-xl es:outline-hidden',
+							'es:min-w-288 es:rounded-xl es:outline-hidden',
 							'es:has-first-selected:rounded-t-18!',
 							'es:has-last-selected:rounded-b-18!',
 							'es:inset-ring es:inset-ring-gray-900/10',
@@ -346,8 +346,8 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							icon={searchEmpty}
 							label={__('No results', 'eightshift-ui-components')}
 							subtitle={__('Try a different search term', 'eightshift-ui-components')}
-							className='es:mx-auto es:w-fit es:flex-col es:items-center es:gap-2.5 es:p-4'
-							iconClassName='es:text-color-100 es:bg-linear-to-br es:from-color-1000 es:to-color-1100 es:p-2 es:rounded-full es:icon:size-7!'
+							className='es:mx-auto es:w-fit es:flex-col es:items-center es:gap-10 es:p-16'
+							iconClassName='es:text-color-100 es:bg-linear-to-br es:from-color-1000 es:to-color-1100 es:p-8 es:rounded-full es:icon:size-28!'
 							labelClassName='es:mx-auto'
 							subtitleClassName='es:mx-auto'
 							fullSizeSubtitle
@@ -357,7 +357,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 
 					{suggestionList.items.length > 0 && !suggestionList.isLoading ? (
 						<>
-							<ListBox<LinkSuggestionItem> className='es:space-y-0.75 es:p-1.5'>
+							<ListBox<LinkSuggestionItem> className='es:space-y-3 es:p-6'>
 								{(item) => {
 									const title = item.label;
 									const itemUrl = item.value;
@@ -378,7 +378,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 											id={item.value || randomId(8)}
 											className={clsx(
 												'es:transition-plus',
-												'es:px-2 es:py-2.5',
+												'es:px-8 es:py-10',
 												'es:rounded-sm es:bg-color-1400/4 es:first:rounded-t-lg es:last:rounded-b-lg es:before-current:rounded-b-lg es:after-current:rounded-t-lg',
 												'es:focus-visible:rounded-2xl es:focus-visible:bg-gray-300/65 es:focus-visible:text-color-1600',
 												'es:hover:rounded-2xl es:hover:bg-gray-300/50 es:hover:text-color-1400',
@@ -393,7 +393,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 												subtitle={itemUrl.replace(location.origin, '').replace(/\/$/, '')}
 												className='es:select-none'
 												subtitleClassName='es:font-normal! es:font-roundness-100!'
-												iconClassName='es:p-1 es:text-color-1400 es:bg-gray-100/65 es:rounded-md'
+												iconClassName='es:p-4 es:text-color-1400 es:bg-gray-100/65 es:rounded-md'
 												noColor
 											/>
 										</ListBoxItem>
@@ -402,26 +402,26 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							</ListBox>
 
 							{keyboardShortcuts ? (
-								<div className='es:flex es:flex-wrap es:items-center es:justify-end-safe es:gap-x-4 es:gap-y-0.5 es:px-2.5 es:pt-0.5 es:pb-2'>
-									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+								<div className='es:flex es:flex-wrap es:items-center es:justify-end-safe es:gap-x-16 es:gap-y-2 es:px-10 es:pt-2 es:pb-8'>
+									<div className='es:flex es:items-center es:gap-4'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											&darr;
 										</kbd>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											&uarr;
 										</kbd>
 										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Navigate', 'eightshift-ui-components')}</span>
 									</div>
 
-									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+									<div className='es:flex es:items-center es:gap-4'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											&crarr;
 										</kbd>
 										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Select', 'eightshift-ui-components')}</span>
 									</div>
 
-									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:h-4 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:px-0.75 es:font-sans es:text-10 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+									<div className='es:flex es:items-center es:gap-4'>
+										<kbd className='es:flex es:h-16 es:items-center es:justify-center es:rounded-sm es:bg-gray-1000/10 es:px-3 es:font-sans es:text-10 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
 											Esc
 										</kbd>
 										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Hide', 'eightshift-ui-components')}</span>

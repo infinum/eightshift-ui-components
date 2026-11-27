@@ -85,22 +85,22 @@ const isNamedElement = <Props,>(child: ReactNode, name: string): child is NamedE
 
 const listStyles = {
 	basic: 'es:border-b es:border-gray-300',
-	segmented: 'es:gap-1 es:rounded-2xl es:bg-gray-200 es:p-1',
-	pill: 'es:gap-1',
-	sidebar: 'es:flex-col es:gap-1',
-	iconSidebar: 'es:flex-col es:items-stretch es:gap-3',
+	segmented: 'es:gap-4 es:rounded-2xl es:bg-gray-200 es:p-4',
+	pill: 'es:gap-4',
+	sidebar: 'es:flex-col es:gap-4',
+	iconSidebar: 'es:flex-col es:items-stretch es:gap-12',
 };
 
 const tabStyles = {
-	basic: 'es:flex-col es:gap-1.5 es:px-3 es:pt-2 es:pb-3 es:selected:text-color-1200',
-	segmented: 'es:gap-1.5 es:rounded-xl es:px-4 es:py-2',
-	pill: 'es:gap-1.5 es:rounded-full es:px-4 es:py-2',
-	sidebar: 'es:justify-start es:gap-2.5 es:rounded-xl es:px-3 es:py-2.5 es:text-start',
-	iconSidebar: 'es:flex-col es:gap-1.5 es:rounded-xl es:px-2 es:py-2 es:selected:text-color-1200',
+	basic: 'es:flex-col es:gap-6 es:px-12 es:pt-8 es:pb-12 es:selected:text-color-1200',
+	segmented: 'es:gap-6 es:rounded-xl es:px-16 es:py-8',
+	pill: 'es:gap-6 es:rounded-full es:px-16 es:py-8',
+	sidebar: 'es:justify-start es:gap-10 es:rounded-xl es:px-12 es:py-10 es:text-start',
+	iconSidebar: 'es:flex-col es:gap-6 es:rounded-xl es:px-8 es:py-8 es:selected:text-color-1200',
 };
 
 const indicatorStyles = {
-	basic: 'es:inset-x-0 es:bottom-0 es:h-0.75 es:bg-color-1000',
+	basic: 'es:inset-x-0 es:bottom-0 es:h-3 es:bg-color-1000',
 	segmented: 'es:inset-0 es:rounded-xl es:bg-canvas es:shadow-sm',
 	pill: 'es:inset-0 es:rounded-full es:bg-gray-300',
 	sidebar: 'es:inset-0 es:rounded-xl es:bg-gray-200',
@@ -213,7 +213,7 @@ const TabsRoot = ({
 				{...rest}
 				orientation={orientation}
 				className={clsx(
-					'es:min-w-0 es:overridable:gap-4',
+					'es:min-w-0 es:overridable:gap-16',
 					vertical ? 'es:grid es:items-start' : 'es:flex es:flex-col',
 					design === 'iconSidebar' && 'es:grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)]',
 					vertical && design !== 'iconSidebar' && 'es:grid-cols-[minmax(0,clamp(6rem,27%,13rem))_minmax(0,1fr)]',
@@ -296,7 +296,7 @@ export const TabList = (props: Prettify<TabListProps>) => {
 					listStyles[design],
 					orientation === 'horizontal' && 'es:overflow-x-auto',
 					(design === 'basic' || design === 'pill') && stripAlignment[orientation][align],
-					design === 'pill' && (orientation === 'vertical' ? 'es:flex-col es:items-start' : 'es:py-1'),
+					design === 'pill' && (orientation === 'vertical' ? 'es:flex-col es:items-start' : 'es:py-4'),
 					design === 'segmented' && !fullWidth && 'es:w-fit es:max-w-full es:self-start',
 					className,
 				)
@@ -350,12 +350,12 @@ export const Tab = (props: Prettify<TabProps>) => {
 				onFocus?.(event);
 			}}
 			className={clsx(
-				'es:group es:relative es:flex es:min-h-9 es:shrink-0 es:items-center es:justify-center es:text-sm es:font-medium es:text-gray-1100 es:outline-none es:hover:text-gray-1600',
+				'es:group es:relative es:flex es:min-h-36 es:shrink-0 es:items-center es:justify-center es:text-sm es:font-medium es:text-gray-1100 es:outline-none es:hover:text-gray-1600',
 				cursorClass,
 				'es:focus-visible:after:pointer-events-none es:focus-visible:after:absolute es:focus-visible:after:inset-0 es:focus-visible:after:z-20 es:focus-visible:after:rounded-[inherit] es:focus-visible:after:outline-2 es:focus-visible:after:-outline-offset-2 es:focus-visible:after:outline-color-1000 es:forced-colors:focus-visible:after:outline-[CanvasText]',
 				tabStyles[design],
 				design === 'segmented' && fullWidth && 'es:grow',
-				design === 'basic' && 'es:focus-visible:after:bottom-0.75',
+				design === 'basic' && 'es:focus-visible:after:bottom-3',
 				design === 'basic' || iconSidebar ? 'es:forced-colors:selected:text-[Highlight]' : 'es:forced-colors:selected:text-[HighlightText]',
 				invisible && 'es:hidden',
 				className,
@@ -363,17 +363,19 @@ export const Tab = (props: Prettify<TabProps>) => {
 		>
 			{!iconSidebar && <TabIndicator design={design} />}
 			{iconSidebar && (
-				<span className='es:relative es:grid es:h-11 es:w-16 es:place-items-center'>
+				<span className='es:relative es:grid es:h-44 es:w-64 es:place-items-center'>
 					<TabIndicator design={design} />
-					<span className={clsx(tabForeground, 'es:forced-colors:group-selected:text-[HighlightText] es:icon:size-6')}>{icon}</span>
+					<span className={clsx(tabForeground, 'es:forced-colors:group-selected:text-[HighlightText] es:icon:size-24')}>{icon}</span>
 				</span>
 			)}
-			{!iconSidebar && icon && <span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' || design === 'sidebar' ? 'es:icon:size-5' : 'es:icon:size-4')}>{icon}</span>}
+			{!iconSidebar && icon && (
+				<span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' || design === 'sidebar' ? 'es:icon:size-20' : 'es:icon:size-16')}>{icon}</span>
+			)}
 			<span className={clsx(tabForeground, 'es:min-w-0', design !== 'sidebar' && design !== 'iconSidebar' && 'es:whitespace-nowrap')}>
 				{label ?? children}
 				{design === 'sidebar' && subtitle && <span className='es:block es:text-xs es:font-normal es:text-gray-1000'>{subtitle}</span>}
 			</span>
-			{badge != null && <span className={clsx(tabForeground, 'es:rounded-full es:bg-gray-200 es:px-1.5 es:text-xs', badgeClassName)}>{badge}</span>}
+			{badge != null && <span className={clsx(tabForeground, 'es:rounded-full es:bg-gray-200 es:px-6 es:text-xs', badgeClassName)}>{badge}</span>}
 		</ReactAriaTab>
 	);
 };
@@ -396,7 +398,7 @@ export const TabPanel = (props: Prettify<TabPanelProps>) => {
 	return (
 		<ReactAriaTabPanel
 			{...other}
-			className={clsx('es:min-w-0 es:space-y-3 es:text-13 es:focus-visible:outline-color-1000', className)}
+			className={clsx('es:min-w-0 es:space-y-12 es:text-13 es:focus-visible:outline-color-1000', className)}
 		>
 			{children}
 		</ReactAriaTabPanel>

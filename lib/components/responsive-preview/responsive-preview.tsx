@@ -140,14 +140,14 @@ export const ResponsivePreview = (props: Prettify<ResponsivePreviewProps>) => {
 	}
 
 	return (
-		<div className='es:flex es:min-w-72 es:flex-col es:items-start es:gap-4 es:p-2 es:text-sm'>
-			<div className='es:flex es:w-full es:items-center es:gap-2.5'>
+		<div className='es:flex es:min-w-288 es:flex-col es:items-start es:gap-16 es:p-8 es:text-sm'>
+			<div className='es:flex es:w-full es:items-center es:gap-10'>
 				<RichLabel
 					icon={previewResponsive}
 					label={__('Breakpoint preview', 'eightshift-ui-components')}
 				/>
 
-				<span className='es:ml-auto es:rounded-sm es:bg-gray-200 es:px-1 es:py-0.5 es:text-xs es:text-gray-900 es:select-none'>
+				<span className='es:ml-auto es:rounded-sm es:bg-gray-200 es:px-4 es:py-2 es:text-xs es:text-gray-900 es:select-none'>
 					{isDesktopFirst ? __('Desktop-first', 'eightshift-ui-components') : __('Mobile-first', 'eightshift-ui-components')}
 				</span>
 			</div>

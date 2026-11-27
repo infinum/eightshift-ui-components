@@ -21,18 +21,18 @@ const inputClass = cva(
 	{
 		variants: {
 			size: {
-				small: ['es:min-h-8', 'es:px-2.5'],
-				medium: ['es:min-h-9', 'es:px-3'],
-				default: ['es:min-h-10', 'es:px-3'],
-				large: ['es:min-h-12', 'es:px-4'],
+				small: ['es:min-h-32', 'es:px-10'],
+				medium: ['es:min-h-36', 'es:px-12'],
+				default: ['es:min-h-40', 'es:px-12'],
+				large: ['es:min-h-48', 'es:px-16'],
 			},
 			mono: {
 				true: 'es:font-mono es:text-12!',
 				false: 'es:text-13! es:font-normal es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0',
 			},
 			multiline: {
-				false: 'es:py-2',
-				true: 'es:rounded-br-sm! es:py-3',
+				false: 'es:py-8',
+				true: 'es:rounded-br-sm! es:py-12',
 			},
 			disabled: {
 				false: 'es:selection:bg-gray-200 es:selection:text-color-1200',

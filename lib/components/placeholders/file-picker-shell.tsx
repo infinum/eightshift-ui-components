@@ -38,7 +38,7 @@ const renderEmptyShell = (content: ReactNode) => {
 		return null;
 	}
 
-	return <div className='es:grid es:w-full es:auto-cols-fr es:grid-flow-col es:gap-2 es:p-px'>{content}</div>;
+	return <div className='es:grid es:w-full es:auto-cols-fr es:grid-flow-col es:gap-8 es:p-px'>{content}</div>;
 };
 
 /** Preview a generic file and render its actions. */
@@ -55,16 +55,16 @@ const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden
 		<div
 			{...rest}
 			className={clsx(
-				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-2 es:overflow-clip es:rounded-2xl es:border es:border-gray-300 es:bg-gray-100 es:p-2',
+				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-2xl es:border es:border-gray-300 es:bg-gray-100 es:p-8',
 				className,
 			)}
 		>
-			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-2 es:rounded-xl es:bg-canvas/50 es:px-2 es:py-4 es:font-mono es:text-sm es:text-gray-1100 es:inset-ring es:inset-ring-gray-200 es:icon:size-6 es:icon:text-gray-900'>
+			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-8 es:rounded-xl es:bg-canvas/50 es:px-8 es:py-16 es:font-mono es:text-sm es:text-gray-1100 es:inset-ring es:inset-ring-gray-200 es:icon:size-24 es:icon:text-gray-900'>
 				{icon}
 				<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
 			</div>
 
-			{Boolean(children) && <div className='es-button-group-h es:flex es:items-center-safe es:gap-0.75'>{children}</div>}
+			{Boolean(children) && <div className='es-button-group-h es:flex es:items-center-safe es:gap-3'>{children}</div>}
 		</div>
 	);
 };
@@ -85,7 +85,7 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 			alt=''
 			className={({ hasAnalysed, isTransparent, transparencyInfo, isDark, hasError }) =>
 				clsx(
-					hasAnalysed && isTransparent && url && 'es:p-4',
+					hasAnalysed && isTransparent && url && 'es:p-16',
 					hasAnalysed && isTransparent && isDark && 'es:mx-auto es:object-contain',
 					hasAnalysed && isTransparent && !isDark && 'es:mx-auto es:object-contain',
 					hasAnalysed && isTransparent && (transparencyInfo?.left || transparencyInfo?.right) && 'es:w-full!',
@@ -102,10 +102,10 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 				return (
 					<div
 						className={clsx(
-							'es:relative es:isolate es:grid es:aspect-3-2 es:grid-cols-1 es:flex-col es:justify-between es:gap-y-2 es:overflow-clip es:rounded-2xl es:border es:transition',
+							'es:relative es:isolate es:grid es:aspect-3-2 es:grid-cols-1 es:flex-col es:justify-between es:gap-y-8 es:overflow-clip es:rounded-2xl es:border es:transition',
 							!hasError && hasAnalysed ? 'es:border-gray-300' : 'es:border-gray-300/0',
 							!hasError && hasAnalysed && !isTransparent && 'es:group es:grid-rows-1',
-							((hasAnalysed && isTransparent) || hasError) && 'es:h-fit es:grid-rows-[minmax(0,1fr)_auto] es:p-2',
+							((hasAnalysed && isTransparent) || hasError) && 'es:h-fit es:grid-rows-[minmax(0,1fr)_auto] es:p-8',
 							!hasError && !hasAnalysed && 'es:shimmer-dark es:bg-gray-200',
 							hasError && 'es:border-gray-200 es:bg-gray-100',
 							className,
@@ -125,11 +125,11 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 						{children ? (
 							<div
 								className={clsx(
-									'es:flex es:items-center-safe es:gap-0.75',
+									'es:flex es:items-center-safe es:gap-3',
 									'es-button-group-h',
 									!hasError &&
 										!isTransparent &&
-										'es:absolute es:inset-x-2 es:bottom-2 es:translate-y-[125%] es:transition-transform es:ease-spring-smooth es:group-hover:translate-y-0 es:has-focus-visible:translate-y-0 es:has-aria-expanded:translate-y-0',
+										'es:absolute es:inset-x-8 es:bottom-8 es:translate-y-[125%] es:transition-transform es:ease-spring-smooth es:group-hover:translate-y-0 es:has-focus-visible:translate-y-0 es:has-aria-expanded:translate-y-0',
 								)}
 							>
 								{isRenderFunction(children) ? children({ dominantColors, isDark, isTransparent, hasError }) : children}
