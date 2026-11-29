@@ -13,8 +13,9 @@ import {
 import { BaseControl } from '../base-control/base-control';
 import { NumberPicker } from '../number-picker/number-picker';
 import { HStack } from '../layout/hstack';
-import { generateGridTemplate, generateMarkers } from './utils';
+import { generateMarkers } from './utils';
 import type { Prettify } from '../../utilities/types';
+import { sliderThumbSurface, sliderTrackSurface } from './styles';
 
 type SliderValue = number | number[];
 type SliderMarkerType = true | 'dots' | 'lines' | Record<string, ReactNode>;
@@ -72,7 +73,7 @@ type SliderProps = Omit<
 	trackContainerStyle?: CSSProperties;
 	/** If provided, this value is used to generate markers instead of the step value. Useful when using small steps with a larger range. */
 	markerStep?: number;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
+	/** @deprecated Sliders now use a single surface style. */
 	flat?: boolean;
 	/** If `true`, parts of the track will get additional background size and position settings to make the gradient more seamless. Supported only in horizontal mode. BETA! */
 	trackBgGradientSupport?: boolean;
@@ -131,7 +132,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 		trackBgGradientSupport,
 		noActiveHighlight,
 		markerStep = step,
-		flat,
+		flat: _flat,
 		hidden,
 		...other
 	} = props;
@@ -142,19 +143,13 @@ export const Slider = (props: Prettify<SliderProps>) => {
 		return null;
 	}
 
-	let startPoint = rawStartPoint ?? null;
-
-	if (Array.isArray(value) && rawStartPoint) {
-		startPoint = null;
-	}
-
 	let generatedMarkers: Record<string, ReactNode> = {};
 
 	if (markers && isMarkerMap(markers) && Object.keys(markers).length > 0) {
 		generatedMarkers = markers;
 	}
 
-	if (markers === true || markers === 'dots') {
+	if (markers === true || markers === 'dots' || markers === 'lines') {
 		generatedMarkers = generateMarkers(min, max, markerStep);
 	}
 
@@ -162,7 +157,6 @@ export const Slider = (props: Prettify<SliderProps>) => {
 
 	markerEntries.sort((firstEntry, secondEntry) => parseFloat(firstEntry[0]) - parseFloat(secondEntry[0]));
 
-	const markerData: Array<[string, ReactNode]> = vertical ? [...markerEntries].reverse() : markerEntries;
 	const isRange = Array.isArray(value);
 	const singleValue = isNumberValue(value) ? value : (value[0] ?? min);
 
@@ -213,116 +207,83 @@ export const Slider = (props: Prettify<SliderProps>) => {
 				<div className={clsx('es:flex es:items-center es:gap-10 es:space-y-0!', vertical && 'es:flex-col')}>
 					{before ? <HStack>{before}</HStack> : null}
 
-					<ReactAriaSliderTrack className={clsx('es:isolate', vertical && 'es:mx-auto es:h-192', !vertical && 'es:grow')}>
+					<ReactAriaSliderTrack className={clsx('es:relative es:isolate', vertical && 'es:mx-auto es:h-192 es:w-32', !vertical && 'es:h-32 es:min-w-0 es:grow')}>
 						{({ state }) => {
 							const stateValues = state.values.filter(isNumberValue);
-							const firstStateValue = stateValues[0] ?? min;
-							const lastStateValue = stateValues.at(-1) ?? firstStateValue;
-							let gridTemplate = generateGridTemplate(
-								stateValues.map((_, index) => Math.round(state.getThumbPercent(index) * 100)),
-								startPoint,
-								{ spaceBetween: 3 },
+							const percent = (value: number) => Math.max(0, Math.min(100, ((value - min) / (max - min || 1)) * 100));
+							const first = state.getThumbPercent(0) * 100;
+							const last = isRange ? state.getThumbPercent(stateValues.length - 1) * 100 : percent(rawStartPoint ?? min);
+							const low = Math.min(first, last);
+							const high = Math.max(first, last);
+							const rail = clsx(
+								'es:pointer-events-none es:absolute',
+								vertical && 'es:inset-y-0 es:left-1/2 es:w-8 es:-translate-x-1/2',
+								!vertical && 'es:inset-x-0 es:top-1/2 es:h-8 es:-translate-y-1/2',
 							);
-
+							const fillStyle: CSSProperties = { insetInlineStart: `${low}%`, insetInlineEnd: `${100 - high}%` };
 							if (vertical) {
-								gridTemplate = [...gridTemplate].reverse();
+								fillStyle.insetInlineStart = undefined;
+								fillStyle.insetInlineEnd = undefined;
+								fillStyle.top = `${100 - high}%`;
+								fillStyle.bottom = `${low}%`;
+							} else if (trackBgGradientSupport) {
+								fillStyle.backgroundSize = `${10000 / (high - low)}% 100%`;
+								fillStyle.backgroundPositionX = `${(100 * low) / (100 - high + low || 1)}%`;
 							}
-
-							const tracks = gridTemplate.map((segment) => {
-								if (segment.startsWith('minmax')) {
-									return parseFloat(segment.replace('minmax(0, ', '').replace('fr)', ''));
-								}
-
-								if (segment.endsWith('fr')) {
-									return parseFloat(segment.replace('fr', ''));
-								}
-
-								return null;
-							});
-
-							const trackIndices = gridTemplate
-								.map((segment, index) => (segment.startsWith('minmax') || segment.endsWith('fr') ? index : null))
-								.filter((value): value is number => value !== null);
-
-							const markerIndices = gridTemplate
-								.map((segment, index) => (segment === 'auto' || segment.endsWith('px') ? index + 1 : null))
-								.filter((value): value is number => value !== null);
-
-							if (vertical) {
-								markerIndices.reverse();
-							}
-
-							const firstMarkerIndex = markerIndices[0] ?? 0;
-							const lastMarkerIndex = markerIndices.at(-1) ?? 0;
-							const lastTrackIndex = trackIndices.at(-1) ?? 0;
 
 							return (
 								<div
-									className={clsx('es:grid', trackBgGradientSupport && 'es:@container', vertical && 'es:h-full es:justify-items-center', !vertical && 'es:items-center')}
-									style={{
-										gridTemplateColumns: vertical ? '1fr' : gridTemplate.join(' '),
-										gridTemplateRows: vertical ? gridTemplate.join(' ') : '1fr',
-										...trackContainerStyle,
-									}}
+									className='es:absolute es:inset-0'
+									style={trackContainerStyle}
 								>
-									{markers ? (
+									<div
+										className={clsx(rail, sliderTrackSurface(false, Boolean(disabled)))}
+										style={trackStyle}
+									/>
+									{!noActiveHighlight && high > low && (
 										<div
-											className={clsx(
-												'es:flex es:justify-between',
-												!vertical && ['es:w-fill es:self-center', 'es:row-1 es:mx-3'],
-												vertical && ['es:flex es:h-fill es:flex-col es:justify-self-center', 'es:col-1 es:my-3'],
-											)}
-											style={{
-												gridColumn: vertical ? undefined : `1 / span ${gridTemplate.length}`,
-												gridRow: vertical ? `1 / span ${gridTemplate.length}` : undefined,
-											}}
-										>
-											{markerData.map(([rawDotValue, labelData]: [string, ReactNode], index: number) => {
-												const dotValue = parseFloat(rawDotValue);
-												let isWithinActiveBar = false;
-
-												if (isRange) {
-													isWithinActiveBar = dotValue > firstStateValue && dotValue < lastStateValue;
-												} else if (startPoint !== null) {
-													if (firstStateValue < startPoint) {
-														isWithinActiveBar = dotValue > firstStateValue && dotValue <= startPoint;
-													} else {
-														isWithinActiveBar = dotValue >= startPoint && dotValue < firstStateValue;
-													}
-												} else {
-													isWithinActiveBar = dotValue < firstStateValue;
-												}
-
-												return (
+											className={clsx(rail, sliderTrackSurface(true, Boolean(disabled)))}
+											style={{ ...fillStyle, ...trackStyle }}
+										/>
+									)}
+									{markers &&
+										markerEntries.map(([rawValue, labelData]) => {
+											const marker = Number(rawValue);
+											if (!Number.isFinite(marker) || marker < min || marker > max) return null;
+											const position = percent(marker);
+											let markerStyle: CSSProperties = { insetInlineStart: `${position}%` };
+											if (vertical) markerStyle = { bottom: `${position}%` };
+											return (
+												<div
+													key={rawValue}
+													className={clsx(
+														'es:pointer-events-none es:absolute es:z-10',
+														vertical && 'es:left-1/2 es:-translate-x-1/2 es:translate-y-1/2',
+														!vertical && 'es:top-1/2 es:-translate-1/2 es:rtl:translate-x-1/2',
+													)}
+													style={markerStyle}
+												>
 													<div
-														key={index}
 														className={clsx(
-															'es:relative',
-															'es:size-3 es:place-self-center es:rounded-16',
-															!disabled && isWithinActiveBar && 'es:bg-color-100',
-															!disabled && !isWithinActiveBar && 'es:bg-gray-900',
-															disabled && isWithinActiveBar && 'es:bg-gray-400',
-															disabled && !isWithinActiveBar && 'es:bg-gray-500',
-															stateValues.includes(dotValue) && 'es:opacity-0',
+															'es:size-3 es:rounded-full',
+															!disabled && !noActiveHighlight && position > low && position < high ? 'es:bg-color-100' : 'es:bg-gray-900',
+															disabled && 'es:opacity-50',
 														)}
-													>
+													/>
+													{markers !== 'dots' && (
 														<span
 															className={clsx(
-																'es:absolute es:transition',
-																!vertical && 'es:top-20 es:-translate-x-1/4 es:-rotate-90 es:text-end',
-																vertical && 'es:left-20 es:-translate-y-1/4 es:text-start',
-																'es:text-10 es:tracking-wide es:tabular-nums es:select-none',
-																isWithinActiveBar ? 'es:text-gray-500' : 'es:text-gray-400',
-																disabled && 'es:opacity-0',
+																'es:absolute es:text-10 es:whitespace-nowrap es:text-gray-900',
+																vertical && 'es:left-16 es:-translate-y-1/2',
+																!vertical && 'es:top-12 es:left-1/2 es:-translate-x-1/2',
 															)}
 														>
-															{markers && markers !== 'dots' ? labelData : null}
+															{labelData}
 														</span>
-													</div>
-												);
-											})}
-										</div>
-									) : null}
+													)}
+												</div>
+											);
+										})}
 
 									{stateValues.map((thumbValue, index) => (
 										<ReactAriaSliderThumb
@@ -331,27 +292,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 											onHoverStart={() => setHoveredThumbs((previous) => [...previous, index])}
 											onHoverEnd={() => setHoveredThumbs((previous) => previous.filter((entry) => entry !== index))}
 											aria-label={thumbLabels?.[index]}
-											className={clsx(
-												!vertical && ['es:h-40 es:w-3', 'es:row-1'],
-												vertical && ['es:h-3 es:w-40', 'es:col-1'],
-												'es:z-20',
-												'es:static! es:rounded-6 es:transition es:duration-300',
-												'es:origin-center',
-												'es:ring-color-900 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
-												'es:transform-none!',
-												'es:disabled:bg-gray-500 es:dragging:bg-color-1000',
-												'es:outline-offset-2 es:outline-color-900/40 es:focus-visible:outline-2',
-												'es:bg-color-900',
-												'es:hover:ring-color-1000',
-												'es:dragging:bg-color-1000 es:dragging:ring-color-1000',
-												!disabled && 'es:hover:not-dragging:cursor-grab',
-												'es:justify-self-center',
-												!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-											)}
-											style={{
-												gridColumn: vertical ? undefined : markerIndices[index],
-												gridRow: vertical ? markerIndices[index] : undefined,
-											}}
+											className={clsx(sliderThumbSurface(Boolean(disabled)), vertical && 'es:left-1/2', !vertical && 'es:top-1/2')}
 										>
 											{thumbContent ? thumbContent(index) : null}
 
@@ -360,8 +301,8 @@ export const Slider = (props: Prettify<SliderProps>) => {
 													<motion.div
 														className={clsx(
 															'es:absolute es:h-24 es:w-fit es:min-w-20 es:text-nowrap',
-															!vertical && 'es:bottom-48 es:-translate-x-1/2',
-															vertical && 'es:left-48 es:-translate-y-1/2',
+															!vertical && 'es:bottom-full es:left-1/2 es:mb-4 es:-translate-x-1/2',
+															vertical && 'es:top-1/2 es:left-full es:ml-4 es:-translate-y-1/2',
 															'es:bg-gray-100/80 es:text-gray-1100',
 															'es:backdrop-blur-xs',
 															'es:text-12 es:leading-none',
@@ -382,106 +323,6 @@ export const Slider = (props: Prettify<SliderProps>) => {
 											</AnimatePresence>
 										</ReactAriaSliderThumb>
 									))}
-
-									{gridTemplate.map((segment, index) => {
-										if (segment === 'auto' || segment.endsWith('px') || segment.endsWith('rem')) {
-											return null;
-										}
-
-										let activeStyle = [
-											'es:transition es:duration-300',
-											!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-											!disabled && [
-												'es:bg-color-900 es:from-color-200/15 es:to-color-200/0 es:from-25%',
-												vertical ? 'es:bg-linear-to-r' : 'es:bg-linear-to-b',
-												'es:inset-ring es:inset-ring-color-1100/10',
-												'es:inset-shadow-sm es:inset-shadow-color-100/30',
-											],
-											disabled && 'es:bg-gray-500',
-										];
-
-										const inactiveStyle = [
-											!disabled && [
-												'es:bg-gray-300',
-												vertical ? 'es:bg-linear-to-r' : 'es:bg-linear-to-b',
-												'es:from-gray-1100/0 es:to-gray-1100/5 es:from-25%',
-												'es:inset-ring es:inset-ring-gray-400/20',
-											],
-											disabled && 'es:bg-gray-300',
-										];
-
-										if (noActiveHighlight) {
-											activeStyle = inactiveStyle;
-										}
-
-										const extraStyles: CSSProperties = {};
-
-										if (trackBgGradientSupport) {
-											let bgOffset = 0;
-
-											if (index === lastTrackIndex) {
-												bgOffset = 100;
-											} else if (index > 0) {
-												const backgroundSegments = tracks
-													.slice(0, startPoint !== null && firstStateValue > startPoint ? index + 1 : index)
-													.filter((currentValue): currentValue is number => currentValue !== null);
-
-												bgOffset = backgroundSegments.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
-											}
-
-											extraStyles.backgroundSize = '100cqw 100%';
-											extraStyles.backgroundPositionX = `${bgOffset}%`;
-										}
-
-										const cellPosition = index + 1;
-
-										return (
-											<div
-												key={index}
-												className={clsx(
-													'es:rounded-4',
-													'es:transition es:duration-300 es:ease-spring-smooth',
-													!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-													!vertical && [
-														'es:row-1 es:h-24',
-														index === 0 && 'es:rounded-l-12',
-														index === gridTemplate.length - 1 && 'es:rounded-r-12',
-														!isRange && [
-															startPoint === null && [firstStateValue > min && index < firstMarkerIndex && activeStyle, index > firstMarkerIndex && inactiveStyle],
-															startPoint !== null && [
-																firstStateValue < startPoint && index === firstMarkerIndex + 1 && activeStyle,
-																firstStateValue > startPoint && index === firstMarkerIndex - 3 && activeStyle,
-																firstStateValue <= startPoint && index !== firstMarkerIndex + 1 && inactiveStyle,
-																firstStateValue >= startPoint && index !== firstMarkerIndex - 3 && inactiveStyle,
-															],
-														],
-														isRange && [index > firstMarkerIndex && index < lastMarkerIndex && activeStyle, (index < firstMarkerIndex || index > lastMarkerIndex) && inactiveStyle],
-													],
-													vertical && [
-														'es:col-1 es:w-24',
-														index === 0 && 'es:rounded-t-12',
-														index === gridTemplate.length - 1 && 'es:rounded-b-12',
-														!isRange && [
-															startPoint === null && [firstStateValue > min && index > firstMarkerIndex && activeStyle, index < lastMarkerIndex && inactiveStyle],
-															startPoint !== null && [
-																lastStateValue > startPoint && index === lastMarkerIndex + 1 && activeStyle,
-																lastStateValue < startPoint && index === lastMarkerIndex - 3 && activeStyle,
-																lastStateValue >= startPoint && index !== lastMarkerIndex + 1 && inactiveStyle,
-																lastStateValue <= startPoint && index !== lastMarkerIndex - 3 && inactiveStyle,
-															],
-														],
-														isRange && [index < firstMarkerIndex && index > lastMarkerIndex && activeStyle, (index > firstMarkerIndex || index < lastMarkerIndex) && inactiveStyle],
-													],
-												)}
-												style={{
-													gridColumn: vertical ? undefined : cellPosition,
-													gridRow: vertical ? cellPosition : undefined,
-													...extraStyles,
-													...trackStyle,
-												}}
-											/>
-										);
-									})}
 								</div>
 							);
 						}}

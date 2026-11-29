@@ -45,6 +45,8 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- Restyled sliders with continuous 8px inset tracks, round 22px thumbs, and offset keyboard focus outlines, inspired by React Aria’s Vanilla CSS example. Markers, range fills, tooltips, and custom thumb content remain available. The `flat` prop is deprecated and no longer changes the appearance.
+
 - Reduced the default height of `Button`, `Button.Glass`, and `ToggleButton` to 32px.
 
 - Restyled single and multiple selects, including async variants, with a 32px default trigger minimum height, no hover change, an offset keyboard focus outline, a darker pressed and open state, and menu-style dropdowns and options. Disabled triggers use a flat gray fill with muted text and chevron. Dropdown search fields share the inset surface, keyboard focus outline, and clear button styling of search and URL inputs, with slightly rounder 10px corners and 2px less space above the results. Select trigger actions for clearing and reordering use the same compact button styling. Option and trigger subtitles use 11.5px text and sit 1px closer to their labels.

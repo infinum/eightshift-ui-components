@@ -347,7 +347,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 
 								return (
 									<div
-										className='es:pointer-events-none es:absolute es:-bottom-18 es:flex es:w-12 es:-translate-x-1/3 es:items-center es:justify-center es:rounded-4 es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-color-1000'
+										className='es:pointer-events-none es:absolute es:-bottom-18 es:left-1/2 es:flex es:w-12 es:-translate-x-1/2 es:items-center es:justify-center es:rounded-4 es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-color-1000'
 										style={{
 											backgroundColor: stops[index]?.color,
 											color: foregroundColor,

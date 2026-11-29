@@ -14,6 +14,7 @@ import { chevronLeft, chevronRight } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
 import { getColumnConfigOutputText } from './utils';
 import type { Prettify } from '../../utilities/types';
+import { sliderThumbSurface, sliderTrackSurface } from './styles';
 
 type ColumnConfigValue = [number, number];
 
@@ -46,7 +47,7 @@ type ColumnConfigSliderProps = Omit<ComponentProps<typeof ReactAriaSlider>, 'chi
 	disabled?: boolean;
 	/** Additional classes to pass to the label. */
 	labelClassName?: string;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
+	/** @deprecated Sliders now use a single surface style. */
 	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
@@ -104,7 +105,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 		onChangeEnd,
 		disabled,
 		labelClassName,
-		flat,
+		flat: _flat,
 		hidden,
 		...other
 	} = props;
@@ -167,50 +168,10 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 				>
 					{({ state }) => (
 						<>
-							<div
-								className={clsx(
-									'es:row-span-1 es:row-start-1 es:my-2 es:h-24 es:w-fill es:self-center',
-									'es:rounded-l-12 es:rounded-r-4',
-									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
-									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
-									disabled && 'es:bg-gray-300',
-									!disableOffset && 'es:mr-5',
-									value[0] < 2 && 'es:hidden',
-								)}
-								style={{ gridColumn: `1 / span ${Math.max(0, value[0] - 1)}` }}
-							/>
+							<div className={clsx('es:pointer-events-none es:col-span-full es:row-1 es:h-8 es:self-center', sliderTrackSurface(false, Boolean(disabled)))} />
 
 							<div
-								className={clsx(
-									'es:row-span-1 es:row-start-1 es:my-2 es:h-24 es:w-fill es:self-center',
-									'es:rounded-l-4 es:rounded-r-12',
-									'es:transition-plus-m es:duration-300 es:ease-spring-smooth',
-									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-									!disabled && ['es:bg-gray-300', 'es:bg-linear-to-b es:from-gray-1100/0 es:from-25% es:to-gray-1100/5', 'es:inset-ring es:inset-ring-gray-400/20'],
-									disabled && 'es:bg-gray-300',
-									!disableWidth && 'es:ml-5',
-									value[1] === columns && 'es:hidden',
-								)}
-								style={{ gridColumn: `${value[1] + 1} / span ${columns - value[1]}` }}
-							/>
-
-							<div
-								className={clsx(
-									'es:pointer-events-none es:col-start-1 es:row-start-1',
-									'es:my-2 es:h-24 es:w-fill es:self-center es:rounded-4',
-									'es:transition es:duration-300',
-									!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-									'es:mx-5',
-									value[0] === 1 && 'es:ml-7',
-									value[1] === columns && 'es:mr-7',
-									!disabled && [
-										'es:bg-color-900 es:bg-linear-to-b es:from-color-200/15 es:from-25% es:to-color-200/0',
-										'es:inset-ring es:inset-ring-color-1100/10',
-										'es:inset-shadow-sm es:inset-shadow-color-100/30',
-									],
-									disabled && 'es:bg-gray-500',
-								)}
+								className={clsx('es:pointer-events-none es:col-start-1 es:row-start-1', 'es:my-2 es:h-8 es:w-fill es:self-center', sliderTrackSurface(true, Boolean(disabled)))}
 								style={{
 									gridColumn: `${value[0]} / span ${value[1] - value[0] + 1}`,
 								}}
@@ -273,23 +234,14 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 										aria-label={thumbLabels[index]}
 										isDisabled={(index === 0 && disableOffset) || (index === 1 && disableWidth)}
 										className={clsx(
-											'es:static! es:row-span-1 es:row-start-1 es:h-full es:w-4 es:rounded-6 es:transition es:duration-300',
-											'es:origin-center',
-											'es:ring-color-900 es:hover:ring-[0.25px] es:focus-visible:ring-[0.5px] es:dragging:ring-[1px]',
-											'es:transform-none!',
-											'es:disabled:bg-gray-500 es:dragging:bg-color-1000',
-											'es:outline-offset-2 es:outline-color-900/40 es:focus-visible:outline-2',
-											'es:bg-color-900',
-											'es:hover:ring-color-1000',
-											'es:dragging:bg-color-1000 es:dragging:ring-color-1000',
-											!disabled && 'es:hover:not-dragging:cursor-grab',
+											sliderThumbSurface(Boolean(disabled)),
+											'es:relative! es:inset-auto! es:row-1 es:transform-none! es:self-center',
 											index === 0 && disableOffset && 'es:hidden',
 											index === 1 && disableWidth && 'es:hidden',
 											index === 0 && startValue === 1 && 'es:justify-self-start',
 											index === 0 && startValue > 1 && 'es:justify-self-center',
 											index === 1 && endValue < columns && 'es:justify-self-center',
 											index === 1 && endValue === columns && 'es:justify-self-end',
-											!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
 										)}
 										style={{
 											gridColumn,
@@ -299,7 +251,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 											{index === state.focusedThumb ? (
 												<motion.div
 													className={clsx(
-														'es:absolute es:bottom-48 es:h-24 es:w-fit es:min-w-20 es:-translate-x-1/2 es:text-nowrap',
+														'es:absolute es:bottom-full es:left-1/2 es:mb-4 es:h-24 es:w-fit es:min-w-20 es:-translate-x-1/2 es:text-nowrap',
 														'es:bg-gray-100/80 es:text-gray-1100',
 														'es:backdrop-blur-xs',
 														'es:text-12 es:leading-none',

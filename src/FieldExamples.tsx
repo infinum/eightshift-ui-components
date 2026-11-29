@@ -202,6 +202,8 @@ function CheckboxFieldsExample() {
 function SliderFieldsExample() {
 	const [opacity, setOpacity] = useState<number | number[]>(50);
 	const [readingTime, setReadingTime] = useState<number | number[]>([5, 20]);
+	const [temperature, setTemperature] = useState<number | number[]>([18, 24]);
+	const [balance, setBalance] = useState<number | number[]>(-2);
 
 	return (
 		<VStack>
@@ -224,6 +226,34 @@ function SliderFieldsExample() {
 				markers='dots'
 				thumbLabels={['Minimum reading time', 'Maximum reading time']}
 				tooltipContent={(value) => `${value} min`}
+			/>
+			<Slider
+				label='Audio balance'
+				help='The fill starts at center and follows the thumb to either side.'
+				value={balance}
+				onChange={setBalance}
+				min={-5}
+				max={5}
+				startPoint={0}
+				markers={{ '-5': 'Left', 0: 'Center', 5: 'Right' }}
+			/>
+			<Slider
+				label='Thermostat range'
+				value={temperature}
+				onChange={setTemperature}
+				min={10}
+				max={30}
+				vertical
+				markers={{ 10: '10 °C', 20: '20 °C', 30: '30 °C' }}
+				thumbLabels={['Minimum temperature', 'Maximum temperature']}
+				tooltipContent={(value) => `${value} °C`}
+			/>
+			<Slider
+				label='Locked playback volume'
+				help='Volume is fixed in this playback preset.'
+				value={65}
+				onChange={() => {}}
+				disabled
 			/>
 		</VStack>
 	);
