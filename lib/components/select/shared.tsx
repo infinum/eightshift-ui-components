@@ -1,14 +1,24 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import clsx from 'clsx';
 import { useContext, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Button, ListBoxItem, SelectStateContext } from 'react-aria-components';
 
-import { Icon } from '../../icons/internal';
-import { check, clear } from '../../icons/ui-icons';
+import { Icon, reorder } from '../../icons/internal';
+import { Tooltip } from '../tooltip/tooltip';
+import { menuItemCheck, clear } from '../../icons/ui-icons';
+import { inputActionButtonClass } from '../input-field/input-clear-button';
 import type { Prettify } from '../../utilities/types';
-import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
 
 export type Primitive = string | number | boolean;
+
+export const MultiSelectSummary = ({ items }: { items: ReadonlyArray<{ label: string }> }) => {
+	let label = items.map((item) => item.label).join(', ');
+	if (items.length > 3) {
+		label = sprintf(__('%s items', 'eightshift-ui-components'), String(items.length));
+	}
+
+	return <span className='es:block es:truncate es:pe-24 es:text-sm'>{label}</span>;
+};
 
 type SelectPropertyValue = string | number | boolean | bigint | symbol | null | undefined | object;
 
@@ -67,12 +77,13 @@ type GroupedOption<Option extends SelectOption<Primitive> = SelectOption> = {
 	options: Option[];
 };
 
-type OptionItemBaseProps = ComponentPropsWithoutRef<typeof ListBoxItem> & {
+type OptionItemBaseProps = Omit<ComponentPropsWithoutRef<typeof ListBoxItem>, 'className'> & {
+	className?: string;
 	children?: ReactNode;
 	extraPre?: ReactNode;
 	extraAfter?: ReactNode;
 	selectIndicator?: boolean;
-	value?: Pick<SelectOption<Primitive>, 'label'>;
+	value?: Pick<SelectOption<Primitive>, 'label'> & { subtitle?: ReactNode };
 };
 
 type SelectClearButtonProps = {
@@ -88,36 +99,16 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 	<ListBoxItem
 		{...props}
 		textValue={props.value?.label}
-		className={({ isSelected }) =>
+		className={(state) =>
 			clsx(
-				'es:select-none',
-				'es:min-h-44',
-				'es:scroll-m-8 es:scroll-p-8',
-				'es:flex es:items-center-safe es:gap-8',
-				'es:transition-plus es:duration-400 es:ease-out',
-				'es:px-12 es:py-7',
-				'es:not-has-any-icon:pl-14',
-				isSelected && [
-					'es:bg-color-100',
-					'es:rounded-16',
-					'es:before-selected:rounded-b-6',
-					'es:after-selected:rounded-t-6',
-					'es:focus-visible:rounded-24 es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1100',
-					'es:pressed:rounded-32',
-					'es:hover:bg-color-200 es:hover:text-color-1200',
-					'es:text-color-1200',
-				],
-				!isSelected && [
-					'es:bg-gray-100/90',
-					'es:rounded-6',
-					'es:first:rounded-t-12 es:last:rounded-b-12',
-					'es:before-current:rounded-b-12 es:after-current:rounded-t-12',
-					'es:hover:rounded-16 es:pressed:rounded-24',
-					'es:focus-visible:rounded-16 es:focus-visible:bg-canvas/90 es:focus-visible:text-color-1600',
-					'es:hover:bg-gray-200/90 es:hover:text-color-1400',
-					'es:text-color-1600',
-				],
-				'es:any-focus:outline-hidden',
+				'es:flex es:shrink-0 es:items-center-safe es:gap-6 es:rounded-[calc(var(--es-radius-12)-4px)] es:text-gray-1100 es:transition es:select-none es:any-focus:outline-hidden',
+				'es:icon:size-16! es:icon:shrink-0',
+				props.value?.subtitle && 'es:px-8 es:py-4',
+				!props.value?.subtitle && 'es:p-8',
+				!state.isDisabled &&
+					'es:hover:bg-color-1100 es:hover:text-on-accent es:focus-visible:bg-color-1100 es:focus-visible:text-on-accent es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35 es:forced-colors:focus-visible:outline-solid',
+				state.isDisabled && 'es:text-gray-500',
+				props.className,
 			)
 		}
 	>
@@ -127,26 +118,14 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 
 				{props.children}
 
-				{props.selectIndicator ? (
-					<div
-						className={clsx(
-							'es:size-20 es:rounded-24 es:transition',
-							'es:flex es:shrink-0 es:items-center es:justify-center',
-							'es:ml-auto es:overflow-clip',
-							isSelected && 'es:bg-color-1100/15 es:text-color-1400',
-							!isSelected && 'es:bg-gray-1200/7',
-						)}
+				{props.selectIndicator && (
+					<span
+						aria-hidden='true'
+						className='es:ms-auto es:size-16 es:shrink-0'
 					>
-						<AnimatedVisibility
-							transition='scaleRotateFade'
-							visible={isSelected}
-							className='es:transition-none es:icon:size-12 es:icon:stroke-[1.5]'
-							noInitial
-						>
-							{check}
-						</AnimatedVisibility>
-					</div>
-				) : null}
+						{isSelected && menuItemCheck}
+					</span>
+				)}
 
 				{props.extraAfter}
 			</>
@@ -220,25 +199,35 @@ export const moveArrayItem = <Item,>(array: Item[], itemToMove: Item, targetItem
 export const SelectClearButton = ({ multi = false }: Prettify<SelectClearButtonProps>) => {
 	// SAFETY: React Aria provides this context to descendants of its Select component.
 	const state = useContext(SelectStateContext) as SelectStateValue | null;
-	const isEmpty = multi ? state?.value === null || (Array.isArray(state?.value) && state.value.length === 0) : state?.value === null;
+	if (!state || state.value === null || (multi && Array.isArray(state.value) && state.value.length === 0)) {
+		return null;
+	}
 
 	return (
 		<Button
 			aria-label={__('Clear value', 'eightshift-ui-components')}
-			className={clsx(
-				'es:flex es:items-center es:justify-center',
-				'es:rounded-6 es:hover:rounded-8 es:pressed:rounded-12',
-				'es:text-gray-1000 es:hover:bg-red-700/4 es:hover:text-status-red-700 es:disabled:text-gray-400',
-				'es:h-28 es:px-4',
-				'es:focus-visible:ring-2 es:focus-visible:ring-color-900/50 es:any-focus:outline-hidden',
-				'es:transition-plus',
-				isEmpty ? 'es:hidden' : 'es:flex',
-			)}
+			className={inputActionButtonClass}
 			onPress={() => state?.setValue(null)}
 			slot={null}
 		>
 			{clear}
 		</Button>
+	);
+};
+
+export const SelectReorderButton = () => {
+	const label = __('Reorder', 'eightshift-ui-components');
+
+	return (
+		<Tooltip text={label}>
+			<Button
+				slot={null}
+				aria-label={label}
+				className={inputActionButtonClass}
+			>
+				{reorder}
+			</Button>
+		</Tooltip>
 	);
 };
 

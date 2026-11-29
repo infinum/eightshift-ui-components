@@ -19,13 +19,15 @@ import {
 } from 'react-aria-components';
 import { cloneElement, useMemo, useRef, type CSSProperties, type JSX, type ReactNode } from 'react';
 import { useAsyncList } from 'react-stately';
+import { loadAsyncSelectOptions } from './async-select-loader';
 
-import { Icon, Spinner, clearAlt, dropdownCaret, searchEmpty } from '../../icons/internal';
+import { Icon, Spinner, dropdownCaret, searchEmpty } from '../../icons/internal';
 import { unescapeHTML } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
+import { SearchFieldClearButton } from '../input-field/input-clear-button';
 import { RichLabel } from '../rich-label/rich-label';
 import { getGroupedOptions, getOptionKey, isPrimitive, isStringValue, OptionItemBase, SelectClearButton, type Primitive } from './shared';
-import { selectButtonClass, selectControlClass } from './styles';
+import { searchableSelectListClass, selectButtonClass, selectControlClass, selectPopoverClass, selectSearchClass } from './styles';
 import type { Prettify } from '../../utilities/types';
 
 type IconValue = string | JSX.Element | null;
@@ -219,7 +221,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 		customDropdownArrow,
 		processLoadedOptions = (options) => options,
 		fetchUrl,
-		fetchConfig = {},
+		fetchConfig,
 		fetchFunction,
 		getLabel = (item) => {
 			const itemLabel = getRawItemValue(item, 'label');
@@ -243,6 +245,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 		flat,
 		size = 'default',
 		noMinWidth = false,
+		onOpenChange,
 		...rest
 	} = props;
 
@@ -253,19 +256,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 		initialSelectedKeys: value ? [getOptionKey(value.value)] : [],
 		getKey: (item) => getOptionKey(item.value),
 		async load({ signal, filterText }) {
-			let loadedData: AsyncFetchedData;
-
-			if (fetchFunction) {
-				loadedData = await fetchFunction(filterText, signal);
-			} else if (fetchUrl) {
-				const response = await fetch(fetchUrl(filterText), { ...fetchConfig, signal });
-				// SAFETY: Consumers define the endpoint contract through AsyncFetchedData and may normalize it with getData.
-				const responseData = (await response.json()) as AsyncFetchedData;
-
-				loadedData = responseData;
-			} else {
-				loadedData = [];
-			}
+			const loadedData = (await loadAsyncSelectOptions({ fetchFunction, fetchUrl, fetchConfig }, filterText, signal)) ?? [];
 
 			const processedItems = processLoadedOptions(getData(loadedData));
 			const output = processedItems.map((item, index) => {
@@ -346,6 +337,8 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						icon={renderOptionIcon(itemIcon)}
 						label={item.label}
 						subtitle={item.subtitle}
+						labelClassName='es:leading-16'
+						subtitleClassName='es:leading-14'
 						noColor
 					/>
 				) : null}
@@ -385,12 +378,12 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 		<ReactAriaSelect<AsyncSelectOption>
 			isDisabled={disabled}
 			value={value ? getOptionKey(value.value) : null}
+			allowsEmptyCollection
 			onOpenChange={(isOpen) => {
-				if (!isOpen) {
-					setTimeout(() => {
-						list.setFilterText('');
-					}, 100);
+				if (isOpen && (!list.isLoading || list.filterText !== '')) {
+					list.setFilterText('');
 				}
+				onOpenChange?.(isOpen);
 			}}
 			onChange={(selected) => handleSelection(getKeyFromValue(selected))}
 			placeholder={placeholder}
@@ -408,7 +401,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, flat, size, clearable, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, flat, clearable, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>
@@ -421,7 +414,11 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 								}
 
 								if (!selectedItem) {
-									return <span className='es:pointer-events-none es:text-sm es:text-gray-900 es:select-none'>{placeholder}</span>;
+									return (
+										<span className='es:pointer-events-none es:text-sm es:text-gray-900 es:select-none es:group-disabled:text-gray-1000 es:forced-colors:group-disabled:text-[GrayText]'>
+											{placeholder}
+										</span>
+									);
 								}
 
 								const selectedIcon = getIcon ? getIcon(selectedItem) : selectedItem.icon;
@@ -441,48 +438,30 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						</SelectValue>
 
 						<div
-							className={clsx('es:absolute es:inset-y-0 es:right-12 es:my-auto es:flex es:items-center', disabled ? 'es:text-gray-400' : 'es:text-gray-900')}
+							className={clsx(
+								'es:absolute es:inset-y-0 es:right-12 es:my-auto es:flex es:items-center',
+								disabled ? 'es:text-gray-600 es:forced-colors:text-[GrayText]' : 'es:text-gray-900',
+							)}
 							aria-hidden='true'
 						>
 							{!customDropdownArrow
 								? cloneElement(dropdownCaret, {
-										className: 'es:w-16 es:stroke-[1.2] es:group-aria-expanded:-scale-y-100 es:transition-transform es:duration-200',
+										className: 'es:w-16 es:stroke-[1.6]',
 									})
 								: null}
 
-							{customDropdownArrow ? (
-								<div
-									aria-hidden='true'
-									className='es:transition-transform es:duration-200 es:group-aria-expanded:-scale-y-100'
-								>
-									{customDropdownArrow}
-								</div>
-							) : null}
+							{customDropdownArrow ? <div aria-hidden='true'>{customDropdownArrow}</div> : null}
 						</div>
 					</Button>
 
-					{clearable ? <SelectClearButton /> : null}
+					{clearable && !disabled && <SelectClearButton />}
 				</div>
 
 				<Popover
 					className={({ isEntering, isExiting }) =>
 						clsx(
-							'es:font-sans',
-							'es:w-(--select-width) es:min-w-288',
-							'es:outline-hidden',
-							'es:rounded-t-24',
-							'es:grid es:grid-cols-1 es:overflow-clip',
+							selectPopoverClass,
 							'es:grid-rows-[auto_minmax(0,1fr)]',
-							'es:has-last-selected:rounded-b-20!',
-							'es:inset-ring es:inset-ring-gray-900/10',
-							'es:inset-shadow-sm es:inset-shadow-white/30',
-							!list.items.length ? 'es:bg-gray-100/50' : 'es:bg-gray-400/50',
-							!list.items.length ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
-							!list.items.length ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
-							list.isLoading || !list.items.length ? 'es:rounded-b-24' : 'es:rounded-b-12',
-							'es:backdrop-saturate-125',
-							'es:shadow-lg es:shadow-black/10',
-							'es:transition-plus',
 							'es:motion-ease-spring-bouncy es:motion-duration-300',
 							'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 							isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
@@ -498,7 +477,11 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 				>
 					<Autocomplete
 						inputValue={list.filterText}
-						onInputChange={(text) => list.setFilterText(text)}
+						onInputChange={(text) => {
+							if (text !== list.filterText) {
+								list.setFilterText(text);
+							}
+						}}
 					>
 						<SearchField
 							aria-label={__('Search', 'eightshift-ui-components')}
@@ -506,26 +489,10 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						>
 							<Input
 								placeholder={__('Search...', 'eightshift-ui-components')}
-								className={clsx(
-									'es:peer es:size-full es:h-38 es:pr-36 es:pl-14 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-gray-900 es:[&::-webkit-search-cancel-button]:hidden',
-									'es:m-6 es:rounded-24! es:border-none! es:bg-color-1400/8',
-									'es:inset-ring! es:inset-ring-color-1600/7 es:focus:inset-ring-color-1600/20',
-									'es:text-color-1600 es:placeholder:text-color-1100/50',
-									'es:transition',
-								)}
+								className={selectSearchClass}
 							/>
 
-							<Button
-								slot='clear'
-								aria-label={__('Clear', 'eightshift-ui-components')}
-								className={clsx(
-									'es:absolute es:inset-y-0 es:right-12 es:my-auto es:border-none es:bg-transparent',
-									'es:flex es:size-28 es:items-center es:justify-center es:rounded-24 es:text-sm es:text-gray-1100 es:transition es:hover:bg-color-100 es:hover:text-color-1200 es:focus:ring-2 es:focus:ring-color-900/50 es:disabled:text-gray-400 es:any-focus:outline-hidden',
-									'es:peer-placeholder-shown:opacity-0',
-								)}
-							>
-								{clearAlt}
-							</Button>
+							<SearchFieldClearButton />
 						</SearchField>
 
 						{list.isLoading ? (
@@ -535,7 +502,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						) : null}
 
 						<ListBox
-							className={clsx('es:h-full es:space-y-3 es:overflow-y-auto es:rounded-t-12 es:p-6 es:pt-0 es:any-focus:outline-hidden', list.isLoading && 'es:hidden')}
+							className={clsx(searchableSelectListClass, list.isLoading && 'es:hidden')}
 							selectedKeys={list.selectedKeys}
 							onSelectionChange={(selected) => {
 								list.setSelectedKeys(selected);
@@ -557,7 +524,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 									{(section) => (
 										<ListBoxSection
 											id={section.key}
-											className='es:flex es:flex-col es:gap-3'
+											className='es:flex es:shrink-0 es:flex-col es:gap-px'
 										>
 											<Header className='es:px-10 es:pt-12 es:pb-4 es:select-none'>
 												<RichLabel

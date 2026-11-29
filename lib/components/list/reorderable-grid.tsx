@@ -27,6 +27,7 @@ const RowControls = ({
 	moveMenuInItem,
 	menuOptions,
 	insetGrip,
+	alwaysShowDragHandle,
 	children,
 }: {
 	label: string;
@@ -36,6 +37,7 @@ const RowControls = ({
 	moveMenuInItem?: boolean;
 	menuOptions?: ReactNode;
 	insetGrip?: boolean;
+	alwaysShowDragHandle?: boolean;
 	children: (controls: ListItemControls) => ReactNode;
 }) => {
 	// Item headers can install their own button contexts. Keep the grid's slots when controls move into them.
@@ -88,8 +90,8 @@ const RowControls = ({
 							'es:grid es:size-32 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-6 es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-16',
 							insetGrip && 'es:absolute es:inset-s-full es:w-12! es:focus:inset-s-0 es:focus:w-24!',
 							'es:group-focus-within/reorderable-row:opacity-100! es:group-hover/reorderable-row:opacity-100! es:focus:opacity-100! es:motion-safe:transition-opacity',
-							moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
-							!moveMenuInItem && 'es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!',
+							!alwaysShowDragHandle && moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
+							!alwaysShowDragHandle && !moveMenuInItem && 'es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!',
 						)}
 					>
 						{reorderGrabberV}
@@ -127,6 +129,7 @@ type ReorderableGridProps<Item> = {
 	enteringItem?: Item;
 	moveMenuInItem?: boolean;
 	insetGrip?: boolean;
+	alwaysShowDragHandle?: boolean;
 	itemControlsPlacement?: ItemControlsPlacement;
 	selection?: { keys: Set<Key>; onChange: (selection: Selection) => void };
 	getItemMenuOptions?: (row: Row<Item>, index: number) => ReactNode;
@@ -143,6 +146,7 @@ export const ReorderableGrid = <Item extends object>({
 	enteringItem,
 	moveMenuInItem,
 	insetGrip,
+	alwaysShowDragHandle,
 	itemControlsPlacement = 'leading',
 	selection,
 	getRowLabel,
@@ -195,7 +199,7 @@ export const ReorderableGrid = <Item extends object>({
 				return (
 					<DropIndicator
 						target={target}
-						className='es:pointer-events-none es:shrink-0 es:rounded-16 es:bg-color-200 es:inset-ring es:inset-ring-color-500'
+						className='es:pointer-events-none es:shrink-0 es:rounded-(--es-uic-reorder-radius,var(--es-radius-16)) es:bg-color-200 es:inset-ring es:inset-ring-color-500'
 					>
 						<div
 							aria-hidden='true'
@@ -284,7 +288,7 @@ export const ReorderableGrid = <Item extends object>({
 							textValue={rowLabel}
 							data-reorderable-row
 							className={clsx(
-								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-12 es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
+								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-(--es-uic-reorder-radius,var(--es-radius-12)) es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
 								mouseDrag &&
 									'es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:-mbe-(--reorder-row-gap) es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:h-0 es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:overflow-hidden es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:opacity-0',
 							)}
@@ -308,6 +312,7 @@ export const ReorderableGrid = <Item extends object>({
 										moveMenuInItem={moveMenuInItem}
 										menuOptions={getItemMenuOptions?.(row, index)}
 										insetGrip={insetGrip}
+										alwaysShowDragHandle={alwaysShowDragHandle}
 										move={
 											!selection && rows.length > 1 && !isDragDisabled?.(row.id)
 												? {

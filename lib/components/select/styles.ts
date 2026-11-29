@@ -1,11 +1,25 @@
 import { cva } from 'class-variance-authority';
+import { clsx } from 'clsx';
+import { fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
+import { popoverSurface } from '../popover/styles';
+
+export const selectPopoverClass = [popoverSurface, 'es:grid es:w-(--select-width) es:min-w-288 es:grid-cols-1 es:overflow-clip'];
+const selectListBaseClass = 'es:flex es:h-full es:flex-col es:gap-px es:overflow-y-auto es:any-focus:outline-hidden';
+export const selectListClass = clsx(selectListBaseClass, 'es:p-4');
+export const searchableSelectListClass = clsx(selectListBaseClass, 'es:px-4 es:pt-2 es:pb-4');
+export const selectSearchClass = clsx(
+	fieldSurface,
+	fieldFocus,
+	fieldSizes.default,
+	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal es:font-roundness-100',
+);
 
 export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
 	variants: {
 		size: {
 			small: ['es:min-h-32', 'es:px-10'],
 			medium: ['es:min-h-36', 'es:px-12'],
-			default: ['es:min-h-40', 'es:px-12'],
+			default: ['es:min-h-36', 'es:px-12'],
 			large: ['es:min-h-48', 'es:px-16'],
 		},
 	},
@@ -15,100 +29,28 @@ export const selectButtonClass = cva('es:group es:inline-block es:size-full es:o
 });
 
 export const selectControlClass = cva(
-	[
-		'es:relative',
-		'es:flex es:items-center es:gap-px',
-		'es:leading-none',
-		'es:rounded-8 es:group-open:rounded-16 es:hover:rounded-12 es:has-focus-visible:rounded-16',
-		'es:transition-plus',
-		'es:any-focus:outline-hidden',
-		'es:inset-ring',
-		'es:has-focus-visible:ring-2 es:has-focus-visible:ring-color-900/30',
-		'es:has-focus-visible:text-color-1600 es:has-focus-visible:inset-ring-color-900',
-		'es:focus:placeholder:text-gray-500',
-	],
+	'es:relative es:flex es:items-center es:gap-px es:rounded-8 es:leading-none es:outline-color-900 es:has-[>button:first-child[data-focus-visible]]:outline-2 es:has-[>button:first-child[data-focus-visible]]:outline-offset-2 es:has-[>button:first-child[data-focus-visible]]:outline-solid es:forced-colors:outline-[Highlight]',
 	{
 		variants: {
-			disabled: {
-				false: 'es:selection:bg-gray-200 es:selection:text-color-1200',
-				true: 'es:selection:bg-gray-300 es:selection:text-gray-1000',
-			},
-			clearable: {
-				true: 'es:pr-32',
-				false: null,
-			},
-			hasMinWidth: {
-				true: 'es:min-w-192',
-				false: null,
-			},
-			inline: {
-				false: 'es:w-fill',
-				true: null,
-			},
-			flat: {
-				true: null,
-				false: null,
-			},
-			readOnly: {
-				true: null,
-				false: null,
-			},
-			size: {
-				small: null,
-				medium: null,
-				default: null,
-				large: null,
-			},
+			disabled: { true: 'es:bg-gray-300 es:text-gray-1000 es:forced-colors:text-[GrayText]', false: null },
+			clearable: { true: 'es:pr-32', false: null },
+			hasMinWidth: { true: 'es:min-w-192', false: null },
+			inline: { false: 'es:w-fill', true: null },
+			flat: { true: null, false: null },
 		},
 		compoundVariants: [
 			{
-				flat: false,
 				disabled: false,
-				class: [
-					'es:bg-canvas',
-					'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
-					'es:hover:from-gray-200/0 es:hover:to-gray-200/50',
-					'es:inset-ring-gray-500/50 es:hover:inset-ring-gray-400 es:focus:inset-ring-gray-500',
-					'es:inset-shadow-sm es:inset-shadow-gray-200/50',
-					'es:hover:placeholder:text-gray-500',
-					'es:placeholder:text-gray-500',
-					'es:shadow-xs es:shadow-black/5',
-				],
+				class: 'es:bg-gray-100 es:has-[>button:first-child:is([data-pressed],[aria-expanded=true])]:bg-gray-200',
 			},
 			{
-				flat: true,
 				disabled: false,
-				class: [
-					'es:inset-ring-gray-200',
-					'es:focus:text-color-1600',
-					'es:placeholder:text-gray-900/80',
-					'es:bg-gray-200 es:focus:bg-gray-100',
-					'es:inset-ring-gray-300/15 es:hover:inset-ring-gray-300/65 es:focus:inset-ring-gray-300',
-				],
-			},
-			{
-				disabled: true,
-				class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-300'],
-			},
-			{
-				readOnly: true,
 				flat: false,
-				class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400'],
+				class:
+					'es:inset-shadow-[0_1px_light-dark(transparent,#ffffff26),0_-1px_light-dark(var(--es-uic-gray-400),var(--es-uic-gray-200)),0_0_0_1px_var(--es-uic-gray-300),0_2px_light-dark(#fffc,transparent),0_-8px_8px_-2px_light-dark(var(--es-uic-gray-200),transparent),0_8px_8px_-2px_light-dark(transparent,var(--es-uic-gray-200))] es:forced-colors:inset-shadow-none',
 			},
-			{
-				readOnly: true,
-				flat: true,
-				class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400/60'],
-			},
+			{ disabled: false, flat: true, class: 'es:inset-ring es:inset-ring-gray-300' },
 		],
-		defaultVariants: {
-			disabled: false,
-			flat: false,
-			size: 'default',
-			clearable: false,
-			hasMinWidth: true,
-			inline: false,
-			readOnly: false,
-		},
+		defaultVariants: { disabled: false, flat: false, clearable: false, hasMinWidth: true, inline: false },
 	},
 );
