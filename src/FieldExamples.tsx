@@ -134,7 +134,6 @@ function LinkFieldsExample() {
 				onChange={setSkipLink}
 				help='Enter a fragment such as #details to jump to a section on this page.'
 				size='small'
-				flat
 			/>
 		</VStack>
 	);

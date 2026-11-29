@@ -45,6 +45,10 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- Added `EmptyState` for empty lists and search results. URL suggestions use its compact layout when there are no matches.
+
+- Restyled text, search, multiline, number, and link inputs with a shared inset surface, 13px text (12px in monospace fields), a 34px default minimum height for single-line inputs, and a 2px focus-visible outline offset by 2px. In dark mode, the border and bottom highlight stay above the inset shading. The invalid ring sits above all of these layers. Disabled inputs use a transparent fill, a muted outline, and no inset shading. Read-only inputs keep the standard appearance. Number input stepper buttons smoothly expand and fade on hover or focus, respecting reduced motion. Removed the `flat` prop from these inputs; drop it from existing calls.
+
 - Prompt popovers use a subtle theme gradient and a top-aligned, tinted icon backplate, also available through `RichLabel`’s `iconBackplate` option. Titles have a 3px top margin when a subtitle is present. The built-in trigger and confirm buttons default to `primary`, and Cancel defaults to `outline`. These styles remain overridable.
 
 - Restyled shared popover surfaces with 12px corners, a subtle outline and drop shadow, and a blurred backdrop with 90% background opacity in light mode and 85% in dark mode. Popovers default to 12px of inner padding; menus and submenus use 4px. Menu items have a 1px gap and use 8px horizontal padding and 8px vertical padding (4px with a subtitle), with 16px icons, tighter line heights, and corners 4px tighter than the default popover. Menu items use solid highlights on hover and keyboard focus: accent for regular items, green for primary, and red for danger. Primary and danger icons are tinted at rest. Menu section titles use 12px semibold text. Submenu triggers stay gray while their submenu is open. Checkbox menu items use the same thicker checkmark as checkboxes, and radio menu items have a larger dot.

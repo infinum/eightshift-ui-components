@@ -201,7 +201,6 @@ function ToggleButtonMatrix() {
 function TextInputMatrix({ Field }: { Field: typeof Input.Text | typeof Input.Search | typeof Input.TextArea }) {
 	const [empty, setEmpty] = useState('');
 	const [value, setValue] = useState('Sample value');
-	const [flatValue, setFlatValue] = useState('Sample value');
 	return (
 		<div className={gridClass}>
 			<Field
@@ -221,6 +220,11 @@ function TextInputMatrix({ Field }: { Field: typeof Input.Text | typeof Input.Se
 				disabled
 			/>
 			<Field
+				label='Disabled with placeholder'
+				placeholder='Type here…'
+				disabled
+			/>
+			<Field
 				label='Read-only'
 				value='Sample value'
 				readOnly
@@ -230,12 +234,6 @@ function TextInputMatrix({ Field }: { Field: typeof Input.Text | typeof Input.Se
 				value='Sample value'
 				aria-invalid='true'
 				help='Example validation message.'
-			/>
-			<Field
-				label='Flat'
-				value={flatValue}
-				onChange={setFlatValue}
-				flat
 			/>
 		</div>
 	);

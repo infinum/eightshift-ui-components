@@ -2,17 +2,19 @@ import { __ } from '@wordpress/i18n';
 import { cva } from 'class-variance-authority';
 import clsx from 'clsx';
 import { useAsyncList } from 'react-stately';
-import { Button as ReactAriaButton, ComboBox, Group, Input, Label, ListBox, ListBoxItem, Popover } from 'react-aria-components';
-import { type ReactNode } from 'react';
+import { ComboBox, Group, Input, Label, ListBox, ListBoxItem, Popover } from 'react-aria-components';
+import { useRef, type ReactNode } from 'react';
 
-import { anchor, clearAlt, externalLink, file, formAlt, globe, layoutAlt, searchEmpty } from '../../icons/internal';
+import { anchor, externalLink, file, formAlt, globe, layoutAlt, searchEmpty } from '../../icons/internal';
 import { Spinner } from '../../icons/spinner';
 import { randomId } from '../../utilities';
-import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
+import { InputClearButton } from '../input-field/input-clear-button';
 import { BaseControl } from '../base-control/base-control';
+import { EmptyState } from '../empty-state/empty-state';
+import { popoverSurface } from '../popover/styles';
 import { RichLabel } from '../rich-label/rich-label';
-import { Tooltip } from '../tooltip/tooltip';
 import type { Prettify } from '../../utilities/types';
+import { fieldDisabled, fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
 
 type InputSize = 'small' | 'medium' | 'default' | 'large';
 
@@ -46,7 +48,7 @@ type LinkInputProps = {
 	actions?: ReactNode;
 	/** Icon to display in the label. Defaults to `globe`. */
 	icon?: ReactNode;
-	/** Icon to display in the input's clear button. Defaults to `clearAlt`. */
+	/** Icon to display in the input's clear button. Defaults to `clear`. */
 	removeIcon?: ReactNode;
 	/** If `true`, the input is disabled. Defaults to `false`. */
 	disabled?: boolean;
@@ -60,8 +62,6 @@ type LinkInputProps = {
 	suggestionTypeIconOverride?: (type: string) => ReactNode;
 	/** If `true`, the suggestion list will be shown when down arrow is pressed even the input is empty. */
 	showSuggestionsWhenEmpty?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, keyboard shortcuts are shown in the suggestion list. */
 	keyboardShortcuts?: boolean;
 	/** Sets the size of the input field. Defaults to `'default'`. */
@@ -72,77 +72,15 @@ type LinkInputProps = {
 	hidden?: boolean;
 };
 
-const inputClass = cva(
-	[
-		'es:text-13! es:leading-none',
-		'es:w-fill',
-		'es:border-none!',
-		'es:rounded-8! es:focus:rounded-12! es:aria-[controls]:rounded-12!',
-		'es:transition-plus',
-		'es:any-focus:outline-hidden',
-		'es:inset-ring!',
-		'es:focus-visible:ring-2 es:focus-visible:ring-color-900/30',
-		'es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-900',
-		'es:pr-40 es:placeholder-shown:pr-0',
-		'es:focus:placeholder:text-gray-500',
-		'es:font-normal es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0',
-	],
-	{
-		variants: {
-			size: {
-				small: ['es:min-h-32', 'es:px-10 es:py-8'],
-				medium: ['es:min-h-36', 'es:px-12 es:py-8'],
-				default: ['es:min-h-40', 'es:px-12 es:py-8'],
-				large: ['es:min-h-48', 'es:px-16 es:py-8'],
-			},
-			inline: {
-				true: 'es:min-w-192',
-				false: '',
-			},
-			flat: {
-				true: '',
-				false: '',
-			},
-			disabled: {
-				true: '',
-				false: '',
-			},
-		},
-		compoundVariants: [
-			{
-				flat: false,
-				disabled: false,
-				class: [
-					'es:bg-canvas',
-					'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
-					'es:hover:from-gray-200/0 es:hover:to-gray-200/50',
-					'es:inset-ring-gray-500/50 es:hover:inset-ring-gray-400 es:focus:inset-ring-gray-500',
-					'es:inset-shadow-sm es:inset-shadow-gray-200/50',
-					'es:hover:placeholder:text-gray-500',
-					'es:placeholder:text-gray-500',
-					'es:shadow-xs! es:shadow-black/5',
-				],
-			},
-			{
-				flat: true,
-				disabled: false,
-				class: [
-					'es:inset-ring-gray-200',
-					'es:focus:text-color-1600',
-					'es:placeholder:text-gray-900/80',
-					'es:bg-gray-200 es:focus:bg-gray-100',
-					'es:inset-ring-gray-300/15 es:hover:inset-ring-gray-300/65 es:focus:inset-ring-gray-300',
-					'es:shadow-none!',
-				],
-			},
-			{
-				disabled: true,
-				class: ['es:bg-canvas es:text-gray-500 es:inset-ring-gray-300'],
-			},
-		],
-		defaultVariants: { disabled: false, flat: false, inline: false },
+const inputClass = cva([fieldSurface, fieldFocus, 'es:m-0 es:w-fill es:py-0 es:text-13! es:font-normal es:font-roundness-100'], {
+	variants: {
+		size: fieldSizes,
+		inline: { true: 'es:min-w-192', false: null },
+		disabled: { false: null, true: fieldDisabled },
+		hasValue: { false: null, true: 'es:pe-36' },
 	},
-);
+	defaultVariants: { disabled: false, inline: false, size: 'default', hasValue: false },
+});
 
 const getSuggestionIcon = (subtype: string) => {
 	if (subtype.toLowerCase() === 'url') {
@@ -193,46 +131,34 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 		inline,
 		placeholder = __('Type to search or enter URL', 'eightshift-ui-components'),
 		icon = globe,
-		removeIcon = clearAlt,
+		removeIcon,
 		disabled = false,
 		suggestionTypeIconOverride,
 		showSuggestionsWhenEmpty,
 		fetchSuggestions,
 		className,
 		keyboardShortcuts,
-		flat,
 		size = 'default',
 		hidden,
 	} = props;
 
+	const inputRef = useRef<HTMLInputElement>(null);
 	const canShowSuggestions = fetchSuggestions !== undefined;
 
-	let shouldShowSuggestions = true;
-
-	if (!canShowSuggestions || (!showSuggestionsWhenEmpty && url.length < 1)) {
-		shouldShowSuggestions = false;
-	} else {
-		shouldShowSuggestions = !(
-			(showSuggestionsWhenEmpty !== true && url.trim().length < 3) ||
-			url.startsWith('/') ||
-			url.startsWith('#') ||
-			url.startsWith(':') ||
-			url.startsWith('mailto') ||
-			url.startsWith('tel') ||
-			url.startsWith('http') ||
-			url.startsWith('www')
-		);
-	}
+	const canSuggestFor = (query: string) =>
+		(showSuggestionsWhenEmpty === true || query.trim().length >= 3) && !['/', '#', ':', 'mailto', 'tel', 'http', 'www'].some((prefix) => query.startsWith(prefix));
+	const shouldShowSuggestions = canShowSuggestions && canSuggestFor(url);
 
 	const suggestionList = useAsyncList<LinkSuggestionItem>({
-		async load({ signal }) {
-			if (disabled || !canShowSuggestions || !shouldShowSuggestions || !fetchSuggestions) {
+		initialFilterText: url,
+		async load({ signal, filterText = '' }) {
+			if (disabled || !fetchSuggestions || !canSuggestFor(filterText)) {
 				return {
 					items: [],
 				};
 			}
 
-			const items = await fetchSuggestions(url, signal);
+			const items = await fetchSuggestions(filterText, signal);
 
 			return {
 				items: items ?? [],
@@ -244,6 +170,16 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 		return null;
 	}
 
+	const canClear = !disabled && Boolean(url && onChange);
+	const clear = () => {
+		onChange?.({ url: undefined, isAnchor: false });
+		suggestionList.setFilterText('');
+	};
+	let clearIcon = removeIcon;
+	if (shouldShowSuggestions && suggestionList.isLoading) {
+		clearIcon = <Spinner className='es:size-16! es:spinner-4!' />;
+	}
+
 	const noResults = shouldShowSuggestions && !suggestionList.isLoading && suggestionList.items.length === 0;
 
 	return (
@@ -253,9 +189,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 			onInputChange={(value) => {
 				onChange?.({ url: value, isAnchor: value.includes('#') });
 
-				if (shouldShowSuggestions) {
-					suggestionList.reload();
-				}
+				suggestionList.setFilterText(value);
 			}}
 			allowsCustomValue
 			allowsEmptyCollection
@@ -273,40 +207,18 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 			>
 				<Group className='es:group es:relative'>
 					<Input
-						placeholder={disabled ? undefined : placeholder}
-						className={clsx(inputClass({ disabled, flat, size, inline }), className)}
+						ref={inputRef}
+						placeholder={placeholder}
+						className={clsx(inputClass({ disabled, size, inline, hasValue: canClear }), className)}
 					/>
 
-					<AnimatedVisibility
-						visible={!disabled && url.length > 0}
-						className='es:absolute es:inset-y-4 es:right-4'
-						transition='scaleFade'
-					>
-						<ReactAriaButton
-							slot={null}
-							onPress={() => {
-								onChange?.({ url: undefined, isAnchor: false });
-							}}
-							className='es:rounded-2 es:transition-plus es:focus-visible:rounded-6 es:focus-visible:bg-gray-300 es:focus-visible:text-color-1400 es:any-focus:outline-hidden'
-						>
-							{!(shouldShowSuggestions && suggestionList.isLoading) ? (
-								<Tooltip text={__('Clear', 'eightshift-ui-components')}>
-									<div
-										className={clsx(
-											'es:opacity-0 es:group-focus-within:opacity-100 es:group-hover:opacity-100 es:focus-visible:opacity-100',
-											'es:flex es:size-32 es:items-center es:justify-center es:rounded-6 es:text-gray-1000 es:backdrop-blur-sm es:transition',
-											'es:hover:bg-red-600/5 es:hover:text-status-red-600',
-											'es:icon:size-24',
-										)}
-									>
-										{removeIcon}
-									</div>
-								</Tooltip>
-							) : null}
-
-							{shouldShowSuggestions && suggestionList.isLoading ? <Spinner className='es:m-6 es:size-20! es:spinner-4!' /> : null}
-						</ReactAriaButton>
-					</AnimatedVisibility>
+					{canClear && (
+						<InputClearButton
+							inputRef={inputRef}
+							onClear={clear}
+							icon={clearIcon}
+						/>
+					)}
 				</Group>
 			</BaseControl>
 
@@ -315,24 +227,12 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 					aria-label={__('URL suggestions', 'eightshift-ui-components')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
-							'es:font-sans',
-							'es:w-(--trigger-width)',
-							'es:min-w-288 es:rounded-12 es:outline-hidden',
-							'es:has-first-selected:rounded-t-18!',
-							'es:has-last-selected:rounded-b-18!',
-							'es:inset-ring es:inset-ring-gray-900/10',
-							'es:inset-shadow-sm es:inset-shadow-white/50',
-							noResults ? 'es:bg-gray-100/50' : 'es:bg-gray-100/65',
-							noResults ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
-							noResults ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
-							'es:backdrop-saturate-125',
-							'es:shadow-lg es:shadow-black/10',
-							'es:transition-plus',
+							popoverSurface,
+							'es:w-(--trigger-width) es:min-w-288 es:overflow-y-auto',
 							'es:motion-ease-spring-bouncy es:motion-duration-250',
 							'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
-							(isEntering || !(suggestionList.isLoading || !shouldShowSuggestions)) && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
-							(isEntering || !(suggestionList.isLoading || !shouldShowSuggestions)) &&
-								'es:placement-top:motion-translate-y-in-[0.5rem] es:placement-bottom:motion-translate-y-in-[-0.5rem]',
+							isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
+							isEntering && 'es:placement-top:motion-translate-y-in-[0.5rem] es:placement-bottom:motion-translate-y-in-[-0.5rem]',
 							isExiting && 'es:motion-opacity-out-0 es:motion-scale-x-out-95 es:motion-scale-y-out-85',
 							isExiting && 'es:placement-top:motion-translate-y-out-[0.5rem] es:placement-bottom:motion-translate-y-out-[-0.5rem]',
 							(suggestionList.isLoading || !shouldShowSuggestions) && 'es:invisible',
@@ -342,22 +242,18 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 					maxHeight={0.8 * (window.innerWidth ?? 1000)}
 				>
 					{noResults ? (
-						<RichLabel
+						<EmptyState
+							compact
+							role='status'
 							icon={searchEmpty}
 							label={__('No results', 'eightshift-ui-components')}
 							subtitle={__('Try a different search term', 'eightshift-ui-components')}
-							className='es:mx-auto es:w-fit es:flex-col es:items-center es:gap-10 es:p-16'
-							iconClassName='es:text-color-100 es:bg-linear-to-br es:from-color-1000 es:to-color-1100 es:p-8 es:rounded-full es:icon:size-28!'
-							labelClassName='es:mx-auto'
-							subtitleClassName='es:mx-auto'
-							fullSizeSubtitle
-							noColor
 						/>
 					) : null}
 
 					{suggestionList.items.length > 0 && !suggestionList.isLoading ? (
 						<>
-							<ListBox<LinkSuggestionItem> className='es:space-y-3 es:p-6'>
+							<ListBox<LinkSuggestionItem> className='es:flex es:flex-col es:gap-px es:p-4 es:outline-hidden'>
 								{(item) => {
 									const title = item.label;
 									const itemUrl = item.value;
@@ -376,15 +272,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 									return (
 										<ListBoxItem
 											id={item.value || randomId(8)}
-											className={clsx(
-												'es:transition-plus',
-												'es:px-8 es:py-10',
-												'es:rounded-4 es:bg-color-1400/4 es:first:rounded-t-8 es:last:rounded-b-8 es:before-current:rounded-b-8 es:after-current:rounded-t-8',
-												'es:focus-visible:rounded-16 es:focus-visible:bg-gray-300/65 es:focus-visible:text-color-1600',
-												'es:hover:rounded-16 es:hover:bg-gray-300/50 es:hover:text-color-1400',
-												'es:pressed:rounded-24!',
-												'es:text-gray-1600',
-											)}
+											className='es:rounded-[calc(var(--es-radius-12)-4px)] es:px-8 es:py-4 es:text-gray-1100 es:transition es:hover:bg-color-1100 es:hover:text-on-accent es:focus:bg-color-1100 es:focus:text-on-accent es:forced-colors:focus:outline-solid es:any-focus:outline-hidden'
 											textValue={itemUrl}
 										>
 											<RichLabel
@@ -392,8 +280,9 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 												label={title}
 												subtitle={itemUrl.replace(location.origin, '').replace(/\/$/, '')}
 												className='es:select-none'
-												subtitleClassName='es:font-normal! es:font-roundness-100!'
-												iconClassName='es:p-4 es:text-color-1400 es:bg-gray-100/65 es:rounded-6'
+												labelClassName='es:leading-16'
+												subtitleClassName='es:leading-14'
+												iconClassName='es:icon:size-16!'
 												noColor
 											/>
 										</ListBoxItem>

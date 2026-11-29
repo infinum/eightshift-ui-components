@@ -4,6 +4,7 @@ import type { Prettify } from '../../utilities/types';
 import { type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
 import { Dialog, DialogTrigger, OverlayArrow, Popover as ReactAriaPopover } from 'react-aria-components';
 import { Button } from '../button/button';
+import { popoverSurface } from './styles';
 
 type ReactAriaPopoverProps = ComponentPropsWithoutRef<typeof ReactAriaPopover>;
 type DialogProps = Omit<ComponentPropsWithoutRef<typeof Dialog>, 'children' | 'className' | 'aria-label'>;
@@ -156,11 +157,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 			containerPadding={containerPadding}
 			className={({ isEntering, isExiting }) =>
 				clsx(
-					'es:font-sans',
-					'es:[--es-uic-popover-edge:light-dark(rgb(0_0_0/0.06),rgb(255_255_255/0.2))] es:[--es-uic-popover-surface:light-dark(color-mix(in_oklab,var(--es-uic-canvas)_90%,transparent),color-mix(in_oklab,var(--es-uic-gray-100)_85%,transparent))]',
-					'es:rounded-12 es:bg-(--es-uic-popover-surface) es:outline es:outline-(--es-uic-popover-edge) es:forced-colors:outline-[CanvasText]',
-					'es:drop-shadow-[0_8px_20px_light-dark(rgb(0_0_0/0.12),rgb(0_0_0/0.5))] es:forced-colors:drop-shadow-none',
-					'es:backdrop-blur-md es:forced-colors:backdrop-blur-none',
+					popoverSurface,
 					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 					'es:placement-left:origin-right es:placement-right:origin-left',
 					'es:motion-ease-spring-bouncy',

@@ -1,88 +1,29 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
-import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Input as ReactAriaInput, Label, TextArea, TextField } from 'react-aria-components';
+import { search } from '../../icons/internal';
 import { BaseControl, type BaseControlProps } from '../base-control/base-control';
 import type { Prettify } from '../../utilities/types';
 
-const inputClass = cva(
-	[
-		'es:leading-none',
-		'es:border-none!',
-		'es:w-fill',
-		'es:rounded-8! es:focus:rounded-12!',
-		'es:transition-plus',
-		'es:any-focus:outline-hidden',
-		'es:inset-ring',
-		'es:focus-visible:ring-2 es:focus-visible:ring-color-900/30',
-		'es:focus-visible:text-color-1600 es:focus-visible:inset-ring-color-900',
-		'es:focus:placeholder:text-gray-500',
-	],
-	{
-		variants: {
-			size: {
-				small: ['es:min-h-32', 'es:px-10'],
-				medium: ['es:min-h-36', 'es:px-12'],
-				default: ['es:min-h-40', 'es:px-12'],
-				large: ['es:min-h-48', 'es:px-16'],
-			},
-			mono: {
-				true: 'es:font-mono es:text-12!',
-				false: 'es:text-13! es:font-normal es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0',
-			},
-			multiline: {
-				false: 'es:py-8',
-				true: 'es:rounded-br-4! es:py-12',
-			},
-			disabled: {
-				false: 'es:selection:bg-gray-200 es:selection:text-color-1200',
-				true: 'es:selection:bg-gray-300 es:selection:text-gray-1000',
-			},
-			flat: {
-				false: null,
-				true: null,
-			},
-			readOnly: {
-				false: null,
-				true: null,
-			},
+import { InputClearButton } from './input-clear-button';
+import { fieldDisabled, fieldFocus, fieldSizes, fieldSurface } from './styles';
+
+const inputClass = cva([fieldSurface, fieldFocus, 'es:m-0 es:w-fill'], {
+	variants: {
+		size: fieldSizes,
+		mono: {
+			true: 'es:font-mono es:text-12!',
+			false: 'es:text-13! es:font-normal es:font-roundness-100',
 		},
-		compoundVariants: [
-			{
-				flat: false,
-				disabled: false,
-				readOnly: false,
-				class: [
-					'es:bg-canvas',
-					'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
-					'es:hover:from-gray-200/0 es:hover:to-gray-200/50',
-					'es:inset-ring-gray-500/50 es:hover:inset-ring-gray-400 es:focus:inset-ring-gray-500',
-					'es:inset-shadow-sm es:inset-shadow-gray-200/50',
-					'es:hover:placeholder:text-gray-500',
-					'es:placeholder:text-gray-500',
-					'es:shadow-xs es:shadow-black/5',
-				],
-			},
-			{
-				flat: true,
-				disabled: false,
-				readOnly: false,
-				class: [
-					'es:inset-ring-gray-200',
-					'es:focus:text-color-1600',
-					'es:placeholder:text-gray-900/80',
-					'es:bg-gray-200 es:focus:bg-gray-100',
-					'es:inset-ring-gray-300/15 es:hover:inset-ring-gray-300/65 es:focus:inset-ring-gray-300',
-					'es:shadow-none',
-				],
-			},
-			{ disabled: true, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-300'] },
-			{ readOnly: true, flat: false, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400'] },
-			{ readOnly: true, flat: true, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400/60'] },
-		],
-		defaultVariants: { disabled: false, flat: false, mono: false, size: 'default', multiline: false, readOnly: false },
+		multiline: {
+			false: 'es:py-0',
+			true: 'es:min-h-66! es:py-8',
+		},
+		disabled: { false: null, true: fieldDisabled },
 	},
-);
+	defaultVariants: { disabled: false, mono: false, size: 'default', multiline: false },
+});
 
 type InputType = 'text' | 'search' | 'url' | 'tel' | 'email' | 'password' | 'multiline';
 type InputSize = NonNullable<VariantProps<typeof inputClass>['size']>;
@@ -107,8 +48,6 @@ type CommonInputProps = SharedFieldProps &
 		wrapperClassName?: string;
 		/** If `true`, the input uses a monospace font. Useful for things like IDs to make them easier to read. */
 		monospaceFont?: boolean;
-		/** If `true`, component will look more flat. Useful for nested layer of controls. */
-		flat?: boolean;
 		/** Sets the size of the input field. */
 		size?: InputSize;
 		/** If `true`, the component is not rendered. */
@@ -141,7 +80,6 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 			| 'disabled'
 			| 'readOnly'
 			| 'className'
-			| 'flat'
 			| 'size'
 			| 'wrapperClassName'
 			| 'hidden'
@@ -165,7 +103,6 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 		disabled,
 		readOnly,
 		className,
-		flat,
 		size,
 		wrapperClassName,
 		hidden,
@@ -178,7 +115,7 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 		return null;
 	}
 
-	const controlClassName = clsx(inputClass({ disabled, flat, size, readOnly, mono: monospaceFont || type === 'password', multiline: type === 'multiline' }), className);
+	const controlClassName = clsx(inputClass({ disabled, size, mono: monospaceFont || type === 'password', multiline: type === 'multiline' }), className);
 
 	return (
 		<TextField
@@ -207,21 +144,52 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 
 const SingleLineInput = (props: SingleLineProps) => {
 	const { type = 'text', onKeyUp, ...rest } = props;
+	const inputRef = useRef<HTMLInputElement>(null);
+	const canClear = type === 'search' && !props.disabled && !props.readOnly && Boolean(props.value && props.onChange);
+	const clear = () => props.onChange?.('');
 
-	return renderInputField({ ...rest, type }, (elementProps, className) => (
-		<ReactAriaInput
-			{...elementProps}
-			type={type}
-			className={className}
-			onKeyUp={(event) => {
-				if (type === 'search' && event.key === 'Escape') {
-					props.onChange?.('');
-				}
+	return renderInputField({ ...rest, type }, (elementProps, className) => {
+		const hasSearchPlaceholder = type === 'search' && Boolean(elementProps.placeholder);
+		const input = (
+			<ReactAriaInput
+				{...elementProps}
+				type={type}
+				ref={inputRef}
+				className={clsx(className, hasSearchPlaceholder && 'es:peer es:placeholder-shown:ps-32', canClear && 'es:pe-36')}
+				onKeyUp={(event) => {
+					if (canClear && event.key === 'Escape') {
+						clear();
+					}
 
-				onKeyUp?.(event);
-			}}
-		/>
-	));
+					onKeyUp?.(event);
+				}}
+			/>
+		);
+
+		if (type !== 'search') {
+			return input;
+		}
+
+		return (
+			<div className='es:relative es:w-full'>
+				{input}
+				{hasSearchPlaceholder && (
+					<span
+						aria-hidden='true'
+						className='es:pointer-events-none es:absolute es:inset-y-0 es:inset-s-10 es:hidden es:items-center es:text-gray-1000 es:peer-placeholder-shown:flex es:peer-disabled:text-gray-700 es:icon:size-16'
+					>
+						{search}
+					</span>
+				)}
+				{canClear && (
+					<InputClearButton
+						inputRef={inputRef}
+						onClear={clear}
+					/>
+				)}
+			</div>
+		);
+	});
 };
 
 const MultilineInput = (props: MultilineProps) => {

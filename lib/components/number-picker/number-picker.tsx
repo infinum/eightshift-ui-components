@@ -6,76 +6,16 @@ import { chevronDown, chevronUp } from '../../icons/internal';
 import { BaseControl, type BaseControlProps } from '../base-control/base-control';
 import { Button, ButtonGroup } from '../button/button';
 import type { Prettify } from '../../utilities/types';
+import { fieldDisabled, fieldFocus, fieldPlaceholder, fieldSizes, fieldSurface } from '../input-field/styles';
 
 const inputClass = cva(
-	[
-		'es:group',
-		'es:overflow-clip',
-		'es:flex es:items-center',
-		'es:leading-none',
-		'es:w-fit',
-		'es:rounded-8 es:focus-within:rounded-12',
-		'es:transition-plus',
-		'es:inset-ring',
-		'es:focus-visible-within:ring-2 es:focus-visible-within:ring-color-900/30',
-		'es:focus-visible-within:text-color-1600 es:focus-visible-within:inset-ring-color-900',
-		'es:focus:placeholder:text-gray-500',
-		'es:text-13',
-	],
+	[fieldSurface, fieldFocus, 'es:group es:flex es:w-fit es:items-center es:text-13 es:has-aria-invalid:[--es-uic-field-invalid-ring:var(--es-uic-status-red-700)]'],
 	{
 		variants: {
-			size: {
-				small: ['es:min-h-32', 'es:px-10 es:py-4'],
-				medium: ['es:min-h-36', 'es:px-12 es:py-4'],
-				default: ['es:min-h-40', 'es:px-12 es:py-6'],
-				large: ['es:min-h-48', 'es:px-16 es:py-6'],
-			},
-			disabled: {
-				false: 'es:selection:bg-gray-200 es:selection:text-color-1200',
-				true: 'es:selection:bg-gray-300 es:selection:text-gray-1000',
-			},
-			flat: {
-				false: null,
-				true: null,
-			},
-			readOnly: {
-				false: null,
-				true: null,
-			},
+			size: fieldSizes,
+			disabled: { false: null, true: fieldDisabled },
 		},
-		compoundVariants: [
-			{
-				flat: false,
-				disabled: false,
-				readOnly: false,
-				class: [
-					'es:bg-canvas',
-					'es:bg-linear-to-b es:from-gray-200/0 es:from-25% es:to-gray-200/50',
-					'es:hover:from-gray-200/0 es:hover:to-gray-200/50',
-					'es:inset-ring-gray-500/50 es:focus-within:inset-ring-gray-500 es:hover:inset-ring-gray-400',
-					'es:inset-shadow-sm es:inset-shadow-gray-200/50',
-					'es:hover:placeholder:text-gray-500',
-					'es:placeholder:text-gray-500',
-					'es:shadow-xs es:shadow-black/5',
-				],
-			},
-			{
-				flat: true,
-				disabled: false,
-				readOnly: false,
-				class: [
-					'es:inset-ring-gray-200',
-					'es:focus-within:text-color-1600',
-					'es:placeholder:text-gray-900/80',
-					'es:bg-gray-200 es:focus-within:bg-gray-100',
-					'es:inset-ring-gray-300/15 es:focus-within:inset-ring-gray-300 es:hover:inset-ring-gray-300/65',
-				],
-			},
-			{ disabled: true, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-300'] },
-			{ readOnly: true, flat: false, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400'] },
-			{ readOnly: true, flat: true, class: ['es:bg-gray-100 es:text-gray-500 es:inset-ring-gray-400/60'] },
-		],
-		defaultVariants: { disabled: false, flat: false, size: 'default', readOnly: false },
+		defaultVariants: { disabled: false, size: 'default' },
 	},
 );
 
@@ -117,8 +57,6 @@ type NumberPickerProps = SharedNumberFieldProps &
 		noScrollToChange?: boolean;
 		/** Determines the input field size. Defaults to `'default'`. */
 		size?: InputSize;
-		/** If `true`, component will look more flat. Useful for nested layer of controls. */
-		flat?: boolean;
 		className?: string;
 		/** If `true`, the component is not rendered. */
 		hidden?: boolean;
@@ -159,7 +97,6 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 		inline,
 		noScrollToChange = false,
 		size = 'default',
-		flat,
 		className,
 		hidden,
 		...other
@@ -194,7 +131,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 				inline={inline}
 			>
 				<div className='es:flex es:gap-4'>
-					<Group className={clsx(inputClass({ disabled, flat, size, readOnly }), className)}>
+					<Group className={clsx(inputClass({ disabled, size }), className)}>
 						{prefix ? (
 							<span
 								slot='prefix'
@@ -205,19 +142,22 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						) : null}
 
 						<Input
-							className='es:border-none! es:bg-transparent es:p-px! es:text-13! es:font-normal es:shadow-none! es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0 es:any-focus:outline-hidden!'
+							className={clsx(
+								fieldPlaceholder,
+								'es:border-none! es:bg-transparent es:p-px! es:text-13! es:font-normal es:text-inherit es:shadow-none! es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0 es:any-focus:outline-hidden!',
+							)}
 							placeholder={placeholder}
 							style={{ width: inputWidth }}
 						/>
 
 						<ButtonGroup
 							className={clsx(
-								'es:hidden es:origin-left es:gap-0! es:pl-2 es:transition es:transition-discrete es:duration-300 es:ease-spring-smooth',
-								'es:starting:translate-x-8 es:starting:opacity-0',
-								'es:translate-x-0 es:opacity-100',
-								!disabled && !readOnly && 'es:group-focus-within:flex es:group-hover:flex',
-								disabled && 'es:hidden',
+								'es:pointer-events-none es:invisible es:w-0 es:shrink-0 es:items-end es:gap-0! es:overflow-clip es:opacity-0',
+								'es:motion-safe:transition-[width,opacity,visibility] es:motion-safe:duration-200 es:motion-safe:ease-in-out',
+								'es:group-focus-within:pointer-events-auto es:group-focus-within:visible es:group-focus-within:w-18 es:group-focus-within:opacity-100',
+								'es:group-hover:pointer-events-auto es:group-hover:visible es:group-hover:w-18 es:group-hover:opacity-100',
 							)}
+							hidden={disabled || readOnly}
 							vertical
 						>
 							<Button
