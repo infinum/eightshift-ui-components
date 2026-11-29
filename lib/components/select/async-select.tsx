@@ -338,7 +338,8 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						label={item.label}
 						subtitle={item.subtitle}
 						labelClassName='es:leading-16'
-						subtitleClassName='es:leading-14'
+						subtitleClassName='es:-mt-px es:text-xs/14'
+						fullSizeSubtitle
 						noColor
 					/>
 				) : null}
@@ -431,7 +432,8 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 										className={clsx('es:w-full es:grow', disabled && 'es:pointer-events-none es:grayscale')}
 										iconClassName='es:pointer-events-none es:select-none'
 										labelClassName='es:line-clamp-1'
-										subtitleClassName='es:line-clamp-1'
+										fullSizeSubtitle
+										subtitleClassName='es:-mt-px es:text-xs es:line-clamp-1'
 									/>
 								);
 							}}

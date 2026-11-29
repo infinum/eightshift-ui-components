@@ -18,6 +18,6 @@ export const fieldDisabled =
 export const fieldSizes = {
 	small: 'es:min-h-30 es:px-10',
 	medium: 'es:min-h-32 es:px-12',
-	default: 'es:min-h-34 es:px-12',
+	default: 'es:min-h-32 es:px-12',
 	large: 'es:min-h-42 es:px-16',
 };

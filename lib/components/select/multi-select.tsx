@@ -239,7 +239,8 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 						label={item.label}
 						subtitle={item.subtitle}
 						labelClassName='es:leading-16'
-						subtitleClassName='es:leading-14'
+						subtitleClassName='es:-mt-px es:text-xs/14'
+						fullSizeSubtitle
 						noColor
 					/>
 				) : null}

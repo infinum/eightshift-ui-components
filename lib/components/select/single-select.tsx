@@ -214,7 +214,8 @@ export const Select = (props: Prettify<SelectProps>) => {
 						label={item.label}
 						subtitle={item.subtitle}
 						labelClassName='es:leading-16'
-						subtitleClassName='es:leading-14'
+						subtitleClassName='es:-mt-px es:text-xs/14'
+						fullSizeSubtitle
 						noColor
 					/>
 				) : null}
@@ -312,6 +313,8 @@ export const Select = (props: Prettify<SelectProps>) => {
 										icon={selectedIcon ? <Icon icon={selectedIcon} /> : null}
 										label={selectedItem?.label}
 										subtitle={selectedItem?.subtitle}
+										fullSizeSubtitle
+										subtitleClassName='es:-mt-px es:text-xs'
 										className={clsx('es:w-full es:grow es:pr-24', disabled && 'es:pointer-events-none es:grayscale')}
 										iconClassName='es:pointer-events-none es:select-none'
 									/>

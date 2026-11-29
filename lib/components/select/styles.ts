@@ -19,7 +19,7 @@ export const selectButtonClass = cva('es:group es:inline-block es:size-full es:o
 		size: {
 			small: ['es:min-h-32', 'es:px-10'],
 			medium: ['es:min-h-36', 'es:px-12'],
-			default: ['es:min-h-36', 'es:px-12'],
+			default: ['es:min-h-32', 'es:px-12'],
 			large: ['es:min-h-48', 'es:px-16'],
 		},
 	},
