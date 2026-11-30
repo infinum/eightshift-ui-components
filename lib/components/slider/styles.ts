@@ -17,9 +17,9 @@ export const sliderThumbSurface = (disabled: boolean) =>
 	clsx(
 		'es:z-20 es:size-22 es:shrink-0 es:rounded-full es:outline-hidden es:outline-offset-2 es:outline-color-900 es:focus-visible:outline-2 es:focus-visible:outline-solid',
 		'es:forced-colors:border es:forced-colors:border-[ButtonText] es:forced-colors:shadow-none es:forced-colors:inset-shadow-none es:forced-colors:outline-[Highlight]',
-		disabled && 'es:bg-gray-400 es:forced-colors:border-[GrayText]',
-		!disabled && 'es:cursor-grab es:bg-color-100 es:dragging:cursor-grabbing es:dragging:bg-color-200',
-		!disabled && 'es:inset-ring es:inset-ring-color-900 es:forced-colors:inset-ring-0',
+		disabled && 'es:bg-canvas es:inset-ring es:inset-ring-gray-300 es:forced-colors:border-[GrayText] es:forced-colors:inset-ring-0',
 		!disabled &&
-			'es:shadow-[0_1px_4px_#0004] es:inset-shadow-[0_1px_light-dark(transparent,#fff6),0_2px_light-dark(white,transparent),0_4px_2px_light-dark(transparent,#fff2),0_-4px_2px_light-dark(#00000014,transparent)]',
+			'es:cursor-grab es:bg-[light-dark(oklch(from_var(--es-uic-color-900)_98%_calc(c/2)_h),var(--es-uic-color-100))] es:dragging:cursor-grabbing es:dragging:bg-[light-dark(oklch(from_var(--es-uic-color-900)_95%_calc(c*0.6)_h),var(--es-uic-color-200))]',
+		!disabled &&
+			'es:shadow-[0_1px_4px_#0000004d] es:inset-shadow-[0_0_0_1px_var(--es-uic-color-900),0_2px_light-dark(white,#fff4),0_-4px_2px_light-dark(oklch(from_var(--es-uic-color-900)_30%_c_h/0.08),#0004)]',
 	);

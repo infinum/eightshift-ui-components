@@ -1,7 +1,8 @@
 import { __, sprintf } from '@wordpress/i18n';
 import clsx from 'clsx';
 import { AnimatePresence, motion } from 'motion/react';
-import { type ComponentProps, type ReactNode } from 'react';
+import { useRef, type ComponentProps, type PointerEvent, type ReactNode } from 'react';
+import { useLocale } from 'react-aria';
 import {
 	Label,
 	Slider as ReactAriaSlider,
@@ -14,7 +15,7 @@ import { chevronLeft, chevronRight } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
 import { getColumnConfigOutputText } from './utils';
 import type { Prettify } from '../../utilities/types';
-import { sliderThumbSurface, sliderTrackSurface } from './styles';
+import { fieldFocus } from '../input-field/styles';
 
 type ColumnConfigValue = [number, number];
 
@@ -110,12 +111,29 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 		...other
 	} = props;
 
+	const { direction } = useLocale();
+	const drag = useRef<{ pointerId: number; x: number; columnWidth: number; initial: ColumnConfigValue; latest: ColumnConfigValue } | null>(null);
+
 	if (hidden) {
 		return null;
 	}
 
-	const markerData = [...Array(columns).keys()];
-	const thumbLabels = [__('Offset', 'eightshift-ui-components'), __('Width', 'eightshift-ui-components')];
+	const markerData = Array.from({ length: columns }, (_, index) => index + 1);
+	const thumbLabels = [__('Start column', 'eightshift-ui-components'), __('End column', 'eightshift-ui-components')];
+	const rangeWidth = value[1] - value[0] + 1;
+	const rangeMin = other.minValue ?? 1;
+	const rangeMax = (other.maxValue ?? columns) - rangeWidth + 1;
+	const canMove = !disabled && !other.isDisabled && !disableOffset && !disableWidth && rangeMax > rangeMin;
+	const moveRange = (initial: ColumnConfigValue, start: number): ColumnConfigValue => {
+		const nextStart = Math.max(rangeMin, Math.min(rangeMax, start));
+		return [nextStart, initial[1] + nextStart - initial[0]];
+	};
+	const finishDrag = (event: PointerEvent<HTMLDivElement>) => {
+		const gesture = drag.current;
+		if (gesture?.pointerId !== event.pointerId) return;
+		drag.current = null;
+		if (gesture.latest !== gesture.initial) onChangeEnd?.(gesture.latest);
+	};
 
 	return (
 		<ReactAriaSlider
@@ -163,55 +181,97 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 				controlContainerClassName='es:flex es:items-center es:gap-10 es:space-y-0!'
 			>
 				<ReactAriaSliderTrack
-					className='es:isolate es:grid es:h-40 es:w-full es:grid-rows-1 es:has-dragging:cursor-grabbing'
+					className='es:isolate es:grid es:h-40 es:w-full es:grid-rows-1 es:rounded-8 es:bg-gray-200/50 es:inset-ring es:inset-ring-gray-400/50 es:has-dragging:cursor-grabbing'
 					style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
 				>
 					{({ state }) => (
 						<>
-							<div className={clsx('es:pointer-events-none es:col-span-full es:row-1 es:h-8 es:self-center', sliderTrackSurface(false, Boolean(disabled)))} />
-
-							<div
-								className={clsx('es:pointer-events-none es:col-start-1 es:row-start-1', 'es:my-2 es:h-8 es:w-fill es:self-center', sliderTrackSurface(true, Boolean(disabled)))}
-								style={{
-									gridColumn: `${value[0]} / span ${value[1] - value[0] + 1}`,
-								}}
-							/>
-
-							{markerData.map((marker, index) => (
-								<span
-									key={marker}
-									className={clsx(
-										'es:row-span-1 es:row-start-1 es:place-self-center es:select-none',
-										'es:icon:size-8 es:icon:stroke-3',
-										'es:transition es:duration-300 es:ease-spring-smooth',
-										marker >= value[0] - 1 && marker < value[1] ? 'es:text-color-1400' : 'es:text-gray-500',
-										disabled && 'es:opacity-0',
-										!disableOffset && index === 0 && value[0] === 2 && 'es:-translate-x-px',
-										!disableWidth && index === columns - 1 && value[1] === columns - 1 && 'es:translate-x-px',
-										!disableOffset && index === 0 && value[0] === 1 && 'es:scale-50 es:opacity-0',
-										!disableWidth && index === columns - 1 && value[1] === columns && 'es:scale-50 es:opacity-0',
-									)}
-									style={{ gridColumn: index + 1 }}
-								>
-									{showOuterAsGutter && index === 0 ? chevronLeft : null}
-									{showOuterAsGutter && index === columns - 1 ? chevronRight : null}
-								</span>
-							))}
-
-							{markerData.map((marker, index) => (
+							{markerData.map((column) => (
 								<div
-									key={marker}
+									key={column}
+									aria-hidden='true'
 									className={clsx(
-										'es:row-span-1 es:row-start-1 es:size-3 es:place-self-center es:rounded-16',
-										!disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-color-100',
-										!disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-gray-900',
-										disabled && marker >= value[0] - 1 && marker < value[1] && 'es:bg-gray-400',
-										disabled && !(marker >= value[0] - 1 && marker < value[1]) && 'es:bg-gray-500',
-										showOuterAsGutter && (index === 0 || index === columns - 1) && 'es:hidden',
+										'es:pointer-events-none es:row-1 es:m-2 es:grid es:min-w-0 es:place-items-center es:overflow-hidden es:rounded-6 es:text-10 es:tabular-nums es:inset-ring es:motion-safe:transition-colors es:forced-colors:border es:icon:size-10',
+										column >= value[0] &&
+											column <= value[1] &&
+											'es:bg-color-200 es:bg-linear-to-b es:from-color-100 es:to-color-300 es:font-medium es:text-color-1400 es:inset-ring-color-600 es:forced-colors:border-[Highlight] es:forced-colors:bg-none es:forced-colors:text-[Highlight]',
+										(column < value[0] || column > value[1]) && 'es:bg-canvas/65 es:text-gray-1100 es:inset-ring-gray-400/65',
+										state.isDisabled && 'es:opacity-50',
 									)}
-									style={{ gridColumn: index + 1 }}
-								/>
+									style={{ gridColumn: column }}
+								>
+									{showOuterAsGutter && column === 1 && chevronLeft}
+									{showOuterAsGutter && column === columns && column !== 1 && chevronRight}
+									{(!showOuterAsGutter || (column > 1 && column < columns)) && column - (showOuterAsGutter ? 1 : 0)}
+								</div>
 							))}
+
+							{canMove && (
+								<div
+									role='slider'
+									tabIndex={0}
+									aria-label={__('Move column range', 'eightshift-ui-components')}
+									aria-valuemin={rangeMin}
+									aria-valuemax={rangeMax}
+									aria-valuenow={value[0]}
+									aria-valuetext={getColumnConfigOutputText(columns, value[0], rangeWidth, showOuterAsGutter)}
+									className={clsx('es:relative es:z-10 es:row-1 es:mx-px es:cursor-grab es:touch-none es:rounded-6 es:outline-hidden es:active:cursor-grabbing', fieldFocus)}
+									style={{ gridColumn: `${value[0]} / span ${rangeWidth}` }}
+									onPointerDown={(event) => {
+										event.stopPropagation();
+										if (!event.isPrimary || event.button !== 0) return;
+										event.preventDefault();
+										const target = event.currentTarget;
+										const columnWidth = (target.parentElement?.getBoundingClientRect().width ?? 0) / columns;
+										if (!columnWidth) return;
+										target.setPointerCapture(event.pointerId);
+										drag.current = { pointerId: event.pointerId, x: event.clientX, columnWidth, initial: value, latest: value };
+									}}
+									onTouchStart={(event) => event.stopPropagation()}
+									onPointerMove={(event) => {
+										const gesture = drag.current;
+										if (gesture?.pointerId !== event.pointerId) return;
+										const delta = ((event.clientX - gesture.x) / gesture.columnWidth) * (direction === 'rtl' ? -1 : 1);
+										const next = moveRange(gesture.initial, gesture.initial[0] + Math.round(delta / state.step) * state.step);
+										if (next[0] === gesture.latest[0]) return;
+										gesture.latest = next;
+										onChange(next);
+									}}
+									onLostPointerCapture={finishDrag}
+									onKeyDown={(event) => {
+										if (event.altKey || event.ctrlKey || event.metaKey) return;
+										let start = value[0];
+										const inlineStep = direction === 'rtl' ? -state.step : state.step;
+										switch (event.key) {
+											case 'ArrowLeft':
+												start -= inlineStep;
+												break;
+											case 'ArrowRight':
+												start += inlineStep;
+												break;
+											case 'ArrowDown':
+												start -= state.step;
+												break;
+											case 'ArrowUp':
+												start += state.step;
+												break;
+											case 'Home':
+												start = rangeMin;
+												break;
+											case 'End':
+												start = rangeMax;
+												break;
+											default:
+												return;
+										}
+										event.preventDefault();
+										const next = moveRange(value, start);
+										if (next[0] === value[0]) return;
+										onChange(next);
+										onChangeEnd?.(next);
+									}}
+								/>
+							)}
 
 							{state.values.map((_, index) => {
 								const startValue = state.values[0] ?? 1;
@@ -234,7 +294,8 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 										aria-label={thumbLabels[index]}
 										isDisabled={(index === 0 && disableOffset) || (index === 1 && disableWidth)}
 										className={clsx(
-											sliderThumbSurface(Boolean(disabled)),
+											'es:z-20 es:grid es:h-24 es:w-12 es:cursor-ew-resize es:place-items-center es:rounded-6 es:bg-canvas es:text-gray-1000 es:shadow-xs es:inset-ring es:inset-ring-color-600 es:outline-hidden es:hover:text-color-1400 es:disabled:opacity-50 es:forced-colors:border es:forced-colors:shadow-none',
+											fieldFocus,
 											'es:relative! es:inset-auto! es:row-1 es:transform-none! es:self-center',
 											index === 0 && disableOffset && 'es:hidden',
 											index === 1 && disableWidth && 'es:hidden',
@@ -247,6 +308,10 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 											gridColumn,
 										}}
 									>
+										<span
+											aria-hidden='true'
+											className='es:pointer-events-none es:h-10 es:w-4 es:border-x es:border-current'
+										/>
 										<AnimatePresence>
 											{index === state.focusedThumb ? (
 												<motion.div

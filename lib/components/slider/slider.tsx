@@ -250,32 +250,48 @@ export const Slider = (props: Prettify<SliderProps>) => {
 										markerEntries.map(([rawValue, labelData]) => {
 											const marker = Number(rawValue);
 											if (!Number.isFinite(marker) || marker < min || marker > max) return null;
+											const isEndpoint = marker === min || marker === max;
+											if (isEndpoint && markers === 'dots') return null;
 											const position = percent(marker);
+											const tickColor =
+												!disabled && !noActiveHighlight && position > low && position < high
+													? 'es:bg-on-accent'
+													: 'es:bg-[light-dark(var(--es-uic-gray-600),var(--es-uic-gray-300))]';
 											let markerStyle: CSSProperties = { insetInlineStart: `${position}%` };
 											if (vertical) markerStyle = { bottom: `${position}%` };
 											return (
 												<div
 													key={rawValue}
 													className={clsx(
-														'es:pointer-events-none es:absolute es:z-10',
+														'es:pointer-events-none es:absolute es:z-10 es:size-3',
 														vertical && 'es:left-1/2 es:-translate-x-1/2 es:translate-y-1/2',
 														!vertical && 'es:top-1/2 es:-translate-1/2 es:rtl:translate-x-1/2',
 													)}
 													style={markerStyle}
 												>
-													<div
-														className={clsx(
-															'es:size-3 es:rounded-full',
-															!disabled && !noActiveHighlight && position > low && position < high ? 'es:bg-color-100' : 'es:bg-gray-900',
-															disabled && 'es:opacity-50',
-														)}
-													/>
+													{!isEndpoint && (
+														<div
+															className={clsx(
+																'es:absolute es:top-1/2 es:left-1/2 es:-translate-1/2 es:forced-colors:bg-[CanvasText]',
+																tickColor,
+																vertical && 'es:h-px es:w-6',
+																!vertical && 'es:h-6 es:w-px',
+																disabled && 'es:opacity-50',
+															)}
+														/>
+													)}
 													{markers !== 'dots' && (
 														<span
 															className={clsx(
 																'es:absolute es:text-10 es:whitespace-nowrap es:text-gray-900',
-																vertical && 'es:left-16 es:-translate-y-1/2',
-																!vertical && 'es:top-12 es:left-1/2 es:-translate-x-1/2',
+																vertical && 'es:left-16',
+																vertical && position === 0 && 'es:bottom-1/2',
+																vertical && position === 100 && 'es:top-1/2',
+																vertical && position > 0 && position < 100 && 'es:top-1/2 es:-translate-y-1/2',
+																!vertical && 'es:top-12',
+																!vertical && position === 0 && 'es:inset-s-1/2',
+																!vertical && position === 100 && 'es:inset-e-1/2',
+																!vertical && position > 0 && position < 100 && 'es:left-1/2 es:-translate-x-1/2',
 															)}
 														>
 															{labelData}
