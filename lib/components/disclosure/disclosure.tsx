@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import { type ComponentPropsWithoutRef, type ReactNode, useContext, useState } from 'react';
 import { Disclosure as AriaDisclosure, DisclosureGroup as AriaDisclosureGroup, DisclosureGroupStateContext, DisclosurePanel, Label } from 'react-aria-components';
-import { dropdownCaretAlt } from '../../icons/internal';
+import { dropdownCaret } from '../../icons/internal';
 import { isString } from '../../utilities/es-dash';
 import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
 import { Button } from '../button/button';
@@ -44,7 +44,7 @@ type DisclosureProps = Omit<ComponentPropsWithoutRef<typeof AriaDisclosure>, 'ch
 	customOpenButton?: (props: { open: boolean; toggleOpen: () => void; tooltip: string; disabled?: boolean }) => ReactNode;
 	/** If `true`, component's border radius will not adapt to the surrounding components. */
 	standalone?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
+	/** @deprecated Disclosures are now flat by default. */
 	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
@@ -87,7 +87,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 		customOpenButton,
 		headerProps,
 		standalone,
-		flat,
+		flat: _flat,
 		hidden,
 		...other
 	} = props;
@@ -115,25 +115,19 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 				onOpenChange?.(nextOpen);
 				onExpandedChange?.(nextOpen);
 			}}
-			className={clsx('es:text-sm', !standalone && 'es:group', _noFocusHandling && '', className)}
+			className={clsx(
+				'es:relative es:text-sm',
+				'es:data-expanded:before:pointer-events-none es:data-expanded:before:absolute es:data-expanded:before:inset-y-8 es:data-expanded:before:-inset-s-7 es:data-expanded:before:w-px es:data-expanded:before:rounded-full es:data-expanded:before:bg-color-900/35',
+				'es:forced-colors:data-expanded:before:bg-[CanvasText]',
+				!standalone && 'es:group',
+				_noFocusHandling && '',
+				className,
+			)}
 		>
 			{({ isExpanded: isOpen, isDisabled, state }) => (
 				<>
 					<div
-						className={clsx(
-							'es:flex es:items-center es:gap-4 es:py-4 es:pr-5 es:pl-10',
-							standalone && 'es:rounded-12',
-							!standalone && 'es:rounded-6 es:group-first:rounded-t-12 es:group-after-current:rounded-t-12',
-							'es:inset-ring',
-							'es:inset-shadow-xs',
-							isOpen && 'es:bg-gray-200 es:inset-shadow-gray-200/30 es:inset-ring-gray-400/75',
-							isOpen && 'es:rounded-t-12 es:rounded-b-6',
-							!isOpen && 'es:bg-canvas es:bg-linear-to-b es:from-gray-200/5 es:from-25% es:to-gray-400/10 es:inset-shadow-gray-300/50 es:inset-ring-gray-400/45',
-							!isOpen && !standalone && 'es:rounded-b-6 es:group-last:rounded-b-12 es:group-before-current:rounded-b-12',
-							!flat && 'es:shadow-xs es:shadow-black/5',
-							'es:transition-plus es:duration-200 es:motion-ease-spring-bouncy',
-							headerClassName,
-						)}
+						className={clsx('es:flex es:items-center es:gap-4 es:py-4', headerClassName)}
 						{...headerProps}
 					>
 						{leadingControl}
@@ -173,12 +167,12 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 						{!customOpenButton ? (
 							<Button
 								slot='trigger'
-								type='ghost'
-								icon={dropdownCaretAlt}
+								type='secondary'
+								icon={dropdownCaret}
 								tooltip={isOpen ? __('Close', 'eightshift-ui-components') : __('Open', 'eightshift-ui-components')}
 								aria-label={isString(label) && label ? label : undefined}
 								className={clsx(
-									'es:duration-400 es:ease-spring-bouncier es:icon:transition-plus',
+									'es:duration-400 es:ease-spring-bouncier es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-plus',
 									isOpen && 'es:icon:-scale-y-100 es:icon:text-gray-1000',
 									!isOpen && 'es:icon:text-gray-900',
 								)}
@@ -190,18 +184,14 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 						className={clsx(
 							'es:h-(--disclosure-panel-height)',
 							'es:-translate-y-8 es:opacity-0',
-							!isOpen && 'es:rounded-t-12',
-							isOpen && 'es:mb-4 es:translate-y-4 es:rounded-t-6 es:opacity-100 es:*:motion-preset-fade-sm es:*:motion-delay-75',
+							isOpen && 'es:mb-4 es:translate-y-4 es:opacity-100 es:*:motion-preset-fade-sm es:*:motion-delay-75',
 							'es:origin-top',
-							'es:rounded-b-12 es:bg-canvas es:inset-ring es:inset-ring-gray-300',
-							'es:inset-shadow-sm es:inset-shadow-color-1000/5',
-							!flat && 'es:shadow-xs es:shadow-black/5',
 							'es:transition-plus-h',
 							contentClassName,
 						)}
 					>
 						<DisclosureGroupStateContext.Provider value={null}>
-							<div className={clsx('es:flex es:flex-col es:gap-10 es:px-12 es:py-14', contentWrapClassName)}>{children}</div>
+							<div className={clsx('es:flex es:flex-col es:gap-10 es:pb-14', contentWrapClassName)}>{children}</div>
 						</DisclosureGroupStateContext.Provider>
 					</DisclosurePanel>
 				</>

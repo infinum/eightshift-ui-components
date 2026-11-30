@@ -241,6 +241,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 
 					{!addButton ? (
 						<Button
+							type='primary'
 							onPress={() => addItem()}
 							icon={add}
 							className={!hideEmptyState && items.length < 1 ? 'es:invisible' : undefined}
@@ -338,6 +339,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 					<div className='es:flex es:flex-col es:items-center es:gap-8 es:rounded-6 es:border es:border-dashed es:border-gray-400 es:p-16 es:text-center es:text-sm es:text-gray-500'>
 						{!addButton ? (
 							<Button
+								type='primary'
 								onPress={() => addItem()}
 								icon={add}
 								className='es:icon:size-16'

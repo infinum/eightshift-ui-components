@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { type ComponentPropsWithoutRef, type ReactNode, useContext } from 'react';
 import type { Prettify } from '../../utilities/types';
 
-import { copy, dropdownCaretAlt, moreH, trash } from '../../icons/internal';
+import { copy, dropdownCaret, moreH, trash } from '../../icons/internal';
 import { Button } from '../button/button';
 import { Disclosure } from '../disclosure/disclosure';
 import { Menu, MenuItem, MenuSeparator } from '../menu/menu';
@@ -41,7 +41,7 @@ type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Disclosure>, 'icon
  * @see {@link Repeater} for usage example.
  */
 export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
-	const { children, icon, label, subtitle, className, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
+	const { children, icon, label, subtitle, className, headerClassName, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
 	const context = useContext(RepeaterContext);
 
 	if (!context) {
@@ -61,6 +61,7 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 				'es:transition-plus es:[&>label]:pointer-events-none',
 				!isItemOpen && !isDragged && 'es:not-group-first:not-group-before-current:rounded-t-6 es:not-group-last:not-group-after-current:rounded-b-6',
 				isDragged && 'es:rounded-16! es:bg-gray-100! es:inset-ring-gray-200',
+				headerClassName,
 			)}
 			open={isItemOpen}
 			disabled={expandDisabled}
@@ -71,48 +72,53 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 			customOpenButton={({ open, toggleOpen, tooltip, disabled }) => (
 				<div className='es:flex es:items-center es:gap-px'>
 					{controls.dragHandle}
-					{noMenuButton && controls.moveMenu}
-					<Menu
-						hidden={noMenuButton}
-						triggerIcon={moreH}
-						triggerProps={{
-							className: 'es:icon:size-20 es:icon:shrink-0',
-							type: 'ghost',
-						}}
-						tooltip={__('More options', 'eightshift-ui-components')}
-					>
-						{menuOptions}
-
-						{menuOptions ? <MenuSeparator /> : null}
-						{controls.moveActions}
-						{controls.moveActions && <MenuSeparator />}
-
-						{!noDuplicateButton ? (
-							<MenuItem
-								disabled={!canAdd}
-								icon={copy}
-								onPress={() => duplicateItem()}
-							>
-								{__('Duplicate', 'eightshift-ui-components')}
-							</MenuItem>
-						) : null}
-
-						<MenuItem
-							disabled={!canDelete}
-							icon={trash}
-							onPress={() => deleteItem()}
-							danger
+					<div className='es:group-hover/reorderable-row:opacity-100! es:group-[:focus-within]/reorderable-row:opacity-100! es:empty:hidden es:has-aria-expanded:opacity-100! es:motion-safe:transition-opacity es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!'>
+						{noMenuButton && controls.moveMenu}
+						<Menu
+							hidden={noMenuButton}
+							triggerIcon={moreH}
+							triggerProps={{
+								className: 'es:icon:size-20 es:icon:shrink-0',
+								type: 'ghost',
+								'aria-label': __('More options', 'eightshift-ui-components'),
+							}}
+							tooltip={__('More options', 'eightshift-ui-components')}
 						>
-							{__('Remove', 'eightshift-ui-components')}
-						</MenuItem>
-					</Menu>
+							{menuOptions}
+
+							{menuOptions ? <MenuSeparator /> : null}
+							{controls.moveActions}
+							{controls.moveActions && <MenuSeparator />}
+
+							{!noDuplicateButton ? (
+								<MenuItem
+									disabled={!canAdd}
+									icon={copy}
+									onPress={() => duplicateItem()}
+								>
+									{__('Duplicate', 'eightshift-ui-components')}
+								</MenuItem>
+							) : null}
+
+							<MenuItem
+								disabled={!canDelete}
+								icon={trash}
+								onPress={() => deleteItem()}
+								danger
+							>
+								{__('Remove', 'eightshift-ui-components')}
+							</MenuItem>
+						</Menu>
+					</div>
 					<Button
-						type='ghost'
-						icon={dropdownCaretAlt}
+						type='secondary'
+						icon={dropdownCaret}
 						onPress={toggleOpen}
 						tooltip={tooltip}
+						aria-label={tooltip}
+						aria-expanded={open}
 						disabled={disabled}
-						className={clsx('es:icon:size-20 es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
+						className={clsx('es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
 					/>
 				</div>
 			)}
