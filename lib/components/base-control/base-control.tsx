@@ -41,6 +41,7 @@ export type BaseControlProps = {
 // SAFETY: This adapter preserves RichLabel's polymorphic runtime props while exposing the subset used by BaseControl.
 const TypedRichLabel = RichLabel as <T extends ElementType = 'div'>(props: {
 	icon?: ReactNode;
+	iconClassName?: string;
 	label?: ReactNode;
 	subtitle?: ReactNode;
 	fullWidth?: boolean;
@@ -97,7 +98,14 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 
 	return (
 		<div className={className}>
-			<div className={clsx('es:flex es:items-center es:gap-4', !inline && 'es:mb-6', labelContainerClassName)}>
+			<div
+				className={clsx(
+					'es:flex es:gap-4',
+					inline && 'es:overridable:min-h-(--es-uic-inline-control-min-height,36px) es:overridable:[align-items:var(--es-uic-container-field-align,center)]',
+					!inline && 'es:mb-6 es:items-center',
+					labelContainerClassName,
+				)}
+			>
 				{(label || icon || subtitle) && (
 					<TypedRichLabel
 						icon={icon}

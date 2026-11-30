@@ -7,7 +7,7 @@ export { Panel } from './panel/panel';
 export { ColorSwatch } from './color-pickers/color-swatch';
 export { ColorPicker } from './color-pickers/color-picker';
 export { ColumnConfigSlider, ColumnConfigSliderOutput } from './slider/column-config-slider';
-export { Container, ContainerGroup } from './base-control/container';
+export { ControlGroup } from './base-control/control-group';
 export { ContextualHelp } from './contextual-help/contextual-help';
 export { DraggableListItem, DraggableListItemHandle } from './draggable-list/draggable-list-item';
 export { DraggableContext } from './draggable/draggable-context';

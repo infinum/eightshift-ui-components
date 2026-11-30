@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { srgb } from '@thi.ng/color';
 import { useMemo, useState, type JSX, type ReactNode } from 'react';
 
-import { Container, ContainerGroup } from '../base-control/container';
+import { ControlGroup } from '../base-control/control-group';
 import { BaseControl } from '../base-control/base-control';
 import { Button, ButtonGroup } from '../button/button';
 import { DraggableList } from '../draggable-list/draggable-list';
@@ -297,8 +297,8 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 
 	return (
 		<div className='es:w-full es:space-y-10'>
-			<ContainerGroup>
-				<Container>
+			<ControlGroup>
+				<ControlGroup.Item>
 					<button
 						className={clsx(
 							'es:mx-auto es:block es:h-160 es:rounded-8 es:border es:border-gray-400 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
@@ -361,11 +361,11 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							tooltipContent={(currentValue) => `${Math.round(currentValue)}%`}
 						/>
 					</div>
-				</Container>
-			</ContainerGroup>
+				</ControlGroup.Item>
+			</ControlGroup>
 
-			<ContainerGroup>
-				<Container>
+			<ControlGroup>
+				<ControlGroup.Item>
 					<PickerButtons
 						label={__('Type', 'eightshift-ui-components')}
 						value={gradientType}
@@ -377,9 +377,9 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 						options={gradientTypes}
 						inline
 					/>
-				</Container>
+				</ControlGroup.Item>
 
-				<Container hidden={gradientType !== 'linear'}>
+				<ControlGroup.Item hidden={gradientType !== 'linear'}>
 					<NumberPicker
 						inline
 						icon={angle}
@@ -425,9 +425,9 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							))}
 						</Menu>
 					</NumberPicker>
-				</Container>
+				</ControlGroup.Item>
 
-				<Container hidden={gradientType !== 'radial'}>
+				<ControlGroup.Item hidden={gradientType !== 'radial'}>
 					<PickerButtons
 						label={__('Shape', 'eightshift-ui-components')}
 						icon={
@@ -449,9 +449,9 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							}
 						}}
 					/>
-				</Container>
+				</ControlGroup.Item>
 
-				<Container hidden={gradientType !== 'radial'}>
+				<ControlGroup.Item hidden={gradientType !== 'radial'}>
 					<MatrixAlign
 						icon={centerPoint}
 						label={__('Center point', 'eightshift-ui-components')}
@@ -468,9 +468,9 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							});
 						}}
 					/>
-				</Container>
+				</ControlGroup.Item>
 
-				<Container hidden={gradientType !== 'conic'}>
+				<ControlGroup.Item hidden={gradientType !== 'conic'}>
 					<NumberPicker
 						inline
 						icon={angle}
@@ -488,9 +488,9 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 						size='medium'
 						suffix='°'
 					/>
-				</Container>
+				</ControlGroup.Item>
 
-				<Container hidden={gradientType !== 'conic'}>
+				<ControlGroup.Item hidden={gradientType !== 'conic'}>
 					<MatrixAlign
 						icon={centerPoint}
 						label={__('Center point', 'eightshift-ui-components')}
@@ -508,9 +508,9 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							});
 						}}
 					/>
-				</Container>
+				</ControlGroup.Item>
 
-				<Container>
+				<ControlGroup.Item>
 					<Toggle
 						checked={Boolean(gradientData.repeating)}
 						onChange={(nextValue) => {
@@ -522,8 +522,8 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 						label={__('Repeating', 'eightshift-ui-components')}
 						icon={gradientRepeat}
 					/>
-				</Container>
-			</ContainerGroup>
+				</ControlGroup.Item>
+			</ControlGroup>
 
 			<BaseControl
 				icon={gradientStop}
@@ -543,7 +543,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 				/>
 			</BaseControl>
 
-			<ContainerGroup>
+			<ControlGroup>
 				<TypedDraggableList
 					items={stops}
 					onChange={(items) => {
@@ -605,7 +605,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 						);
 					}}
 				</TypedDraggableList>
-			</ContainerGroup>
+			</ControlGroup>
 		</div>
 	);
 };

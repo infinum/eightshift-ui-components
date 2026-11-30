@@ -84,7 +84,7 @@ export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T
 	const leadingIcon = icon && (
 		<span
 			className={clsx(
-				'es:icon:size-20',
+				'es:overridable:icon:size-20',
 				(!contentsOnly || iconBackplate) && 'es:shrink-0',
 				!iconBackplate && 'es:not-contrast-more:opacity-85',
 				iconBackplate && 'es:inline-grid es:size-32 es:place-items-center es:rounded-8 es:bg-color-200 es:text-color-1400',
@@ -108,13 +108,19 @@ export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T
 
 	return (
 		<ComponentToRender
-			className={clsx('es:flex es:items-center es:gap-7 es:text-sm', fullWidth && 'es:grow', noColorClassName, className)}
+			className={clsx('es:flex es:items-center es:text-sm es:overridable:gap-x-7', fullWidth && 'es:grow', noColorClassName, className)}
 			{...rest}
 		>
 			{leadingIcon}
 
 			{(label || subtitle) && (
-				<div className={clsx('es:flex es:items-start es:text-start es:text-balance', inlineSubtitle ? 'es:gap-6' : 'es:flex-col', labelSubtitleWrapClassName)}>
+				<div
+					className={clsx(
+						'es:flex es:items-start es:text-start es:text-balance es:overridable:ps-(--es-uic-container-label-inset,0px)',
+						inlineSubtitle ? 'es:gap-6' : 'es:flex-col',
+						labelSubtitleWrapClassName,
+					)}
+				>
 					{label && <span className={clsx(labelBaseClassName, labelClassName)}>{label}</span>}
 					{subtitle && <span className={clsx(!fullSizeSubtitle && 'es:text-12', subtitleBaseClassName, 'es:not-contrast-more:opacity-65', subtitleClassName)}>{subtitle}</span>}
 				</div>

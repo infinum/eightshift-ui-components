@@ -4,8 +4,7 @@ import {
 	BaseControl,
 	Button,
 	ColumnConfigSlider,
-	Container,
-	ContainerGroup,
+	ControlGroup,
 	Disclosure,
 	DisclosureGroup,
 	HStack,
@@ -26,7 +25,23 @@ import {
 	ToggleButton,
 	VStack,
 } from '../lib';
-import { animationGeneric, columnGuttersLr, dropdownClose, fieldLabel, group, layoutAlt, newTab, options, previewResponsive, responsive, verticalSpacing } from '../lib/icons';
+import {
+	animationGeneric,
+	columnGuttersLr,
+	dropdownClose,
+	fieldLabel,
+	group,
+	inputField,
+	layoutAlt,
+	listUnordered,
+	newTab,
+	options,
+	previewResponsive,
+	responsive,
+	textAlignLeft,
+	verticalSpacing,
+} from '../lib/icons';
+import { isString } from '../lib/utilities/es-dash';
 import type { DemoGroup } from './DemoGallery';
 
 const muted = 'es:text-sm es:text-gray-1100';
@@ -45,9 +60,59 @@ function BlockPreview({ label, children }: { label: string; children: ReactNode 
 	);
 }
 
+function ContainerFieldsExample({ layout, label, showDetails }: { layout: 'stacked' | 'inline' | 'mixed'; label: string; showDetails: boolean }) {
+	const [title, setTitle] = useState('Library events');
+	const [description, setDescription] = useState('Upcoming workshops and book clubs.');
+	const [sortOrder, setSortOrder] = useState<string | null>('date');
+	const inline = layout !== 'stacked';
+	const inlineDescription = layout === 'inline';
+
+	return (
+		<ControlGroup label={label}>
+			<ControlGroup.Item>
+				<Input.Text
+					label='Title'
+					icon={showDetails && inputField}
+					subtitle={showDetails && 'Heading above the event list.'}
+					value={title}
+					onChange={setTitle}
+					inline={inline}
+				/>
+			</ControlGroup.Item>
+			<ControlGroup.Item>
+				<Input.TextArea
+					label='Description'
+					icon={showDetails && textAlignLeft}
+					subtitle={showDetails && 'A short summary for visitors.'}
+					value={description}
+					onChange={setDescription}
+					rows={3}
+					inline={inlineDescription}
+				/>
+			</ControlGroup.Item>
+			<ControlGroup.Item>
+				<OptionPicker.Select
+					label='Sort order'
+					icon={showDetails ? listUnordered : undefined}
+					subtitle={showDetails && 'Order of events in the list.'}
+					value={sortOrder}
+					onChange={(next) => setSortOrder(isString(next) ? next : null)}
+					options={[
+						{ value: 'date', label: 'Event date' },
+						{ value: 'title', label: 'Title' },
+					]}
+					simpleValue
+					inline={inline}
+				/>
+			</ControlGroup.Item>
+		</ControlGroup>
+	);
+}
+
 function StackExample() {
 	const [wrap, setWrap] = useState(true);
 	const [category, setCategory] = useState('All events');
+	const [showFieldDetails, setShowFieldDetails] = useState(false);
 	return (
 		<VStack>
 			<Toggle
@@ -55,8 +120,38 @@ function StackExample() {
 				checked={wrap}
 				onChange={setWrap}
 			/>
-			<ContainerGroup label='Events listing block'>
-				<Container>
+			<ControlGroup
+				label='Control group item variants'
+				dividers
+			>
+				<ControlGroup.Item variant='outline'>Outline</ControlGroup.Item>
+				<ControlGroup.Item variant='secondary'>Secondary (default)</ControlGroup.Item>
+				<ControlGroup.Item variant='primary'>Primary</ControlGroup.Item>
+				<ControlGroup.Item variant='raised'>Raised</ControlGroup.Item>
+				<ControlGroup.Item variant='solid'>Solid</ControlGroup.Item>
+			</ControlGroup>
+			<Toggle
+				label='Show field icons and subtitles'
+				checked={showFieldDetails}
+				onChange={setShowFieldDetails}
+			/>
+			<ContainerFieldsExample
+				label='Stacked fields'
+				layout='stacked'
+				showDetails={showFieldDetails}
+			/>
+			<ContainerFieldsExample
+				label='Inline fields'
+				layout='inline'
+				showDetails={showFieldDetails}
+			/>
+			<ContainerFieldsExample
+				label='Mixed fields'
+				layout='mixed'
+				showDetails={showFieldDetails}
+			/>
+			<ControlGroup label='Events listing block'>
+				<ControlGroup.Item>
 					<VStack>
 						<p className={previewHeading}>What’s on at the library</p>
 						<HStack
@@ -80,8 +175,8 @@ function StackExample() {
 							Previewing: {category}
 						</p>
 					</VStack>
-				</Container>
-			</ContainerGroup>
+				</ControlGroup.Item>
+			</ControlGroup>
 		</VStack>
 	);
 }
@@ -95,21 +190,21 @@ function SpacerExample() {
 				checked={divider}
 				onChange={setDivider}
 			/>
-			<ContainerGroup label='Order confirmation settings'>
-				<Container>
+			<ControlGroup label='Order confirmation settings'>
+				<ControlGroup.Item>
 					<p className='es:font-medium'>Sender: North Coast Books</p>
 					<p className={muted}>Customers receive this email after checkout.</p>
-				</Container>
+				</ControlGroup.Item>
 				<Spacer
 					size='m'
 					border={divider}
 					label={divider ? 'Delivery' : undefined}
 				/>
-				<Container>
+				<ControlGroup.Item>
 					<p className='es:font-medium'>Standard delivery</p>
 					<p className={muted}>Orders ship within two working days.</p>
-				</Container>
-			</ContainerGroup>
+				</ControlGroup.Item>
+			</ControlGroup>
 		</VStack>
 	);
 }
@@ -118,7 +213,7 @@ function BaseControlExample() {
 	const [days, setDays] = useState('3');
 	const selectId = useId();
 	return (
-		<Container standalone>
+		<ControlGroup.Item standalone>
 			<BaseControl
 				icon={fieldLabel}
 				label={<label htmlFor={selectId}>Lead time</label>}
@@ -147,7 +242,7 @@ function BaseControlExample() {
 					<option value='7'>7 days</option>
 				</select>
 			</BaseControl>
-		</Container>
+		</ControlGroup.Item>
 	);
 }
 
@@ -363,30 +458,30 @@ function SettingsExample() {
 						title='Site identity'
 						subtitle='Set the name used in navigation and the browser title.'
 					/>
-					<ContainerGroup label='Identity'>
-						<Container>
+					<ControlGroup label='Identity'>
+						<ControlGroup.Item>
 							<Input.Text
 								label='Site name'
 								value={draft.name}
 								onChange={(name) => setDraft({ ...draft, name })}
 							/>
-						</Container>
-					</ContainerGroup>
+						</ControlGroup.Item>
+					</ControlGroup>
 				</TabPanel>
 				<TabPanel>
 					<IntroCard
 						title='Search visibility'
 						subtitle='Choose whether search engines should index the journal.'
 					/>
-					<ContainerGroup label='Indexing'>
-						<Container>
+					<ControlGroup label='Indexing'>
+						<ControlGroup.Item>
 							<Toggle
 								label='Allow search indexing'
 								checked={draft.indexing}
 								onChange={(indexing) => setDraft({ ...draft, indexing })}
 							/>
-						</Container>
-					</ContainerGroup>
+						</ControlGroup.Item>
+					</ControlGroup>
 				</TabPanel>
 			</Tabs.Sidebar>
 			<p

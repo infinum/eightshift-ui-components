@@ -8,7 +8,7 @@ import { upperFirst } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
 import { BreakpointPreview } from '../breakpoint-preview/breakpoint-preview';
 import { Button, ButtonGroup } from '../button/button';
-import { Container, ContainerGroup } from '../base-control/container';
+import { ControlGroup } from '../base-control/control-group';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import { HStack } from '../layout/hstack';
 import { Buttons as PickerButtons } from '../option-picker/buttons';
@@ -561,11 +561,11 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 						) : null}
 					</div>
 
-					<ContainerGroup
+					<ControlGroup
 						wrapClassName='es:m-8 es:mt-16'
 						label={__('Breakpoints', 'eightshift-ui-components')}
 					>
-						<Container lessSpaceEnd>
+						<ControlGroup.Item lessSpaceEnd>
 							<BaseControl
 								label={__('Actions', 'eightshift-ui-components')}
 								inline
@@ -605,9 +605,9 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 									</Button>
 								</HStack>
 							</BaseControl>
-						</Container>
+						</ControlGroup.Item>
 
-						<Container lessSpaceEnd>
+						<ControlGroup.Item lessSpaceEnd>
 							<PickerButtons
 								hidden={noModeSelect}
 								label={__('Mode', 'eightshift-ui-components')}
@@ -624,8 +624,8 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 								]}
 								inline
 							/>
-						</Container>
-					</ContainerGroup>
+						</ControlGroup.Item>
+					</ControlGroup>
 				</Popover.WithTrigger>
 			</ButtonGroup>
 		</BaseControl>

@@ -428,7 +428,7 @@ const componentNames = new Map([
 	['async-multi-select', 'OptionPicker.MultiSelectAsync'],
 	['controlled-popover', 'Popover'],
 	['triggered-popover', 'Popover.WithTrigger & PromptPopover'],
-	['stacks', 'HStack, VStack, Container & ContainerGroup'],
+	['stacks', 'HStack, VStack & ControlGroup'],
 	['base-ctrl', 'BaseControl & RichLabel'],
 	['anim-vis', 'AnimatedVisibility'],
 	['controlled-disclosure', 'Disclosure · Controlled'],
