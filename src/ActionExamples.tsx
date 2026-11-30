@@ -120,7 +120,6 @@ function PublishingButtons() {
 						].map(({ label, icon }) => (
 							<Button
 								key={label}
-								size='small'
 								aria-label={label}
 								aria-pressed={preview === label}
 								type={preview === label ? 'primary' : 'outline'}
@@ -135,7 +134,6 @@ function PublishingButtons() {
 						<Button
 							key={label}
 							{...appearance}
-							size='small'
 							disabled={locked || pending}
 							onPress={() => setStatus(result)}
 						>
@@ -621,7 +619,6 @@ function ReviewChecklist() {
 						</Switch>
 						<Button
 							aria-label={`Remove task: ${title}`}
-							size='small'
 							type='ghost'
 							className='es-uic-theme-red'
 							icon={trash}
@@ -679,7 +676,7 @@ function NavigationEditor() {
 				addDefaultItem={newLink}
 				addButton={({ addItem, disabled }) => (
 					<Button
-						type='outline'
+						type='primary'
 						disabled={disabled}
 						onPress={() => addItem()}
 					>
@@ -905,7 +902,6 @@ function DashboardLayout() {
 								Pinned
 							</Switch>
 							<Button
-								size='small'
 								type='ghost'
 								className='es-uic-theme-red'
 								icon={trash}

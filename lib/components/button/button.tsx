@@ -56,17 +56,17 @@ const pendingGradient =
 	'es:relative es:isolate es:before:pointer-events-none es:before:absolute es:before:inset-0 es:before:-z-10 es:before:rounded-[inherit] es:before:-bg-linear-75 es:before:from-transparent es:before:from-35% es:before:via-50% es:before:to-transparent es:before:to-65% es:motion-safe:before:shimmer-animation';
 const glassStyles = {
 	light: {
-		base: 'es:backdrop-brightness-120 es:backdrop-saturate-120',
+		base: 'es:backdrop-brightness-120 es:backdrop-saturate-150',
 		rest: 'es:from-white/25 es:to-white/0 es:hover:from-white/35 es:hover:to-white/15 es:pressed:from-white/15',
 		pending: 'es:before:via-white/35',
 	},
 	dark: {
-		base: 'es:backdrop-brightness-75 es:backdrop-saturate-115',
-		rest: 'es:from-black/45 es:to-black/30 es:hover:from-black/55 es:hover:to-black/40 es:pressed:from-black/60',
+		base: 'es:backdrop-brightness-75 es:backdrop-saturate-145',
+		rest: 'es:from-black/40 es:to-black/24 es:hover:from-black/50 es:hover:to-black/34 es:pressed:from-black/55',
 		pending: 'es:before:via-white/25',
 	},
 	accent: {
-		base: 'es:bg-color-1400/65 es:backdrop-saturate-125',
+		base: 'es:bg-color-1400/55 es:backdrop-saturate-155',
 		rest: 'es:from-color-1200/25 es:to-color-1200/0 es:hover:from-color-1200/35 es:pressed:bg-color-1600/70',
 		pending: 'es:before:via-on-accent/25',
 	},
@@ -224,7 +224,8 @@ export const Button = Object.assign(StandardButton, {
 			disabled={disabled}
 			pending={pending}
 			appearanceClassName={clsx(
-				'es:overflow-clip es:shadow-xs es:inset-ring es:shadow-black/15 es:inset-ring-white/20 es:backdrop-blur-md',
+				'es:overflow-clip es:inset-shadow-[0_1px_2px_#fff4,0_0_0_1px_#fff2] es:backdrop-blur-lg es:forced-colors:inset-shadow-none',
+				!disabled && !pending && 'es:motion-safe:pressed:scale-98',
 				!disabled && 'es:backdrop-contrast-95',
 				!disabled && tone === 'accent' ? 'es:text-on-accent' : 'es:text-white',
 				disabled && 'es:bg-black/35 es:opacity-60',

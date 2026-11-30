@@ -532,7 +532,6 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 			>
 				<Button
 					icon={add}
-					size='small'
 					onPress={() => {
 						setGradientData({
 							...gradientData,
@@ -573,7 +572,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 												color={color}
 											/>
 										}
-										triggerButtonProps={{ size: 'small', type: 'ghost', className: 'es:p-0!' }}
+										triggerButtonProps={{ type: 'ghost', className: 'es:p-0!' }}
 										className='es:p-10'
 									>
 										<SolidColorPicker
@@ -596,7 +595,6 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 											});
 										}}
 										icon={trash}
-										size='small'
 										aria-label={__('Delete stop', 'eightshift-ui-components')}
 										disabled={stops.length <= 2}
 										type='ghost'

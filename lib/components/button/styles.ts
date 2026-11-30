@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 
-export type ButtonSize = 'small' | 'default' | 'large';
+export type ButtonSize = 'default' | 'large';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'outline';
 
 const quietButton = 'es:text-gray-1300 es:hover:bg-color-200 es:hover:text-color-1400 es:pressed:bg-color-200 es:pressed:text-color-1400';
@@ -38,7 +38,6 @@ export const buttonLayout = cva(
 	{
 		variants: {
 			size: {
-				small: 'es:gap-3 es:rounded-7',
 				default: 'es:gap-5 es:rounded-9 es:icon:size-20',
 				large: 'es:gap-6 es:rounded-11 es:icon:size-20',
 			},
@@ -46,16 +45,12 @@ export const buttonLayout = cva(
 			iconOnly: { true: null, false: null },
 		},
 		compoundVariants: [
-			{ size: 'small', iconOnly: false, class: 'es:h-32 es:min-w-32' },
-			{ size: 'small', iconOnly: true, class: 'es:size-32 es:icon:size-20' },
-			{ size: 'small', hasIcon: false, iconOnly: false, class: 'es:px-8 es:icon:size-20' },
-			{ size: 'small', hasIcon: true, iconOnly: false, class: 'es:px-6 es:icon:size-16' },
 			{ size: 'default', iconOnly: false, class: 'es:h-32 es:min-w-32' },
 			{ size: 'default', iconOnly: true, class: 'es:size-32' },
 			{ size: 'default', hasIcon: false, iconOnly: false, class: 'es:px-10' },
 			{ size: 'default', hasIcon: true, iconOnly: false, class: 'es:px-8' },
-			{ size: 'large', iconOnly: false, class: 'es:h-40 es:min-w-40' },
-			{ size: 'large', iconOnly: true, class: 'es:size-40' },
+			{ size: 'large', iconOnly: false, class: 'es:h-36 es:min-w-36' },
+			{ size: 'large', iconOnly: true, class: 'es:size-36' },
 			{ size: 'large', hasIcon: false, iconOnly: false, class: 'es:px-12' },
 			{ size: 'large', hasIcon: true, iconOnly: false, class: 'es:px-10' },
 		],
@@ -91,7 +86,7 @@ export function getButtonAppearance({ type, selected, disabled, flat, pending }:
 		disabled && 'es:text-gray-600',
 		disabled && filled && 'es:bg-gray-300',
 		disabled && type === 'outline' && 'es:inset-ring es:inset-ring-gray-400',
-		!disabled && !pending && 'es:motion-safe:pressed:scale-99',
+		!disabled && !pending && 'es:motion-safe:pressed:scale-98',
 		!disabled && filled && !active && 'es:[--es-uic-button-highlight:light-dark(#fffc,#ffffff26)]',
 		!disabled && filled && flat && buttonEdge,
 		!disabled && filled && !flat && buttonDepth,

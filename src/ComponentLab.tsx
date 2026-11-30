@@ -9,7 +9,7 @@ const rowClass = 'es:flex es:flex-wrap es:items-center es:gap-8';
 const gridClass = 'es:grid es:gap-12 es:sm:grid-cols-2';
 const buttonTypes = ['primary', 'secondary', 'ghost', 'outline'] as const satisfies NonNullable<ComponentProps<typeof Button>['type']>[];
 
-const buttonSizes = ['small', 'default', 'large'] as const;
+const buttonSizes = ['default', 'large'] as const;
 
 function ButtonMatrix() {
 	return (
@@ -71,7 +71,6 @@ function ButtonMatrix() {
 				</Button>
 				<Button
 					type='primary'
-					size='small'
 					className='es-uic-theme-purple'
 				>
 					Press me

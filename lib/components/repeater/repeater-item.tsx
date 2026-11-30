@@ -77,7 +77,6 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 						triggerIcon={moreH}
 						triggerProps={{
 							className: 'es:icon:size-20 es:icon:shrink-0',
-							size: 'small',
 							type: 'ghost',
 						}}
 						tooltip={__('More options', 'eightshift-ui-components')}
@@ -114,7 +113,6 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 						tooltip={tooltip}
 						disabled={disabled}
 						className={clsx('es:icon:size-20 es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
-						size='small'
 					/>
 				</div>
 			)}

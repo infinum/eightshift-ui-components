@@ -212,7 +212,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 					<Menu
 						tooltip={__('More options', 'eightshift-ui-components')}
 						triggerIcon={moreH}
-						triggerProps={{ type: 'ghost', size: 'small', forwardedRef: moreOptionsButton, 'aria-label': __('More options', 'eightshift-ui-components') }}
+						triggerProps={{ type: 'ghost', forwardedRef: moreOptionsButton, 'aria-label': __('More options', 'eightshift-ui-components') }}
 						hidden={!selectionActive && (items.length < 1 || (noExpandAllButton && !moreOptions && !allowBatchSelection))}
 					>
 						{!noExpandAllButton ? (
@@ -242,7 +242,6 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 					{!addButton ? (
 						<Button
 							onPress={() => addItem()}
-							size='small'
 							icon={add}
 							className={!hideEmptyState && items.length < 1 ? 'es:invisible' : undefined}
 							tooltip={__('Add item', 'eightshift-ui-components')}
@@ -274,7 +273,6 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 						{sprintf(__('%d selected', 'eightshift-ui-components'), selectedRows.length)}
 					</span>
 					<Button
-						size='small'
 						type='primary'
 						className='es-uic-theme-red'
 						disabled={!canRemoveSelected}
@@ -341,7 +339,6 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 						{!addButton ? (
 							<Button
 								onPress={() => addItem()}
-								size='small'
 								icon={add}
 								className='es:icon:size-16'
 								disabled={addDisabled}

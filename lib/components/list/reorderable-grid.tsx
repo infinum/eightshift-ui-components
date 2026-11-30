@@ -68,7 +68,7 @@ const RowControls = ({
 			triggerIcon={moreH}
 			tooltip={moveLabel}
 			aria-label={moveLabel}
-			triggerProps={{ type: 'ghost', size: 'small', 'aria-label': moveLabel }}
+			triggerProps={{ type: 'ghost', 'aria-label': moveLabel }}
 		>
 			{moveActions}
 			{moveActions && menuOptions && <MenuSeparator />}

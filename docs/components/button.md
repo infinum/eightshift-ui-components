@@ -1,6 +1,6 @@
 # Button
 
-Use `type='primary'` for the main action, `secondary` (the default) for supporting actions, `ghost` for low-emphasis actions, and `outline` for a ghost button with a visible border. Primary buttons use a tinted fill and rim; secondary buttons use neutral shades. Both have an inner highlight and soft inset shading along the bottom in light mode and along the top in dark mode. The corner radius does not change with interaction: small is 7px, default is 9px, and large is 11px at a 16px root font size. Filled buttons keep their appearance on hover; pressing changes the fill and scales the button to 99% when motion is allowed. Pass `flat` to keep only the border. Ghost and outline buttons have a transparent fill at rest and use the same soft tinted fill on hover and press. They also scale to 99% on press when motion is allowed. The outline variant’s rim is neutral at rest and follows the active tint on hover, press, keyboard focus, and when `aria-pressed='true'`. Keyboard focus uses a separate offset outline.
+Use `type='primary'` for the main action, `secondary` (the default) for supporting actions, `ghost` for low-emphasis actions, and `outline` for a ghost button with a visible border. Primary buttons use a tinted fill and rim; secondary buttons use neutral shades. Both have an inner highlight and soft inset shading along the bottom in light mode and along the top in dark mode. The corner radius does not change with interaction: default is 9px and large is 11px at a 16px root font size. Filled buttons keep their appearance on hover; pressing changes the fill and scales the button to 98% when motion is allowed. Pass `flat` to keep only the border. Ghost and outline buttons have a transparent fill at rest and use the same soft tinted fill on hover and press. They also scale to 98% on press when motion is allowed. The outline variant’s rim is neutral at rest and follows the active tint on hover, press, keyboard focus, and when `aria-pressed='true'`. Keyboard focus uses a separate offset outline.
 
 Use an existing tint class to change the color without changing the variant. A tint does not convey state or intent on its own: use a clear action label for destructive buttons, and use `ToggleButton` for toggles or `aria-pressed` when managing a pressed state yourself.
 
@@ -10,11 +10,11 @@ Use an existing tint class to change the color without changing the variant. A t
 <Button.Glass tone='dark'>Crop image</Button.Glass>
 ```
 
-`Button.Glass` is a separate component for image overlays. All three tones blur the backdrop and use translucent fills so the image remains visible. Use neutral `tone='light'` over dark imagery, neutral `tone='dark'` (the default) over light imagery, or `tone='accent'` for a translucent overlay that follows the active tint. Add `es-uic-theme-red` for a destructive accent. Both components support sizes, icons, tooltips, disabled states, and pending states.
+`Button.Glass` is a separate component for image overlays. All three tones use a frosted backdrop and translucent fills so the image remains visible. A soft top highlight and subtle rim define the edge without an outer shadow. Like standard buttons, glass buttons scale to 98% when pressed, unless disabled, pending, or reduced motion is enabled. Use neutral `tone='light'` over dark imagery, neutral `tone='dark'` (the default) over light imagery, or `tone='accent'` for a translucent overlay that follows the active tint. Add `es-uic-theme-red` for a destructive accent. Both components support sizes, icons, tooltips, disabled states, and pending states.
 
 Pending buttons keep their usual fill, text, and shadows. A moving gradient sits behind the label and icon. All variants keep their normal border. With reduced motion enabled, the gradient stays still.
 
-Small buttons with both a label and an `icon` use a 16px icon. Icon-only buttons keep a 20px icon, and the button’s hit area is unchanged.
+Default buttons are 32px tall and large buttons are 36px tall. Icon-only buttons are square, and both sizes use 20px icons. If you previously used `size='small'`, omit `size` to use the 32px default.
 
 ## Migrating from older button types
 

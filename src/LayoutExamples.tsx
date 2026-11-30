@@ -126,7 +126,6 @@ function BaseControlExample() {
 				help={<span id={`${selectId}-help`}>The earliest pickup date shown to customers.</span>}
 				action={
 					<Button
-						size='small'
 						type='ghost'
 						disabled={days === '3'}
 						onPress={() => setDays('3')}

@@ -182,7 +182,6 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 									isOpen && 'es:icon:-scale-y-100 es:icon:text-gray-1000',
 									!isOpen && 'es:icon:text-gray-900',
 								)}
-								size='small'
 							/>
 						) : null}
 					</div>

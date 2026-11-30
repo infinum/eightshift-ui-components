@@ -140,7 +140,6 @@ const ModalInternal = (props: ModalProps) => {
 												className={clsx(!title && 'es:bg-gray-100/60 es:backdrop-blur-lg')}
 												onPress={close}
 												type='ghost'
-												size='small'
 												icon={clear}
 												aria-label={__('Close', 'eightshift-ui-components')}
 												tooltip
