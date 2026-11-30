@@ -6,6 +6,7 @@ import type { Prettify } from '../../utilities/types';
 import { copy, dropdownCaret, moreH, trash } from '../../icons/internal';
 import { Button } from '../button/button';
 import { Disclosure } from '../disclosure/disclosure';
+import { rowMenuVisibilityClass } from '../list/reorderable-grid';
 import { Menu, MenuItem, MenuSeparator } from '../menu/menu';
 import { RepeaterContext } from './repeater-context';
 
@@ -70,9 +71,9 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 			}}
 			key={String(allOpen)}
 			customOpenButton={({ open, toggleOpen, tooltip, disabled }) => (
-				<div className='es:flex es:items-center es:gap-px'>
+				<div className='es:flex es:items-center es:gap-4'>
 					{controls.dragHandle}
-					<div className='es:group-hover/reorderable-row:opacity-100! es:group-[:focus-within]/reorderable-row:opacity-100! es:empty:hidden es:has-aria-expanded:opacity-100! es:motion-safe:transition-opacity es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!'>
+					<div className={clsx(rowMenuVisibilityClass, 'es:empty:hidden')}>
 						{noMenuButton && controls.moveMenu}
 						<Menu
 							hidden={noMenuButton}
@@ -110,16 +111,18 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 							</MenuItem>
 						</Menu>
 					</div>
-					<Button
-						type='secondary'
-						icon={dropdownCaret}
-						onPress={toggleOpen}
-						tooltip={tooltip}
-						aria-label={tooltip}
-						aria-expanded={open}
-						disabled={disabled}
-						className={clsx('es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
-					/>
+					<div className='es:grid es:size-32 es:shrink-0 es:place-items-center'>
+						<Button
+							type='secondary'
+							icon={dropdownCaret}
+							onPress={toggleOpen}
+							tooltip={tooltip}
+							aria-label={tooltip}
+							aria-expanded={open}
+							disabled={disabled}
+							className={clsx('es:size-26! es:rounded-6! es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
+						/>
+					</div>
 				</div>
 			)}
 			actions={actions}

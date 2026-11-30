@@ -779,7 +779,6 @@ function HomepageOrder() {
 				label='Homepage sections'
 				items={sections}
 				onChange={setSections}
-				itemControlsPlacement='custom'
 				itemMenuOptions={({ deleteItem }) => (
 					<MenuItem
 						icon={trash}
@@ -791,7 +790,7 @@ function HomepageOrder() {
 				)}
 				onAfterItemRemove={({ title }) => setRemoved(`${title} removed.`)}
 			>
-				{({ title, visible, updateData }, { dragHandle }) => (
+				{({ title, visible, updateData }) => (
 					<DraggableListItem
 						label={title}
 						icon={file}
@@ -801,7 +800,6 @@ function HomepageOrder() {
 							checked={visible}
 							onChange={(value) => updateData({ visible: value })}
 						/>
-						{dragHandle}
 					</DraggableListItem>
 				)}
 			</List.Reorderable>
@@ -810,11 +808,12 @@ function HomepageOrder() {
 				items={widgets}
 				onChange={setWidgets}
 			>
-				{({ title, visible, updateData }) => (
+				{({ title, visible, updateData }, { dragHandle }) => (
 					<DraggableListItem
 						label={title}
 						icon={file}
 					>
+						{dragHandle}
 						<Switch
 							aria-label={`Show ${title}`}
 							checked={visible}

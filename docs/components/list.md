@@ -14,13 +14,13 @@ The base `List` is headless: it does not render a `<ul>` or `<ol>`. Supply your 
 
 `List.Editable` and `List.Reorderable` provide drag handles and insertion indicators. Pointer dragging shows a compact label instead of a copy of the whole row. In both variants, mouse dragging opens a placeholder the same height as the dragged item at the drop target and hides the original row while that placeholder is visible. With the keyboard, focus a row’s Reorder button and press Enter to start dragging. Use the arrow keys to choose an insertion point, Enter to drop, or Escape to cancel. Reordering uses a spring animation, and duplicating an item gives the new copy a short entrance animation. Both respect reduced-motion preferences.
 
-`List.Editable` and `List.Reorderable` show a subtle 1px divider between items by default, with 2px of space on each side.
+`List.Editable` and `List.Reorderable` show a subtle 1px divider between items by default, with 2px of space on each side. Pass `dividers={false}` to `List.Reorderable` to hide the lines and leave a 2px gap between rows.
 
-`List.Editable` uses primary buttons for its built-in **Add item** actions. Use `addButton` to supply a custom button.
+`List.Editable` uses a 26px expand button centered in a 32px slot, matching `Disclosure`. Header and row actions use the same 4px gap. It uses primary buttons for its built-in **Add item** actions. Use `addButton` to supply a custom button.
 
 Use the item menu’s **Remove** action in `List.Editable`. Dragging only reorders items, so `noDragToRemove` is deprecated and has no effect. `DraggableListItemHandle` is no longer needed for `List.Reorderable`; the list renders its own handles.
 
-Use **Move up** or **Move down** in a row’s menu to reorder without dragging. In `List.Reorderable`, open **Reorder options** next to the handle; in `List.Editable`, use the item’s **More options** menu. The editable row’s menu button fades in on hover or focus and stays visible while the menu is open or on touch devices. Interactive controls inside a row don’t start a list drag. For custom widgets that aren’t recognized as interactive, add `data-no-row-drag` to their wrapper.
+Use **Move up** or **Move down** in a row’s menu to reorder without dragging. In `List.Reorderable`, open **Reorder options** next to the handle; in `List.Editable`, use the item’s **More options** menu. In both lists, the row’s menu button fades in when the row is hovered or contains keyboard focus. It stays visible while the menu is open or on touch devices. Interactive controls inside a row don’t start a list drag. For custom widgets that aren’t recognized as interactive, add `data-no-row-drag` to their wrapper.
 
 ## Custom row controls
 
@@ -28,11 +28,11 @@ Use **Move up** or **Move down** in a row’s menu to reorder without dragging. 
 
 `List.Reorderable` rows have no surface at rest and are highlighted while dragging. Remove `itemVariant` from existing calls. To add a custom row surface, use `itemClassName`.
 
-`List.Reorderable` places the controls inside the item at its trailing edge by default. Use `itemControlsPlacement='leading'` to put them first or `'custom'` and render the supplied `dragHandle` once per row to place them yourself.
+When a `List.Reorderable` row returns a `DraggableListItem` directly, the drag handle and overflow menu appear after the label and before its children (for example, a trailing switch). For other row layouts, the controls go after the row content by default. To place them yourself, render the supplied `dragHandle` once in the row JSX; the list skips its default placement. If another component renders the handle internally or takes it through a prop other than `children`, set `itemControlsPlacement='custom'` to prevent duplicates. You can also use `'leading'` or `'trailing'` to place the controls outside the row content.
 
 ## Custom row menu actions
 
-Pass `itemMenuOptions` to `List.Reorderable` to add `MenuItem` elements to each row’s overflow menu. The callback receives the same item data and helpers as the row renderer, including `deleteItem`. The grip appears in the gap beside the overflow button on hover without shifting the row. It reserves space when focused and stays visible on touch devices. Custom actions appear after **Move up** and **Move down**, and remain available when only one item is left.
+Pass `itemMenuOptions` to `List.Reorderable` to add `MenuItem` elements to each row’s overflow menu. The callback receives the same item data and helpers as the row renderer, including `deleteItem`. The grip has a dedicated slot before the overflow button, so revealing it doesn’t shift the row. It stays visible on touch devices. Custom actions appear after **Move up** and **Move down**, and remain available when only one item is left.
 
 ## Batch removal
 

@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
-import { type ComponentProps, type ReactNode, useMemo } from 'react';
+import { Children, cloneElement, isValidElement, type ComponentProps, type ReactNode, useMemo } from 'react';
+import { DraggableListItem } from './draggable-list-item';
 import { getListLabel, ReorderableGrid, type ItemControlsPlacement, type ListItemControls } from '../list/reorderable-grid';
 import { useReorderableRows } from '../list/use-reorderable-rows';
 import { BaseControl } from '../base-control/base-control';
@@ -14,8 +15,8 @@ type DraggableListRenderContext<TItem extends object> = TItem & {
 
 type DraggableListProps<TItem extends object> = Omit<ComponentProps<typeof BaseControl>, 'children'> & {
 	children: (item: DraggableListRenderContext<TItem>, controls: ListItemControls) => ReactNode;
-	/** By default, controls appear at the end of the item. Use `leading` to put them first or `custom` to place them yourself. */
-	itemControlsPlacement?: ItemControlsPlacement;
+	/** By default, controls appear before a built-in item's children, or after a custom row. Set an explicit placement to override this. */
+	itemControlsPlacement?: ItemControlsPlacement | 'trailing';
 	/** Additional menu items for each row, shown after the built-in move actions. */
 	itemMenuOptions?: (item: DraggableListRenderContext<TItem>) => ReactNode;
 	/** Data to display in the list. */
@@ -24,11 +25,21 @@ type DraggableListProps<TItem extends object> = Omit<ComponentProps<typeof BaseC
 	onChange: (items: TItem[]) => void;
 	itemClassName?: string;
 	itemContainerClassName?: string;
+	/** Show a divider between rows. Defaults to `true`. */
+	dividers?: boolean;
 	/** Function to run after an item is removed. */
 	onAfterItemRemove?: (item: TItem) => void;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
+
+function containsDragHandle(content: ReactNode, dragHandle: ReactNode): boolean {
+	let found = false;
+	Children.forEach(content, (child) => {
+		found ||= child === dragHandle || (isValidElement<{ children?: ReactNode }>(child) && containsDragHandle(child.props.children, dragHandle));
+	});
+	return found;
+}
 
 // SAFETY: This adapter preserves BaseControl's runtime props while exposing its accepted children shape.
 const TypedBaseControl = BaseControl as (props: ComponentProps<typeof BaseControl> & { children?: ReactNode }) => ReactNode;
@@ -80,6 +91,7 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 		className,
 		itemClassName,
 		itemContainerClassName,
+		dividers = true,
 		onAfterItemRemove,
 		hidden,
 		...rest
@@ -122,36 +134,56 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 				label={getListLabel(label)}
 				className={clsx(
 					'es:flex es:flex-col es:[--es-uic-reorder-radius:var(--es-radius-4)]',
+					!dividers && 'es:overridable:gap-2',
 					'es:[&>[data-reorderable-row]:nth-child(1_of_[data-reorderable-row])]:[--es-uic-reorder-top-radius:var(--es-radius-8)]',
 					'es:[&>[data-reorderable-row]:nth-last-child(1_of_[data-reorderable-row])]:[--es-uic-reorder-bottom-radius:var(--es-radius-8)]',
 					itemContainerClassName,
 				)}
 				onReorder={onChange}
-				dividers
+				dividers={dividers}
 				itemControlsPlacement='custom'
-				insetGrip={itemControlsPlacement !== 'leading'}
 				getItemMenuOptions={itemMenuOptions && (({ item }, index) => itemMenuOptions(getItemContext(item, index)))}
 			>
-				{({ item }, index, dragging, controls) => (
-					<div
-						className={clsx(
-							'es:overridable:min-h-38',
-							dragging &&
-								'es:rounded-t-(--es-uic-reorder-top-radius,var(--es-radius-4)) es:rounded-b-(--es-uic-reorder-bottom-radius,var(--es-radius-4)) es:bg-color-900/6 es:inset-ring es:inset-ring-color-500 es:forced-colors:outline es:forced-colors:outline-[Highlight]',
-							itemControlsPlacement !== 'custom' && 'es:flex es:items-center es:gap-4',
-							itemClassName,
-						)}
-					>
-						{itemControlsPlacement === 'custom' && children(getItemContext(item, index), controls)}
-						{itemControlsPlacement !== 'custom' && (
-							<>
-								{itemControlsPlacement === 'leading' && controls.dragHandle}
-								<div className='es:min-w-0 es:grow'>{children(getItemContext(item, index), {})}</div>
-								{itemControlsPlacement !== 'leading' && controls.dragHandle}
-							</>
-						)}
-					</div>
-				)}
+				{({ item }, index, dragging, controls) => {
+					const { dragHandle } = controls;
+					const content = children(getItemContext(item, index), controls);
+					const manuallyPlaced = itemControlsPlacement === 'custom' || (Boolean(dragHandle) && containsDragHandle(content, dragHandle));
+					let rowContent = content;
+					let needsOuterHandle = !manuallyPlaced;
+
+					if (needsOuterHandle && !itemControlsPlacement && isValidElement<ComponentProps<typeof DraggableListItem>>(content) && content.type === DraggableListItem) {
+						rowContent = cloneElement(content, {
+							children: (
+								<>
+									{dragHandle}
+									{content.props.children}
+								</>
+							),
+						});
+						needsOuterHandle = false;
+					}
+
+					return (
+						<div
+							className={clsx(
+								'es:overridable:min-h-38',
+								dragging &&
+									'es:rounded-t-(--es-uic-reorder-top-radius,var(--es-radius-4)) es:rounded-b-(--es-uic-reorder-bottom-radius,var(--es-radius-4)) es:bg-color-900/6 es:inset-ring es:inset-ring-color-500 es:forced-colors:outline es:forced-colors:outline-[Highlight]',
+								needsOuterHandle && 'es:flex es:items-center es:gap-4',
+								itemClassName,
+							)}
+						>
+							{!needsOuterHandle && rowContent}
+							{needsOuterHandle && (
+								<>
+									{itemControlsPlacement === 'leading' && dragHandle}
+									<div className='es:min-w-0 es:grow'>{rowContent}</div>
+									{itemControlsPlacement !== 'leading' && dragHandle}
+								</>
+							)}
+						</div>
+					);
+				}}
 			</ReorderableGrid>
 		</TypedBaseControl>
 	);

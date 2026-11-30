@@ -10,6 +10,9 @@ import { Menu, MenuItem, MenuSeparator } from '../menu/menu';
 
 export const getListLabel = (label: ReactNode) => (isString(label) && label ? label : __('Reorderable items', 'eightshift-ui-components'));
 
+export const rowMenuVisibilityClass =
+	'es:group-hover/reorderable-row:opacity-100! es:group-[:focus-within]/reorderable-row:opacity-100! es:has-aria-expanded:opacity-100! es:motion-safe:transition-opacity es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!';
+
 const interactiveDragOrigins =
 	'a[href], button, input, select, textarea, label, summary, [contenteditable]:not([contenteditable="false"]), [tabindex], [role="button"], [role="link"], [role="switch"], [role="checkbox"], [role="radio"], [role="slider"], [role="textbox"], [role="combobox"], [role="spinbutton"], [role="menuitem"], [data-no-row-drag]';
 
@@ -26,7 +29,6 @@ const RowControls = ({
 	move,
 	moveMenuInItem,
 	menuOptions,
-	insetGrip,
 	alwaysShowDragHandle,
 	children,
 }: {
@@ -36,7 +38,6 @@ const RowControls = ({
 	move?: { up?: () => void; down?: () => void };
 	moveMenuInItem?: boolean;
 	menuOptions?: ReactNode;
-	insetGrip?: boolean;
 	alwaysShowDragHandle?: boolean;
 	children: (controls: ListItemControls) => ReactNode;
 }) => {
@@ -76,28 +77,25 @@ const RowControls = ({
 		</Menu>
 	);
 	const dragHandle = (
-		<span className={clsx('es:flex es:shrink-0 es:items-center', selecting && 'es:hidden!')}>
-			{!moveMenuInItem && moveMenu}
-			<span className={clsx(insetGrip && 'es:relative es:h-32 es:w-0 es:focus-within:w-24')}>
-				<ButtonContext.Provider value={buttonContext}>
-					<Button
-						hidden={selecting}
-						slot='drag'
-						data-row-drag-handle
-						aria-label={`${__('Reorder', 'eightshift-ui-components')}: ${label}`}
-						isDisabled={dragDisabled}
-						className={clsx(
-							'es:grid es:size-32 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-6 es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-16',
-							insetGrip && 'es:absolute es:inset-s-full es:w-12! es:focus:inset-s-0 es:focus:w-24!',
-							'es:group-focus-within/reorderable-row:opacity-100! es:group-hover/reorderable-row:opacity-100! es:focus:opacity-100! es:motion-safe:transition-opacity',
-							!alwaysShowDragHandle && moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
-							!alwaysShowDragHandle && !moveMenuInItem && 'es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!',
-						)}
-					>
-						{reorderGrabberV}
-					</Button>
-				</ButtonContext.Provider>
-			</span>
+		<span className={clsx('es:flex es:shrink-0 es:items-center es:gap-4', selecting && 'es:hidden!')}>
+			<ButtonContext.Provider value={buttonContext}>
+				<Button
+					hidden={selecting}
+					slot='drag'
+					data-row-drag-handle
+					aria-label={`${__('Reorder', 'eightshift-ui-components')}: ${label}`}
+					isDisabled={dragDisabled}
+					className={clsx(
+						'es:grid es:size-32 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-6 es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-16',
+						'es:group-focus-within/reorderable-row:opacity-100! es:group-hover/reorderable-row:opacity-100! es:focus:opacity-100! es:motion-safe:transition-opacity',
+						!alwaysShowDragHandle && moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
+						!alwaysShowDragHandle && !moveMenuInItem && 'es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!',
+					)}
+				>
+					{reorderGrabberV}
+				</Button>
+			</ButtonContext.Provider>
+			{!moveMenuInItem && moveMenu && <span className={rowMenuVisibilityClass}>{moveMenu}</span>}
 		</span>
 	);
 	const selectionCheckbox = selecting && (
@@ -129,7 +127,6 @@ type ReorderableGridProps<Item> = {
 	onReorder: (items: Item[]) => void;
 	enteringItem?: Item;
 	moveMenuInItem?: boolean;
-	insetGrip?: boolean;
 	alwaysShowDragHandle?: boolean;
 	itemControlsPlacement?: ItemControlsPlacement;
 	selection?: { keys: Set<Key>; onChange: (selection: Selection) => void };
@@ -147,7 +144,6 @@ export const ReorderableGrid = <Item extends object>({
 	onReorder,
 	enteringItem,
 	moveMenuInItem,
-	insetGrip,
 	alwaysShowDragHandle,
 	itemControlsPlacement = 'leading',
 	selection,
@@ -319,7 +315,6 @@ export const ReorderableGrid = <Item extends object>({
 										dragDisabled={isDragDisabled?.(row.id)}
 										moveMenuInItem={moveMenuInItem}
 										menuOptions={getItemMenuOptions?.(row, index)}
-										insetGrip={insetGrip}
 										alwaysShowDragHandle={alwaysShowDragHandle}
 										move={
 											!selection && rows.length > 1 && !isDragDisabled?.(row.id)
