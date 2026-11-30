@@ -351,6 +351,7 @@ const badgePositions: Alignment[] = ['top left', 'top right', 'bottom left', 'bo
 function AlignmentPickerExample() {
 	const [contentPosition, setContentPosition] = useState<Alignment>('center center');
 	const [badgePosition, setBadgePosition] = useState<Alignment>('top right');
+	const [focalPoint, setFocalPoint] = useState({ x: 50, y: 50 });
 
 	return (
 		<VStack>
@@ -365,8 +366,14 @@ function AlignmentPickerExample() {
 				value={badgePosition}
 				onChange={(value) => setBadgePosition(badgePositions.find((position) => position === value) ?? 'top right')}
 			/>
+			<OptionPicker.Point
+				label='Image focal point'
+				aria-label='Image focal point'
+				value={focalPoint}
+				onChange={setFocalPoint}
+			/>
 			<p>
-				Cover text: {contentPosition}. Featured badge: {badgePosition}.
+				Cover text: {contentPosition}. Featured badge: {badgePosition}. Focal point: {focalPoint.x}, {focalPoint.y}.
 			</p>
 		</VStack>
 	);

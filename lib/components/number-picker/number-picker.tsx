@@ -55,6 +55,8 @@ type NumberPickerProps = SharedNumberFieldProps &
 		inline?: boolean;
 		/** If `true`, the number picker does not change value when scrolling. Defaults to `false`. */
 		noScrollToChange?: boolean;
+		/** Hide the increment and decrement buttons without disabling keyboard stepping. */
+		hideStepper?: boolean;
 		/** Determines the input field size. Defaults to `'default'`. */
 		size?: InputSize;
 		className?: string;
@@ -96,6 +98,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 		children,
 		inline,
 		noScrollToChange = false,
+		hideStepper,
 		size = 'default',
 		className,
 		hidden,
@@ -135,7 +138,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{prefix ? (
 							<span
 								slot='prefix'
-								className='es:mr-4 es:-translate-y-px es:leading-none es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
+								className='es:me-4 es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
 							>
 								{prefix}
 							</span>
@@ -157,13 +160,13 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 								'es:group-focus-within:pointer-events-auto es:group-focus-within:visible es:group-focus-within:w-18 es:group-focus-within:opacity-100',
 								'es:group-hover:pointer-events-auto es:group-hover:visible es:group-hover:w-18 es:group-hover:opacity-100',
 							)}
-							hidden={disabled || readOnly}
+							hidden={hideStepper || disabled || readOnly}
 							vertical
 						>
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
+									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-12! es:icon:stroke-2',
 									size === 'small' ? 'es:h-12' : 'es:h-14',
 								)}
 								slot='increment'
@@ -172,7 +175,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-[0.65rem] es:icon:stroke-2',
+									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-12! es:icon:stroke-2',
 									size === 'small' ? 'es:h-12' : 'es:h-14',
 								)}
 								slot='decrement'
@@ -183,7 +186,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{suffix ? (
 							<span
 								slot='suffix'
-								className='es:ml-4 es:-translate-y-px es:leading-none es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
+								className='es:ms-4 es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
 							>
 								{suffix}
 							</span>

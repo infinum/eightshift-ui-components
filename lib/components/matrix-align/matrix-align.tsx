@@ -5,8 +5,10 @@ import { RadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { Icon } from '../../icons/internal';
 import { camelCase, upperFirst } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
+import { fieldFocus, fieldSurface } from '../input-field/styles';
 import { Popover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
+import { sliderThumbSurface } from '../slider/styles';
 import type { Prettify } from '../../utilities/types';
 
 type MatrixSize = '3x3' | '2x2';
@@ -96,7 +98,7 @@ const TypedTriggeredPopover = Popover.WithTrigger as (props: {
 		'aria-label'?: string;
 		tooltip?: ReactNode;
 	};
-	wrapperClassName?: string;
+	showArrow?: boolean;
 }) => ReactNode;
 
 /**
@@ -123,7 +125,9 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 	}
 
 	const sizeOptions = allSizeOptions.filter(({ availableOn }) => availableOn.includes(size));
-	const currentItemLabel = sizeOptions.find(({ value: itemValue }) => itemValue === value)?.label;
+	const selectedIndex = sizeOptions.findIndex(({ value: itemValue }) => itemValue === value);
+	const currentItemLabel = sizeOptions[selectedIndex]?.label;
+	const columns = size === '2x2' ? 2 : 3;
 
 	let triggerTooltip: ReactNode = currentItemLabel;
 
@@ -145,20 +149,32 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 			inline
 		>
 			<TypedTriggeredPopover
+				showArrow
 				triggerButtonIcon={<Icon icon={`position${size}${upperFirst(camelCase(value))}`} />}
 				triggerButtonProps={{
-					'aria-label': ariaLabel,
+					'aria-label': ariaLabel ?? (isStringValue(label) ? label : __('Position', 'eightshift-ui-components')),
 					tooltip: triggerTooltip,
 				}}
-				wrapperClassName='es:from-gray-400/30 es:to-gray-400/30 es:p-2'
 			>
-				<div className='es:rounded-t-12 es:rounded-b-6 es:bg-color-100/60 es:inset-ring es:inset-ring-color-1200/3'>
+				<div
+					data-alignment-surface=''
+					className={clsx(fieldSurface, 'es:p-6')}
+					onPointerMove={(event) => {
+						const surface = event.currentTarget;
+						if (!surface.hasPointerCapture(event.pointerId)) return;
+						const target = surface.ownerDocument
+							.elementsFromPoint(event.clientX, event.clientY)
+							.find((element) => element.hasAttribute('data-alignment-position') && surface.contains(element));
+						const next = target?.getAttribute('data-alignment-position');
+						if (next && next !== value) onChange(next);
+					}}
+				>
 					<RadioGroup
 						aria-label={isStringValue(tooltip) ? tooltip : __('Position', 'eightshift-ui-components')}
 						value={value}
 						onChange={onChange}
 						orientation='horizontal'
-						className={clsx('es:mx-auto es:grid es:w-fit es:gap-4', size === '2x2' && 'es:grid-cols-2 es:p-20', size === '3x3' && 'es:grid-cols-3 es:p-12')}
+						className={clsx('es:relative es:grid', size === '2x2' && 'es:grid-cols-2', size === '3x3' && 'es:grid-cols-3')}
 					>
 						{sizeOptions.map(({ value: itemValue, label: itemLabel }) => (
 							<RadioField
@@ -169,17 +185,38 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 								className='es:contents'
 							>
 								<RadioButton
-									className={({ isSelected }) =>
-										clsx(
-											'es:size-24 es:rounded-4 es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
-											isSelected &&
-												'es:rounded-12 es:bg-color-900 es:bg-linear-to-b es:from-color-1100/5 es:from-25% es:to-color-1100/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-color-100/25 es:inset-ring-color-1100',
-											!isSelected && 'es:bg-gray-400 es:inset-ring-gray-500/20 es:hover:rounded-6 es:hover:bg-gray-500 es:focus-visible:rounded-8 es:pressed:rounded-12',
+									data-alignment-position={itemValue}
+									className={clsx('es:group es:grid es:size-36 es:cursor-pointer es:place-items-center es:rounded-8', fieldFocus)}
+								>
+									{({ isSelected }) =>
+										!isSelected && (
+											<span
+												aria-hidden='true'
+												className='es:size-6 es:rounded-full es:bg-gray-900 es:group-hover:bg-color-1100 es:forced-colors:bg-[CanvasText]'
+											/>
 										)
 									}
-								/>
+								</RadioButton>
 							</RadioField>
 						))}
+						{selectedIndex >= 0 && (
+							<span
+								aria-hidden='true'
+								className={clsx(
+									sliderThumbSurface(false),
+									'es:absolute es:-translate-1/2 es:touch-none es:active:cursor-grabbing es:rtl:translate-x-1/2',
+									'es:motion-safe:transition-[inset-inline-start,top] es:motion-safe:duration-150 es:motion-safe:ease-out',
+								)}
+								style={{
+									insetInlineStart: `${(((selectedIndex % columns) + 0.5) / columns) * 100}%`,
+									top: `${((Math.floor(selectedIndex / columns) + 0.5) / columns) * 100}%`,
+								}}
+								onPointerDown={(event) => {
+									if (!event.isPrimary || event.button !== 0) return;
+									event.currentTarget.closest('[data-alignment-surface]')?.setPointerCapture(event.pointerId);
+								}}
+							/>
+						)}
 					</RadioGroup>
 				</div>
 
