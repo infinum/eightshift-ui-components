@@ -292,281 +292,270 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 
 	return (
 		<div className='es:w-full es:space-y-10'>
-			<ControlGroup>
-				<ControlGroup.Item>
-					<button
-						className={clsx(
-							'es:mx-auto es:block es:h-160 es:rounded-8 es:border es:border-gray-400 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
-							'es:mb-8',
-							squarePreview ? 'es:w-160' : 'es:w-full',
-						)}
-						style={{ background: outputGradient ? `${outputGradient}, ${checkerboard}` : checkerboard }}
-						onClick={() => setSquarePreview((previousValue) => !previousValue)}
-						aria-label={__('Toggle preview size', 'eightshift-ui-components')}
-					/>
+			<ControlGroup dividers>
+				<button
+					className={clsx(
+						'es:mx-auto es:block es:h-160 es:rounded-8 es:border es:border-gray-400 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
+						'es:mb-8',
+						squarePreview ? 'es:w-160' : 'es:w-full',
+					)}
+					style={{ background: outputGradient ? `${outputGradient}, ${checkerboard}` : checkerboard }}
+					onClick={() => setSquarePreview((previousValue) => !previousValue)}
+					aria-label={__('Toggle preview size', 'eightshift-ui-components')}
+				/>
 
-					<Slider<number[]>
-						aria-label={__('Stop positions', 'eightshift-ui-components')}
-						className='es:px-12 es:pt-4 es:pb-24'
-						minValue={0}
-						maxValue={100}
-						step={1}
-						formatOptions={{ style: 'unit', unit: 'percent' }}
-						value={stopPositions}
-						onChange={(nextValue) => {
-							setGradientData({
-								...gradientData,
-								stops: stops.map((stop, index) => ({
-									...stop,
-									offset: { value: nextValue[index], unit: '%' },
-								})),
-							});
-						}}
-					>
-						<SliderTrack className='es:relative es:isolate es:h-32'>
-							<div
-								aria-hidden='true'
-								className='es:pointer-events-none es:absolute es:inset-0 es:rounded-8 es:inset-ring es:inset-ring-black/20 es:forced-colors:outline es:forced-colors:outline-[CanvasText]'
-								style={{ background: stopBackground }}
-							/>
-							{stops.map(({ color }, index) => (
-								<SliderThumb
-									key={index}
-									index={index}
-									aria-label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(index + 1))}
-									className={clsx(
-										'es:group es:top-full es:z-10 es:grid es:h-22 es:min-w-24 es:cursor-grab es:place-items-center es:rounded-6 es:bg-canvas es:px-4 es:text-12 es:font-medium es:text-gray-1400 es:tabular-nums es:shadow-xs es:inset-ring es:inset-ring-gray-400 es:focus-visible:z-20 es:forced-colors:border es:dragging:z-20 es:dragging:cursor-grabbing',
-										fieldFocus,
-									)}
-								>
-									<span
-										aria-hidden='true'
-										className='es:absolute es:inset-x-2 es:top-2 es:h-3 es:rounded-full'
-										style={{ background: `linear-gradient(${color}, ${color}), ${checkerboard}` }}
-									/>
-									<span
-										aria-hidden='true'
-										className='es:pt-3'
-									>
-										{index + 1}
-									</span>
-									<span
-										aria-hidden='true'
-										className='es:pointer-events-none es:absolute es:bottom-full es:mb-4 es:hidden es:rounded-6 es:bg-canvas es:px-6 es:py-2 es:shadow-sm es:group-hover:block es:group-focus-visible:block es:group-dragging:block'
-									>
-										{Math.round(stopPositions[index] ?? 0)}%
-									</span>
-								</SliderThumb>
-							))}
-						</SliderTrack>
-					</Slider>
-
-					<List.Editable<GradientStop>
-						label={__('Gradient stops', 'eightshift-ui-components')}
-						icon={gradientStop}
-						items={stops}
-						minItems={2}
-						noExpandAllButton
-						noDuplicateButton
-						addDefaultItem={{ color: '#000000FF' }}
-						addButton={({ addItem, disabled }) => (
-							<Button
-								type='primary'
-								icon={add}
-								aria-label={__('Add stop', 'eightshift-ui-components')}
-								disabled={disabled}
-								onPress={() => addItem()}
-							/>
-						)}
-						onChange={(items) => {
-							// Reordering moves colors between positions; adding, removing and editing keep their own offsets.
-							const reordered = items.length === stops.length && items.every((stop) => stops.includes(stop));
-							setGradientData({
-								...gradientData,
-								stops: reordered ? items.map(({ color }, index) => ({ ...stops[index], color })) : items,
-							});
-						}}
-					>
-						{({ color, updateData, itemIndex }) => (
-							<RepeaterItem
-								label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(itemIndex + 1))}
-								subtitle={color}
-								icon={<ColorSwatch color={color} />}
-								flat
-								headerClassName='es:bg-transparent es:bg-none es:inset-ring-0 es:inset-shadow-none'
+				<Slider<number[]>
+					aria-label={__('Stop positions', 'eightshift-ui-components')}
+					className='es:px-12 es:pt-4 es:pb-24'
+					minValue={0}
+					maxValue={100}
+					step={1}
+					formatOptions={{ style: 'unit', unit: 'percent' }}
+					value={stopPositions}
+					onChange={(nextValue) => {
+						setGradientData({
+							...gradientData,
+							stops: stops.map((stop, index) => ({
+								...stop,
+								offset: { value: nextValue[index], unit: '%' },
+							})),
+						});
+					}}
+				>
+					<SliderTrack className='es:relative es:isolate es:h-32'>
+						<div
+							aria-hidden='true'
+							className='es:pointer-events-none es:absolute es:inset-0 es:rounded-8 es:inset-ring es:inset-ring-black/20 es:forced-colors:outline es:forced-colors:outline-[CanvasText]'
+							style={{ background: stopBackground }}
+						/>
+						{stops.map(({ color }, index) => (
+							<SliderThumb
+								key={index}
+								index={index}
+								aria-label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(index + 1))}
+								className={clsx(
+									'es:group es:top-full es:z-10 es:grid es:h-22 es:min-w-24 es:cursor-grab es:place-items-center es:rounded-6 es:bg-canvas es:px-4 es:text-12 es:font-medium es:text-gray-1400 es:tabular-nums es:shadow-xs es:inset-ring es:inset-ring-gray-400 es:focus-visible:z-20 es:forced-colors:border es:dragging:z-20 es:dragging:cursor-grabbing',
+									fieldFocus,
+								)}
 							>
-								<SolidColorPicker
-									value={color}
-									onChange={(nextColor) => updateData({ color: nextColor ?? color })}
-									allowTransparency
-									outputFormat='rgba'
+								<span
+									aria-hidden='true'
+									className='es:absolute es:inset-x-2 es:top-2 es:h-3 es:rounded-full'
+									style={{ background: `linear-gradient(${color}, ${color}), ${checkerboard}` }}
 								/>
-							</RepeaterItem>
-						)}
-					</List.Editable>
-				</ControlGroup.Item>
+								<span
+									aria-hidden='true'
+									className='es:pt-3'
+								>
+									{index + 1}
+								</span>
+								<span
+									aria-hidden='true'
+									className='es:pointer-events-none es:absolute es:bottom-full es:mb-4 es:hidden es:rounded-6 es:bg-canvas es:px-6 es:py-2 es:shadow-sm es:group-hover:block es:group-focus-visible:block es:group-dragging:block'
+								>
+									{Math.round(stopPositions[index] ?? 0)}%
+								</span>
+							</SliderThumb>
+						))}
+					</SliderTrack>
+				</Slider>
+
+				<List.Editable<GradientStop>
+					label={__('Gradient stops', 'eightshift-ui-components')}
+					icon={gradientStop}
+					items={stops}
+					minItems={2}
+					noExpandAllButton
+					noDuplicateButton
+					addDefaultItem={{ color: '#000000FF' }}
+					addButton={({ addItem, disabled }) => (
+						<Button
+							type='primary'
+							icon={add}
+							aria-label={__('Add stop', 'eightshift-ui-components')}
+							disabled={disabled}
+							onPress={() => addItem()}
+						/>
+					)}
+					onChange={(items) => {
+						// Reordering moves colors between positions; adding, removing and editing keep their own offsets.
+						const reordered = items.length === stops.length && items.every((stop) => stops.includes(stop));
+						setGradientData({
+							...gradientData,
+							stops: reordered ? items.map(({ color }, index) => ({ ...stops[index], color })) : items,
+						});
+					}}
+				>
+					{({ color, updateData, itemIndex }) => (
+						<RepeaterItem
+							label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(itemIndex + 1))}
+							subtitle={color}
+							icon={<ColorSwatch color={color} />}
+							flat
+							headerClassName='es:bg-transparent es:bg-none es:inset-ring-0 es:inset-shadow-none'
+						>
+							<SolidColorPicker
+								value={color}
+								onChange={(nextColor) => updateData({ color: nextColor ?? color })}
+								allowTransparency
+								outputFormat='rgba'
+							/>
+						</RepeaterItem>
+					)}
+				</List.Editable>
 			</ControlGroup>
 
-			<ControlGroup>
-				<ControlGroup.Item>
-					<PickerButtons
-						label={__('Type', 'eightshift-ui-components')}
-						icon={multiple}
-						value={gradientType}
-						onChange={(nextType) => {
-							if (isGradientType(nextType)) {
-								onChange(getGradientResult({ stops }, nextType));
-							}
-						}}
-						options={gradientTypes}
-						inline
-					/>
-				</ControlGroup.Item>
-
-				<ControlGroup.Item hidden={gradientType !== 'linear'}>
-					<NumberPicker
-						inline
-						icon={angle}
-						label={__('Angle', 'eightshift-ui-components')}
-						min={0}
-						max={360}
-						step={1}
-						value={gradientData.orientation?.type === 'angular' ? Number(gradientData.orientation.value.value) : undefined}
-						onChange={(nextAngle) => {
-							setGradientData({
-								...gradientData,
-								orientation: { type: 'angular', value: { value: nextAngle, unit: 'deg' } },
-							});
-						}}
-						suffix='°'
-						size='medium'
-						className='es:grow'
-						placeholder={String(
-							linearDirections.find(({ value }) => value === (gradientData.orientation?.type === 'directional' ? gradientData.orientation.value : undefined))?.valueDegrees ?? '',
-						)}
-					>
-						<Menu
-							triggerIcon={sliders}
-							triggerProps={{
-								tooltip: __('Presets', 'eightshift-ui-components'),
-								slot: null,
-							}}
-							keepOpen
-						>
-							{linearDirections.map(({ label, value, iconClass }) => (
-								<MenuItem
-									key={value}
-									icon={<div className={clsx('es:size-20 es:rounded-4 es:from-gray-1100 es:to-gray-300', iconClass)} />}
-									onClick={() => {
-										setGradientData({
-											...gradientData,
-											orientation: { type: 'directional', value },
-										});
-									}}
-								>
-									{label}
-								</MenuItem>
-							))}
-						</Menu>
-					</NumberPicker>
-				</ControlGroup.Item>
-
-				<ControlGroup.Item hidden={gradientType !== 'radial'}>
-					<PickerButtons
-						label={__('Shape', 'eightshift-ui-components')}
-						icon={
-							/* oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name. */
-							genericShapesAlt
+			<ControlGroup dividers>
+				<PickerButtons
+					label={__('Type', 'eightshift-ui-components')}
+					icon={multiple}
+					value={gradientType}
+					onChange={(nextType) => {
+						if (isGradientType(nextType)) {
+							onChange(getGradientResult({ stops }, nextType));
 						}
-						inline
-						options={[
-							{ label: __('Circle', 'eightshift-ui-components'), value: 'circle' },
-							{ label: __('Ellipse', 'eightshift-ui-components'), value: 'ellipse' },
-						]}
-						value={gradientData['shape']}
-						onChange={(nextValue) => {
-							if (isGradientForm(nextValue)) {
-								setGradientData({
-									...gradientData,
-									'shape': nextValue,
-								});
-							}
+					}}
+					options={gradientTypes}
+					inline
+				/>
+
+				<NumberPicker
+					hidden={gradientType !== 'linear'}
+					inline
+					icon={angle}
+					label={__('Angle', 'eightshift-ui-components')}
+					min={0}
+					max={360}
+					step={1}
+					value={gradientData.orientation?.type === 'angular' ? Number(gradientData.orientation.value.value) : undefined}
+					onChange={(nextAngle) => {
+						setGradientData({
+							...gradientData,
+							orientation: { type: 'angular', value: { value: nextAngle, unit: 'deg' } },
+						});
+					}}
+					suffix='°'
+					size='medium'
+					className='es:grow'
+					placeholder={String(
+						linearDirections.find(({ value }) => value === (gradientData.orientation?.type === 'directional' ? gradientData.orientation.value : undefined))?.valueDegrees ?? '',
+					)}
+				>
+					<Menu
+						triggerIcon={sliders}
+						triggerProps={{
+							tooltip: __('Presets', 'eightshift-ui-components'),
+							slot: null,
 						}}
-					/>
-				</ControlGroup.Item>
+						keepOpen
+					>
+						{linearDirections.map(({ label, value, iconClass }) => (
+							<MenuItem
+								key={value}
+								icon={<div className={clsx('es:size-20 es:rounded-4 es:from-gray-1100 es:to-gray-300', iconClass)} />}
+								onClick={() => {
+									setGradientData({
+										...gradientData,
+										orientation: { type: 'directional', value },
+									});
+								}}
+							>
+								{label}
+							</MenuItem>
+						))}
+					</Menu>
+				</NumberPicker>
 
-				<ControlGroup.Item hidden={gradientType !== 'radial'}>
-					<MatrixAlign
-						icon={centerPoint}
-						label={__('Center point', 'eightshift-ui-components')}
-						value={toMatrixAlignValue(radialPosition?.x?.value, radialPosition?.y?.value)}
-						onChange={(nextPosition) => {
-							const { x, y } = parseMatrixAlignValue(nextPosition);
-
+				<PickerButtons
+					hidden={gradientType !== 'radial'}
+					label={__('Shape', 'eightshift-ui-components')}
+					icon={
+						/* oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name. */
+						genericShapesAlt
+					}
+					inline
+					options={[
+						{ label: __('Circle', 'eightshift-ui-components'), value: 'circle' },
+						{ label: __('Ellipse', 'eightshift-ui-components'), value: 'ellipse' },
+					]}
+					value={gradientData['shape']}
+					onChange={(nextValue) => {
+						if (isGradientForm(nextValue)) {
 							setGradientData({
 								...gradientData,
-								position: {
-									x: { type: 'keyword', value: x },
-									y: { type: 'keyword', value: y },
-								},
+								'shape': nextValue,
 							});
-						}}
-					/>
-				</ControlGroup.Item>
+						}
+					}}
+				/>
 
-				<ControlGroup.Item hidden={gradientType !== 'conic'}>
-					<NumberPicker
-						inline
-						icon={angle}
-						label={__('Angle', 'eightshift-ui-components')}
-						min={0}
-						max={360}
-						step={1}
-						value={parseInt(gradientData.angle?.replace('deg', '') ?? '0', 10)}
-						onChange={(nextValue) => {
-							setGradientData({
-								...gradientData,
-								angle: `${nextValue}deg`,
-							});
-						}}
-						size='medium'
-						suffix='°'
-					/>
-				</ControlGroup.Item>
+				<MatrixAlign
+					hidden={gradientType !== 'radial'}
+					icon={centerPoint}
+					label={__('Center point', 'eightshift-ui-components')}
+					value={toMatrixAlignValue(radialPosition?.x?.value, radialPosition?.y?.value)}
+					onChange={(nextPosition) => {
+						const { x, y } = parseMatrixAlignValue(nextPosition);
 
-				<ControlGroup.Item hidden={gradientType !== 'conic'}>
-					<MatrixAlign
-						icon={centerPoint}
-						label={__('Center point', 'eightshift-ui-components')}
-						value={(() => {
-							const [x = 'center', y = 'center'] = conicPosition.split(' ');
+						setGradientData({
+							...gradientData,
+							position: {
+								x: { type: 'keyword', value: x },
+								y: { type: 'keyword', value: y },
+							},
+						});
+					}}
+				/>
 
-							return toMatrixAlignValue(x, y);
-						})()}
-						onChange={(nextValue) => {
-							const { x, y } = parseMatrixAlignValue(nextValue);
+				<NumberPicker
+					hidden={gradientType !== 'conic'}
+					inline
+					icon={angle}
+					label={__('Angle', 'eightshift-ui-components')}
+					min={0}
+					max={360}
+					step={1}
+					value={parseInt(gradientData.angle?.replace('deg', '') ?? '0', 10)}
+					onChange={(nextValue) => {
+						setGradientData({
+							...gradientData,
+							angle: `${nextValue}deg`,
+						});
+					}}
+					size='medium'
+					suffix='°'
+				/>
 
-							setGradientData({
-								...gradientData,
-								position: `${x} ${y}`,
-							});
-						}}
-					/>
-				</ControlGroup.Item>
+				<MatrixAlign
+					hidden={gradientType !== 'conic'}
+					icon={centerPoint}
+					label={__('Center point', 'eightshift-ui-components')}
+					value={(() => {
+						const [x = 'center', y = 'center'] = conicPosition.split(' ');
 
-				<ControlGroup.Item>
-					<Toggle
-						checked={Boolean(gradientData.repeating)}
-						onChange={(nextValue) => {
-							setGradientData({
-								...gradientData,
-								repeating: nextValue,
-							});
-						}}
-						label={__('Repeating', 'eightshift-ui-components')}
-						icon={gradientRepeat}
-					/>
-				</ControlGroup.Item>
+						return toMatrixAlignValue(x, y);
+					})()}
+					onChange={(nextValue) => {
+						const { x, y } = parseMatrixAlignValue(nextValue);
+
+						setGradientData({
+							...gradientData,
+							position: `${x} ${y}`,
+						});
+					}}
+				/>
+
+				<Toggle
+					checked={Boolean(gradientData.repeating)}
+					onChange={(nextValue) => {
+						setGradientData({
+							...gradientData,
+							repeating: nextValue,
+						});
+					}}
+					label={__('Repeating', 'eightshift-ui-components')}
+					icon={gradientRepeat}
+				/>
 			</ControlGroup>
 		</div>
 	);
