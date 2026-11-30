@@ -5,14 +5,17 @@ import type { Prettify } from '../../utilities/types';
 
 type NoticeType = 'info' | 'success' | 'warning' | 'error' | 'placeholder' | 'default';
 
-type NoticeStyle = {
-	icon?: ReactNode;
-	className: string;
-	iconColorClassName: string;
-	textColorClassName: string;
-	subtitleColorClassName: string;
-	selectionClassName: string;
-};
+const noticeStyles = {
+	info: { icon: info, className: 'es:[--es-uic-notice-accent:var(--es-uic-status-blue-700)] es:[--es-uic-notice-tint:var(--es-uic-status-blue-100)]' },
+	success: { icon: checkSquare, className: 'es:[--es-uic-notice-accent:var(--es-uic-status-green-700)] es:[--es-uic-notice-tint:var(--es-uic-status-green-100)]' },
+	warning: { icon: warning, className: 'es:[--es-uic-notice-accent:var(--es-uic-status-orange-700)] es:[--es-uic-notice-tint:var(--es-uic-status-orange-100)]' },
+	error: { icon: errorCircle, className: 'es:[--es-uic-notice-accent:var(--es-uic-status-red-700)] es:[--es-uic-notice-tint:var(--es-uic-status-red-100)]' },
+	placeholder: { icon: componentGeneric, className: 'es:[--es-uic-notice-accent:var(--es-uic-status-indigo-700)] es:[--es-uic-notice-tint:var(--es-uic-status-indigo-100)]' },
+	default: {
+		icon: undefined,
+		className: 'es:[--es-uic-notice-accent:var(--es-uic-gray-1300)] es:[--es-uic-notice-tint:light-dark(var(--es-uic-gray-200),var(--es-uic-gray-400))]',
+	},
+} satisfies Record<NoticeType, { icon?: ReactNode; className: string }>;
 
 type NoticeProps = {
 	/** Icon to display within the notice. */
@@ -51,111 +54,36 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 		return null;
 	}
 
-	const styles = {
-		info: {
-			icon: info,
-			className: 'es:inset-ring-blue-600/15 es:shadow-blue-800/5 es:from-blue-400/2 es:to-blue-600/5 es:inset-shadow-blue-500/10',
-			iconColorClassName: 'es:text-status-blue-600',
-			textColorClassName: 'es:text-status-blue-600',
-			subtitleColorClassName: 'es:text-status-blue-950/55',
-			selectionClassName: 'es:selection:bg-status-blue-100 es:selection:text-status-blue-700',
-		},
-		success: {
-			icon: checkSquare,
-			className: 'es:inset-ring-green-800/15 es:shadow-green-800/5 es:from-green-400/2 es:to-green-600/5 es:inset-shadow-green-500/10',
-			iconColorClassName: 'es:text-status-green-600',
-			textColorClassName: 'es:text-status-green-600',
-			subtitleColorClassName: 'es:text-status-green-950/55',
-			selectionClassName: 'es:selection:bg-status-green-100 es:selection:text-status-green-700',
-		},
-		warning: {
-			icon: warning,
-			className: 'es:inset-ring-orange-800/15 es:shadow-orange-800/5 es:from-orange-400/2 es:to-orange-600/5 es:inset-shadow-orange-500/10',
-			iconColorClassName: 'es:text-status-orange-600',
-			textColorClassName: 'es:text-status-orange-600',
-			subtitleColorClassName: 'es:text-status-orange-950/55',
-			selectionClassName: 'es:selection:bg-status-orange-100 es:selection:text-status-orange-700',
-		},
-		error: {
-			icon: errorCircle,
-			className: 'es:inset-ring-red-800/15 es:shadow-red-800/5 es:from-red-400/2 es:to-red-600/5 es:inset-shadow-red-500/10',
-			iconColorClassName: 'es:text-status-red-600',
-			textColorClassName: 'es:text-status-red-700',
-			subtitleColorClassName: 'es:text-status-red-950/55',
-			selectionClassName: 'es:selection:bg-status-red-100 es:selection:text-status-red-700',
-		},
-		placeholder: {
-			icon: componentGeneric,
-			className: 'es:inset-ring-indigo-700/15 es:shadow-indigo-800/5 es:from-indigo-400/2 es:to-indigo-600/5 es:inset-shadow-indigo-500/10',
-			iconColorClassName: 'es:text-status-indigo-600',
-			textColorClassName: 'es:text-status-indigo-600',
-			subtitleColorClassName: 'es:text-status-indigo-900/55',
-			selectionClassName: 'es:selection:bg-status-indigo-100 es:selection:text-status-indigo-700',
-		},
-		default: {
-			className: 'es:inset-ring-gray-1100/10 es:shadow-gray-1200/5 es:from-gray-500/2 es:to-gray-1000/5 es:inset-shadow-gray-900/10',
-			iconColorClassName: 'es:text-gray-900',
-			textColorClassName: 'es:text-gray-900',
-			subtitleColorClassName: 'es:text-gray-1200/50',
-			selectionClassName: 'es:selection:bg-color-200 es:selection:text-color-1100',
-		},
-	} satisfies Record<NoticeType, NoticeStyle>;
-	const currentStyle: NoticeStyle = styles[type];
+	const currentStyle = noticeStyles[type];
+	const noticeIcon = icon ?? currentStyle.icon;
 
 	return (
 		<div
 			className={clsx(
-				'es:grid es:grid-cols-[auto_1fr] es:grid-rows-[auto_auto]',
-				'es:rounded-12',
-				'es:bg-canvas',
-				'es:inset-ring',
-				'es:bg-linear-to-b es:from-35%',
-				'es:inset-shadow-sm',
-				flat ? 'es:shadow-2xs' : 'es:shadow-sm',
+				'es:flex es:items-center es:gap-10 es:rounded-12 es:p-12 es:inset-ring es:inset-ring-(--es-uic-notice-accent)/22',
+				'es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-notice-tint)_45%)] es:forced-colors:bg-[Canvas] es:forced-colors:outline es:forced-colors:outline-[CanvasText]',
+				'es:selection:bg-(--es-uic-notice-tint) es:selection:text-gray-1400',
+				!flat && 'es:shadow-xs es:shadow-black/5 es:forced-colors:shadow-none',
 				currentStyle.className,
-				'es:icon:shrink-0',
-				'es:selection:p-8',
-				currentStyle.selectionClassName,
-				icon || currentStyle.icon ? 'es:gap-x-8 es:py-12 es:pr-12 es:pl-10' : 'es:px-14 es:py-12',
 				className,
 			)}
 		>
-			{(icon || currentStyle.icon) && (
+			{noticeIcon && (
 				<div
 					className={clsx(
-						'es:col-span-1 es:col-start-1 es:row-span-2 es:row-start-1 es:shrink-0 es:icon:size-24',
-						alignIconToTitle ? 'es:self-baseline' : 'es:self-center-safe',
-						currentStyle.iconColorClassName,
+						'es:grid es:size-32 es:shrink-0 es:place-items-center es:rounded-8 es:bg-(--es-uic-notice-tint) es:text-(--es-uic-notice-accent) es:icon:size-20',
+						alignIconToTitle && 'es:self-start',
 					)}
 				>
-					{icon ?? currentStyle.icon}
+					{noticeIcon}
 				</div>
 			)}
 
-			{label && (
-				<span
-					className={clsx(
-						'es:col-span-2 es:col-start-2 es:text-14 es:text-balance',
-						subtitle ? 'es:self-end' : 'es:row-span-2 es:self-center-safe',
-						'es:font-normal es:font-roundness-100',
-						currentStyle.textColorClassName,
-					)}
-				>
-					{label}
-				</span>
-			)}
-
-			{subtitle && (
-				<span
-					className={clsx(
-						'es:col-span-2 es:col-start-2 es:pt-3 es:text-xs es:text-balance',
-						'es:font-normal es:font-roundness-0',
-						currentStyle.subtitleColorClassName,
-						label ? 'es:self-start' : 'es:row-span-2 es:self-center-safe',
-					)}
-				>
-					{subtitle}
-				</span>
+			{(label || subtitle) && (
+				<div className='es:flex es:min-w-0 es:flex-col es:gap-2 es:wrap-break-word'>
+					{label && <span className='es:text-14/18 es:font-medium es:text-(--es-uic-notice-accent) es:font-roundness-100'>{label}</span>}
+					{subtitle && <span className='es:text-13/18 es:text-gray-1100'>{subtitle}</span>}
+				</div>
 			)}
 		</div>
 	);
