@@ -14,6 +14,8 @@ The base `List` is headless: it does not render a `<ul>` or `<ol>`. Supply your 
 
 `List.Editable` and `List.Reorderable` provide drag handles and insertion indicators. Pointer dragging shows a compact label instead of a copy of the whole row. In both variants, mouse dragging opens a placeholder the same height as the dragged item at the drop target and hides the original row while that placeholder is visible. With the keyboard, focus a row’s Reorder button and press Enter to start dragging. Use the arrow keys to choose an insertion point, Enter to drop, or Escape to cancel. Reordering uses a spring animation, and duplicating an item gives the new copy a short entrance animation. Both respect reduced-motion preferences.
 
+`List.Editable` and `List.Reorderable` show a subtle 1px divider between items by default, with 2px of space on each side.
+
 `List.Editable` uses primary buttons for its built-in **Add item** actions. Use `addButton` to supply a custom button.
 
 Use the item menu’s **Remove** action in `List.Editable`. Dragging only reorders items, so `noDragToRemove` is deprecated and has no effect. `DraggableListItemHandle` is no longer needed for `List.Reorderable`; the list renders its own handles.

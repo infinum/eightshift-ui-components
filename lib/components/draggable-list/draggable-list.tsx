@@ -121,12 +121,13 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 				rows={rows}
 				label={getListLabel(label)}
 				className={clsx(
-					'es:flex es:flex-col es:[--es-uic-reorder-radius:var(--es-radius-4)] es:overridable:gap-4',
+					'es:flex es:flex-col es:[--es-uic-reorder-radius:var(--es-radius-4)]',
 					'es:[&>[data-reorderable-row]:nth-child(1_of_[data-reorderable-row])]:[--es-uic-reorder-top-radius:var(--es-radius-8)]',
 					'es:[&>[data-reorderable-row]:nth-last-child(1_of_[data-reorderable-row])]:[--es-uic-reorder-bottom-radius:var(--es-radius-8)]',
 					itemContainerClassName,
 				)}
 				onReorder={onChange}
+				dividers
 				itemControlsPlacement='custom'
 				insetGrip={itemControlsPlacement !== 'leading'}
 				getItemMenuOptions={itemMenuOptions && (({ item }, index) => itemMenuOptions(getItemContext(item, index)))}

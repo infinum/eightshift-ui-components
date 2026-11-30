@@ -286,10 +286,11 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 			<ReorderableGrid
 				rows={rows}
 				label={getListLabel(label)}
-				className={clsx('es:flex es:flex-col es:gap-3', className)}
+				className={clsx('es:flex es:flex-col', className)}
 				onReorder={onChange}
 				itemControlsPlacement='custom'
 				moveMenuInItem
+				dividers
 				enteringItem={duplicatedItem}
 				selection={selectionActive ? { keys: activeKeys, onChange: (next) => setSelectedKeys(new Set(next === 'all' ? rows.map(({ id }) => id) : next)) } : undefined}
 				getRowLabel={(item) => {

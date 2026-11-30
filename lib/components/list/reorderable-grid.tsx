@@ -125,6 +125,7 @@ type ReorderableGridProps<Item> = {
 	rows: Row<Item>[];
 	label: string;
 	className?: string;
+	dividers?: boolean;
 	onReorder: (items: Item[]) => void;
 	enteringItem?: Item;
 	moveMenuInItem?: boolean;
@@ -142,6 +143,7 @@ export const ReorderableGrid = <Item extends object>({
 	rows,
 	label,
 	className,
+	dividers,
 	onReorder,
 	enteringItem,
 	moveMenuInItem,
@@ -273,7 +275,13 @@ export const ReorderableGrid = <Item extends object>({
 				ref={gridRef}
 				aria-label={label}
 				style={gridStyle}
-				className={clsx('es:w-full es:outline-hidden', mouseDrag && 'es:group/reorder-grid', className)}
+				className={clsx(
+					'es:w-full es:outline-hidden',
+					mouseDrag && 'es:group/reorder-grid',
+					dividers &&
+						'es:overridable:gap-5 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:pointer-events-none es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:absolute es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:inset-x-0 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:-top-3 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-bs es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-gray-400/40 es:forced-colors:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-[CanvasText]',
+					className,
+				)}
 				dragAndDropHooks={dragAndDropHooks}
 				selectionMode={selection ? 'multiple' : 'none'}
 				selectedKeys={selection?.keys ?? emptySelection}
