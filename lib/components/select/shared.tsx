@@ -121,7 +121,7 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 				{props.selectIndicator && (
 					<span
 						aria-hidden='true'
-						className='es:ms-auto es:size-16 es:shrink-0'
+						className='es:ms-auto es:grid es:size-16 es:shrink-0 es:place-items-center es:icon:size-14!'
 					>
 						{isSelected && menuItemCheck}
 					</span>

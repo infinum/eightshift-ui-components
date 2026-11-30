@@ -16,8 +16,8 @@ export const fieldDisabled =
 	'es:[--es-uic-field-bg:transparent] es:[--es-uic-field-text:var(--es-uic-gray-700)] es:[--es-uic-field-edge:var(--es-uic-gray-300)] es:[--es-uic-field-highlight:transparent] es:[--es-uic-field-light-shade:transparent] es:[--es-uic-field-dark-shade:transparent] es:shadow-none es:forced-colors:outline-solid es:forced-colors:outline-[GrayText]';
 
 export const fieldSizes = {
-	small: 'es:min-h-30 es:px-10',
-	medium: 'es:min-h-32 es:px-12',
-	default: 'es:min-h-32 es:px-12',
-	large: 'es:min-h-42 es:px-16',
+	small: 'es:min-h-30 es:ps-9 es:pe-10',
+	medium: 'es:min-h-32 es:ps-11 es:pe-12',
+	default: 'es:min-h-32 es:ps-11 es:pe-12',
+	large: 'es:min-h-42 es:ps-15 es:pe-16',
 };

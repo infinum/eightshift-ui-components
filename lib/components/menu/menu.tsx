@@ -9,7 +9,7 @@ import {
 	SubmenuTrigger,
 } from 'react-aria-components';
 import type { Prettify } from '../../utilities/types';
-import { Children, Fragment, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
 import { chevronRight, dummySpacer, hamburgerMenu, menuItemCheck, menuItemCircle } from '../../icons/internal';
 import { Button } from '../button/button';
 import { Popover } from '../popover/popover';
@@ -106,24 +106,7 @@ type MenuSectionHeaderProps = Omit<ReactAriaMenuItemProps, 'children' | 'classNa
 };
 
 const isStringValue = <T,>(value: T): value is T & string => Object.prototype.toString.call(value) === '[object String]';
-const isSymbolValue = <T,>(value: T): value is T & symbol => Object.prototype.toString.call(value) === '[object Symbol]';
 const emptyMenuItems: never[] = [];
-
-const isSubMenuItem = (child: ReactNode) => {
-	if (!isValidElement<{ children?: ReactNode }>(child)) {
-		return false;
-	}
-
-	if (child.type === Fragment) {
-		return Children.toArray(child.props.children).some(isSubMenuItem);
-	}
-
-	if (isStringValue(child.type) || isSymbolValue(child.type)) {
-		return false;
-	}
-
-	return child.type === SubMenuItem || ('displayName' in child.type && child.type.displayName === 'SubMenuItem');
-};
 
 /**
  * A simple menu component.
@@ -195,7 +178,6 @@ export const Menu = (props: Prettify<MenuProps>) => {
 			}
 		: undefined;
 
-	const hasSubmenuItems = Children.toArray(children).some(isSubMenuItem);
 	const resolvedPopoverProps: Partial<MenuPopoverProps> = popoverProps ?? {};
 	const { className: popoverClassName, wrapperClassName: popoverWrapperClassName, popoverProps: nestedPopoverProps, ...otherPopoverProps } = resolvedPopoverProps;
 
@@ -220,7 +202,7 @@ export const Menu = (props: Prettify<MenuProps>) => {
 				}}
 				{...otherPopoverProps}
 				className={clsx('es:p-4 es:any-focus:outline-hidden', !manualWidth && 'es:w-224', manualWidth && 'es:max-w-320', popoverClassName)}
-				wrapperClassName={clsx(!hasSubmenuItems && 'es:overflow-y-auto', popoverWrapperClassName)}
+				wrapperClassName={popoverWrapperClassName}
 			>
 				<ReactAriaMenu
 					className='es:flex es:flex-col es:gap-px es:outline-hidden'
@@ -266,7 +248,7 @@ export const MenuSection = (props: Prettify<MenuSectionProps>) => {
  * @see {@link Menu} for usage example.
  */
 export const MenuSeparator = ({ className }: Prettify<MenuSeparatorProps>) => {
-	return <ReactAriaSeparator className={clsx('es:-mx-6 es:my-6 es:h-px es:w-fill es:rounded-full es:bg-gray-900/15', className)} />;
+	return <ReactAriaSeparator className={clsx('es:-mx-6 es:my-4 es:h-px es:w-fill es:rounded-full es:bg-gray-900/15', className)} />;
 };
 
 /**
@@ -319,10 +301,12 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 			aria-label={ariaLabel}
 			isDisabled={disabled}
 			className={clsx(
-				'es:flex es:min-w-176 es:items-center es:gap-6',
+				'es:flex es:min-h-32 es:min-w-176 es:items-center es:gap-6',
 				'es:rounded-[calc(var(--es-radius-12)-4px)] es:text-sm es:transition es:select-none',
-				subtitle && 'es:px-8 es:py-4',
-				!subtitle && 'es:p-8',
+				'es:px-8',
+				subtitle && 'es:py-4',
+				!subtitle && itemIcon && 'es:py-7',
+				!subtitle && !itemIcon && 'es:py-8',
 				'es:any-focus:outline-hidden',
 				'es:icon:shrink-0',
 				!disabled && !danger && !primary && 'es:[--es-uic-menu-item-highlight:var(--es-uic-color-1100)]',
@@ -346,7 +330,7 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 				subtitle={subtitle}
 				labelClassName='es:leading-16'
 				subtitleClassName='es:leading-14'
-				iconClassName='es:icon:size-16! es:icon:text-(--es-uic-menu-item-detail,var(--es-uic-menu-item-icon,currentColor))'
+				iconClassName='es:icon:size-18! es:icon:text-(--es-uic-menu-item-detail,var(--es-uic-menu-item-icon,currentColor))'
 				noColor
 			/>
 

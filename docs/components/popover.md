@@ -10,4 +10,6 @@ import { Popover } from '@eightshift/ui-components';
 
 Use `Popover` directly when you need to anchor it to a separate element via `triggerRef` or control it with `isOpen` and `onOpenChange`.
 
+Popover content scrolls vertically when it exceeds the space available in the viewport. To set a smaller maximum height in pixels, pass `popoverProps={{ maxHeight: 320 }}` to either variant.
+
 `TriggeredPopover` was removed in v9. Import `Popover` and use `<Popover.WithTrigger>` with the same props. Direct `<Popover>` usage is unchanged.

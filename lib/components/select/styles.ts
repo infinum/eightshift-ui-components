@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
 import { popoverSurface } from '../popover/styles';
 
-export const selectPopoverClass = [popoverSurface, 'es:grid es:w-(--select-width) es:min-w-288 es:grid-cols-1 es:overflow-clip'];
+export const selectPopoverClass = [popoverSurface, 'es:grid es:w-(--select-width) es:min-w-160 es:grid-cols-1 es:overflow-clip'];
 const selectListBaseClass = 'es:flex es:h-full es:flex-col es:gap-px es:overflow-y-auto es:any-focus:outline-hidden';
 export const selectListClass = clsx(selectListBaseClass, 'es:p-4');
 export const searchableSelectListClass = clsx(selectListBaseClass, 'es:px-4 es:pt-2 es:pb-4');
@@ -14,7 +14,7 @@ export const selectSearchClass = clsx(
 	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal es:font-roundness-100',
 );
 
-export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
+export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:[--es-uic-container-label-inset:0px] es:any-focus:outline-hidden', {
 	variants: {
 		size: {
 			small: ['es:min-h-32', 'es:px-10'],

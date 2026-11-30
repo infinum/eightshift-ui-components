@@ -155,7 +155,7 @@ const SingleLineInput = (props: SingleLineProps) => {
 				{...elementProps}
 				type={type}
 				ref={inputRef}
-				className={clsx(className, hasSearchPlaceholder && 'es:peer es:placeholder-shown:ps-32', canClear && 'es:pe-36')}
+				className={clsx(className, hasSearchPlaceholder && 'es:peer es:placeholder-shown:ps-31', canClear && 'es:pe-36')}
 				onKeyUp={(event) => {
 					if (canClear && event.key === 'Escape') {
 						clear();
@@ -176,7 +176,7 @@ const SingleLineInput = (props: SingleLineProps) => {
 				{hasSearchPlaceholder && (
 					<span
 						aria-hidden='true'
-						className='es:pointer-events-none es:absolute es:inset-y-0 es:inset-s-10 es:hidden es:items-center es:text-gray-1000 es:peer-placeholder-shown:flex es:peer-disabled:text-gray-700 es:icon:size-16'
+						className='es:pointer-events-none es:absolute es:inset-y-0 es:inset-s-9 es:hidden es:items-center es:text-gray-1000 es:peer-placeholder-shown:flex es:peer-disabled:text-gray-700 es:icon:size-16'
 					>
 						{search}
 					</span>

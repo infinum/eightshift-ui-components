@@ -272,7 +272,11 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 									return (
 										<ListBoxItem
 											id={item.value || randomId(8)}
-											className='es:rounded-[calc(var(--es-radius-12)-4px)] es:px-8 es:py-4 es:text-gray-1100 es:transition es:hover:bg-color-1100 es:hover:text-on-accent es:focus:bg-color-1100 es:focus:text-on-accent es:forced-colors:focus:outline-solid es:any-focus:outline-hidden'
+											className={clsx(
+												'es:flex es:min-h-32 es:items-center es:rounded-[calc(var(--es-radius-12)-4px)] es:px-8 es:py-4 es:text-gray-1100 es:transition',
+												'es:inset-ring-0 es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35 es:forced-colors:focus-visible:outline-solid es:any-focus:outline-hidden',
+												'es:hover:bg-color-1100 es:hover:text-on-accent es:focus:bg-color-1100 es:focus:text-on-accent',
+											)}
 											textValue={itemUrl}
 										>
 											<RichLabel
@@ -282,7 +286,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 												className='es:select-none'
 												labelClassName='es:leading-16'
 												subtitleClassName='es:leading-14'
-												iconClassName='es:icon:size-16!'
+												iconClassName='es:icon:size-18!'
 												noColor
 											/>
 										</ListBoxItem>

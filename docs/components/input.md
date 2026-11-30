@@ -5,8 +5,8 @@
 | `Input.Text` | Single-line text. Use `type='email'`, `'tel'`, `'password'`, or `'url'` when appropriate. |
 | `Input.TextArea` | Multiline text, with textarea props such as `rows`. |
 | `Input.Search` | Search text. A magnifying glass appears beside the placeholder while it’s visible. Pressing Escape clears the value via `onChange`. |
-| `Input.Number` | Numeric input. Pass a number as `value` and receive a number through `onChange`. |
-| `Input.Link` | Picking or entering a link, with optional suggestions in a menu-styled dropdown. If nothing matches, the dropdown shows a compact `EmptyState`. It uses `url` and emits a structured link value rather than a string. |
+| `Input.Number` | Numeric input. Pass a number as `value` and receive a number through `onChange`. Use `hideStepper` to hide the increment and decrement buttons while keeping keyboard stepping. |
+| `Input.Link` | Picking or entering a link, with optional suggestions in a dropdown with menu-style rows and 18×18px icons. If nothing matches, the dropdown shows a compact `EmptyState`. It uses `url` and emits a structured link value rather than a string. |
 
 ```tsx
 import { Input } from '@eightshift/ui-components';

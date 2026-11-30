@@ -25,7 +25,7 @@ function App() {
 				<Popover.WithTrigger
 					triggerButtonIcon={options}
 					triggerButtonProps={{ 'aria-label': 'Demo settings' }}
-					className='es:space-y-12 es:p-16'
+					className='es:min-w-340 es:space-y-12 es:p-16'
 				>
 					<OptionPicker.Segmented
 						label='Color mode'
