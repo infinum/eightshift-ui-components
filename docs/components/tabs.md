@@ -5,12 +5,12 @@ Use `Tabs` for basic underline tabs, or choose a named variant. Only `Tabs.Pill`
 | Component | Orientation | Selected indicator |
 | --- | --- | --- |
 | `Tabs` | Horizontal | Accent underline below the icon and label |
-| `Tabs.Segmented` | Horizontal | Raised segment in a tinted strip |
+| `Tabs.Segmented` | Horizontal | Raised, softly shaded segment in a recessed strip |
 | `Tabs.Pill` | Horizontal by default; set `orientation='vertical'` for vertical pills | Rounded highlight behind the label |
 | `Tabs.Sidebar` | Vertical | Subtle row highlight; supports a subtitle |
 | `Tabs.IconSidebar` | Vertical | Accent backplate behind the icon, above the label |
 
-All layouts animate the selected indicator and respect reduced motion. Keyboard focus is drawn inside the tab, above the selection indicator, so it stays visible at the edges of a horizontally scrolling tab strip. Tabs can have text and an optional icon. Supply an icon for `iconSidebar` to get the backplate treatment shown in the demo.
+All layouts animate the selected indicator and respect reduced motion. Keyboard focus is drawn inside the tab, above the selection indicator, so it stays visible at the edges of a horizontally scrolling tab strip. Tabs can have text and an optional icon. Basic tabs use 20×20px icons; all named variants use 18×18px icons. Supply an icon for `iconSidebar` to get the backplate treatment shown in the demo.
 
 Panel-switching tabs use the default cursor. Enabled tabs with an `href` use the pointer cursor.
 

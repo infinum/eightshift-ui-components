@@ -85,7 +85,8 @@ const isNamedElement = <Props,>(child: ReactNode, name: string): child is NamedE
 
 const listStyles = {
 	basic: 'es:border-b es:border-gray-300',
-	segmented: 'es:gap-4 es:rounded-16 es:bg-gray-200 es:p-4',
+	segmented:
+		'es:gap-4 es:rounded-16 es:bg-gray-200 es:p-4 es:inset-shadow-[0_0_0_1px_light-dark(#0001,#fff1),0_-1px_light-dark(#fff8,#fff2),0_1px_4px_light-dark(#0002,#0005)] es:forced-colors:inset-shadow-none',
 	pill: 'es:gap-4',
 	sidebar: 'es:flex-col es:gap-4',
 	iconSidebar: 'es:flex-col es:items-stretch es:gap-12',
@@ -101,7 +102,8 @@ const tabStyles = {
 
 const indicatorStyles = {
 	basic: 'es:inset-x-0 es:bottom-0 es:h-3 es:bg-color-1000',
-	segmented: 'es:inset-0 es:rounded-12 es:bg-canvas es:shadow-sm',
+	segmented:
+		'es:inset-0 es:rounded-12 es:bg-canvas es:shadow-sm es:inset-shadow-[0_-1px_light-dark(#0001,#0003),0_0_0_1px_light-dark(#0001,#fff1),0_2px_light-dark(#fffc,#fff3),0_-2px_3px_light-dark(#0001,#0003)] es:forced-colors:shadow-none es:forced-colors:inset-shadow-none',
 	pill: 'es:inset-0 es:rounded-full es:bg-gray-300',
 	sidebar: 'es:inset-0 es:rounded-12 es:bg-gray-200',
 	iconSidebar: 'es:inset-0 es:rounded-full es:bg-color-200',
@@ -365,12 +367,10 @@ export const Tab = (props: Prettify<TabProps>) => {
 			{iconSidebar && (
 				<span className='es:relative es:grid es:h-44 es:w-64 es:place-items-center'>
 					<TabIndicator design={design} />
-					<span className={clsx(tabForeground, 'es:forced-colors:group-selected:text-[HighlightText] es:icon:size-24')}>{icon}</span>
+					<span className={clsx(tabForeground, 'es:forced-colors:group-selected:text-[HighlightText] es:icon:size-18')}>{icon}</span>
 				</span>
 			)}
-			{!iconSidebar && icon && (
-				<span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' || design === 'sidebar' ? 'es:icon:size-20' : 'es:icon:size-16')}>{icon}</span>
-			)}
+			{!iconSidebar && icon && <span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' ? 'es:icon:size-20' : 'es:icon:size-18')}>{icon}</span>}
 			<span className={clsx(tabForeground, 'es:min-w-0', design !== 'sidebar' && design !== 'iconSidebar' && 'es:whitespace-nowrap')}>
 				{label ?? children}
 				{design === 'sidebar' && subtitle && <span className='es:block es:text-xs es:font-normal es:text-gray-1000'>{subtitle}</span>}

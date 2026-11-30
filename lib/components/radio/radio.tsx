@@ -78,8 +78,9 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 					clsx(
 						'es:flex es:gap-8',
 						!segmented && 'es:items-center-safe es:py-6',
-						segmented &&
-							'es:min-h-52 es:min-w-0 es:items-start es:rounded-12 es:p-12 es:inset-ring es:motion-safe:transition-colors es:forced-colors:border es:forced-colors:border-[ButtonBorder]',
+						segmented && 'es:min-w-0 es:rounded-12 es:p-12 es:inset-ring es:motion-safe:transition-colors es:forced-colors:border es:forced-colors:border-[ButtonBorder]',
+						segmented && subtitle && 'es:min-h-52 es:items-start',
+						segmented && !subtitle && 'es:min-h-42 es:items-center',
 						design === 'segmentedHorizontal' && 'es:flex-1',
 						segmented && (!isSelected || isDisabled) && 'es:bg-canvas es:inset-ring-gray-300',
 						segmented &&
