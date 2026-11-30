@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { OptionPicker, Popover, Toggle } from '../lib';
-import { options } from '../lib/icons';
+import { Button, List, MenuItem, OptionPicker, Popover, RichLabel, Toggle } from '../lib';
+import { cursorMove, file, options } from '../lib/icons';
 import '../lib/style';
 import { DemoGallery, type DemoGroup } from './DemoGallery';
 import { fieldGroups } from './FieldExamples';
@@ -9,8 +9,69 @@ import { layoutGroups } from './LayoutExamples';
 import { visualGroups } from './VisualExamples';
 import { createComponentLabGroup } from './ComponentLab';
 
+const initialQueue = [
+	{ title: 'Weekend city guide', owner: 'Editorial', status: 'Ready', priority: true },
+	{ title: 'Library reopening', owner: 'News desk', status: 'In review', priority: false },
+	{ title: 'June events roundup', owner: 'Community', status: 'Draft', priority: false },
+];
+
+function PublishingQueueExample() {
+	const [items, setItems] = useState(initialQueue);
+	const [showDividers, setShowDividers] = useState(true);
+
+	return (
+		<div className='es:space-y-12'>
+			<Toggle
+				label='Show row dividers'
+				checked={showDividers}
+				onChange={setShowDividers}
+			/>
+			<List.Reorderable
+				dividers={showDividers}
+				label='Publishing queue'
+				subtitle='Reorder the queue or change priority from a row’s menu.'
+				items={items}
+				onChange={setItems}
+				itemClassName='es:rounded-8 es:bg-gray-200/50 es:px-10 es:py-6'
+				itemMenuOptions={({ title, priority, updateData }) => (
+					<MenuItem onPress={() => updateData({ priority: !priority })}>{priority ? `Clear priority for ${title}` : `Prioritize ${title}`}</MenuItem>
+				)}
+			>
+				{({ title, owner, status, priority, itemIndex }, { dragHandle }) => (
+					<div className='es:flex es:flex-wrap es:items-center es:gap-8'>
+						<span className='es:w-20 es:text-center es:text-xs es:text-gray-1000 es:tabular-nums'>{itemIndex + 1}</span>
+						<RichLabel
+							icon={file}
+							label={title}
+							subtitle={owner}
+							className='es:min-w-0 es:flex-1'
+						/>
+						{dragHandle}
+						<span className='es:rounded-full es:bg-canvas es:px-8 es:py-3 es:text-xs'>{status}</span>
+						{priority && <span className='es:rounded-full es:bg-color-200 es:px-8 es:py-3 es:text-xs es:text-color-1400'>Priority</span>}
+					</div>
+				)}
+			</List.Reorderable>
+			<Button
+				type='outline'
+				onPress={() => setItems(initialQueue)}
+			>
+				Reset queue
+			</Button>
+		</div>
+	);
+}
+
+const customReorderableExample = { id: 'custom-reorderable-list', title: 'List.Reorderable · Publishing queue', icon: cursorMove, content: <PublishingQueueExample /> };
 const [colorExamples, mediaExamples, iconExamples] = visualGroups;
-const exampleGroups: [DemoGroup, ...DemoGroup[]] = [...fieldGroups, ...actionGroups, colorExamples, ...layoutGroups, mediaExamples, iconExamples];
+const exampleGroups: [DemoGroup, ...DemoGroup[]] = [
+	...fieldGroups,
+	...actionGroups.map((group): DemoGroup => (group.id === 'lists' ? { ...group, examples: [...group.examples, customReorderableExample] } : group)),
+	colorExamples,
+	...layoutGroups,
+	mediaExamples,
+	iconExamples,
+];
 const groups: [DemoGroup, ...DemoGroup[]] = [...exampleGroups, createComponentLabGroup(exampleGroups)];
 
 function App() {
