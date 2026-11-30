@@ -115,14 +115,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 				onOpenChange?.(nextOpen);
 				onExpandedChange?.(nextOpen);
 			}}
-			className={clsx(
-				'es:relative es:text-sm',
-				'es:data-expanded:before:pointer-events-none es:data-expanded:before:absolute es:data-expanded:before:inset-y-8 es:data-expanded:before:-inset-s-7 es:data-expanded:before:w-px es:data-expanded:before:rounded-full es:data-expanded:before:bg-color-900/35',
-				'es:forced-colors:data-expanded:before:bg-[CanvasText]',
-				!standalone && 'es:group',
-				_noFocusHandling && '',
-				className,
-			)}
+			className={clsx('es:relative es:text-sm', group && 'es:data-expanded:not-last:pb-8', !standalone && 'es:group', _noFocusHandling && '', className)}
 		>
 			{({ isExpanded: isOpen, isDisabled, state }) => (
 				<>
@@ -136,6 +129,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 							label={label}
 							subtitle={subtitle}
 							className={clsx('es:grow', labelClassName)}
+							labelClassName='es:font-medium'
 							as={Label}
 						/>
 
@@ -165,18 +159,20 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 							: null}
 
 						{!customOpenButton ? (
-							<Button
-								slot='trigger'
-								type='secondary'
-								icon={dropdownCaret}
-								tooltip={isOpen ? __('Close', 'eightshift-ui-components') : __('Open', 'eightshift-ui-components')}
-								aria-label={isString(label) && label ? label : undefined}
-								className={clsx(
-									'es:duration-400 es:ease-spring-bouncier es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-plus',
-									isOpen && 'es:icon:-scale-y-100 es:icon:text-gray-1000',
-									!isOpen && 'es:icon:text-gray-900',
-								)}
-							/>
+							<div className='es:grid es:size-32 es:shrink-0 es:place-items-center'>
+								<Button
+									slot='trigger'
+									type='secondary'
+									icon={dropdownCaret}
+									tooltip={isOpen ? __('Close', 'eightshift-ui-components') : __('Open', 'eightshift-ui-components')}
+									aria-label={isString(label) && label ? label : undefined}
+									className={clsx(
+										'es:size-26! es:rounded-6! es:duration-400 es:ease-spring-bouncier es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-plus',
+										isOpen && 'es:icon:-scale-y-100 es:icon:text-gray-1000',
+										!isOpen && 'es:icon:text-gray-900',
+									)}
+								/>
+							</div>
 						) : null}
 					</div>
 
@@ -191,7 +187,15 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 						)}
 					>
 						<DisclosureGroupStateContext.Provider value={null}>
-							<div className={clsx('es:flex es:flex-col es:gap-10 es:pb-14', contentWrapClassName)}>{children}</div>
+							<div
+								className={clsx(
+									'es:flex es:flex-col es:gap-10 es:pb-12',
+									isOpen && 'es:border-be es:border-gray-400/70 es:forced-colors:border-[CanvasText]',
+									contentWrapClassName,
+								)}
+							>
+								{children}
+							</div>
 						</DisclosureGroupStateContext.Provider>
 					</DisclosurePanel>
 				</>
