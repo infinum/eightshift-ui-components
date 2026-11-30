@@ -122,7 +122,7 @@ export const Checkbox = (props: Prettify<CheckboxProps>) => {
 							className={clsx(selectionIndicator(state, state.isSelected || state.isIndeterminate), 'es:rounded-5')}
 						>
 							<svg
-								className='es:size-13'
+								className='es:size-14'
 								viewBox='0 0 16 16'
 								fill='none'
 							>
