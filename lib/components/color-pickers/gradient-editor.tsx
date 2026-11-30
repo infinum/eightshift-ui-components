@@ -1,24 +1,22 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { parseConicGradient, parseLinearGradient, parseRadialGradient } from 'css-gradient-parser';
 import { clsx } from 'clsx';
-import { srgb } from '@thi.ng/color';
-import { useMemo, useState, type JSX, type ReactNode } from 'react';
+import { useMemo, useState, type JSX } from 'react';
+import { useLocale } from 'react-aria';
+import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 
 import { ControlGroup } from '../base-control/control-group';
-import { BaseControl } from '../base-control/base-control';
-import { Button, ButtonGroup } from '../button/button';
-import { DraggableList } from '../draggable-list/draggable-list';
-import { DraggableListItem } from '../draggable-list/draggable-list-item';
+import { Button } from '../button/button';
+import { List } from '../list/list';
+import { RepeaterItem } from '../repeater/repeater-item';
 import { MatrixAlign } from '../matrix-align/matrix-align';
 import { Menu, MenuItem } from '../menu/menu';
 import { NumberPicker } from '../number-picker/number-picker';
 import { Buttons as PickerButtons } from '../option-picker/buttons';
-import { Popover } from '../popover/popover';
-import { Slider } from '../slider/slider';
+import { fieldFocus } from '../input-field/styles';
 import { Toggle } from '../toggle/toggle';
 // oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name.
-import { add, angle, centerPoint, genericShapesAlt, gradientRepeat, gradientStop, sliders, trash } from '../../icons/internal';
-import { isColorDark } from '../../utilities';
+import { add, angle, centerPoint, genericShapesAlt, gradientRepeat, gradientStop, multiple, sliders } from '../../icons/internal';
 import { ColorSwatch } from './color-swatch';
 import { SolidColorPicker } from './solid-color-picker';
 import type { Prettify } from '../../utilities/types';
@@ -72,17 +70,6 @@ type GradientEditorProps = {
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
-
-// SAFETY: This adapter binds DraggableList's generic item contract to GradientStop for this editor.
-const TypedDraggableList = DraggableList as (props: {
-	children: (item: GradientStop & { updateData: (newValue: Partial<GradientStop>) => void; itemIndex: number; deleteItem: () => void }) => ReactNode;
-	items?: GradientStop[] | null;
-	onChange: (items: GradientStop[]) => void;
-	className?: string;
-	itemContainerClassName?: string;
-	itemClassName?: string;
-	hidden?: boolean;
-}) => ReactNode;
 
 const defaultGradientData: GradientData = {
 	repeating: false,
@@ -282,6 +269,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 	const gradientData = useMemo(() => parseGradientData(value, gradientType), [gradientType, value]);
 	const outputGradient = useMemo(() => getGradientResult(gradientData, gradientType), [gradientData, gradientType]);
 	const [squarePreview, setSquarePreview] = useState(false);
+	const { direction } = useLocale();
 
 	if (hidden) {
 		return null;
@@ -292,6 +280,13 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 	};
 
 	const stops = gradientData.stops ?? defaultGradientData.stops;
+	const stopPositions = stops.map(({ offset }, index) => {
+		const position = Number(offset?.value);
+		return Number.isFinite(position) ? Math.max(0, Math.min(100, position)) : (index * 100) / Math.max(1, stops.length - 1);
+	});
+	const stopColors = stops.map(({ color }, index) => `${color} ${stopPositions[index]}%`).join(', ');
+	const checkerboard = 'repeating-conic-gradient(#ccc 0% 25%, white 0% 50%) 0 0 / 12px 12px';
+	const stopBackground = `linear-gradient(to ${direction === 'rtl' ? 'left' : 'right'}, ${stopColors}), ${checkerboard}`;
 	const radialPosition = isObjectValue(gradientData.position) ? gradientData.position : undefined;
 	const conicPosition = isStringValue(gradientData.position) ? gradientData.position : 'center center';
 
@@ -305,62 +300,110 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 							'es:mb-8',
 							squarePreview ? 'es:w-160' : 'es:w-full',
 						)}
-						style={{ backgroundImage: outputGradient }}
+						style={{ background: outputGradient ? `${outputGradient}, ${checkerboard}` : checkerboard }}
 						onClick={() => setSquarePreview((previousValue) => !previousValue)}
 						aria-label={__('Toggle preview size', 'eightshift-ui-components')}
 					/>
 
-					<div className='es:mb-20'>
-						<Slider
-							aria-label={__('Stop positions', 'eightshift-ui-components')}
-							min={0}
-							max={100}
-							step={1}
-							value={stops.map(({ offset }, index) => {
-								if (!offset) {
-									return stops.length > 1 ? (index * 100) / (stops.length - 1) : 0;
-								}
-
-								return parseInt(String(offset.value), 10);
-							})}
-							onChange={(nextValue) => {
-								if (!Array.isArray(nextValue)) {
-									return;
-								}
-
-								setGradientData({
-									...gradientData,
-									stops: stops.map((stop, index) => ({
-										...stop,
-										offset: { value: nextValue[index], unit: '%' },
-									})),
-								});
-							}}
-							thumbContent={(index) => {
-								const colorData = srgb(stops[index]?.color ?? '#000000');
-
-								let foregroundColor = 'black';
-
-								if (colorData.alpha >= 0.5 && isColorDark(colorData.r, colorData.g, colorData.b)) {
-									foregroundColor = 'white';
-								}
-
-								return (
-									<div
-										className='es:pointer-events-none es:absolute es:-bottom-18 es:left-1/2 es:flex es:w-12 es:-translate-x-1/2 es:items-center es:justify-center es:rounded-4 es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-color-1000'
-										style={{
-											backgroundColor: stops[index]?.color,
-											color: foregroundColor,
-										}}
+					<Slider<number[]>
+						aria-label={__('Stop positions', 'eightshift-ui-components')}
+						className='es:px-12 es:pt-4 es:pb-24'
+						minValue={0}
+						maxValue={100}
+						step={1}
+						formatOptions={{ style: 'unit', unit: 'percent' }}
+						value={stopPositions}
+						onChange={(nextValue) => {
+							setGradientData({
+								...gradientData,
+								stops: stops.map((stop, index) => ({
+									...stop,
+									offset: { value: nextValue[index], unit: '%' },
+								})),
+							});
+						}}
+					>
+						<SliderTrack className='es:relative es:isolate es:h-32'>
+							<div
+								aria-hidden='true'
+								className='es:pointer-events-none es:absolute es:inset-0 es:rounded-8 es:inset-ring es:inset-ring-black/20 es:forced-colors:outline es:forced-colors:outline-[CanvasText]'
+								style={{ background: stopBackground }}
+							/>
+							{stops.map(({ color }, index) => (
+								<SliderThumb
+									key={index}
+									index={index}
+									aria-label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(index + 1))}
+									className={clsx(
+										'es:group es:top-full es:z-10 es:grid es:h-22 es:min-w-24 es:cursor-grab es:place-items-center es:rounded-6 es:bg-canvas es:px-4 es:text-12 es:font-medium es:text-gray-1400 es:tabular-nums es:shadow-xs es:inset-ring es:inset-ring-gray-400 es:focus-visible:z-20 es:forced-colors:border es:dragging:z-20 es:dragging:cursor-grabbing',
+										fieldFocus,
+									)}
+								>
+									<span
+										aria-hidden='true'
+										className='es:absolute es:inset-x-2 es:top-2 es:h-3 es:rounded-full'
+										style={{ background: `linear-gradient(${color}, ${color}), ${checkerboard}` }}
+									/>
+									<span
+										aria-hidden='true'
+										className='es:pt-3'
 									>
 										{index + 1}
-									</div>
-								);
-							}}
-							noActiveHighlight
-							tooltipContent={(currentValue) => `${Math.round(currentValue)}%`}
-						/>
-					</div>
+									</span>
+									<span
+										aria-hidden='true'
+										className='es:pointer-events-none es:absolute es:bottom-full es:mb-4 es:hidden es:rounded-6 es:bg-canvas es:px-6 es:py-2 es:shadow-sm es:group-hover:block es:group-focus-visible:block es:group-dragging:block'
+									>
+										{Math.round(stopPositions[index] ?? 0)}%
+									</span>
+								</SliderThumb>
+							))}
+						</SliderTrack>
+					</Slider>
+
+					<List.Editable<GradientStop>
+						label={__('Gradient stops', 'eightshift-ui-components')}
+						icon={gradientStop}
+						items={stops}
+						minItems={2}
+						noExpandAllButton
+						noDuplicateButton
+						addDefaultItem={{ color: '#000000FF' }}
+						addButton={({ addItem, disabled }) => (
+							<Button
+								type='primary'
+								icon={add}
+								aria-label={__('Add stop', 'eightshift-ui-components')}
+								disabled={disabled}
+								onPress={() => addItem()}
+							/>
+						)}
+						onChange={(items) => {
+							// Reordering moves colors between positions; adding, removing and editing keep their own offsets.
+							const reordered = items.length === stops.length && items.every((stop) => stops.includes(stop));
+							setGradientData({
+								...gradientData,
+								stops: reordered ? items.map(({ color }, index) => ({ ...stops[index], color })) : items,
+							});
+						}}
+					>
+						{({ color, updateData, itemIndex }) => (
+							<RepeaterItem
+								label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(itemIndex + 1))}
+								subtitle={color}
+								icon={<ColorSwatch color={color} />}
+								flat
+								headerClassName='es:bg-transparent es:bg-none es:inset-ring-0 es:inset-shadow-none'
+							>
+								<SolidColorPicker
+									value={color}
+									onChange={(nextColor) => updateData({ color: nextColor ?? color })}
+									allowTransparency
+									outputFormat='rgba'
+								/>
+							</RepeaterItem>
+						)}
+					</List.Editable>
 				</ControlGroup.Item>
 			</ControlGroup>
 
@@ -368,6 +411,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 				<ControlGroup.Item>
 					<PickerButtons
 						label={__('Type', 'eightshift-ui-components')}
+						icon={multiple}
 						value={gradientType}
 						onChange={(nextType) => {
 							if (isGradientType(nextType)) {
@@ -523,88 +567,6 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 						icon={gradientRepeat}
 					/>
 				</ControlGroup.Item>
-			</ControlGroup>
-
-			<BaseControl
-				icon={gradientStop}
-				label={__('Gradient stops', 'eightshift-ui-components')}
-				inline
-			>
-				<Button
-					icon={add}
-					onPress={() => {
-						setGradientData({
-							...gradientData,
-							stops: [...stops, { color: '#000000FF' }],
-						});
-					}}
-					type='ghost'
-					aria-label={__('Add stop', 'eightshift-ui-components')}
-				/>
-			</BaseControl>
-
-			<ControlGroup>
-				<TypedDraggableList
-					items={stops}
-					onChange={(items) => {
-						setGradientData({
-							...gradientData,
-							stops: items.map(({ color }, index) => ({
-								...stops[index],
-								color,
-							})),
-						});
-					}}
-					className='es:contents'
-				>
-					{(item) => {
-						const { color, updateData, itemIndex } = item;
-
-						return (
-							<DraggableListItem
-								label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(itemIndex + 1))}
-								subtitle={color}
-								icon={
-									<Popover.WithTrigger
-										triggerButtonIcon={
-											<ColorSwatch
-												className='es:size-22 es:rounded-full es:border es:border-white es:ring-1 es:ring-black'
-												color={color}
-											/>
-										}
-										triggerButtonProps={{ type: 'ghost', className: 'es:p-0!' }}
-										className='es:p-10'
-									>
-										<SolidColorPicker
-											value={color}
-											onChange={(nextColor) => {
-												updateData({ color: nextColor ?? color });
-											}}
-											allowTransparency
-											outputFormat='rgba'
-										/>
-									</Popover.WithTrigger>
-								}
-							>
-								<ButtonGroup>
-									<Button
-										onPress={() => {
-											setGradientData({
-												...gradientData,
-												stops: stops.filter((_, index) => index !== itemIndex),
-											});
-										}}
-										icon={trash}
-										aria-label={__('Delete stop', 'eightshift-ui-components')}
-										disabled={stops.length <= 2}
-										type='ghost'
-										className='es-uic-theme-red'
-									/>
-								</ButtonGroup>
-							</DraggableListItem>
-						);
-					}}
-				</TypedDraggableList>
 			</ControlGroup>
 		</div>
 	);
