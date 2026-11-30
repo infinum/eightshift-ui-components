@@ -4,13 +4,13 @@ import {
 	Button,
 	ColorPicker,
 	ColorSwatch,
+	EmptyState,
 	FilePickerShell,
 	FilePlaceholder,
 	GradientEditor,
 	HStack,
 	ImagePlaceholder,
 	Input,
-	MediaPlaceholder,
 	Popover,
 	SmartImage,
 	SolidColorPicker,
@@ -117,6 +117,7 @@ function SwatchExample() {
 
 function PlaceholderExample() {
 	const [featured, setFeatured] = useState(false);
+	const [hasGalleryImage, setHasGalleryImage] = useState(false);
 	return (
 		<VStack>
 			<h4>Featured image</h4>
@@ -125,11 +126,65 @@ function PlaceholderExample() {
 				alt='Illustrated coastline'
 			/>
 			<Button onPress={() => setFeatured(!featured)}>{featured ? 'Clear featured image' : 'Choose sample image'}</Button>
-			<FilePlaceholder fileName='editorial-guidelines.pdf' />
-			<MediaPlaceholder
-				size='fullWidth'
-				helpText='No gallery items yet. Add a featured image to start.'
-			/>
+			<h4>File placeholder variants</h4>
+			{(['primary', 'secondary', 'outline'] as const).map((variant) => (
+				<div
+					key={variant}
+					className='es:space-y-6'
+				>
+					<p className='es:text-sm es:capitalize'>{variant}</p>
+					<FilePlaceholder
+						variant={variant}
+						fileName='editorial-guidelines.pdf'
+						subtitle={variant === 'secondary' && 'PDF · 240 KB'}
+					/>
+				</div>
+			))}
+			<h4>Empty state variants</h4>
+			<div className='es:grid es:gap-12 es:sm:grid-cols-2'>
+				{(['primary', 'secondary', 'outline', 'ghost'] as const).map((variant) => (
+					<div
+						key={variant}
+						className='es:space-y-6'
+					>
+						<p className='es:text-sm es:capitalize'>{variant}</p>
+						<EmptyState
+							variant={variant}
+							icon={imageLazyLoad}
+							label='No gallery items yet'
+							subtitle='Add a featured image to start.'
+							bordered
+						/>
+					</div>
+				))}
+			</div>
+			<h4>Empty state with actions</h4>
+			{!hasGalleryImage && (
+				<EmptyState
+					variant='primary'
+					icon={imageLazyLoad}
+					label='Your gallery is empty'
+					subtitle='Add a sample image to preview the gallery.'
+					actions={
+						<Button
+							type='primary'
+							onPress={() => setHasGalleryImage(true)}
+						>
+							Add sample image
+						</Button>
+					}
+					bordered
+				/>
+			)}
+			{hasGalleryImage && (
+				<VStack>
+					<ImagePlaceholder
+						url={mediaUrl}
+						alt='Coastline gallery sample'
+					/>
+					<Button onPress={() => setHasGalleryImage(false)}>Remove sample image</Button>
+				</VStack>
+			)}
 		</VStack>
 	);
 }
@@ -142,16 +197,40 @@ function FileShellExample() {
 			<h4>Downloadable report</h4>
 			<FilePickerShell.File
 				url={hasFile ? 'coastal-monitoring-report.pdf' : undefined}
-				noUrlContent={<Button onPress={() => setHasFile(true)}>Attach sample report</Button>}
+				noUrlContent={
+					<Button
+						size='large'
+						onPress={() => setHasFile(true)}
+					>
+						Attach sample report
+					</Button>
+				}
 			>
-				<Button onPress={() => setHasFile(false)}>Remove report</Button>
+				<Button
+					size='large'
+					onPress={() => setHasFile(false)}
+				>
+					Remove report
+				</Button>
 			</FilePickerShell.File>
 			<h4>Cover artwork</h4>
 			<FilePickerShell.Image
 				url={hasImage ? mediaUrl : undefined}
-				noUrlContent={<Button onPress={() => setHasImage(true)}>Add sample cover</Button>}
+				noUrlContent={
+					<Button
+						size='large'
+						onPress={() => setHasImage(true)}
+					>
+						Add sample cover
+					</Button>
+				}
 			>
-				<Button onPress={() => setHasImage(false)}>Remove cover</Button>
+				<Button
+					size='large'
+					onPress={() => setHasImage(false)}
+				>
+					Remove cover
+				</Button>
 			</FilePickerShell.Image>
 		</VStack>
 	);
@@ -247,12 +326,14 @@ function ImageShellLabCase({ src }: { src: string }) {
 				return (
 					<>
 						<MediaButton
+							size='large'
 							className='es:grow'
 							{...mediaButtonProps}
 						>
 							Replace
 						</MediaButton>
 						<MediaButton
+							size='large'
 							className='es:grow'
 							{...mediaButtonProps}
 						>
@@ -261,6 +342,7 @@ function ImageShellLabCase({ src }: { src: string }) {
 						<Popover.WithTrigger
 							trigger={
 								<MediaButton
+									size='large'
 									{...mediaButtonProps}
 									icon={info}
 									aria-label='Image color analysis'
@@ -303,8 +385,18 @@ export function FilePickerShellLabExample() {
 			<div className={mediaCaseClass}>
 				<h5>Attached file</h5>
 				<FilePickerShell.File url='myfile.json'>
-					<Button className='es:grow'>Replace</Button>
-					<Button className='es:grow'>Remove</Button>
+					<Button
+						size='large'
+						className='es:grow'
+					>
+						Replace
+					</Button>
+					<Button
+						size='large'
+						className='es:grow'
+					>
+						Remove
+					</Button>
 				</FilePickerShell.File>
 			</div>
 			<div className={mediaCaseClass}>

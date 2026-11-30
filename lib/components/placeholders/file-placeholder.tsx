@@ -10,8 +10,10 @@ type FilePlaceholderProps = {
 	icon?: ReactElement;
 	/** Current file name. */
 	fileName?: string;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
+	/** Optional text displayed below the file name. */
+	subtitle?: ReactNode;
+	/** Icon backplate style. Defaults to `secondary`. */
+	variant?: 'primary' | 'secondary' | 'outline';
 	/** Classes to pass to the component. */
 	className?: string;
 	children?: ReactNode;
@@ -34,7 +36,7 @@ const isStringValue = <T,>(value: T): value is T & string => Object.prototype.to
  * <FilePlaceholder fileName='demo.json' />
  */
 export const FilePlaceholder = (props: Prettify<FilePlaceholderProps>) => {
-	const { icon, fileName, className, flat, children } = props;
+	const { icon, fileName, subtitle, className, variant = 'secondary', children } = props;
 	const label = fileName ?? (isStringValue(children) ? children : undefined) ?? __('No file selected', 'eightshift-ui-components');
 
 	return (
@@ -42,22 +44,19 @@ export const FilePlaceholder = (props: Prettify<FilePlaceholderProps>) => {
 			icon={
 				<div
 					className={clsx(
-						'es:w-fit es:rounded-12 es:p-8',
-						fileName && [
-							'es:bg-linear-to-br es:from-gray-200 es:to-gray-300',
-							'es:inset-ring es:inset-ring-gray-400/40',
-							'es:inset-shadow-xs es:inset-shadow-gray-100/50',
-							'es:text-gray-1200',
-							!flat && 'es:shadow-xs es:shadow-black/5',
-						],
-						!fileName && 'es:bg-gray-200 es:text-gray-900',
+						'es:grid es:w-fit es:place-items-center es:rounded-8 es:p-8 es:forced-colors:outline es:forced-colors:outline-[CanvasText] es:icon:size-20',
+						variant === 'primary' && 'es:bg-color-200 es:text-color-1400',
+						variant === 'secondary' && 'es:bg-gray-200 es:text-gray-1200',
+						variant === 'outline' && 'es:text-gray-1200 es:inset-ring es:inset-ring-gray-500',
 					)}
 				>
 					{icon ?? file}
 				</div>
 			}
 			label={label}
-			className={clsx(fileName && 'es:font-mono', className)}
+			subtitle={subtitle}
+			labelClassName={clsx(fileName && 'es:font-mono')}
+			className={clsx('es:gap-x-8', className)}
 		/>
 	);
 };

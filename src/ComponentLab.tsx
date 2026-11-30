@@ -437,7 +437,7 @@ const componentNames = new Map([
 	['resp-preview', 'BreakpointPreview & ResponsivePreview'],
 	['column-output', 'ColumnConfigSliderOutput'],
 	['col-config-slider', 'ColumnConfigSlider'],
-	['placeholder', 'FilePlaceholder, ImagePlaceholder & MediaPlaceholder'],
+	['placeholder', 'FilePlaceholder, ImagePlaceholder & EmptyState'],
 ]);
 
 function ComponentLab({ groups }: { groups: readonly DemoGroup[] }) {

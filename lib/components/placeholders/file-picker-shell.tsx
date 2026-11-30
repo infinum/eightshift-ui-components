@@ -1,12 +1,15 @@
+import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
-import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { file } from '../../icons/internal';
+import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { file, imageError } from '../../icons/internal';
 import type { Prettify } from '../../utilities/types';
 import { truncateMiddle } from '../../utilities';
 import { SmartImage } from '../smart-image/smart-image';
 
 type SmartImageRenderer = Exclude<ComponentPropsWithoutRef<typeof SmartImage>['children'], ReactNode>;
-type FilePickerShellRender = (context: Pick<Parameters<SmartImageRenderer>[0], 'dominantColors' | 'isDark' | 'isTransparent'> & { hasError?: boolean }) => ReactNode;
+type FilePickerShellRender = (
+	context: Pick<Parameters<SmartImageRenderer>[0], 'dominantColors' | 'isDark' | 'isTransparent' | 'hasAnalysed'> & { hasError?: boolean },
+) => ReactNode;
 
 type SharedShellProps = {
 	/** Current file URL. */
@@ -31,6 +34,9 @@ type ImageShellProps = SharedShellProps & {
 	children?: ReactNode | FilePickerShellRender;
 };
 
+const shellFrame =
+	'es:after:pointer-events-none es:after:absolute es:after:inset-0 es:after:rounded-[inherit] es:after:inset-shadow-[0_-2px_2px_light-dark(#0001,#0003),0_0_0_1px_var(--es-uic-file-shell-edge,var(--es-uic-gray-300)),0_2px_light-dark(#fff5,#fff3)] es:forced-colors:after:hidden';
+
 const isRenderFunction = (value: ImageShellProps['children']): value is FilePickerShellRender => Object.prototype.toString.call(value) === '[object Function]';
 
 const renderEmptyShell = (content: ReactNode) => {
@@ -47,24 +53,28 @@ const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden
 		return null;
 	}
 
-	if (!url) {
-		return renderEmptyShell(noUrlContent);
+	if (!url && !noUrlContent) {
+		return null;
 	}
 
 	return (
 		<div
 			{...rest}
 			className={clsx(
-				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-16 es:border es:border-gray-300 es:bg-gray-100 es:p-8',
+				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-16 es:border es:border-transparent es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-gray-100)_50%)] es:p-8 es:forced-colors:border-[CanvasText]',
+				shellFrame,
 				className,
 			)}
 		>
-			<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-8 es:rounded-12 es:bg-canvas/50 es:px-8 es:py-16 es:font-mono es:text-sm es:text-gray-1100 es:inset-ring es:inset-ring-gray-200 es:icon:size-24 es:icon:text-gray-900'>
-				{icon}
-				<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
-			</div>
+			{url && (
+				<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-8 es:rounded-12 es:bg-canvas/50 es:px-8 es:py-16 es:font-mono es:text-sm es:text-gray-1100 es:outline es:-outline-offset-1 es:outline-gray-200 es:icon:size-24 es:icon:text-gray-900'>
+					{icon}
+					<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
+				</div>
+			)}
 
-			{Boolean(children) && <div className='es-button-group-h es:flex es:items-center-safe es:gap-3'>{children}</div>}
+			{url && Boolean(children) && <div className='es:flex es:items-center-safe es:gap-8'>{children}</div>}
+			{!url && renderEmptyShell(noUrlContent)}
 		</div>
 	);
 };
@@ -80,10 +90,26 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 	}
 
 	return (
+		<ImagePreview
+			key={url}
+			url={url}
+			className={className}
+		>
+			{children}
+		</ImagePreview>
+	);
+};
+
+const ImagePreview = ({ url, children, className }: Pick<ImageShellProps, 'children' | 'className'> & { url: string }) => {
+	const [loadFailed, setLoadFailed] = useState(false);
+
+	return (
 		<SmartImage
 			src={url}
 			alt=''
-			className={({ hasAnalysed, isTransparent, transparencyInfo, isDark, hasError }) =>
+			onError={() => setLoadFailed(true)}
+			onLoad={() => setLoadFailed(false)}
+			className={({ hasAnalysed, isTransparent, transparencyInfo, isDark }) =>
 				clsx(
 					hasAnalysed && isTransparent && url && 'es:p-16',
 					hasAnalysed && isTransparent && isDark && 'es:mx-auto es:object-contain',
@@ -91,27 +117,31 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 					hasAnalysed && isTransparent && (transparencyInfo?.left || transparencyInfo?.right) && 'es:w-full!',
 					hasAnalysed && isTransparent && (transparencyInfo?.top || transparencyInfo?.bottom) && 'es:h-full!',
 					hasAnalysed && !isTransparent && 'es:aspect-3-2 es:w-full! es:object-cover',
-					hasAnalysed && 'es:h-fill! es:grow es:rounded-12',
-					hasError && 'es:rounded-12',
+					hasAnalysed && 'es:h-fill! es:grow',
+					hasAnalysed && isTransparent && 'es:rounded-12',
+					loadFailed && 'es:hidden',
 				)
 			}
 		>
-			{({ image, dominantColors, isDark, hasAnalysed, isTransparent, hasError, errorBadge }) => {
+			{({ image, dominantColors, isDark, hasAnalysed, isTransparent, hasError }) => {
+				const broken = hasError || loadFailed;
+				const ready = !broken && hasAnalysed;
 				const dominantDisplayColor = dominantColors?.find((color) => (color.saturation ?? 0) > 0.25) || dominantColors?.[0];
 
 				return (
 					<div
 						className={clsx(
-							'es:relative es:isolate es:grid es:aspect-3-2 es:grid-cols-1 es:flex-col es:justify-between es:gap-y-8 es:overflow-clip es:rounded-16 es:border es:transition',
-							!hasError && hasAnalysed ? 'es:border-gray-300' : 'es:border-gray-300/0',
-							!hasError && hasAnalysed && !isTransparent && 'es:group es:grid-rows-1',
-							((hasAnalysed && isTransparent) || hasError) && 'es:h-fit es:grid-rows-[minmax(0,1fr)_auto] es:p-8',
-							!hasError && !hasAnalysed && 'es:shimmer-dark es:bg-gray-200',
-							hasError && 'es:border-gray-200 es:bg-gray-100',
+							'es:relative es:isolate es:grid es:aspect-3-2 es:grid-cols-1 es:flex-col es:justify-between es:gap-y-8 es:overflow-clip es:rounded-16 es:transition',
+							ready && !isTransparent && 'es:group es:grid-rows-1',
+							((ready && isTransparent) || broken) && 'es:h-fit es:grid-rows-[minmax(0,1fr)_auto] es:p-8',
+							!broken && !ready && 'es:shimmer-dark es:bg-gray-200',
+							broken && 'es:bg-gray-100 es:[--es-uic-file-shell-edge:var(--es-uic-gray-200)]',
+							(ready || broken) && 'es:forced-colors:outline es:forced-colors:-outline-offset-1 es:forced-colors:outline-[CanvasText]',
+							(ready || broken) && shellFrame,
 							className,
 						)}
 						style={
-							!hasError && hasAnalysed && isTransparent
+							ready && isTransparent
 								? {
 										backgroundColor: `color-mix(in srgb, ${dominantDisplayColor?.color || '#ffffff'} ${dominantDisplayColor?.isDark ? 5 : 25}%, ${dominantDisplayColor?.isDark ? '#ffffff' : '#000000'})`,
 									}
@@ -120,19 +150,34 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 					>
 						{!hasError ? image : null}
 
-						{hasError ? errorBadge : null}
+						{broken && (
+							<div
+								role='status'
+								className='es:flex es:min-h-64 es:flex-col es:items-center es:justify-center es:gap-8 es:text-center es:text-sm es:text-gray-1100 es:icon:size-24'
+							>
+								{imageError}
+								{__('Image could not be loaded', 'eightshift-ui-components')}
+							</div>
+						)}
 
 						{children ? (
 							<div
 								className={clsx(
-									'es:flex es:items-center-safe es:gap-3',
-									'es-button-group-h',
-									!hasError &&
+									'es:flex es:items-center-safe es:gap-8',
+									!broken &&
 										!isTransparent &&
 										'es:absolute es:inset-x-8 es:bottom-8 es:translate-y-[125%] es:transition-transform es:ease-spring-smooth es:group-hover:translate-y-0 es:has-focus-visible:translate-y-0 es:has-aria-expanded:translate-y-0',
 								)}
 							>
-								{isRenderFunction(children) ? children({ dominantColors, isDark, isTransparent, hasError }) : children}
+								{isRenderFunction(children)
+									? children({
+											dominantColors: broken ? undefined : dominantColors,
+											isDark: broken ? undefined : isDark,
+											isTransparent: !broken && isTransparent,
+											hasAnalysed: ready,
+											hasError: broken,
+										})
+									: children}
 							</div>
 						) : null}
 					</div>

@@ -23,7 +23,6 @@ export { RichLabel } from './rich-label/rich-label';
 export { Input } from './input-field/input';
 export { ImagePlaceholder } from './placeholders/image-placeholder';
 export { List } from './list/list';
-export { MediaPlaceholder } from './placeholders/media-placeholder';
 export { Menu, MenuItem, MenuSection, MenuSeparator, SubMenuItem, MenuSectionHeader } from './menu/menu';
 export { MiniResponsive } from './responsive/mini-responsive';
 export { Notice } from './notice/notice';
