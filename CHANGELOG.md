@@ -9,6 +9,16 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ### Breaking changes
 
+- Replaced `MediaPlaceholder` with `EmptyState`. Use `label` or `subtitle` for the message and pass the former children as `actions`. Use `className` for sizing or a surrounding surface. `ImagePlaceholder`, `FilePlaceholder`, and `FilePickerShell` remain available.
+
+- Removed `ImagePlaceholder`’s `flat`, `size`, and `style` props. It keeps the default appearance without an outer shadow. The preview defaults to 80×80px; replace `size='large'` with `className='es:size-160'` or use width and height classes for custom dimensions.
+
+- `ColorSwatch` now defaults to 20×20px with a subtle border and no shadow. Remove the `flat` prop from existing usages; all swatches are now flat.
+
+- Removed `size='small'` from `Button`, `Button.Glass`, and `ToggleButton`. Omit `size` to use the 32px default; `large` remains 40px.
+
+- `ControlGroup.Item` uses a single `variant` prop: `outline`, `secondary` (default), `primary`, `raised`, or `solid`. The button-inspired `raised` and `solid` variants add inset highlights to soft and strong accent fills, respectively. Replace `accent` with `variant='primary'`, remove `elevated`, and remove the old `primary` flag. The `invisible` variant was removed; use a plain wrapper if you don’t need a surface. If you still need pill corners, apply `es:rounded-full!` through `className`.
+
 - The `es:rounded-*` scale now uses [numeric corner-radius tokens](./README.md#corner-radius) instead of named sizes such as `sm`, `md`, and `xl`.
 
 - The `es:` Tailwind spacing unit is now 1px. Multiply old numeric spacing values by four to retain the same dimensions at a 16px root font size (for example, `es:gap-4` becomes `es:gap-16`).
@@ -22,7 +32,8 @@ The old component exports below were removed. Update imports and JSX as follows:
 | `ToggleButton` types `default` and `simple` | Use `primary` (now the default) and `ghost`, respectively. See the [ToggleButton guide](./docs/components/button.md#togglebutton). |
 | Legacy `Button` types | Use `primary`, `secondary`, `ghost`, or `outline`; apply tint classes for color and use `Button.Glass` for image overlays. See the [migration guide](./docs/components/button.md#migrating-from-older-button-types). |
 | `Tabs` design props (`type`, `vertical`, `flat`) | Use [`Tabs` or a named variant](./docs/components/tabs.md): `Tabs.Segmented`, `Tabs.Pill`, `Tabs.Sidebar`, or `Tabs.IconSidebar`. For vertical pills, use `Tabs.Pill` with `orientation='vertical'`. |
-| `OptionsPanel`, `OptionsPanelSection` | Use `ContainerGroup` with `Container` children. Map the old panel `title` to `label` and render `help` separately. Add `es:max-w-lg` to a `Container` to retain the section width. |
+| `ContainerGroup`, `Container` | Import `ControlGroup` and use `ControlGroup.Item` for each item. Standalone items still support `standalone`. |
+| `OptionsPanel`, `OptionsPanelSection` | Use `ControlGroup` with `ControlGroup.Item` children. Map the old panel `title` to `label` and render `help` separately. Add `es:max-w-lg` to a `ControlGroup.Item` to retain the section width. |
 | `OptionsPanelHeader`, `OptionsPanelIntro` | `PageHeader`, `IntroCard` |
 | `ContainerPanel` | [`Panel` for layout only](./docs/migrations/container-panel.md). Compose headings, actions, toggles, or `Disclosure` separately as needed. Use conditional rendering instead of `hidden` if the panel should not mount. |
 | `ComponentToggle` | [`Toggle` and conditionally rendered options](./docs/migrations/component-toggle.md) |
@@ -45,9 +56,22 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
-- Restyled sliders with continuous 8px inset tracks, round 22px thumbs, and offset keyboard focus outlines, inspired by React Aria’s Vanilla CSS example. Markers, range fills, tooltips, and custom thumb content remain available. The `flat` prop is deprecated and no longer changes the appearance.
+- `ImagePlaceholder` keeps the same 12px frame and subtle inset shading in both states, so the image can fade in without the border or shadow shifting. `FilePlaceholder` offers `primary`, `secondary` (default), and `outline` icon backplates with 20×20px icons and an optional `subtitle` below the filename. Its `flat` prop has been removed. `EmptyState` offers `primary`, `secondary` (default), and `outline` backplates with 24px icons, plus a `ghost` variant with a 32px icon and 4px padding on each side. Its 16px medium-weight title sits above a 12px subtitle. Use `bordered` to add a subtle border.
 
-- Reduced the default height of `Button`, `Button.Glass`, and `ToggleButton` to 32px.
+- `ColumnConfigSlider` shows one box per column in a recessed tray, with a tinted selected range and contrasting resize grips. Drag the selected range or focus it and use the arrow keys to move it without resizing. The start and end handles resize the range independently; locking either edge disables whole-range movement.
+
+- `GradientEditor` uses a wider color-stop track with numbered handles and a checkerboard behind transparent colors. Stops use `List.Editable` directly below the track. Each stop shows a color swatch and expands to reveal its color picker, with removal available in its overflow menu. The separate preview still shows the full gradient shape.
+- Restyled `Notice` with softly tinted surfaces, subtle outlines, and icon backplates. All six color schemes and the `flat` option remain available.
+
+- Made `ControlGroup.Item` flatter and more compact, with 10px group end caps, 4px inner corners, and vertically centered content at minimum height. Taller containers align content and inline field labels to the top. Base padding is 9px for standard containers and 7px for compact containers, with 1px less on the leading side. Containers get 2px of extra top padding when they grow taller than their minimum height. Field labels are inset by 6px in taller containers and 7px at minimum height; select trigger values keep their normal padding. Toggles inside containers rely on container padding rather than adding their own vertical label padding. RichLabel defaults to 20px leading icons and a 7px icon-to-label gap, including in BaseControl and Disclosure. `ControlGroup` uses a 3px gap and accepts `dividers` to add lines between items in either orientation. `List.Reorderable` uses compact, unboxed rows with 4px gaps and a highlight while dragging. Remove the `itemVariant` prop; use `itemClassName` for custom row styling. Menu separators have 4px of vertical margin on each side.
+
+- Restyled sliders with continuous 8px inset tracks, round 22px thumbs with a tinted fill, crisp inset rim, and a neutral disabled surface, and offset keyboard focus outlines, inspired by React Aria’s Vanilla CSS example. Slider marker ticks use a higher-contrast neutral shade outside the highlighted range and switch to the on-accent color inside it. Slider endpoints keep their inward-aligned labels but omit ticks. Range fills, tooltips, and custom thumb content remain available. The `flat` prop is deprecated and no longer changes the appearance.
+
+- The `ControlGroup.Item` outline variant uses a double inset outline with a darker outer edge and a subtle inner highlight, tuned for light and dark modes.
+- `SolidColorPicker` uses shadow-free color areas, tracks, and thumbs with offset keyboard focus outlines. Hex and channel values use the standard inset input style. The hex field and advanced-options button share an accessible group with a 1px overlap, and the button uses the same chevron as Select. The popover shows inline fields for the selected RGB, HSL, or HSB mode.
+- Standalone inline `BaseControl` rows are at least 36px tall and vertically centered. Rows inside a `ControlGroup.Item` keep the container’s sizing and alignment.
+
+- `Button`, `Button.Glass`, and `ToggleButton` use 20px icons at both sizes.
 
 - Restyled single and multiple selects, including async variants, with a 32px default trigger minimum height, no hover change, an offset keyboard focus outline, a darker pressed and open state, and menu-style dropdowns and options. Disabled triggers use a flat gray fill with muted text and chevron. Dropdown search fields share the inset surface, keyboard focus outline, and clear button styling of search and URL inputs, with slightly rounder 10px corners and 2px less space above the results. Select trigger actions for clearing and reordering use the same compact button styling. Option and trigger subtitles use 11.5px text and sit 1px closer to their labels.
 
@@ -57,7 +81,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 - Prompt popovers use a subtle theme gradient and a top-aligned, tinted icon backplate, also available through `RichLabel`’s `iconBackplate` option. Titles have a 3px top margin when a subtitle is present. The built-in trigger and confirm buttons default to `primary`, and Cancel defaults to `outline`. These styles remain overridable.
 
-- Restyled shared popover surfaces with 12px corners, a subtle outline and drop shadow, and a blurred backdrop with 90% background opacity in light mode and 85% in dark mode. Popovers default to 12px of inner padding; menus and submenus use 4px. Menu items have a 1px gap and use 8px horizontal padding and 8px vertical padding (4px with a subtitle), with 16px icons, tighter line heights, and corners 4px tighter than the default popover. Menu items use solid highlights on hover and keyboard focus: accent for regular items, green for primary, and red for danger. Primary and danger icons are tinted at rest. Menu section titles use 12px semibold text. Submenu triggers stay gray while their submenu is open. Checkbox menu items use the same thicker checkmark as checkboxes, and radio menu items have a larger dot.
+- Restyled shared popover surfaces with 12px corners, a subtle outline and drop shadow, and a blurred backdrop with 90% background opacity in light mode and 85% in dark mode. Popovers default to 12px of inner padding; menus and submenus use 4px. Menu items have a 32px minimum height regardless of icon presence, a 1px gap, and 8px horizontal padding. Vertical padding is 8px per side, 7px with a leading icon, or 4px with a subtitle. Items use 18px leading icons, tighter line heights, and corners 4px tighter than the default popover. Menu items use solid highlights on hover and keyboard focus: accent for regular items, green for primary, and red for danger. Primary and danger icons are tinted at rest. Menu section titles use 12px semibold text. Submenu triggers stay gray while their submenu is open. Checkbox menu items use the same thicker checkmark as checkboxes, and radio menu items have a larger dot.
 
 - Reduced the default toggle track to 33×20px and replaced toggle gradients with solid fills and radio-style inset shading. On press, the thumb stretches into a rounded rectangle toward the center of the track, or evenly in both directions when centered. The checked thumb has a track-colored rim.
 
