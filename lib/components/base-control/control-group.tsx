@@ -6,6 +6,7 @@ import type { Prettify } from '../../utilities/types';
 
 const controlGroupItemClasses = cva(
 	[
+		'es:min-h-40 es:p-9 es:data-container-tall:pt-11',
 		'es:[--es-uic-inline-control-min-height:0px] es:[--es-uic-toggle-label-padding:0px]',
 		'es:[--es-uic-container-label-inset:7px] es:data-container-tall:[--es-uic-container-label-inset:6px]',
 		'es:forced-colors:outline es:forced-colors:-outline-offset-1 es:forced-colors:outline-[CanvasText]',
@@ -18,15 +19,11 @@ const controlGroupItemClasses = cva(
 			variant: {
 				outline:
 					'es:inset-shadow-[0_0_0_1px_light-dark(rgb(0_0_0/0.12),#fff3),0_0_0_2px_light-dark(rgb(255_255_255/0.1),rgb(255_255_255/0.06))] es:forced-colors:inset-shadow-none',
-				secondary: 'es:bg-gray-200/35 es:inset-ring es:inset-ring-gray-300/50',
-				primary: 'es:bg-color-900/6 es:inset-ring es:inset-ring-color-500',
+				secondary: 'es:bg-gray-200/35 es:inset-ring es:inset-ring-gray-400/50 es:forced-colors:inset-ring-0',
+				primary: 'es:bg-color-900/6 es:inset-ring es:inset-ring-color-500/60 es:forced-colors:inset-ring-0',
 				raised: 'es:bg-color-100 es:text-color-1400 es:[--es-uic-container-edge:var(--es-uic-color-300)] es:[--es-uic-container-highlight:light-dark(#fffc,#fff3)]',
 				solid:
-					'es:bg-[oklch(from_var(--es-uic-color-1000)_55%_c_h)] es:text-white es:[--es-uic-container-edge:oklch(from_var(--es-uic-color-1000)_50%_c_h)] es:[--es-uic-container-highlight:#fff5]',
-			},
-			compact: {
-				false: 'es:min-h-50',
-				true: 'es:min-h-38',
+					'es:bg-[oklch(from_var(--es-uic-color-1000)_55%_c_h)] es:bg-[linear-gradient(to_bottom,transparent_30%,rgb(0_0_0/0.12))] es:text-white es:[--es-uic-container-edge:oklch(from_var(--es-uic-color-1000)_50%_c_h)] es:[--es-uic-container-highlight:#fff5] es:forced-colors:bg-none',
 			},
 			centered: {
 				true: 'es:flex',
@@ -50,12 +47,9 @@ const controlGroupItemClasses = cva(
 			{
 				variant: ['raised', 'solid'],
 				class:
-					'es:inset-shadow-[0_1px_var(--es-uic-container-highlight),0_-2px_var(--es-uic-container-edge),0_0_0_1px_var(--es-uic-container-edge),0_8px_8px_-2px_var(--es-uic-container-highlight)] es:forced-colors:inset-shadow-none',
+					'es:inset-shadow-[0_-1px_var(--es-uic-container-edge),0_0_0_1px_var(--es-uic-container-edge),0_2px_var(--es-uic-container-highlight)] es:forced-colors:inset-shadow-none',
 			},
-			{ compact: false, class: 'es:p-9 es:data-container-tall:pt-11' },
-			{ compact: true, class: 'es:p-7 es:data-container-tall:pt-9' },
-			{ compact: false, lessSpaceStart: false, class: 'es:ps-8' },
-			{ compact: true, lessSpaceStart: false, class: 'es:ps-6' },
+			{ lessSpaceStart: false, class: 'es:ps-8' },
 			{ lessSpaceStart: true, class: 'es:ps-5' },
 			{ lessSpaceEnd: true, class: 'es:pe-6' },
 			{
@@ -95,7 +89,6 @@ const controlGroupItemClasses = cva(
 		defaultVariants: {
 			variant: 'secondary',
 			isChild: false,
-			compact: false,
 			standalone: false,
 			horizontal: false,
 			centered: false,
@@ -115,11 +108,9 @@ export type ControlGroupItemProps<T extends ElementType = 'div'> = {
 	className?: string;
 	/** If `true`, the container is not rendered. */
 	hidden?: boolean;
-	/** Surface style. Defaults to `secondary`. */
-	variant?: NonNullable<ControlGroupItemVariantProps['variant']>;
+	/** Surface style. Defaults to `invisible`, which adds no padding, minimum height, or surface styling. */
+	variant?: NonNullable<ControlGroupItemVariantProps['variant']> | 'invisible';
 	isChild?: boolean;
-	/** If `true`, the container is rendered with a more compact height. */
-	compact?: boolean;
 	/** If `true`, the container does not rely on a parent `ControlGroup` to adjust the border radius. */
 	standalone?: boolean;
 	/** If `true`, the container is adjusted for horizontal items. */
@@ -135,14 +126,14 @@ export type ControlGroupItemProps<T extends ElementType = 'div'> = {
 type ControlGroupItemComponent = <T extends ElementType = 'div'>(props: Prettify<ControlGroupItemProps<T> & { ref?: React.Ref<Element> }>) => ReactNode;
 
 const ControlGroupItemBase = <T extends ElementType = 'div'>(props: ControlGroupItemProps<T>, ref: React.ForwardedRef<Element>) => {
-	const { className, children, as, hidden, variant = 'secondary', isChild, compact, standalone, horizontal, centered, lessSpaceStart, lessSpaceEnd, ...rest } = props;
+	const { className, children, as, hidden, variant = 'invisible', isChild, standalone, horizontal, centered, lessSpaceStart, lessSpaceEnd, ...rest } = props;
 	const ComponentToRender = as ?? 'div';
 	const elementRef = useObjectRef(ref);
 
 	useEffect(() => {
 		const element = elementRef.current;
 		const view = element?.ownerDocument.defaultView;
-		if (!element || !view || !view.ResizeObserver) {
+		if (variant === 'invisible' || !element || !view || !view.ResizeObserver) {
 			return undefined;
 		}
 
@@ -167,7 +158,7 @@ const ControlGroupItemBase = <T extends ElementType = 'div'>(props: ControlGroup
 			view.cancelAnimationFrame(frame);
 			element.removeAttribute(attribute);
 		};
-	}, [children, className, compact, ComponentToRender, elementRef, hidden, lessSpaceEnd]);
+	}, [children, className, ComponentToRender, elementRef, hidden, lessSpaceEnd, variant]);
 
 	if (hidden) {
 		return null;
@@ -178,7 +169,9 @@ const ControlGroupItemBase = <T extends ElementType = 'div'>(props: ControlGroup
 			{...rest}
 			// SAFETY: The forwarded Element ref targets the element selected by the polymorphic `as` prop.
 			ref={elementRef as never}
-			className={clsx(controlGroupItemClasses({ variant, isChild, compact, horizontal, standalone, centered, lessSpaceStart, lessSpaceEnd }), className)}
+			data-control-group-item={variant !== 'invisible' ? '' : undefined}
+			data-control-group-invisible={variant === 'invisible' ? '' : undefined}
+			className={clsx(variant !== 'invisible' && controlGroupItemClasses({ variant, isChild, horizontal, standalone, centered, lessSpaceStart, lessSpaceEnd }), className)}
 		>
 			{children}
 		</ComponentToRender>
@@ -218,7 +211,7 @@ type ControlGroupProps<T extends ElementType = 'div'> = {
 	hidden?: boolean;
 	/** If `true`, the container group is adjusted for horizontal items. */
 	horizontal?: boolean;
-	/** If `true`, adds dividing lines between visible direct children. Defaults to `false`. */
+	/** Adds a subtle 1px divider between direct children, except between adjacent items if either has a surface. Defaults to `false`. */
 	dividers?: boolean;
 } & Omit<ComponentPropsWithoutRef<T>, 'as' | 'children' | 'className'>;
 
@@ -258,10 +251,18 @@ const ControlGroupBase = <T extends ElementType = 'div'>(props: ControlGroupProp
 			ref={ref as never}
 			className={clsx(
 				'es:flex es:gap-3',
-				!horizontal && 'es:flex-col',
-				dividers && 'es:[&>:not([hidden])~:not([hidden])]:border-gray-400 es:forced-colors:[&>:not([hidden])~:not([hidden])]:border-[CanvasText]',
-				dividers && !horizontal && 'es:[&>:not([hidden])~:not([hidden])]:border-bs',
-				dividers && horizontal && 'es:[&>:not([hidden])~:not([hidden])]:border-s',
+				!horizontal && ['es:flex-col', 'es:overridable:[&>[data-control-group-invisible]:not([hidden]):has(+[data-control-group-item]:not([hidden]))]:pb-9'],
+				dividers && [
+					'es:overridable:[&>:not([hidden])~:not([hidden])]:relative',
+					'es:[&>:not([hidden])~:not([hidden])]:before:pointer-events-none es:[&>:not([hidden])~:not([hidden])]:before:absolute',
+					'es:[&>:not([hidden])~:not([hidden])]:before:border-gray-400/40 es:forced-colors:[&>:not([hidden])~:not([hidden])]:before:border-[CanvasText]',
+					'es:[&>[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]):not([hidden])]:before:hidden',
+					'es:[&>[data-control-group-invisible]:not([hidden])+[data-control-group-item]:not([hidden])]:before:hidden',
+					!horizontal &&
+						'es:[&>:not([hidden])~:not([hidden])]:before:inset-x-0 es:[&>:not([hidden])~:not([hidden])]:before:-inset-bs-2 es:[&>:not([hidden])~:not([hidden])]:before:border-bs',
+					horizontal &&
+						'es:[&>:not([hidden])~:not([hidden])]:before:inset-y-0 es:[&>:not([hidden])~:not([hidden])]:before:-inset-s-2 es:[&>:not([hidden])~:not([hidden])]:before:border-s',
+				],
 				className,
 			)}
 		>

@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { Children, type ElementType, type ReactNode } from 'react';
+import { Children, type ElementType, type ReactNode, useEffect, useRef } from 'react';
 import { ButtonContext, Text } from 'react-aria-components';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
@@ -83,11 +83,32 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 		hidden,
 	} = props;
 
+	const actionContent = action ?? actions;
+	const inlineRowRef = useRef<HTMLDivElement>(null);
+	const hasInlineRow = Boolean(inline && !hidden && children && (label || icon || subtitle || actionContent));
+
+	useEffect(() => {
+		const row = inlineRowRef.current;
+		const view = row?.ownerDocument.defaultView;
+		if (!hasInlineRow || !row?.closest('[data-control-group-item]') || !view?.ResizeObserver) {
+			return undefined;
+		}
+
+		const attribute = 'data-inline-control-short';
+		const observer = new view.ResizeObserver(([entry]) => {
+			row.toggleAttribute(attribute, (entry?.borderBoxSize?.[0]?.blockSize ?? row.offsetHeight) <= 32);
+		});
+		observer.observe(row, { box: 'border-box' });
+
+		return () => {
+			observer.disconnect();
+			row.removeAttribute(attribute);
+		};
+	}, [hasInlineRow]);
+
 	if (!children || hidden) {
 		return null;
 	}
-
-	const actionContent = action ?? actions;
 
 	if (!(label || icon || subtitle || actionContent)) {
 		return children;
@@ -99,9 +120,11 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 	return (
 		<div className={className}>
 			<div
+				ref={inlineRowRef}
 				className={clsx(
 					'es:flex es:gap-4',
-					inline && 'es:overridable:min-h-(--es-uic-inline-control-min-height,36px) es:overridable:[align-items:var(--es-uic-container-field-align,center)]',
+					inline &&
+						'es:data-inline-control-short:[--es-uic-container-field-align:center] es:overridable:min-h-(--es-uic-inline-control-min-height,36px) es:overridable:[align-items:var(--es-uic-container-field-align,center)]',
 					!inline && 'es:mb-6 es:items-center',
 					labelContainerClassName,
 				)}

@@ -565,7 +565,10 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 						wrapClassName='es:m-8 es:mt-16'
 						label={__('Breakpoints', 'eightshift-ui-components')}
 					>
-						<ControlGroup.Item lessSpaceEnd>
+						<ControlGroup.Item
+							variant='secondary'
+							lessSpaceEnd
+						>
 							<BaseControl
 								label={__('Actions', 'eightshift-ui-components')}
 								inline
@@ -607,7 +610,10 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 							</BaseControl>
 						</ControlGroup.Item>
 
-						<ControlGroup.Item lessSpaceEnd>
+						<ControlGroup.Item
+							variant='secondary'
+							lessSpaceEnd
+						>
 							<PickerButtons
 								hidden={noModeSelect}
 								label={__('Mode', 'eightshift-ui-components')}

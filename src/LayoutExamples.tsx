@@ -69,7 +69,7 @@ function ContainerFieldsExample({ layout, label, showDetails }: { layout: 'stack
 
 	return (
 		<ControlGroup label={label}>
-			<ControlGroup.Item>
+			<ControlGroup.Item variant='secondary'>
 				<Input.Text
 					label='Title'
 					icon={showDetails && inputField}
@@ -79,7 +79,7 @@ function ContainerFieldsExample({ layout, label, showDetails }: { layout: 'stack
 					inline={inline}
 				/>
 			</ControlGroup.Item>
-			<ControlGroup.Item>
+			<ControlGroup.Item variant='secondary'>
 				<Input.TextArea
 					label='Description'
 					icon={showDetails && textAlignLeft}
@@ -90,7 +90,7 @@ function ContainerFieldsExample({ layout, label, showDetails }: { layout: 'stack
 					inline={inlineDescription}
 				/>
 			</ControlGroup.Item>
-			<ControlGroup.Item>
+			<ControlGroup.Item variant='secondary'>
 				<OptionPicker.Select
 					label='Sort order'
 					icon={showDetails ? listUnordered : undefined}
@@ -124,8 +124,9 @@ function StackExample() {
 				label='Control group item variants'
 				dividers
 			>
+				<ControlGroup.Item>Invisible (default)</ControlGroup.Item>
 				<ControlGroup.Item variant='outline'>Outline</ControlGroup.Item>
-				<ControlGroup.Item variant='secondary'>Secondary (default)</ControlGroup.Item>
+				<ControlGroup.Item variant='secondary'>Secondary</ControlGroup.Item>
 				<ControlGroup.Item variant='primary'>Primary</ControlGroup.Item>
 				<ControlGroup.Item variant='raised'>Raised</ControlGroup.Item>
 				<ControlGroup.Item variant='solid'>Solid</ControlGroup.Item>
@@ -151,7 +152,7 @@ function StackExample() {
 				showDetails={showFieldDetails}
 			/>
 			<ControlGroup label='Events listing block'>
-				<ControlGroup.Item>
+				<ControlGroup.Item variant='secondary'>
 					<VStack>
 						<p className={previewHeading}>What’s on at the library</p>
 						<HStack
@@ -191,7 +192,7 @@ function SpacerExample() {
 				onChange={setDivider}
 			/>
 			<ControlGroup label='Order confirmation settings'>
-				<ControlGroup.Item>
+				<ControlGroup.Item variant='secondary'>
 					<p className='es:font-medium'>Sender: North Coast Books</p>
 					<p className={muted}>Customers receive this email after checkout.</p>
 				</ControlGroup.Item>
@@ -200,7 +201,7 @@ function SpacerExample() {
 					border={divider}
 					label={divider ? 'Delivery' : undefined}
 				/>
-				<ControlGroup.Item>
+				<ControlGroup.Item variant='secondary'>
 					<p className='es:font-medium'>Standard delivery</p>
 					<p className={muted}>Orders ship within two working days.</p>
 				</ControlGroup.Item>
@@ -213,7 +214,10 @@ function BaseControlExample() {
 	const [days, setDays] = useState('3');
 	const selectId = useId();
 	return (
-		<ControlGroup.Item standalone>
+		<ControlGroup.Item
+			variant='secondary'
+			standalone
+		>
 			<BaseControl
 				icon={fieldLabel}
 				label={<label htmlFor={selectId}>Lead time</label>}
@@ -459,7 +463,7 @@ function SettingsExample() {
 						subtitle='Set the name used in navigation and the browser title.'
 					/>
 					<ControlGroup label='Identity'>
-						<ControlGroup.Item>
+						<ControlGroup.Item variant='secondary'>
 							<Input.Text
 								label='Site name'
 								value={draft.name}
@@ -474,7 +478,7 @@ function SettingsExample() {
 						subtitle='Choose whether search engines should index the journal.'
 					/>
 					<ControlGroup label='Indexing'>
-						<ControlGroup.Item>
+						<ControlGroup.Item variant='secondary'>
 							<Toggle
 								label='Allow search indexing'
 								checked={draft.indexing}
