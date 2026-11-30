@@ -41,7 +41,7 @@ export const DraggableListItem = (props: Prettify<DraggableListItemProps>) => {
 
 	return (
 		<HStack
-			className={clsx('es:group es:w-fill es:pl-4', className)}
+			className={clsx('es:group es:w-fill', className)}
 			{...rest}
 		>
 			<RichLabel

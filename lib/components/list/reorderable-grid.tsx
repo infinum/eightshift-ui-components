@@ -288,7 +288,7 @@ export const ReorderableGrid = <Item extends object>({
 							textValue={rowLabel}
 							data-reorderable-row
 							className={clsx(
-								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-(--es-uic-reorder-radius,var(--es-radius-12)) es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
+								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-t-(--es-uic-reorder-top-radius,var(--es-uic-reorder-radius,var(--es-radius-12))) es:rounded-b-(--es-uic-reorder-bottom-radius,var(--es-uic-reorder-radius,var(--es-radius-12))) es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
 								mouseDrag &&
 									'es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:-mbe-(--reorder-row-gap) es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:h-0 es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:overflow-hidden es:group-has-[>[data-drop-target]>[role=gridcell]>[data-reorder-placeholder]]/reorder-grid:dragging:opacity-0',
 							)}

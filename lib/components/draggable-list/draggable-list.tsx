@@ -1,7 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import { type ComponentProps, type ReactNode, useMemo } from 'react';
-import { Container } from '../base-control/container';
 import { getListLabel, ReorderableGrid, type ItemControlsPlacement, type ListItemControls } from '../list/reorderable-grid';
 import { useReorderableRows } from '../list/use-reorderable-rows';
 import { BaseControl } from '../base-control/base-control';
@@ -121,17 +120,26 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 			<ReorderableGrid
 				rows={rows}
 				label={getListLabel(label)}
-				className={itemContainerClassName}
+				className={clsx(
+					'es:flex es:flex-col es:[--es-uic-reorder-radius:var(--es-radius-4)] es:overridable:gap-4',
+					'es:[&>[data-reorderable-row]:nth-child(1_of_[data-reorderable-row])]:[--es-uic-reorder-top-radius:var(--es-radius-8)]',
+					'es:[&>[data-reorderable-row]:nth-last-child(1_of_[data-reorderable-row])]:[--es-uic-reorder-bottom-radius:var(--es-radius-8)]',
+					itemContainerClassName,
+				)}
 				onReorder={onChange}
 				itemControlsPlacement='custom'
 				insetGrip={itemControlsPlacement !== 'leading'}
 				getItemMenuOptions={itemMenuOptions && (({ item }, index) => itemMenuOptions(getItemContext(item, index)))}
 			>
 				{({ item }, index, dragging, controls) => (
-					<Container
-						accent={dragging}
-						elevated={dragging}
-						className={clsx(itemControlsPlacement !== 'custom' && 'es:flex es:items-center es:gap-4', itemClassName)}
+					<div
+						className={clsx(
+							'es:overridable:min-h-38',
+							dragging &&
+								'es:rounded-t-(--es-uic-reorder-top-radius,var(--es-radius-4)) es:rounded-b-(--es-uic-reorder-bottom-radius,var(--es-radius-4)) es:bg-color-900/6 es:inset-ring es:inset-ring-color-500 es:forced-colors:outline es:forced-colors:outline-[Highlight]',
+							itemControlsPlacement !== 'custom' && 'es:flex es:items-center es:gap-4',
+							itemClassName,
+						)}
 					>
 						{itemControlsPlacement === 'custom' && children(getItemContext(item, index), controls)}
 						{itemControlsPlacement !== 'custom' && (
@@ -141,7 +149,7 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 								{itemControlsPlacement !== 'leading' && controls.dragHandle}
 							</>
 						)}
-					</Container>
+					</div>
 				)}
 			</ReorderableGrid>
 		</TypedBaseControl>
