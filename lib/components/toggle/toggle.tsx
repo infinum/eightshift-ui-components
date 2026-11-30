@@ -59,7 +59,7 @@ export const Toggle = (props: Prettify<ToggleProps>) => {
 			checked={checked}
 			onChange={onChange}
 			disabled={disabled}
-			className={className}
+			className={clsx('es:overridable:my-6', className)}
 			isIndeterminate={isIndeterminate}
 			flat={flat}
 		>

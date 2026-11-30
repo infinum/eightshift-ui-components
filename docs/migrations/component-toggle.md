@@ -2,6 +2,8 @@
 
 `ComponentToggle` was removed in v9. Use a `Toggle` to enable or disable the feature, and conditionally render its settings elsewhere, such as an existing settings tab. Both locations should read the same enabled value.
 
+`Toggle` reserves 32px of vertical space for the switch without enlarging the track. A longer label or subtitle can make the row taller.
+
 ## Copyable migration prompt
 
 > Find usages of `ComponentToggle` from `@eightshift/ui-components` and migrate them to v9. Replace the enable/disable control with `Toggle`: map `useComponent` to `checked`, keep the existing `onChange` handler, and give the toggle a visible, descriptive `label`. Reuse the existing state or persisted attribute; don't introduce a second enabled flag.
