@@ -3,17 +3,13 @@
 
 :where(.es\:css-reset) {
 	@import "tailwindcss/preflight.css";
-	@apply es:font-sans es:selection:bg-color-1000/15 es:selection:text-color-1600;
+	@apply es:font-sans es:font-roundness-100 es:selection:bg-color-1000/15 es:selection:text-color-1600;
 }
 
 body,
 body :is(#wpwrap) {
 	@import "tailwindcss/theme.css" prefix(es);
 	@import "tailwindcss/utilities.css" prefix(es) source(none);
-
-	&:has(.es\:css-reset) {
-		@apply es:bg-canvas!;
-	}
 }
 
 @import './radii.css';

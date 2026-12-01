@@ -77,6 +77,12 @@ For a custom palette, apply `es-uic-theme-custom` and set `--es-uic-tint` on the
 
 Use `es:bg-canvas` and `es:text-ink` for adaptive surfaces and text. Literal utilities such as `es:bg-white` remain the same in both modes.
 
+## WordPress style isolation
+
+`styles-editor` and `styles-admin` apply the reset only inside elements with the literal `es:css-reset` class. Put it on the Eightshift mount, not on `body` or a wrapper shared with WordPress controls. If overlays render outside the mount, use `PortalProvider` with a dedicated `portalElement` carrying the same class. The admin stylesheet no longer changes the page background when a reset wrapper is present; set a background on your mount in your app stylesheet if needed.
+
+The standalone `styles` export still applies a page-wide reset. The shared root color scheme is unchanged.
+
 ## UI font
 
 The library defaults to system fonts. To enable [Allo](https://allo.joshpuckett.me/) for sans-serif text or [DM Mono](https://fontsource.org/fonts/dm-mono) for monospace text, import either stylesheet once in the host app:

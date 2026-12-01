@@ -15,6 +15,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ### Breaking changes
 
+- WordPress editor and admin resets are scoped to `es:css-reset` mounts. Add the marker to the editor mount and any separate overlay container. The admin stylesheet no longer changes the page background automatically. See [WordPress style isolation](./README.md#wordpress-style-isolation).
+
 - Published CSS no longer includes utilities used only by the demo. Compile any additional utilities used by your application in your own stylesheet.
 
 - Removed the remaining `flat` props from `Button`, `ToggleButton`, `Switch`, `Toggle`, `IntroCard`, `Notice`, all four Select variants, `Checkbox`, `RadioButton`, `RadioButtonGroup`, `Slider`, `ColumnConfigSlider`, `Disclosure`, and `RepeaterItem`. Drop `flat` from existing calls, including any radio picker `wrapperProps` or `itemProps`. Components keep their default appearance.

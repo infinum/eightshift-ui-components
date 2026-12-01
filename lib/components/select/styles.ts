@@ -13,7 +13,7 @@ export const selectSearchClass = clsx(
 	'es:field-surface',
 	'es:focus-highlight',
 	fieldSizes.default,
-	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal',
+	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal es:native-search-cancel:hidden',
 );
 
 export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {

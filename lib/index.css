@@ -359,10 +359,7 @@
 	all: revert-layer;
 }
 
-input[data-rac]::-webkit-search-cancel-button {
-	display: none;
-}
-
+@custom-variant native-search-cancel (&::-webkit-search-cancel-button);
 @layer components {
 	:is(.es-button-primary, .es-control-neutral-shadow, .es-button-selected) {
 		--es-uic-button-highlight: light-dark(#fffc, #ffffff26);

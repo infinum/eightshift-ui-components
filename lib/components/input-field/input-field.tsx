@@ -158,7 +158,7 @@ const SingleLineInput = (props: SingleLineProps) => {
 				{...elementProps}
 				type={type}
 				ref={inputRef}
-				className={clsx(className, hasSearchPlaceholder && 'es:peer es:placeholder-shown:ps-31', canClear && 'es:pe-36')}
+				className={clsx(className, hasSearchPlaceholder && 'es:peer es:placeholder-shown:ps-31', canClear && 'es:pe-36 es:native-search-cancel:hidden')}
 				onKeyUp={(event) => {
 					if (canClear && event.key === 'Escape') {
 						clear();

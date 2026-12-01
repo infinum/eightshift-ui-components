@@ -1,7 +1,10 @@
 @import './index.css';
 @import './themes.css';
 
-@import "tailwindcss/preflight.css";
+:where(.es\:css-reset) {
+	@import "tailwindcss/preflight.css";
+	@apply es:font-sans es:font-roundness-100;
+}
 
 :is(body, #wpwrap #editor) {
 	@import "tailwindcss/theme.css" prefix(es);
@@ -9,7 +12,3 @@
 }
 
 @import './radii.css';
-
-:where(body, #wpwrap #editor) {
-	@apply es:font-roundness-100;
-}
