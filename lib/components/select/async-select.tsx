@@ -488,6 +488,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						<SearchField
 							aria-label={__('Search', 'eightshift-ui-components')}
 							className='es:relative es:flex es:items-center'
+							autoFocus
 						>
 							<Input
 								placeholder={__('Search...', 'eightshift-ui-components')}
