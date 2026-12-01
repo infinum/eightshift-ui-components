@@ -184,15 +184,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 						)}
 					>
 						<DisclosureGroupStateContext.Provider value={null}>
-							<div
-								className={clsx(
-									'es:flex es:flex-col es:gap-10 es:pb-12',
-									isOpen && 'es:border-be es:border-gray-400/70 es:forced-colors:border-[CanvasText]',
-									contentWrapClassName,
-								)}
-							>
-								{children}
-							</div>
+							<div className={clsx('es:flex es:flex-col es:gap-10 es:pb-12', isOpen && 'es:border-be es:border-gray-400/70', contentWrapClassName)}>{children}</div>
 						</DisclosureGroupStateContext.Provider>
 					</DisclosurePanel>
 				</>

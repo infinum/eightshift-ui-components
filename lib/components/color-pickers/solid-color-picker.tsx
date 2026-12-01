@@ -8,7 +8,7 @@ import { dropdownCaret } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
 import { ControlGroup } from '../base-control/control-group';
 import { ButtonGroup } from '../button/button';
-import { fieldDisabled, fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
+import { fieldSizes } from '../input-field/styles';
 import { Popover } from '../popover/popover';
 import { ToggleButton } from '../toggle-button/toggle-button';
 import { ColorSwatch } from './color-swatch';
@@ -78,11 +78,10 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 		onChangeEnd?.(nextColor?.toString(resolvedOutputFormat));
 	};
 
-	const valueInputClassName = clsx(fieldSurface, fieldFocus, fieldSizes.default, 'es:m-0 es:py-0 es:font-mono es:text-12!', disabled && fieldDisabled);
+	const valueInputClassName = clsx('es:field-surface', 'es:focus-highlight', fieldSizes.default, 'es:m-0 es:py-0 es:font-mono es:text-12!', disabled && 'es:field-disabled');
 	const colorSurfaceClassName =
-		'es:border es:border-gray-400 es:outline-offset-2 es:outline-color-900 es:focus-visible-within:outline-2 es:focus-visible-within:outline-solid es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200 es:forced-colors:border-[CanvasText] es:forced-colors:outline-[Highlight]';
-	const colorThumbClassName =
-		'es:size-20 es:rounded-full es:border es:border-white es:outline es:outline-black es:disabled:invisible es:forced-colors:border-[Canvas] es:forced-colors:outline-[CanvasText]';
+		'es:border es:border-gray-400 es:outline-offset-2 es:outline-color-900 es:focus-visible-within:outline-2 es:focus-visible-within:outline-solid es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200';
+	const colorThumbClassName = 'es:size-20 es:rounded-full es:border es:border-white es:outline es:outline-black es:disabled:invisible';
 
 	return (
 		<div className='es:flex es:flex-col es:items-center es:gap-8'>

@@ -4,6 +4,7 @@
 
 @theme {
 	--font-sans: var(--es-uic-sans-family, ui-sans-serif), system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-sans--font-variation-settings: "ROND" 100;
 	--font-sans-alt: var(--es-uic-sans-family, ui-sans-serif), system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 	--font-mono: var(--es-uic-mono-family, ui-monospace), SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
@@ -173,23 +174,6 @@
 	}
 }
 
-@custom-variant btn-group {
-	:where(.es-button-group-h, .es-button-group-v) & {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-h {
-	.es-button-group-h & {
-		@slot;
-	}
-}
-@custom-variant btn-group-v {
-	.es-button-group-v & {
-		@slot;
-	}
-}
-
 @custom-variant has-selected {
 	&:has(:where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'])) {
 		@slot;
@@ -232,36 +216,6 @@
 	}
 }
 
-@custom-variant btn-group-mid {
-	:where(.es-button-group-h, .es-button-group-v) &:not(:first-child):not(:last-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-h-start {
-	:where(.es-button-group-h) &:first-child:not(:last-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-v-start {
-	:where(.es-button-group-v) &:first-child:not(:last-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-h-end {
-	:where(.es-button-group-h) &:last-child:not(:first-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-v-end {
-	:where(.es-button-group-v) &:last-child:not(:first-child) {
-		@slot;
-	}
-}
-
 @custom-variant focus-visible-within {
 	&:has(:focus-visible:not(:focus), [data-rac][data-focus-visible]) {
 		@slot;
@@ -270,6 +224,30 @@
 
 @plugin 'tailwindcss-motion';
 @plugin 'tailwindcss-react-aria-components';
+
+@utility focus-highlight {
+	@apply es:outline-color-900 es:focus-visible:outline-2 es:focus-visible:outline-offset-2 es:focus-visible:outline-solid;
+}
+
+@utility popover-surface {
+	@apply es:[--es-uic-popover-edge:light-dark(rgb(0_0_0/0.06),rgb(255_255_255/0.2))] es:[--es-uic-popover-surface:light-dark(color-mix(in_oklab,var(--es-uic-canvas)_90%,transparent),color-mix(in_oklab,var(--es-uic-gray-100)_85%,transparent))];
+	@apply es:rounded-12 es:bg-(--es-uic-popover-surface) es:outline es:outline-(--es-uic-popover-edge);
+	@apply es:drop-shadow-[0_8px_20px_light-dark(rgb(0_0_0/0.12),rgb(0_0_0/0.5))];
+	@apply es:backdrop-blur-md;
+}
+
+@utility field-surface {
+	@apply es:box-border es:rounded-8 es:border-none! es:bg-(--es-uic-field-bg,light-dark(var(--es-uic-canvas),oklch(22%_0_0))) es:text-(--es-uic-field-text,var(--es-uic-gray-1400)) es:outline-hidden;
+	@apply es:inset-shadow-[0_0_0_1px_var(--es-uic-field-invalid-ring,transparent),0_-1px_var(--es-uic-field-highlight,light-dark(transparent,var(--es-uic-gray-400))),0_0_0_1px_var(--es-uic-field-edge,light-dark(var(--es-uic-gray-400),var(--es-uic-gray-200))),0_2px_4px_var(--es-uic-field-light-shade,light-dark(#00000026,transparent)),0_1px_6px_var(--es-uic-field-dark-shade,light-dark(transparent,#000))];
+	@apply es:shadow-[0_1px_light-dark(var(--es-uic-canvas),transparent)];
+	@apply es:placeholder:text-gray-1000 es:disabled:placeholder:text-gray-700;
+	@apply es:selection:bg-color-300 es:selection:text-color-1600 es:no-webkit-highlight;
+	@apply es:aria-invalid:[--es-uic-field-invalid-ring:var(--es-uic-status-red-700)];
+}
+
+@utility field-disabled {
+	@apply es:[--es-uic-field-bg:transparent] es:[--es-uic-field-text:var(--es-uic-gray-700)] es:[--es-uic-field-edge:var(--es-uic-gray-300)] es:[--es-uic-field-highlight:transparent] es:[--es-uic-field-light-shade:transparent] es:[--es-uic-field-dark-shade:transparent] es:shadow-none;
+}
 
 @utility no-webkit-highlight {
 	-webkit-tap-highlight-color: transparent;
@@ -383,6 +361,37 @@
 
 input[data-rac]::-webkit-search-cancel-button {
 	display: none;
+}
+
+@layer components {
+	:is(.es-button-primary, .es-control-neutral-shadow, .es-button-selected) {
+		--es-uic-button-highlight: light-dark(#fffc, #ffffff26);
+		@apply es:inset-shadow-[0_1px_light-dark(transparent,var(--es-uic-button-highlight)),0_-1px_var(--es-uic-button-shade),0_0_0_1px_var(--es-uic-button-edge),0_2px_light-dark(var(--es-uic-button-highlight),transparent),0_-8px_8px_-2px_light-dark(var(--es-uic-button-inner),transparent),0_8px_8px_-2px_light-dark(transparent,var(--es-uic-button-inner))];
+	}
+
+	.es-button-primary {
+		--es-uic-button-edge: var(--es-uic-color-300);
+		--es-uic-button-shade: light-dark(var(--es-uic-color-400), var(--es-uic-color-200));
+		--es-uic-button-inner: var(--es-uic-color-200);
+	}
+
+	.es-control-neutral-shadow {
+		--es-uic-button-edge: var(--es-uic-gray-300);
+		--es-uic-button-shade: light-dark(var(--es-uic-gray-400), var(--es-uic-gray-200));
+		--es-uic-button-inner: var(--es-uic-gray-200);
+	}
+
+	.es-button-selected {
+		--es-uic-button-seed: var(--es-uic-color-1000);
+		--es-uic-button-edge: oklch(from var(--es-uic-button-seed) 50% c h);
+		--es-uic-button-shade: light-dark(oklch(from var(--es-uic-button-seed) 30% c h), var(--es-uic-button-edge));
+		--es-uic-button-inner: light-dark(var(--es-uic-button-edge), #fff3);
+		--es-uic-button-highlight: light-dark(#fff3, #fff6);
+	}
+
+	.es-button-selected-neutral {
+		--es-uic-button-seed: var(--es-uic-gray-1000);
+	}
 }
 
 @utility anim-duration-* {

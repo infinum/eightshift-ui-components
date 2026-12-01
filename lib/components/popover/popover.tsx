@@ -5,7 +5,6 @@ import { type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } fro
 import { Dialog, DialogTrigger, OverlayArrow, Popover as ReactAriaPopover } from 'react-aria-components';
 import { Button } from '../button/button';
 import { ResizingContent } from './resizing-popover';
-import { popoverSurface } from './styles';
 
 type ReactAriaPopoverProps = ComponentPropsWithoutRef<typeof ReactAriaPopover>;
 type DialogProps = Omit<ComponentPropsWithoutRef<typeof Dialog>, 'children' | 'className' | 'aria-label'>;
@@ -161,12 +160,11 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 			containerPadding={containerPadding}
 			className={({ isEntering, isExiting }) =>
 				clsx(
-					popoverSurface,
+					'es:popover-surface es:font-sans',
 					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 					'es:placement-left:origin-right es:placement-right:origin-left',
 					'es:motion-ease-spring-bouncy',
 					isEntering && 'es:motion-duration-300 es:*:pointer-events-none',
-					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 					isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-90',
 					isEntering && 'es:placement-top:motion-translate-y-in-[0.25rem] es:placement-bottom:motion-translate-y-in-[-0.25rem]',
 					isExiting && 'es:motion-opacity-out-0 es:motion-scale-x-out-95 es:motion-scale-y-out-90 es:motion-duration-200',
@@ -184,7 +182,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 						height={12}
 						viewBox='0 0 12 12'
 						className={clsx(
-							'es:block es:fill-(--es-uic-popover-surface) es:stroke-(--es-uic-popover-edge) es:stroke-1 es:forced-colors:fill-[Canvas] es:forced-colors:stroke-[CanvasText]',
+							'es:block es:fill-(--es-uic-popover-surface) es:stroke-(--es-uic-popover-edge) es:stroke-1',
 							'es:group-placement-top:-translate-y-px',
 							'es:group-placement-bottom:translate-y-px es:group-placement-bottom:rotate-180',
 							'es:group-placement-left:-translate-x-px es:group-placement-left:-rotate-90',

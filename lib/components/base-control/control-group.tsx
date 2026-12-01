@@ -9,7 +9,6 @@ const controlGroupItemClasses = cva(
 		'es:min-h-40 es:p-9 es:data-container-tall:pt-11',
 		'es:[--es-uic-inline-control-min-height:0px] es:[--es-uic-toggle-label-padding:0px]',
 		'es:[--es-uic-container-label-inset:7px] es:data-container-tall:[--es-uic-container-label-inset:6px]',
-		'es:forced-colors:outline es:forced-colors:-outline-offset-1 es:forced-colors:outline-[CanvasText]',
 		'es:overridable:not-data-container-tall:content-center es:overridable:not-data-container-tall:items-center',
 		'es:overridable:data-container-tall:content-start es:overridable:data-container-tall:items-start',
 		'es:[--es-uic-container-field-align:center] es:data-container-tall:[--es-uic-container-field-align:start]',
@@ -17,13 +16,12 @@ const controlGroupItemClasses = cva(
 	{
 		variants: {
 			variant: {
-				outline:
-					'es:inset-shadow-[0_0_0_1px_light-dark(rgb(0_0_0/0.12),#fff3),0_0_0_2px_light-dark(rgb(255_255_255/0.1),rgb(255_255_255/0.06))] es:forced-colors:inset-shadow-none',
-				secondary: 'es:bg-gray-200/35 es:inset-ring es:inset-ring-gray-400/50 es:forced-colors:inset-ring-0',
-				primary: 'es:bg-color-900/6 es:inset-ring es:inset-ring-color-500/60 es:forced-colors:inset-ring-0',
+				outline: 'es:inset-shadow-[0_0_0_1px_light-dark(rgb(0_0_0/0.12),#fff3),0_0_0_2px_light-dark(rgb(255_255_255/0.1),rgb(255_255_255/0.06))]',
+				secondary: 'es:bg-gray-200/35 es:inset-ring es:inset-ring-gray-400/50',
+				primary: 'es:bg-color-900/6 es:inset-ring es:inset-ring-color-500/60',
 				raised: 'es:bg-color-100 es:text-color-1400 es:[--es-uic-container-edge:var(--es-uic-color-300)] es:[--es-uic-container-highlight:light-dark(#fffc,#fff3)]',
 				solid:
-					'es:bg-[oklch(from_var(--es-uic-color-1000)_55%_c_h)] es:bg-[linear-gradient(to_bottom,transparent_30%,rgb(0_0_0/0.12))] es:text-white es:[--es-uic-container-edge:oklch(from_var(--es-uic-color-1000)_50%_c_h)] es:[--es-uic-container-highlight:#fff5] es:forced-colors:bg-none',
+					'es:bg-[oklch(from_var(--es-uic-color-1000)_55%_c_h)] es:bg-[linear-gradient(to_bottom,transparent_30%,rgb(0_0_0/0.12))] es:text-white es:[--es-uic-container-edge:oklch(from_var(--es-uic-color-1000)_50%_c_h)] es:[--es-uic-container-highlight:#fff5]',
 			},
 			centered: {
 				true: 'es:flex',
@@ -46,8 +44,7 @@ const controlGroupItemClasses = cva(
 		compoundVariants: [
 			{
 				variant: ['raised', 'solid'],
-				class:
-					'es:inset-shadow-[0_-1px_var(--es-uic-container-edge),0_0_0_1px_var(--es-uic-container-edge),0_2px_var(--es-uic-container-highlight)] es:forced-colors:inset-shadow-none',
+				class: 'es:inset-shadow-[0_-1px_var(--es-uic-container-edge),0_0_0_1px_var(--es-uic-container-edge),0_2px_var(--es-uic-container-highlight)]',
 			},
 			{ lessSpaceStart: false, class: 'es:ps-8' },
 			{ lessSpaceStart: true, class: 'es:ps-5' },
@@ -263,7 +260,7 @@ const ControlGroupBase = <T extends ElementType = 'div'>(props: ControlGroupProp
 					'es:[--es-uic-control-group-divider-space:var(--es-uic-control-group-item-divider-space,8px)]',
 					'es:overridable:[&>:not([hidden])~:not([hidden])]:relative',
 					'es:[&>:not([hidden])~:not([hidden])]:before:pointer-events-none es:[&>:not([hidden])~:not([hidden])]:before:absolute',
-					'es:[&>:not([hidden])~:not([hidden])]:before:border-gray-400/40 es:forced-colors:[&>:not([hidden])~:not([hidden])]:before:border-[CanvasText]',
+					'es:[&>:not([hidden])~:not([hidden])]:before:border-gray-400/40',
 					'es:[&>[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]):not([hidden])]:before:hidden',
 					'es:[&>[data-control-group-invisible]:not([hidden])+[data-control-group-item]:not([hidden])]:before:hidden',
 					!horizontal && [
@@ -288,7 +285,7 @@ const ControlGroupBase = <T extends ElementType = 'div'>(props: ControlGroupProp
 
 	return (
 		<div className={wrapClassName}>
-			<span className='es:mb-4 es:ml-8 es:inline-block es:text-12 es:font-normal es:text-gray-1000 es:font-roundness-100'>{label}</span>
+			<span className='es:mb-4 es:ml-8 es:inline-block es:text-12 es:font-normal es:text-gray-1000'>{label}</span>
 			{inner}
 		</div>
 	);

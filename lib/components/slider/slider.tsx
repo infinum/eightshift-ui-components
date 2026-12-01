@@ -269,7 +269,7 @@ export const Slider = (props: Prettify<SliderProps>) => {
 													{!isEndpoint && (
 														<div
 															className={clsx(
-																'es:absolute es:top-1/2 es:left-1/2 es:-translate-1/2 es:forced-colors:bg-[CanvasText]',
+																'es:absolute es:top-1/2 es:left-1/2 es:-translate-1/2',
 																tickColor,
 																vertical && 'es:h-px es:w-6',
 																!vertical && 'es:h-6 es:w-px',

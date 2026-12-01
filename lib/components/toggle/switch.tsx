@@ -9,7 +9,7 @@ const outsideClasses = cva(
 		'es:flex es:shrink-0 es:items-center',
 		'es:rounded-full',
 		'es:transition es:duration-300',
-		'es:outline-offset-2 es:outline-color-900 es:group-focus-visible:outline-2 es:group-focus-visible:outline-solid es:forced-colors:outline-[Highlight]',
+		'es:outline-offset-2 es:outline-color-900 es:group-focus-visible:outline-2 es:group-focus-visible:outline-solid',
 		'es:inset-ring',
 	],
 	{
@@ -33,8 +33,8 @@ const outsideClasses = cva(
 				checked: false,
 				disabled: false,
 				class: [
-					'es:bg-gray-100 es:inset-ring-transparent es:forced-colors:inset-ring-gray-500',
-					'es:inset-shadow-[0_0_0_1px_var(--es-uic-gray-500),0_2px_0_light-dark(#fff,#fff6),0_-4px_2px_light-dark(oklch(30%_0_0/0.08),transparent),0_3px_2px_light-dark(transparent,#ffffff1a)] es:forced-colors:inset-shadow-none',
+					'es:bg-gray-100 es:inset-ring-transparent',
+					'es:inset-shadow-[0_0_0_1px_var(--es-uic-gray-500),0_2px_0_light-dark(#fff,#fff6),0_-4px_2px_light-dark(oklch(30%_0_0/0.08),transparent),0_3px_2px_light-dark(transparent,#ffffff1a)]',
 				],
 			},
 			{
@@ -43,7 +43,7 @@ const outsideClasses = cva(
 				class: [
 					'es:bg-color-900',
 					'es:inset-ring-transparent',
-					'es:inset-shadow-[0_-1px_0_oklch(from_var(--es-uic-color-900)_45%_c_h),0_0_0_1px_var(--es-uic-color-900),0_2px_0_light-dark(#fff5,#fff8)] es:forced-colors:inset-shadow-none',
+					'es:inset-shadow-[0_-1px_0_oklch(from_var(--es-uic-color-900)_45%_c_h),0_0_0_1px_var(--es-uic-color-900),0_2px_0_light-dark(#fff5,#fff8)]',
 				],
 			},
 			{

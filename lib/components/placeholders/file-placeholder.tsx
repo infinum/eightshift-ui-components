@@ -44,7 +44,7 @@ export const FilePlaceholder = (props: Prettify<FilePlaceholderProps>) => {
 			icon={
 				<div
 					className={clsx(
-						'es:grid es:w-fit es:place-items-center es:rounded-8 es:p-8 es:forced-colors:outline es:forced-colors:outline-[CanvasText] es:icon:size-20',
+						'es:grid es:w-fit es:place-items-center es:rounded-8 es:p-8 es:icon:size-20',
 						variant === 'primary' && 'es:bg-color-200 es:text-color-1400',
 						variant === 'secondary' && 'es:bg-gray-200 es:text-gray-1200',
 						variant === 'outline' && 'es:text-gray-1200 es:inset-ring es:inset-ring-gray-500',

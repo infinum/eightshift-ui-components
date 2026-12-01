@@ -58,6 +58,8 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- Removed built-in forced-colors overrides. Components now rely on the browser’s forced palette; separate `prefers-contrast` styles remain in place.
+
 - Restyled tooltips to follow React Aria’s Vanilla CSS example. They use the active accent color and a matching arrow by default, with a short fade-and-slide that respects reduced motion. The `variant` prop replaces `theme`: use `primary` (the default) for the accent surface or `secondary` for a high-contrast neutral surface with subtle backdrop blur. Tooltips use 6px vertical and 10px horizontal padding, with balanced wrapping for multiline text. Use `arrow={false}` to hide the arrow.
 - `Modal` now follows React Aria’s Vanilla CSS example more closely, with a neutral backdrop, flat surface, 16px corners, and a bold title. The default width is capped at 500px. Interior horizontal padding is 12px on narrow screens and 20px on wider screens, with 24px of space above the actions.
 

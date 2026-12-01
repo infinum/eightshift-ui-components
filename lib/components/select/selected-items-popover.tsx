@@ -44,9 +44,8 @@ export const SelectedItemsPopover = <Item extends { value: Primitive; label: str
 				className={clsx(
 					'es:flex es:max-h-240 es:flex-col es:gap-px es:overflow-y-auto es:p-4 es:[--es-uic-reorder-radius:calc(var(--es-radius-12)-4px)]',
 					'es:**:data-reorderable-row:ring-0! es:[&_[data-reorderable-row]:focus-visible]:inset-ring-2 es:[&_[data-reorderable-row]:focus-visible]:inset-ring-color-900',
-					'es:[&_[data-reorderable-row]:focus-visible]:forced-colors:-outline-offset-2 es:[&_[data-reorderable-row]:focus-visible]:forced-colors:outline-[2px_solid_Highlight]',
 					'es:[&_button]:ring-0! es:[&_button:not(:focus-visible)]:outline-hidden!',
-					'es:[&_button:focus-visible]:outline-2 es:[&_button:focus-visible]:outline-offset-2 es:[&_button:focus-visible]:outline-color-900 es:[&_button:focus-visible]:outline-solid es:[&_button:focus-visible]:forced-colors:outline-[Highlight]',
+					'es:[&_button:focus-visible]:outline-2 es:[&_button:focus-visible]:outline-offset-2 es:[&_button:focus-visible]:outline-color-900 es:[&_button:focus-visible]:outline-solid',
 				)}
 			>
 				{({ item }, _index, _dragging, { dragHandle, moveMenu }) => (

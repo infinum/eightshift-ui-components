@@ -222,7 +222,7 @@ export const Button = Object.assign(StandardButton, {
 			disabled={disabled}
 			pending={pending}
 			appearanceClassName={clsx(
-				'es:overflow-clip es:inset-shadow-[0_1px_2px_#fff4,0_0_0_1px_#fff2] es:backdrop-blur-lg es:forced-colors:inset-shadow-none',
+				'es:overflow-clip es:inset-shadow-[0_1px_2px_#fff4,0_0_0_1px_#fff2] es:backdrop-blur-lg',
 				!disabled && !pending && 'es:motion-safe:pressed:scale-98',
 				!disabled && 'es:backdrop-contrast-95',
 				!disabled && tone === 'accent' ? 'es:text-on-accent' : 'es:text-white',
@@ -281,8 +281,6 @@ export const ButtonGroup = (props: Prettify<ButtonGroupProps>) => {
 				type === 'segmented' &&
 					vertical &&
 					'es:flex-col es:[&>:not(:first-child)_button]:rounded-t-none! es:[&>:not(:last-child)]:-mb-px es:[&>:not(:last-child)_button]:rounded-b-none! es:[&>button:not(:first-child)]:rounded-t-none! es:[&>button:not(:last-child)]:rounded-b-none!',
-				type === 'segmented' && !vertical && 'es-button-group-h',
-				type === 'segmented' && vertical && 'es-button-group-v',
 				type === 'split' && !vertical && 'es:gap-5',
 				type === 'split' && vertical && 'es:flex-col es:gap-4',
 				className,

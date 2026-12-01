@@ -9,3 +9,7 @@
 }
 
 @import './radii.css';
+
+:where(body, #wpwrap #editor) {
+	@apply es:font-roundness-100;
+}

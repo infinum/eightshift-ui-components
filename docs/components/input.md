@@ -15,6 +15,8 @@ import { Input } from '@eightshift/ui-components';
 <Input.Search label='Search' value={query} onChange={setQuery} />;
 ```
 
+Input fields share the `es:field-surface` utility for their inset shading and the `es:field-disabled` utility for their disabled appearance.
+
 Filled, editable search and link inputs show a clear button that returns focus to the input after clearing.
 
 The `Input.Link` suggestions popover animates height changes with a short spring by default. Pass `animateHeight={false}` to turn it off. Reduced-motion preferences are respected.

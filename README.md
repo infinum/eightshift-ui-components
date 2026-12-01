@@ -85,7 +85,7 @@ import '@eightshift/ui-components/font-dm-mono';
 
 The demo enables both by default. Turn off **Use custom fonts** in Demo settings to preview the system font stacks.
 
-Allo supports `es:font-weight-450` for numeric weight (`wght`, 100–900) and `es:font-roundness-50` for roundness (`ROND`, 0–100). These utilities pass integers through without clamping. System fonts honor `font-weight` but may not support roundness.
+Allo uses full roundness (`ROND` 100) by default. Use `es:font-roundness-0` to opt out or `es:font-roundness-50` for partial roundness. `es:font-weight-450` sets numeric weight (`wght`, 100–900). These utilities pass integers through without clamping. System fonts honor `font-weight` but may not support roundness.
 
 ## Shared font assets
 

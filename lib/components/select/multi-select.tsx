@@ -332,11 +332,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 						<SelectValue<SelectOption> className='es:pointer-events-none es:select-none'>
 							{() => {
 								if (!currentValue.length) {
-									return (
-										<span className='es:pointer-events-none es:pr-24 es:text-sm es:text-gray-900 es:select-none es:group-disabled:text-gray-1000 es:forced-colors:group-disabled:text-[GrayText]'>
-											{placeholder}
-										</span>
-									);
+									return <span className='es:pointer-events-none es:pr-24 es:text-sm es:text-gray-900 es:select-none es:group-disabled:text-gray-1000'>{placeholder}</span>;
 								}
 
 								if (currentValue.length === 1 && customValueDisplay) {
@@ -348,10 +344,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 						</SelectValue>
 
 						<div
-							className={clsx(
-								'es:absolute es:inset-y-0 es:right-12 es:my-auto es:flex es:items-center',
-								disabled ? 'es:text-gray-600 es:forced-colors:text-[GrayText]' : 'es:text-gray-900',
-							)}
+							className={clsx('es:absolute es:inset-y-0 es:right-12 es:my-auto es:flex es:items-center', disabled ? 'es:text-gray-600' : 'es:text-gray-900')}
 							aria-hidden='true'
 						>
 							{!customDropdownArrow

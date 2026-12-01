@@ -30,13 +30,7 @@ const iconVariants = {
 export const EmptyState = ({ label, subtitle, icon, variant = 'secondary', compact = false, actions, bordered, className, ...rest }: EmptyStateProps) => (
 	<div
 		{...rest}
-		className={clsx(
-			'es:text-gray-1300',
-			compact && 'es:p-8',
-			!compact && 'es:p-24',
-			bordered && 'es:rounded-12 es:border es:border-gray-400 es:forced-colors:border-[CanvasText]',
-			className,
-		)}
+		className={clsx('es:text-gray-1300', compact && 'es:p-8', !compact && 'es:p-24', bordered && 'es:rounded-12 es:border es:border-gray-400', className)}
 	>
 		<RichLabel
 			label={label}
@@ -47,7 +41,7 @@ export const EmptyState = ({ label, subtitle, icon, variant = 'secondary', compa
 						aria-hidden='true'
 						className={clsx(
 							'es:grid es:w-fit es:place-items-center',
-							variant !== 'ghost' && 'es:rounded-8 es:forced-colors:outline es:forced-colors:outline-[CanvasText]',
+							variant !== 'ghost' && 'es:rounded-8',
 							variant !== 'ghost' && compact && 'es:p-5 es:icon:size-19',
 							variant !== 'ghost' && !compact && 'es:p-8 es:icon:size-24',
 							variant === 'ghost' && compact && 'es:p-2 es:icon:size-24',

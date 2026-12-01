@@ -12,6 +12,8 @@ Use an existing tint class to change the color without changing the variant. A t
 
 `Button.Glass` is a separate component for image overlays. All three tones use a frosted backdrop and translucent fills so the image remains visible. A soft top highlight and subtle rim define the edge without an outer shadow. Like standard buttons, glass buttons scale to 98% when pressed, unless disabled, pending, or reduced motion is enabled. Use neutral `tone='light'` over dark imagery, neutral `tone='dark'` (the default) over light imagery, or `tone='accent'` for a translucent overlay that follows the active tint. Add `es-uic-theme-red` for a destructive accent. Both components support sizes, icons, tooltips, disabled states, and pending states.
 
+Filled `Button` and `ToggleButton` states share the same inset shading in the stylesheet. Joined corners are handled by `ButtonGroup`, so standalone buttons do not carry group styling classes. If you used the old `btn-group` variants or `es-button-group-h` / `es-button-group-v` classes, move those styles to your `ButtonGroup` wrapper. Buttons, input fields, their clear buttons, and slider thumbs share the `es:focus-highlight` utility for their keyboard focus outline.
+
 Pending buttons keep their usual fill, text, and shadows. A moving gradient sits behind the label and icon. All variants keep their normal border. With reduced motion enabled, the gradient stays still.
 
 Default buttons are 32px tall and large buttons are 36px tall. Icon-only buttons are square, and both sizes use 20px icons. If you previously used `size='small'`, omit `size` to use the 32px default.

@@ -5,7 +5,6 @@ import { RadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { Icon } from '../../icons/internal';
 import { camelCase, upperFirst } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
-import { fieldFocus, fieldSurface } from '../input-field/styles';
 import { Popover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
 import { sliderThumbSurface } from '../slider/styles';
@@ -158,7 +157,7 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 			>
 				<div
 					data-alignment-surface=''
-					className={clsx(fieldSurface, 'es:p-6')}
+					className={clsx('es:field-surface', 'es:p-6')}
 					onPointerMove={(event) => {
 						const surface = event.currentTarget;
 						if (!surface.hasPointerCapture(event.pointerId)) return;
@@ -186,13 +185,13 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 							>
 								<RadioButton
 									data-alignment-position={itemValue}
-									className={clsx('es:group es:grid es:size-36 es:cursor-pointer es:place-items-center es:rounded-8', fieldFocus)}
+									className='es:group es:grid es:size-36 es:cursor-pointer es:place-items-center es:rounded-8 es:focus-highlight'
 								>
 									{({ isSelected }) =>
 										!isSelected && (
 											<span
 												aria-hidden='true'
-												className='es:size-6 es:rounded-full es:bg-gray-900 es:group-hover:bg-color-1100 es:forced-colors:bg-[CanvasText]'
+												className='es:size-6 es:rounded-full es:bg-gray-900 es:group-hover:bg-color-1100'
 											/>
 										)
 									}

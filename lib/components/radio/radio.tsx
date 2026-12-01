@@ -75,15 +75,12 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 					clsx(
 						'es:flex es:gap-8',
 						!segmented && 'es:items-center-safe es:py-6',
-						segmented && 'es:min-w-0 es:rounded-12 es:p-12 es:inset-ring es:motion-safe:transition-colors es:forced-colors:border es:forced-colors:border-[ButtonBorder]',
+						segmented && 'es:min-w-0 es:rounded-12 es:p-12 es:inset-ring es:motion-safe:transition-colors',
 						segmented && subtitle && 'es:min-h-52 es:items-start',
 						segmented && !subtitle && 'es:min-h-42 es:items-center',
 						design === 'segmentedHorizontal' && 'es:flex-1',
 						segmented && (!isSelected || isDisabled) && 'es:bg-canvas es:inset-ring-gray-300',
-						segmented &&
-							isSelected &&
-							!isDisabled &&
-							'es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-color-100)_35%)] es:inset-ring-color-500 es:forced-colors:border-[Highlight]',
+						segmented && isSelected && !isDisabled && 'es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-color-100)_35%)] es:inset-ring-color-500',
 						className,
 					)
 				}

@@ -15,7 +15,6 @@ import { chevronLeft, chevronRight } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
 import { getColumnConfigOutputText } from './utils';
 import type { Prettify } from '../../utilities/types';
-import { fieldFocus } from '../input-field/styles';
 
 type ColumnConfigValue = [number, number];
 
@@ -188,10 +187,10 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									key={column}
 									aria-hidden='true'
 									className={clsx(
-										'es:pointer-events-none es:row-1 es:m-2 es:grid es:min-w-0 es:place-items-center es:overflow-hidden es:rounded-6 es:text-10 es:tabular-nums es:inset-ring es:motion-safe:transition-colors es:forced-colors:border es:icon:size-10',
+										'es:pointer-events-none es:row-1 es:m-2 es:grid es:min-w-0 es:place-items-center es:overflow-hidden es:rounded-6 es:text-10 es:tabular-nums es:inset-ring es:motion-safe:transition-colors es:icon:size-10',
 										column >= value[0] &&
 											column <= value[1] &&
-											'es:bg-color-200 es:bg-linear-to-b es:from-color-100 es:to-color-300 es:font-medium es:text-color-1400 es:inset-ring-color-600 es:forced-colors:border-[Highlight] es:forced-colors:bg-none es:forced-colors:text-[Highlight]',
+											'es:bg-color-200 es:bg-linear-to-b es:from-color-100 es:to-color-300 es:font-medium es:text-color-1400 es:inset-ring-color-600',
 										(column < value[0] || column > value[1]) && 'es:bg-canvas/65 es:text-gray-1100 es:inset-ring-gray-400/65',
 										state.isDisabled && 'es:opacity-50',
 									)}
@@ -212,7 +211,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									aria-valuemax={rangeMax}
 									aria-valuenow={value[0]}
 									aria-valuetext={getColumnConfigOutputText(columns, value[0], rangeWidth, showOuterAsGutter)}
-									className={clsx('es:relative es:z-10 es:row-1 es:mx-px es:cursor-grab es:touch-none es:rounded-6 es:outline-hidden es:active:cursor-grabbing', fieldFocus)}
+									className='es:relative es:z-10 es:row-1 es:mx-px es:cursor-grab es:touch-none es:rounded-6 es:outline-hidden es:focus-highlight es:active:cursor-grabbing'
 									style={{ gridColumn: `${value[0]} / span ${rangeWidth}` }}
 									onPointerDown={(event) => {
 										event.stopPropagation();
@@ -291,8 +290,8 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 										aria-label={thumbLabels[index]}
 										isDisabled={(index === 0 && disableOffset) || (index === 1 && disableWidth)}
 										className={clsx(
-											'es:z-20 es:grid es:h-24 es:w-12 es:cursor-ew-resize es:place-items-center es:rounded-6 es:bg-canvas es:text-gray-1000 es:shadow-xs es:inset-ring es:inset-ring-color-600 es:outline-hidden es:hover:text-color-1400 es:disabled:opacity-50 es:forced-colors:border es:forced-colors:shadow-none',
-											fieldFocus,
+											'es:z-20 es:grid es:h-24 es:w-12 es:cursor-ew-resize es:place-items-center es:rounded-6 es:bg-canvas es:text-gray-1000 es:shadow-xs es:inset-ring es:inset-ring-color-600 es:outline-hidden es:hover:text-color-1400 es:disabled:opacity-50',
+											'es:focus-highlight',
 											'es:relative! es:inset-auto! es:row-1 es:transform-none! es:self-center',
 											index === 0 && disableOffset && 'es:hidden',
 											index === 1 && disableWidth && 'es:hidden',

@@ -203,7 +203,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				arrow
 				text={
 					<>
-						<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000 es:font-roundness-100'>{__('Default', 'eightshift-ui-components')}</span>
+						<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000'>{__('Default', 'eightshift-ui-components')}</span>
 
 						<span className='es:mt-4 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
 							{!firstMobileFirstOverride && !lastDesktopFirstOverride ? __('Always applied, regardless of browser width.', 'eightshift-ui-components') : null}
@@ -487,7 +487,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 								arrow
 								text={
 									<>
-										<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000 es:font-roundness-100'>
+										<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000'>
 											{breakpointUiData?.[realBreakpointName]?.label ?? upperFirst(realBreakpointName)}
 										</span>
 

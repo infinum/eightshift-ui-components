@@ -10,12 +10,12 @@ import { Spinner } from '../../icons/spinner';
 import { randomId } from '../../utilities';
 import { InputClearButton } from '../input-field/input-clear-button';
 import { BaseControl } from '../base-control/base-control';
-import { popoverSurface, suggestionPopoverWidth } from '../popover/styles';
+import { suggestionPopoverWidth } from '../popover/styles';
 import { ResizingPopover } from '../popover/resizing-popover';
 import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
-import { fieldDisabled, fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
+import { fieldSizes } from '../input-field/styles';
 
 type InputSize = 'small' | 'medium' | 'default' | 'large';
 
@@ -75,11 +75,11 @@ type LinkInputProps = {
 	animateHeight?: boolean;
 };
 
-const inputClass = cva([fieldSurface, fieldFocus, 'es:m-0 es:w-fill es:py-0 es:text-13! es:font-normal es:font-roundness-100'], {
+const inputClass = cva(['es:field-surface', 'es:focus-highlight', 'es:m-0 es:w-fill es:py-0 es:text-13! es:font-normal'], {
 	variants: {
 		size: fieldSizes,
 		inline: { true: 'es:min-w-192', false: null },
-		disabled: { false: null, true: fieldDisabled },
+		disabled: { false: null, true: 'es:field-disabled' },
 		hasValue: { false: null, true: 'es:pe-36' },
 	},
 	defaultVariants: { disabled: false, inline: false, size: 'default', hasValue: false },
@@ -233,7 +233,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 					aria-label={__('URL suggestions', 'eightshift-ui-components')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
-							popoverSurface,
+							'es:popover-surface es:font-sans',
 							suggestionPopoverWidth,
 							'es:w-(--trigger-width)',
 							'es:motion-ease-spring-bouncy es:motion-duration-250',
@@ -273,7 +273,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 											id={item.value || randomId(8)}
 											className={clsx(
 												'es:flex es:min-h-32 es:items-center es:rounded-[calc(var(--es-radius-12)-4px)] es:px-8 es:py-4 es:text-gray-1100 es:transition',
-												'es:inset-ring-0 es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35 es:forced-colors:focus-visible:outline-solid es:any-focus:outline-hidden',
+												'es:inset-ring-0 es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35 es:any-focus:outline-hidden',
 												'es:hover:bg-color-1100 es:hover:text-on-accent es:focus:bg-color-1100 es:focus:text-on-accent',
 											)}
 											textValue={itemUrl}
@@ -296,27 +296,27 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							{keyboardShortcuts ? (
 								<div className='es:flex es:flex-wrap es:items-center es:justify-end-safe es:gap-x-16 es:gap-y-2 es:px-10 es:pt-2 es:pb-8'>
 									<div className='es:flex es:items-center es:gap-4'>
-										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											&darr;
 										</kbd>
-										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											&uarr;
 										</kbd>
-										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Navigate', 'eightshift-ui-components')}</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:text-box-trim'>{__('Navigate', 'eightshift-ui-components')}</span>
 									</div>
 
 									<div className='es:flex es:items-center es:gap-4'>
-										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											&crarr;
 										</kbd>
-										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Select', 'eightshift-ui-components')}</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:text-box-trim'>{__('Select', 'eightshift-ui-components')}</span>
 									</div>
 
 									<div className='es:flex es:items-center es:gap-4'>
-										<kbd className='es:flex es:h-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:px-3 es:font-sans es:text-10 es:font-weight-450 es:text-gray-1000 es:font-roundness-100 es:text-box-trim'>
+										<kbd className='es:flex es:h-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:px-3 es:font-sans es:text-10 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											Esc
 										</kbd>
-										<span className='es:text-12 es:font-normal es:text-gray-1100 es:font-roundness-100 es:text-box-trim'>{__('Hide', 'eightshift-ui-components')}</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:text-box-trim'>{__('Hide', 'eightshift-ui-components')}</span>
 									</div>
 								</div>
 							) : null}

@@ -59,9 +59,9 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 		<div
 			className={clsx(
 				'es:flex es:items-center es:gap-10 es:rounded-12 es:p-12 es:inset-ring es:inset-ring-(--es-uic-notice-accent)/22',
-				'es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-notice-tint)_45%)] es:forced-colors:bg-[Canvas] es:forced-colors:outline es:forced-colors:outline-[CanvasText]',
+				'es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-notice-tint)_45%)]',
 				'es:selection:bg-(--es-uic-notice-tint) es:selection:text-gray-1400',
-				'es:shadow-xs es:shadow-black/5 es:forced-colors:shadow-none',
+				'es:shadow-xs es:shadow-black/5',
 				currentStyle.className,
 				className,
 			)}
@@ -79,7 +79,7 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 
 			{(label || subtitle) && (
 				<div className='es:flex es:min-w-0 es:flex-col es:gap-2 es:wrap-break-word'>
-					{label && <span className='es:text-14/18 es:font-medium es:text-(--es-uic-notice-accent) es:font-roundness-100'>{label}</span>}
+					{label && <span className='es:text-14/18 es:font-medium es:text-(--es-uic-notice-accent)'>{label}</span>}
 					{subtitle && <span className='es:text-13/18 es:text-gray-1100'>{subtitle}</span>}
 				</div>
 			)}

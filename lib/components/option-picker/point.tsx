@@ -3,7 +3,6 @@ import { clsx } from 'clsx';
 import type { PointerEvent, ReactNode } from 'react';
 import { position3x3CenterCenter } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
-import { fieldSurface } from '../input-field/styles';
 import { NumberPicker } from '../number-picker/number-picker';
 import { Popover } from '../popover/popover';
 import { sliderThumbSurface } from '../slider/styles';
@@ -53,7 +52,7 @@ export const Point = ({ value, onChange, label, icon, 'aria-label': ariaLabel, d
 			>
 				<div
 					aria-hidden='true'
-					className={clsx(fieldSurface, 'es:relative es:aspect-square es:w-full es:cursor-crosshair es:touch-none es:select-none')}
+					className={clsx('es:field-surface', 'es:relative es:aspect-square es:w-full es:cursor-crosshair es:touch-none es:select-none')}
 					onPointerDown={(event) => {
 						if (disabled || !event.isPrimary || event.button !== 0) return;
 						event.currentTarget.setPointerCapture(event.pointerId);
@@ -63,9 +62,9 @@ export const Point = ({ value, onChange, label, icon, 'aria-label': ariaLabel, d
 						if (!disabled && event.currentTarget.hasPointerCapture(event.pointerId)) updateFromPointer(event);
 					}}
 				>
-					<div className='es:pointer-events-none es:absolute es:inset-0 es:rounded-[inherit] es:bg-[radial-gradient(circle,var(--es-uic-gray-700)_0.75px,transparent_1px)] es:mask-[radial-gradient(closest-side,#000_45%,#0004_100%)] es:bg-size-[8px_8px] es:bg-position-[calc(50%+4px)_calc(50%+4px)] es:forced-colors:hidden' />
-					<div className='es:pointer-events-none es:absolute es:inset-x-0 es:top-1/2 es:-translate-y-1/2 es:border-t es:border-gray-500/50 es:forced-colors:border-[CanvasText]' />
-					<div className='es:pointer-events-none es:absolute es:inset-y-0 es:left-1/2 es:-translate-x-1/2 es:border-l es:border-gray-500/50 es:forced-colors:border-[CanvasText]' />
+					<div className='es:pointer-events-none es:absolute es:inset-0 es:rounded-[inherit] es:bg-[radial-gradient(circle,var(--es-uic-gray-700)_0.75px,transparent_1px)] es:mask-[radial-gradient(closest-side,#000_45%,#0004_100%)] es:bg-size-[8px_8px] es:bg-position-[calc(50%+4px)_calc(50%+4px)]' />
+					<div className='es:pointer-events-none es:absolute es:inset-x-0 es:top-1/2 es:-translate-y-1/2 es:border-t es:border-gray-500/50' />
+					<div className='es:pointer-events-none es:absolute es:inset-y-0 es:left-1/2 es:-translate-x-1/2 es:border-l es:border-gray-500/50' />
 					<div
 						className={clsx(sliderThumbSurface(Boolean(disabled)), 'es:pointer-events-none es:absolute es:-translate-1/2')}
 						style={{ left: `${x}%`, top: `${y}%` }}

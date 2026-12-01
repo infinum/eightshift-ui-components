@@ -42,7 +42,7 @@ export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
 			className={clsx(
 				'es:relative es:grid es:grid-cols-1 es:grid-rows-1 es:overflow-hidden es:rounded-12',
 				'es:*:col-start-1 es:*:col-end-1 es:*:row-start-1 es:*:row-end-1',
-				'es:bg-gray-200 es:text-gray-900 es:forced-colors:outline es:forced-colors:outline-[CanvasText]',
+				'es:bg-gray-200 es:text-gray-900',
 				'es:overridable:size-80',
 				className,
 			)}
@@ -64,7 +64,7 @@ export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
 			<div
 				aria-hidden='true'
 				className={clsx(
-					'es:pointer-events-none es:absolute es:inset-0 es:rounded-[inherit] es:inset-shadow-[0_-1px_light-dark(#0002,#0004),0_0_0_1px_var(--es-uic-image-placeholder-edge,transparent),0_2px_light-dark(#fff5,#fff3)] es:forced-colors:hidden',
+					'es:pointer-events-none es:absolute es:inset-0 es:rounded-[inherit] es:inset-shadow-[0_-1px_light-dark(#0002,#0004),0_0_0_1px_var(--es-uic-image-placeholder-edge,transparent),0_2px_light-dark(#fff5,#fff3)]',
 					'es:[--es-uic-image-placeholder-edge:color-mix(in_oklab,var(--es-uic-gray-400)_50%,transparent)]',
 				)}
 			/>

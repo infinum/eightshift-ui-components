@@ -41,7 +41,7 @@ export const PageHeader = ({ children, sticky, title, className, actions, level 
 		<div className={clsx('es:space-y-10', limitWidth && 'es:max-w-2xl', sticky && 'es:sticky es:top-0 es:z-10 es:bg-canvas', className)}>
 			<div className='es:mb-40 es:flex es:flex-wrap es:items-center es:justify-between es:gap-x-32 es:gap-y-16'>
 				<Heading
-					className='es:m-0! es:text-2xl es:font-weight-450 es:text-gray-1200 es:font-roundness-100'
+					className='es:m-0! es:text-2xl es:font-weight-450 es:text-gray-1200'
 					level={level}
 				>
 					{title}

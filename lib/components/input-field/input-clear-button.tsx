@@ -5,7 +5,7 @@ import { clsx } from 'clsx';
 import { clear } from '../../icons/internal';
 
 export const inputActionButtonClass =
-	'es:grid es:size-24 es:shrink-0 es:place-items-center es:rounded-6 es:text-gray-1000 es:outline-hidden es:transition-colors es:hover:bg-gray-300 es:hover:text-gray-1400 es:focus-visible:outline-2 es:focus-visible:outline-offset-2 es:focus-visible:outline-color-900 es:focus-visible:outline-solid es:forced-colors:focus-visible:outline-[Highlight] es:icon:size-16';
+	'es:grid es:size-24 es:shrink-0 es:place-items-center es:rounded-6 es:text-gray-1000 es:outline-hidden es:transition-colors es:hover:bg-gray-300 es:hover:text-gray-1400 es:focus-highlight es:icon:size-16';
 
 const inputClearButtonClass = clsx(inputActionButtonClass, 'es:absolute es:top-1/2 es:-translate-y-1/2');
 

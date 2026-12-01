@@ -106,7 +106,7 @@ const ModalInternal = (props: ModalProps) => {
 			<ReactAriaModal
 				className={({ isEntering, isExiting }) =>
 					clsx(
-						'es:w-full es:overflow-y-hidden es:rounded-16 es:bg-canvas es:text-left es:align-middle es:text-gray-1400 es:shadow-[0_8px_32px_rgb(0_0_0/0.2)] es:forced-colors:shadow-none es:forced-colors:outline es:forced-colors:outline-[CanvasText]',
+						'es:w-full es:overflow-y-hidden es:rounded-16 es:bg-canvas es:text-left es:align-middle es:text-gray-1400 es:shadow-[0_8px_32px_rgb(0_0_0/0.2)]',
 						width === 'default' && 'es:max-w-500',
 						width === 'wide' && 'es:max-w-[80vw]',
 						isEntering && 'es:motion-preset-fade-sm es:motion-scale-in-95 es:motion-translate-y-in-[2rem] es:motion-ease-spring-smooth/scale',
@@ -124,7 +124,7 @@ const ModalInternal = (props: ModalProps) => {
 							<HStack className={clsx(title && 'es:justify-between es:px-12 es:pt-12 es:pb-6 es:sm:px-20 es:sm:pt-20', headerClassName)}>
 								{title ? (
 									<Heading
-										className='es:my-0! es:text-[1.3125rem]! es:font-bold es:text-balance es:text-gray-1400 es:font-roundness-100'
+										className='es:my-0! es:text-[1.3125rem]! es:font-bold es:text-balance es:text-gray-1400'
 										slot='title'
 									>
 										{title}

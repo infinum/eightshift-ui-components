@@ -14,7 +14,6 @@ import { Menu, MenuItem } from '../menu/menu';
 import { NumberPicker } from '../number-picker/number-picker';
 import { Buttons as PickerButtons } from '../option-picker/buttons';
 import { Popover } from '../popover/popover';
-import { fieldFocus } from '../input-field/styles';
 import { Toggle } from '../toggle/toggle';
 // oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name.
 import { add, angle, centerPoint, genericShapesAlt, gradientRepeat, gradientStop, multiple, sliders } from '../../icons/internal';
@@ -309,7 +308,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 										type='button'
 										className={clsx(
 											'es:mx-auto es:block es:h-160 es:max-w-full es:rounded-8 es:border es:border-gray-400 es:duration-300 es:ease-spring-snappy es:motion-safe:transition-[width]',
-											fieldFocus,
+											'es:focus-highlight',
 											squarePreview ? 'es:w-160' : 'es:w-full',
 										)}
 										style={{ background: previewBackground }}
@@ -381,7 +380,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 						<SliderTrack className='es:relative es:isolate es:h-32'>
 							<div
 								aria-hidden='true'
-								className='es:pointer-events-none es:absolute es:inset-0 es:rounded-8 es:inset-ring es:inset-ring-black/20 es:forced-colors:outline es:forced-colors:outline-[CanvasText]'
+								className='es:pointer-events-none es:absolute es:inset-0 es:rounded-8 es:inset-ring es:inset-ring-black/20'
 								style={{ background: stopBackground }}
 							/>
 							{stops.map(({ color }, index) => (
@@ -390,8 +389,8 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 									index={index}
 									aria-label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(index + 1))}
 									className={clsx(
-										'es:group es:top-full es:z-10 es:grid es:h-22 es:min-w-24 es:cursor-grab es:place-items-center es:rounded-6 es:bg-canvas es:px-4 es:text-12 es:font-medium es:text-gray-1400 es:tabular-nums es:shadow-xs es:inset-ring es:inset-ring-gray-400 es:focus-visible:z-20 es:forced-colors:border es:dragging:z-20 es:dragging:cursor-grabbing',
-										fieldFocus,
+										'es:group es:top-full es:z-10 es:grid es:h-22 es:min-w-24 es:cursor-grab es:place-items-center es:rounded-6 es:bg-canvas es:px-4 es:text-12 es:font-medium es:text-gray-1400 es:tabular-nums es:shadow-xs es:inset-ring es:inset-ring-gray-400 es:focus-visible:z-20 es:dragging:z-20 es:dragging:cursor-grabbing',
+										'es:focus-highlight',
 									)}
 								>
 									<span

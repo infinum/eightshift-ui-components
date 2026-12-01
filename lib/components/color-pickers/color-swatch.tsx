@@ -71,7 +71,7 @@ export const ColorSwatch = (props: Prettify<ColorSwatchProps>) => {
 			style={{
 				background: hasVisibleColor ? backgroundGradient : undefined,
 			}}
-			className={() => clsx('es:rounded-5 es:border es:border-gray-400 es:forced-colors:border-[CanvasText] es:overridable:size-20', !hasVisibleColor && 'es:bg-white', className)}
+			className={() => clsx('es:rounded-5 es:border es:border-gray-400 es:overridable:size-20', !hasVisibleColor && 'es:bg-white', className)}
 			colorName={!hasVisibleColor ? __('No color', 'eightshift-ui-components') : colorName}
 			color={color ?? undefined}
 		>

@@ -7,20 +7,20 @@ import { BaseControl, type BaseControlProps } from '../base-control/base-control
 import type { Prettify } from '../../utilities/types';
 
 import { InputClearButton } from './input-clear-button';
-import { fieldDisabled, fieldFocus, fieldSizes, fieldSurface } from './styles';
+import { fieldSizes } from './styles';
 
-const inputClass = cva([fieldSurface, fieldFocus, 'es:m-0 es:w-fill'], {
+const inputClass = cva(['es:field-surface', 'es:focus-highlight', 'es:m-0 es:w-fill'], {
 	variants: {
 		size: fieldSizes,
 		mono: {
 			true: 'es:font-mono es:text-12!',
-			false: 'es:text-13! es:font-normal es:font-roundness-100',
+			false: 'es:text-13! es:font-normal',
 		},
 		multiline: {
 			false: 'es:py-0',
 			true: 'es:min-h-66! es:py-8',
 		},
-		disabled: { false: null, true: fieldDisabled },
+		disabled: { false: null, true: 'es:field-disabled' },
 	},
 	defaultVariants: { disabled: false, mono: false, size: 'default', multiline: false },
 });
@@ -79,6 +79,7 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 			| 'type'
 			| 'disabled'
 			| 'readOnly'
+			| 'isRequired'
 			| 'className'
 			| 'size'
 			| 'wrapperClassName'
@@ -102,6 +103,7 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 		type,
 		disabled,
 		readOnly,
+		isRequired,
 		className,
 		size,
 		wrapperClassName,
@@ -123,6 +125,7 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 			onChange={onChange}
 			isDisabled={disabled}
 			isReadOnly={readOnly}
+			isRequired={isRequired}
 			className={wrapperClassName}
 			{...other}
 		>

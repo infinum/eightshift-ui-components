@@ -6,14 +6,14 @@ import { chevronDown, chevronUp } from '../../icons/internal';
 import { BaseControl, type BaseControlProps } from '../base-control/base-control';
 import { Button, ButtonGroup } from '../button/button';
 import type { Prettify } from '../../utilities/types';
-import { fieldDisabled, fieldFocus, fieldPlaceholder, fieldSizes, fieldSurface } from '../input-field/styles';
+import { fieldPlaceholder, fieldSizes } from '../input-field/styles';
 
 const inputClass = cva(
-	[fieldSurface, fieldFocus, 'es:group es:flex es:w-fit es:items-center es:text-13 es:has-aria-invalid:[--es-uic-field-invalid-ring:var(--es-uic-status-red-700)]'],
+	['es:field-surface', 'es:focus-highlight', 'es:group es:flex es:w-fit es:items-center es:text-13 es:has-aria-invalid:[--es-uic-field-invalid-ring:var(--es-uic-status-red-700)]'],
 	{
 		variants: {
 			size: fieldSizes,
-			disabled: { false: null, true: fieldDisabled },
+			disabled: { false: null, true: 'es:field-disabled' },
 		},
 		defaultVariants: { disabled: false, size: 'default' },
 	},
@@ -138,7 +138,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{prefix ? (
 							<span
 								slot='prefix'
-								className='es:me-4 es:font-normal es:text-current/65 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
+								className='es:me-4 es:font-normal es:text-current/65 es:select-none es:group-focus-within:text-gray-900'
 							>
 								{prefix}
 							</span>
@@ -147,7 +147,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						<Input
 							className={clsx(
 								fieldPlaceholder,
-								'es:border-none! es:bg-transparent es:p-px! es:text-13! es:font-normal es:text-inherit es:shadow-none! es:font-roundness-100 es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0 es:any-focus:outline-hidden!',
+								'es:border-none! es:bg-transparent es:p-px! es:text-13! es:font-normal es:text-inherit es:shadow-none! es:placeholder-shown:font-normal es:placeholder-shown:font-roundness-0 es:any-focus:outline-hidden!',
 							)}
 							placeholder={placeholder}
 							style={{ width: inputWidth }}
@@ -186,7 +186,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 						{suffix ? (
 							<span
 								slot='suffix'
-								className='es:ms-4 es:font-normal es:text-current/60 es:select-none es:font-roundness-100 es:group-focus-within:text-gray-900'
+								className='es:ms-4 es:font-normal es:text-current/60 es:select-none es:group-focus-within:text-gray-900'
 							>
 								{suffix}
 							</span>

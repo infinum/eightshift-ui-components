@@ -45,7 +45,7 @@ export const IntroCard = ({ icon, title, subtitle, className, iconClassName, lev
 			)}
 		>
 			<Heading
-				className='es:my-0! es:text-3xl es:font-normal es:text-color-1400 es:font-roundness-100'
+				className='es:my-0! es:text-3xl es:font-normal es:text-color-1400'
 				level={level}
 			>
 				{title}

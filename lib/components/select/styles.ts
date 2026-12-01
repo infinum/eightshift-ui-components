@@ -1,17 +1,17 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
-import { fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
-import { popoverSurface, suggestionPopoverWidth } from '../popover/styles';
+import { fieldSizes } from '../input-field/styles';
+import { suggestionPopoverWidth } from '../popover/styles';
 
-export const selectPopoverClass = [popoverSurface, suggestionPopoverWidth, 'es:w-(--select-width)'];
+export const selectPopoverClass = ['es:font-sans es:popover-surface', suggestionPopoverWidth, 'es:w-(--select-width)'];
 const selectListBaseClass = 'es:flex es:h-full es:flex-col es:gap-px es:overflow-y-auto es:any-focus:outline-hidden';
 export const selectListClass = clsx(selectListBaseClass, 'es:p-4');
 export const searchableSelectListClass = clsx(selectListBaseClass, 'es:px-4 es:pt-2 es:pb-4');
 export const selectSearchClass = clsx(
-	fieldSurface,
-	fieldFocus,
+	'es:field-surface',
+	'es:focus-highlight',
 	fieldSizes.default,
-	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal es:font-roundness-100',
+	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal',
 );
 
 export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:[--es-uic-container-label-inset:0px] es:any-focus:outline-hidden', {
@@ -29,10 +29,10 @@ export const selectButtonClass = cva('es:group es:inline-block es:size-full es:o
 });
 
 export const selectControlClass = cva(
-	'es:relative es:flex es:items-center es:gap-px es:rounded-8 es:leading-none es:outline-color-900 es:has-[>button:first-child[data-focus-visible]]:outline-2 es:has-[>button:first-child[data-focus-visible]]:outline-offset-2 es:has-[>button:first-child[data-focus-visible]]:outline-solid es:forced-colors:outline-[Highlight]',
+	'es:relative es:flex es:items-center es:gap-px es:rounded-8 es:leading-none es:outline-color-900 es:has-[>button:first-child[data-focus-visible]]:outline-2 es:has-[>button:first-child[data-focus-visible]]:outline-offset-2 es:has-[>button:first-child[data-focus-visible]]:outline-solid',
 	{
 		variants: {
-			disabled: { true: 'es:bg-gray-300 es:text-gray-1000 es:forced-colors:text-[GrayText]', false: null },
+			disabled: { true: 'es:bg-gray-300 es:text-gray-1000', false: null },
 			clearable: { true: 'es:pr-32', false: null },
 			hasMinWidth: { true: 'es:min-w-192', false: null },
 			inline: { false: 'es:w-fill', true: null },
@@ -44,8 +44,7 @@ export const selectControlClass = cva(
 			},
 			{
 				disabled: false,
-				class:
-					'es:inset-shadow-[0_1px_light-dark(transparent,#ffffff26),0_-1px_light-dark(var(--es-uic-gray-400),var(--es-uic-gray-200)),0_0_0_1px_var(--es-uic-gray-300),0_2px_light-dark(#fffc,transparent),0_-8px_8px_-2px_light-dark(var(--es-uic-gray-200),transparent),0_8px_8px_-2px_light-dark(transparent,var(--es-uic-gray-200))] es:forced-colors:inset-shadow-none',
+				class: 'es-control-neutral-shadow',
 			},
 		],
 		defaultVariants: { disabled: false, clearable: false, hasMinWidth: true, inline: false },

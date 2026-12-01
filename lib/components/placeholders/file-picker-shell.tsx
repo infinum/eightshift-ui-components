@@ -35,7 +35,7 @@ type ImageShellProps = SharedShellProps & {
 };
 
 const shellFrame =
-	'es:after:pointer-events-none es:after:absolute es:after:inset-0 es:after:rounded-[inherit] es:after:inset-shadow-[0_-2px_2px_light-dark(#0001,#0003),0_0_0_1px_var(--es-uic-file-shell-edge,var(--es-uic-gray-300)),0_2px_light-dark(#fff5,#fff3)] es:forced-colors:after:hidden';
+	'es:after:pointer-events-none es:after:absolute es:after:inset-0 es:after:rounded-[inherit] es:after:inset-shadow-[0_-2px_2px_light-dark(#0001,#0003),0_0_0_1px_var(--es-uic-file-shell-edge,var(--es-uic-gray-300)),0_2px_light-dark(#fff5,#fff3)]';
 
 const isRenderFunction = (value: ImageShellProps['children']): value is FilePickerShellRender => Object.prototype.toString.call(value) === '[object Function]';
 
@@ -61,7 +61,7 @@ const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden
 		<div
 			{...rest}
 			className={clsx(
-				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-16 es:border es:border-transparent es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-gray-100)_50%)] es:p-8 es:forced-colors:border-[CanvasText]',
+				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-16 es:border es:border-transparent es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-gray-100)_50%)] es:p-8',
 				shellFrame,
 				className,
 			)}
@@ -136,7 +136,6 @@ const ImagePreview = ({ url, children, className }: Pick<ImageShellProps, 'child
 							((ready && isTransparent) || broken) && 'es:h-fit es:grid-rows-[minmax(0,1fr)_auto] es:p-8',
 							!broken && !ready && 'es:shimmer-dark es:bg-gray-200',
 							broken && 'es:bg-gray-100 es:[--es-uic-file-shell-edge:var(--es-uic-gray-200)]',
-							(ready || broken) && 'es:forced-colors:outline es:forced-colors:-outline-offset-1 es:forced-colors:outline-[CanvasText]',
 							(ready || broken) && shellFrame,
 							className,
 						)}

@@ -168,7 +168,7 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 							className={clsx(
 								'es:overridable:min-h-38',
 								dragging &&
-									'es:rounded-t-(--es-uic-reorder-top-radius,var(--es-radius-4)) es:rounded-b-(--es-uic-reorder-bottom-radius,var(--es-radius-4)) es:bg-color-900/6 es:inset-ring es:inset-ring-color-500 es:forced-colors:outline es:forced-colors:outline-[Highlight]',
+									'es:rounded-t-(--es-uic-reorder-top-radius,var(--es-radius-4)) es:rounded-b-(--es-uic-reorder-bottom-radius,var(--es-radius-4)) es:bg-color-900/6 es:inset-ring es:inset-ring-color-500',
 								needsOuterHandle && 'es:flex es:items-center es:gap-4',
 								itemClassName,
 							)}

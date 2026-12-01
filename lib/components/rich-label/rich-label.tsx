@@ -79,8 +79,8 @@ export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T
 	}
 
 	const ComponentToRender = as ?? 'div';
-	const labelBaseClassName = 'es:overridable:font-normal es:font-roundness-100';
-	const subtitleBaseClassName = 'es:font-normal es:font-roundness-100';
+	const labelBaseClassName = 'es:overridable:font-normal';
+	const subtitleBaseClassName = 'es:font-normal';
 	const leadingIcon = icon && (
 		<span
 			className={clsx(

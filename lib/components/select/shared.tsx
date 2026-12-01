@@ -106,7 +106,7 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 				props.value?.subtitle && 'es:px-8 es:py-4',
 				!props.value?.subtitle && 'es:p-8',
 				!state.isDisabled &&
-					'es:hover:bg-color-1100 es:hover:text-on-accent es:focus-visible:bg-color-1100 es:focus-visible:text-on-accent es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35 es:forced-colors:focus-visible:outline-solid',
+					'es:hover:bg-color-1100 es:hover:text-on-accent es:focus-visible:bg-color-1100 es:focus-visible:text-on-accent es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35',
 				state.isDisabled && 'es:text-gray-500',
 				props.className,
 			)

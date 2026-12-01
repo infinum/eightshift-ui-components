@@ -85,8 +85,7 @@ const isNamedElement = <Props,>(child: ReactNode, name: string): child is NamedE
 
 const listStyles = {
 	basic: 'es:border-b es:border-gray-300',
-	segmented:
-		'es:gap-4 es:rounded-16 es:bg-gray-200 es:p-4 es:inset-shadow-[0_0_0_1px_light-dark(#0001,#fff1),0_-1px_light-dark(#fff8,#fff2),0_1px_4px_light-dark(#0002,#0005)] es:forced-colors:inset-shadow-none',
+	segmented: 'es:gap-4 es:rounded-16 es:bg-gray-200 es:p-4 es:inset-shadow-[0_0_0_1px_light-dark(#0001,#fff1),0_-1px_light-dark(#fff8,#fff2),0_1px_4px_light-dark(#0002,#0005)]',
 	pill: 'es:gap-4',
 	sidebar: 'es:flex-col es:gap-4',
 	iconSidebar: 'es:flex-col es:items-stretch es:gap-12',
@@ -103,7 +102,7 @@ const tabStyles = {
 const indicatorStyles = {
 	basic: 'es:inset-x-0 es:bottom-0 es:h-3 es:bg-color-1000',
 	segmented:
-		'es:inset-0 es:rounded-12 es:bg-canvas es:shadow-sm es:inset-shadow-[0_-1px_light-dark(#0001,#0003),0_0_0_1px_light-dark(#0001,#fff1),0_2px_light-dark(#fffc,#fff3),0_-2px_3px_light-dark(#0001,#0003)] es:forced-colors:shadow-none es:forced-colors:inset-shadow-none',
+		'es:inset-0 es:rounded-12 es:bg-canvas es:shadow-sm es:inset-shadow-[0_-1px_light-dark(#0001,#0003),0_0_0_1px_light-dark(#0001,#fff1),0_2px_light-dark(#fffc,#fff3),0_-2px_3px_light-dark(#0001,#0003)]',
 	pill: 'es:inset-0 es:rounded-full es:bg-gray-300',
 	sidebar: 'es:inset-0 es:rounded-12 es:bg-gray-200',
 	iconSidebar: 'es:inset-0 es:rounded-full es:bg-color-200',
@@ -122,7 +121,7 @@ const TabDesign = createContext<{ design: TabsDesign; align: TabAlignment; fullW
 const TabIndicator = ({ design }: { design: TabsDesign }) => (
 	<SelectionIndicator
 		className={clsx(
-			'es:pointer-events-none es:absolute es:z-0 es:group-disabled:opacity-45 es:motion-safe:transition-[translate,width,height] es:motion-safe:duration-250 es:motion-safe:ease-out es:forced-colors:bg-[Highlight] es:forced-colors:forced-color-adjust-none',
+			'es:pointer-events-none es:absolute es:z-0 es:group-disabled:opacity-45 es:motion-safe:transition-[translate,width,height] es:motion-safe:duration-250 es:motion-safe:ease-out',
 			indicatorStyles[design],
 		)}
 	/>
@@ -354,11 +353,10 @@ export const Tab = (props: Prettify<TabProps>) => {
 			className={clsx(
 				'es:group es:relative es:flex es:min-h-36 es:shrink-0 es:items-center es:justify-center es:text-sm es:font-medium es:text-gray-1100 es:outline-none es:hover:text-gray-1600',
 				cursorClass,
-				'es:focus-visible:after:pointer-events-none es:focus-visible:after:absolute es:focus-visible:after:inset-0 es:focus-visible:after:z-20 es:focus-visible:after:rounded-[inherit] es:focus-visible:after:outline-2 es:focus-visible:after:-outline-offset-2 es:focus-visible:after:outline-color-1000 es:forced-colors:focus-visible:after:outline-[CanvasText]',
+				'es:focus-visible:after:pointer-events-none es:focus-visible:after:absolute es:focus-visible:after:inset-0 es:focus-visible:after:z-20 es:focus-visible:after:rounded-[inherit] es:focus-visible:after:outline-2 es:focus-visible:after:-outline-offset-2 es:focus-visible:after:outline-color-1000',
 				tabStyles[design],
 				design === 'segmented' && fullWidth && 'es:grow',
 				design === 'basic' && 'es:focus-visible:after:bottom-3',
-				design === 'basic' || iconSidebar ? 'es:forced-colors:selected:text-[Highlight]' : 'es:forced-colors:selected:text-[HighlightText]',
 				invisible && 'es:hidden',
 				className,
 			)}
@@ -367,7 +365,7 @@ export const Tab = (props: Prettify<TabProps>) => {
 			{iconSidebar && (
 				<span className='es:relative es:grid es:h-44 es:w-64 es:place-items-center'>
 					<TabIndicator design={design} />
-					<span className={clsx(tabForeground, 'es:forced-colors:group-selected:text-[HighlightText] es:icon:size-18')}>{icon}</span>
+					<span className={clsx(tabForeground, 'es:icon:size-18')}>{icon}</span>
 				</span>
 			)}
 			{!iconSidebar && icon && <span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' ? 'es:icon:size-20' : 'es:icon:size-18')}>{icon}</span>}

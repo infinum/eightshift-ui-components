@@ -312,7 +312,7 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 				!disabled && !danger && !primary && 'es:[--es-uic-menu-item-highlight:var(--es-uic-color-1100)]',
 				!disabled && danger && 'es:[--es-uic-menu-item-highlight:var(--es-uic-status-red-700)] es:[--es-uic-menu-item-icon:var(--es-uic-menu-item-highlight)]',
 				!disabled && !danger && primary && 'es:[--es-uic-menu-item-highlight:var(--es-uic-status-green-700)] es:[--es-uic-menu-item-icon:var(--es-uic-menu-item-highlight)]',
-				!disabled && 'es:inset-ring-0 es:focus-visible:inset-ring es:forced-colors:focus-visible:outline-solid',
+				!disabled && 'es:inset-ring-0 es:focus-visible:inset-ring',
 				!disabled && 'es:aria-expanded:bg-gray-300 es:aria-expanded:focus-visible:inset-ring-gray-900/35',
 				!disabled &&
 					'es:not-aria-expanded:hover:bg-(--es-uic-menu-item-highlight) es:not-aria-expanded:hover:text-on-accent es:not-aria-expanded:hover:[--es-uic-menu-item-detail:currentColor]',
@@ -415,7 +415,7 @@ export const MenuSectionHeader = (props: Prettify<MenuSectionHeaderProps>) => {
 		<ReactAriaMenuItem
 			{...other}
 			className={clsx(
-				'es:mx-4 es:flex es:min-w-176 es:items-center es:gap-6 es:px-4 es:pt-6 es:pb-8 es:font-roundness-100 es:first:pt-8',
+				'es:mx-4 es:flex es:min-w-176 es:items-center es:gap-6 es:px-4 es:pt-6 es:pb-8 es:first:pt-8',
 				'es:text-12 es:font-semibold es:select-none',
 				'es:icon:shrink-0',
 				'es:text-gray-900',

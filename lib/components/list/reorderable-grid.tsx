@@ -275,7 +275,7 @@ export const ReorderableGrid = <Item extends object>({
 					'es:w-full es:outline-hidden',
 					mouseDrag && 'es:group/reorder-grid',
 					dividers &&
-						'es:overridable:gap-5 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:pointer-events-none es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:absolute es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:inset-x-0 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:-top-3 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-bs es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-gray-400/40 es:forced-colors:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-[CanvasText]',
+						'es:overridable:gap-5 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:pointer-events-none es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:absolute es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:inset-x-0 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:-top-3 es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-bs es:[&>[data-reorderable-row]~[data-reorderable-row]]:before:border-gray-400/40',
 					className,
 				)}
 				dragAndDropHooks={dragAndDropHooks}
