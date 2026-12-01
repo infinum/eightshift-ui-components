@@ -1,6 +1,6 @@
 {
 	"name": "@eightshift/ui-components",
-	"version": "9.0.0-beta.4",
+	"version": "9.0.0",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -92,12 +92,12 @@
 		"@thi.ng/color": "^5.8.33",
 		"@types/react": "^18.3.32",
 		"@types/react-dom": "^18.3.7",
-		"@vitejs/plugin-react": "^6.1.2",
-		"@wordpress/i18n": "^7.0.0",
-		"autoprefixer": "^10.6.1",
+		"@vitejs/plugin-react": "^6.3.0",
+		"@wordpress/i18n": "^7.2.0",
+		"autoprefixer": "^10.7.1",
 		"css-gradient-parser": "^0.0.18",
 		"eslint-plugin-better-tailwindcss": "4.10.0",
-		"glob": "^13.0.6",
+		"glob": "^13.0.7",
 		"just-camel-case": "^6.2.0",
 		"just-debounce-it": "^3.2.0",
 		"just-has": "^2.3.0",
@@ -106,7 +106,7 @@
 		"lightningcss": "^1.33.0",
 		"oxlint": "1.89.0",
 		"oxlint-tsgolint": "7.0.2004",
-		"postcss": "^8.5.31",
+		"postcss": "^8.5.34",
 		"react": "^18.3.1",
 		"react-aria": "^3.53.1",
 		"react-dom": "^18.3.1",
@@ -116,7 +116,7 @@
 		"tailwindcss-motion": "^1.1.1",
 		"tailwindcss-react-aria-components": "^2.2.0",
 		"typescript": "^7.0.2",
-		"vite": "^8.3.5",
+		"vite": "^8.4.0",
 		"vite-plugin-lib-inject-css": "^2.2.2"
 	},
 	"dependencies": {
@@ -125,7 +125,7 @@
 		"clsx": "^2.1.1",
 		"html-entities": "^2.6.0",
 		"just-is-empty": "^3.4.1",
-		"motion": "^14.5.0",
+		"motion": "^14.14.0",
 		"react-aria-components": "^1.22.1",
 		"react-jsx-parser": "^2.4.1"
 	}

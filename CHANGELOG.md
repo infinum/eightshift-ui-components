@@ -3,7 +3,9 @@ All notable changes to this project will be documented in this file.
 
 This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## [Unreleased]
+## [9.0.0] - 2026-12-01
+
+- Updated Motion and build dependencies while retaining React 18 compatibility.
 
 - Dimmed the current origin in unfocused URL fields, with a `fadeCurrentOrigin` opt-out. Inline URL fields hide the matching origin until hover or focus, with an accent-colored horizontal ellipsis (`⋯`) at rest and an animated fade on hover; use `hideCurrentOrigin` to override that behavior.
 
@@ -103,10 +105,10 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 - `ColumnConfigSlider` shows one box per column in a recessed tray, with a tinted selected range and contrasting resize grips. Drag the selected range or focus it and use the arrow keys to move it without resizing. The start and end handles resize the range independently; locking either edge disables whole-range movement.
 
-- `GradientEditor` uses a wider color-stop track with numbered handles and a checkerboard behind transparent colors. Stops use `List.Editable` directly above the track. Each stop shows a color swatch and expands to reveal its color picker, with removal available in its overflow menu. A swatch button next to Add stop opens the full gradient preview without taking up space above the stop track. The stop editor and gradient options sit in separate groups without surrounding surfaces, with dividers between visible option rows. Radial and conic gradients use `OptionPicker.Point` for percentage-based center positioning.
+- `GradientEditor` uses a wider color-stop track with numbered handles and a checkerboard behind transparent colors. Stops use `List.Editable` directly above the track. Each stop shows a color swatch and expands to reveal its color picker, with removal available in its overflow menu. A swatch button next to Add stop opens the full gradient preview without taking up space above the stop track. The stop editor and gradient options sit in separate groups without surrounding surfaces, with spacing between visible option rows. Radial and conic gradients use `OptionPicker.Point` for percentage-based center positioning.
 - Restyled `Notice` with softly tinted surfaces, subtle outlines, and icon backplates. All six color schemes remain available.
 
-- Made `ControlGroup.Item` flatter and more compact, with 10px group end caps, 4px inner corners, and vertically centered content at minimum height. Taller containers align content to the top, but inline rows up to 32px tall still center their labels and controls. Surfaced items have a 40px minimum height and 9px base padding, with 1px less on the leading side. The `compact` prop was removed. Containers get 2px of extra top padding when they grow taller than their minimum height. Field labels use the container’s padding without an extra text inset. Select trigger values keep their normal padding. Toggles inside containers rely on container padding rather than adding their own vertical label padding. RichLabel defaults to 20px leading icons and a 7px icon-to-label gap, including in BaseControl and Disclosure. `ControlGroup` uses a 3px gap where there is no divider. When `dividers` is enabled, each 1px line has 8px of space on either side in both orientations, reduced to 5px inside an invisible container. `List.Reorderable` uses compact, unboxed rows with 4px gaps and a highlight while dragging. Remove the `itemVariant` prop; use `itemClassName` for custom row styling. Menu separators have 4px of vertical margin on each side.
+- Made `ControlGroup.Item` flatter and more compact, with 10px group end caps, 4px inner corners, and vertically centered content at minimum height. Taller containers align content to the top, but inline rows up to 32px tall still center their labels and controls. Surfaced items have a 40px minimum height and 9px base padding, with 1px less on the leading side. The `compact` prop was removed. Containers get 2px of extra top padding when they grow taller than their minimum height. Field labels use the container’s padding without an extra text inset. Select trigger values keep their normal padding. Toggles inside containers rely on container padding rather than adding their own vertical label padding. RichLabel defaults to 20px leading icons and a 7px icon-to-label gap, including in BaseControl and Disclosure. `ControlGroup` uses a 3px gap between items. `List.Reorderable` uses compact, unboxed rows with 4px gaps and a highlight while dragging. Remove the `itemVariant` prop; use `itemClassName` for custom row styling. Menu separators have 4px of vertical margin on each side.
 
 - Restyled sliders with continuous 8px inset tracks, round 22px thumbs with a tinted fill, crisp inset rim, and a neutral disabled surface, and offset keyboard focus outlines, inspired by React Aria’s Vanilla CSS example. Slider marker ticks use a higher-contrast neutral shade outside the highlighted range and switch to the on-accent color inside it. Slider endpoints keep their inward-aligned labels but omit ticks. Range fills, tooltips, and custom thumb content remain available.
 
@@ -823,7 +825,7 @@ Co-authored with @piqusy
 ## [1.0.0] - 2024-06-20
 - Initial release
 
-[Unreleased]: https://github.com/infinum/eightshift-ui-components/compare/8.4.1...HEAD
+[9.0.0]: https://github.com/infinum/eightshift-ui-components/compare/8.5.0...9.0.0
 
 [8.5.0]: https://github.com/infinum/eightshift-ui-components/compare/8.4.1...8.5.0
 [8.4.1]: https://github.com/infinum/eightshift-ui-components/compare/8.4.0...8.4.1
