@@ -95,7 +95,7 @@ const ModalInternal = (props: ModalProps) => {
 				clsx(
 					'es:font-sans',
 					'es:fixed es:inset-0 es:z-9999 es:flex es:min-h-full es:items-center es:justify-center es:overflow-hidden es:p-16',
-					!noBackdrop && 'es:bg-color-1600/20 es:backdrop-blur-xs',
+					!noBackdrop && 'es:bg-black/50',
 					isEntering && 'es:motion-opacity-in es:motion-duration-150',
 					isExiting && 'es:motion-opacity-out es:motion-duration-150',
 					overlayClassName,
@@ -106,8 +106,8 @@ const ModalInternal = (props: ModalProps) => {
 			<ReactAriaModal
 				className={({ isEntering, isExiting }) =>
 					clsx(
-						'es:w-full es:overflow-y-hidden es:rounded-24 es:bg-canvas es:bg-linear-to-b es:from-color-400/3 es:to-color-400/1 es:text-left es:align-middle es:text-gray-1400 es:shadow-xl es:inset-ring es:inset-ring-gray-500/30',
-						width === 'default' && 'es:max-w-lg',
+						'es:w-full es:overflow-y-hidden es:rounded-16 es:bg-canvas es:text-left es:align-middle es:text-gray-1400 es:shadow-[0_8px_32px_rgb(0_0_0/0.2)] es:forced-colors:shadow-none es:forced-colors:outline es:forced-colors:outline-[CanvasText]',
+						width === 'default' && 'es:max-w-500',
 						width === 'wide' && 'es:max-w-[80vw]',
 						isEntering && 'es:motion-preset-fade-sm es:motion-scale-in-95 es:motion-translate-y-in-[2rem] es:motion-ease-spring-smooth/scale',
 						isExiting && 'es:motion-scale-out-95 es:motion-opacity-out es:motion-translate-y-out-[2rem] es:motion-ease-spring-smooth/scale es:motion-duration-250',
@@ -121,10 +121,10 @@ const ModalInternal = (props: ModalProps) => {
 				>
 					{({ close }) => (
 						<>
-							<HStack className={clsx(title && 'es:justify-between es:p-24 es:pb-12', headerClassName)}>
+							<HStack className={clsx(title && 'es:justify-between es:px-12 es:pt-12 es:pb-6 es:sm:px-20 es:sm:pt-20', headerClassName)}>
 								{title ? (
 									<Heading
-										className='es:my-0! es:text-3xl! es:font-weight-450 es:text-balance es:text-color-1200 es:font-roundness-100'
+										className='es:my-0! es:text-[1.3125rem]! es:font-bold es:text-balance es:text-gray-1400 es:font-roundness-100'
 										slot='title'
 									>
 										{title}
@@ -150,10 +150,12 @@ const ModalInternal = (props: ModalProps) => {
 							</HStack>
 
 							{children ? (
-								<div className={clsx('es:max-h-[70vh] es:space-y-10 es:overflow-y-auto es:px-24', !actions && 'es:mb-24', contentContainerClassName)}>{children}</div>
+								<div className={clsx('es:max-h-[70vh] es:space-y-10 es:overflow-y-auto es:px-12 es:sm:px-20', !actions && 'es:mb-12 es:sm:mb-20', contentContainerClassName)}>
+									{children}
+								</div>
 							) : null}
 
-							{actions ? <HStack className={clsx('es:justify-end es:px-24 es:py-16', actionsClassName)}>{actions}</HStack> : null}
+							{actions ? <HStack className={clsx('es:justify-end es:px-12 es:pt-24 es:pb-8 es:sm:px-20 es:sm:pb-20', actionsClassName)}>{actions}</HStack> : null}
 						</>
 					)}
 				</Dialog>

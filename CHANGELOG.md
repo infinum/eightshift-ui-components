@@ -56,6 +56,8 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- `Modal` now follows React Aria’s Vanilla CSS example more closely, with a neutral backdrop, flat surface, 16px corners, and a bold title. The default width is capped at 500px. Interior horizontal padding is 12px on narrow screens and 20px on wider screens, with 24px of space above the actions.
+
 - `ImagePlaceholder` keeps the same 12px frame and subtle inset shading in both states, so the image can fade in without the border or shadow shifting. `FilePlaceholder` offers `primary`, `secondary` (default), and `outline` icon backplates with 20×20px icons and an optional `subtitle` below the filename. Its `flat` prop has been removed. `EmptyState` offers `primary`, `secondary` (default), and `outline` backplates with 24px icons, plus a `ghost` variant with a 32px icon and 4px padding on each side. Its 16px medium-weight title sits above a 12px subtitle. Use `bordered` to add a subtle border.
 
 - `ColumnConfigSlider` shows one box per column in a recessed tray, with a tinted selected range and contrasting resize grips. Drag the selected range or focus it and use the arrow keys to move it without resizing. The start and end handles resize the range independently; locking either edge disables whole-range movement.
