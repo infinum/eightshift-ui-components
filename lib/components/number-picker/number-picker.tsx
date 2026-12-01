@@ -166,7 +166,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-12! es:icon:stroke-2',
+									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-10! es:icon:stroke-2',
 									size === 'small' ? 'es:h-12' : 'es:h-14',
 								)}
 								slot='increment'
@@ -175,7 +175,7 @@ export const NumberPicker = (props: Prettify<NumberPickerProps>) => {
 							<Button
 								type='ghost'
 								className={clsx(
-									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-12! es:icon:stroke-2',
+									'es:col-start-4 es:w-16 es:text-current/80 es:group-focus-within:text-gray-900 es:disabled:opacity-40 es:icon:size-10! es:icon:stroke-2',
 									size === 'small' ? 'es:h-12' : 'es:h-14',
 								)}
 								slot='decrement'
