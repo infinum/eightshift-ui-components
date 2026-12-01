@@ -42,7 +42,7 @@ type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Disclosure>, 'icon
  * @see {@link Repeater} for usage example.
  */
 export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
-	const { children, icon, label, subtitle, className, headerClassName, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
+	const { children, icon, label, subtitle, className, headerClassName, contentWrapClassName, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
 	const context = useContext(RepeaterContext);
 
 	if (!context) {
@@ -58,6 +58,7 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 			label={label}
 			subtitle={subtitle}
 			labelClassName={className}
+			contentWrapClassName={clsx('es:border-be-0!', contentWrapClassName)}
 			headerClassName={clsx(
 				'es:transition-plus es:[&>label]:pointer-events-none',
 				!isItemOpen && !isDragged && 'es:not-group-first:not-group-before-current:rounded-t-6 es:not-group-last:not-group-after-current:rounded-b-6',
