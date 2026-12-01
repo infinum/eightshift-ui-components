@@ -30,8 +30,6 @@ type ToggleButtonProps = Omit<ReactAriaToggleButtonProps, 'children' | 'classNam
 	wrapperClassName?: string;
 	/** Props to pass to the tooltip. */
 	tooltipProps?: TooltipComponentProps;
-	/** If `true`, filled states keep their border without inset shading. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
@@ -80,7 +78,6 @@ export const ToggleButton = (props: Prettify<ToggleButtonProps>) => {
 		onChange,
 		wrapperClassName,
 		tooltipProps,
-		flat,
 		hidden,
 		'aria-label': ariaLabel,
 		...other
@@ -108,7 +105,7 @@ export const ToggleButton = (props: Prettify<ToggleButtonProps>) => {
 				hasIcon: Boolean(icon),
 				iconOnly: Boolean(icon && !children),
 				size,
-				className: clsx(getButtonAppearance({ type, selected: selected ? selection : undefined, disabled, flat }), className),
+				className: clsx(getButtonAppearance({ type, selected: selected ? selection : undefined, disabled }), className),
 			})}
 			{...other}
 		>

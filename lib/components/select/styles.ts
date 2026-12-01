@@ -36,7 +36,6 @@ export const selectControlClass = cva(
 			clearable: { true: 'es:pr-32', false: null },
 			hasMinWidth: { true: 'es:min-w-192', false: null },
 			inline: { false: 'es:w-fill', true: null },
-			flat: { true: null, false: null },
 		},
 		compoundVariants: [
 			{
@@ -45,12 +44,10 @@ export const selectControlClass = cva(
 			},
 			{
 				disabled: false,
-				flat: false,
 				class:
 					'es:inset-shadow-[0_1px_light-dark(transparent,#ffffff26),0_-1px_light-dark(var(--es-uic-gray-400),var(--es-uic-gray-200)),0_0_0_1px_var(--es-uic-gray-300),0_2px_light-dark(#fffc,transparent),0_-8px_8px_-2px_light-dark(var(--es-uic-gray-200),transparent),0_8px_8px_-2px_light-dark(transparent,var(--es-uic-gray-200))] es:forced-colors:inset-shadow-none',
 			},
-			{ disabled: false, flat: true, class: 'es:inset-ring es:inset-ring-gray-300' },
 		],
-		defaultVariants: { disabled: false, flat: false, clearable: false, hasMinWidth: true, inline: false },
+		defaultVariants: { disabled: false, clearable: false, hasMinWidth: true, inline: false },
 	},
 );

@@ -16,7 +16,6 @@ const buttonStyles = {
 		'es:inset-ring es:inset-ring-gray-400 es:hover:inset-ring-color-500 es:focus-visible:inset-ring-color-500 es:aria-pressed:inset-ring-color-500 es:pressed:inset-ring-color-500',
 	),
 };
-const buttonEdge = 'es:inset-ring es:inset-ring-(--es-uic-button-edge)';
 const buttonDepth =
 	'es:inset-shadow-[0_1px_light-dark(transparent,var(--es-uic-button-highlight)),0_-1px_var(--es-uic-button-shade),0_0_0_1px_var(--es-uic-button-edge),0_2px_light-dark(var(--es-uic-button-highlight),transparent),0_-8px_8px_-2px_light-dark(var(--es-uic-button-inner),transparent),0_8px_8px_-2px_light-dark(transparent,var(--es-uic-button-inner))] es:forced-colors:inset-shadow-none';
 const selectedButton =
@@ -61,11 +60,10 @@ type ButtonAppearance = {
 	type: ButtonType;
 	selected?: 'accent' | 'neutral' | 'quiet';
 	disabled?: boolean;
-	flat?: boolean;
 	pending?: boolean;
 };
 
-export function getButtonAppearance({ type, selected, disabled, flat, pending }: ButtonAppearance) {
+export function getButtonAppearance({ type, selected, disabled, pending }: ButtonAppearance) {
 	const active = !disabled && selected;
 	const strongSelection = active === 'accent' || active === 'neutral';
 	const filled = type === 'primary' || type === 'secondary' || strongSelection;
@@ -88,7 +86,6 @@ export function getButtonAppearance({ type, selected, disabled, flat, pending }:
 		disabled && type === 'outline' && 'es:inset-ring es:inset-ring-gray-400',
 		!disabled && !pending && 'es:motion-safe:pressed:scale-98',
 		!disabled && filled && !active && 'es:[--es-uic-button-highlight:light-dark(#fffc,#ffffff26)]',
-		!disabled && filled && flat && buttonEdge,
-		!disabled && filled && !flat && buttonDepth,
+		!disabled && filled && buttonDepth,
 	);
 }

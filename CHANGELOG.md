@@ -9,6 +9,7 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ### Breaking changes
 
+- Removed the remaining `flat` props from `Button`, `ToggleButton`, `Switch`, `Toggle`, `IntroCard`, `Notice`, all four Select variants, `Checkbox`, `RadioButton`, `RadioButtonGroup`, `Slider`, `ColumnConfigSlider`, `Disclosure`, and `RepeaterItem`. Drop `flat` from existing calls, including any radio picker `wrapperProps` or `itemProps`. Components keep their default appearance.
 - Replaced `MediaPlaceholder` with `EmptyState`. Use `label` or `subtitle` for the message and pass the former children as `actions`. Use `className` for sizing or a surrounding surface. `ImagePlaceholder`, `FilePlaceholder`, and `FilePickerShell` remain available.
 
 - Removed `ImagePlaceholder`’s `flat`, `size`, and `style` props. It keeps the default appearance without an outer shadow. The preview defaults to 80×80px; replace `size='large'` with `className='es:size-160'` or use width and height classes for custom dimensions.
@@ -51,7 +52,6 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Deprecated
 
-- Deprecated `flat` on `Checkbox`, `RadioButton`, and `RadioButtonGroup`. It is accepted but ignored; remove it to use the standard appearance.
 - Deprecated `ResponsiveLegacy`. It remains available; see the [migration prompt for `Responsive`](./docs/migrations/responsive-legacy.md).
 
 ### Other changes
@@ -63,11 +63,11 @@ The old component exports below were removed. Update imports and JSX as follows:
 - `ColumnConfigSlider` shows one box per column in a recessed tray, with a tinted selected range and contrasting resize grips. Drag the selected range or focus it and use the arrow keys to move it without resizing. The start and end handles resize the range independently; locking either edge disables whole-range movement.
 
 - `GradientEditor` uses a wider color-stop track with numbered handles and a checkerboard behind transparent colors. Stops use `List.Editable` directly above the track. Each stop shows a color swatch and expands to reveal its color picker, with removal available in its overflow menu. A swatch button next to Add stop opens the full gradient preview without taking up space above the stop track. The stop editor and gradient options sit in separate groups without surrounding surfaces, with dividers between visible option rows. Radial and conic gradients use `OptionPicker.Point` for percentage-based center positioning.
-- Restyled `Notice` with softly tinted surfaces, subtle outlines, and icon backplates. All six color schemes and the `flat` option remain available.
+- Restyled `Notice` with softly tinted surfaces, subtle outlines, and icon backplates. All six color schemes remain available.
 
 - Made `ControlGroup.Item` flatter and more compact, with 10px group end caps, 4px inner corners, and vertically centered content at minimum height. Taller containers align content to the top, but inline rows up to 32px tall still center their labels and controls. Surfaced items have a 40px minimum height and 9px base padding, with 1px less on the leading side. The `compact` prop was removed. Containers get 2px of extra top padding when they grow taller than their minimum height. Field labels are inset by 6px in taller containers and 7px at minimum height; select trigger values keep their normal padding. Toggles inside containers rely on container padding rather than adding their own vertical label padding. RichLabel defaults to 20px leading icons and a 7px icon-to-label gap, including in BaseControl and Disclosure. `ControlGroup` uses a 3px gap where there is no divider. When `dividers` is enabled, each 1px line has 8px of space on either side in both orientations, reduced to 5px inside an invisible container. `List.Reorderable` uses compact, unboxed rows with 4px gaps and a highlight while dragging. Remove the `itemVariant` prop; use `itemClassName` for custom row styling. Menu separators have 4px of vertical margin on each side.
 
-- Restyled sliders with continuous 8px inset tracks, round 22px thumbs with a tinted fill, crisp inset rim, and a neutral disabled surface, and offset keyboard focus outlines, inspired by React Aria’s Vanilla CSS example. Slider marker ticks use a higher-contrast neutral shade outside the highlighted range and switch to the on-accent color inside it. Slider endpoints keep their inward-aligned labels but omit ticks. Range fills, tooltips, and custom thumb content remain available. The `flat` prop is deprecated and no longer changes the appearance.
+- Restyled sliders with continuous 8px inset tracks, round 22px thumbs with a tinted fill, crisp inset rim, and a neutral disabled surface, and offset keyboard focus outlines, inspired by React Aria’s Vanilla CSS example. Slider marker ticks use a higher-contrast neutral shade outside the highlighted range and switch to the on-accent color inside it. Slider endpoints keep their inward-aligned labels but omit ticks. Range fills, tooltips, and custom thumb content remain available.
 
 - The `ControlGroup.Item` outline variant uses a double inset outline with a darker outer edge and a subtle inner highlight, tuned for light and dark modes.
 - `SolidColorPicker` uses shadow-free color areas, tracks, and thumbs with offset keyboard focus outlines. Hex and channel values use the standard inset input style. The hex field and advanced-options button share an accessible group with a 1px overlap, and the button uses the same chevron as Select. The popover shows inline fields for the selected RGB, HSL, or HSB mode.

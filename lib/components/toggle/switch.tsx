@@ -197,8 +197,6 @@ type SwitchProps = Omit<
 	className?: string;
 	/** If `true`, the switch will render in an indeterminate state. */
 	isIndeterminate?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	/** The size of the switch. Defaults to `default`. */
@@ -230,7 +228,6 @@ export const Switch = (props: Prettify<SwitchProps>) => {
 		children,
 		className,
 		isIndeterminate,
-		flat,
 		hidden,
 		size = 'default',
 		style,
@@ -264,11 +261,11 @@ export const Switch = (props: Prettify<SwitchProps>) => {
 			>
 				{children}
 
-				<div className={clsx(outsideClasses({ checked: checked ?? false, disabled: Boolean(disabled), size }), !flat && !disabled && 'es:shadow-xs es:shadow-black/5', className)}>
+				<div className={clsx(outsideClasses({ checked: checked ?? false, disabled: Boolean(disabled), size }), !disabled && 'es:shadow-xs es:shadow-black/5', className)}>
 					<div
 						className={clsx(
 							thumbClasses({ checked: checked ?? false, disabled: Boolean(disabled), indeterminate: Boolean(isIndeterminate), size }),
-							!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
+							!disabled && 'es:shadow-xs es:shadow-black/5',
 						)}
 					/>
 				</div>

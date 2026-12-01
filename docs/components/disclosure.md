@@ -2,7 +2,7 @@
 
 Use `Disclosure` to show or hide a panel. The `Expandable` export was removed in v9. Import `Disclosure` and update the JSX tags. Use `open` to set a standalone panel's initial state and `onOpenChange` to listen for toggles.
 
-The header and panel have no surrounding surface or default horizontal padding. The panel has no top padding; the header provides the spacing above the content. The disclosure title uses font weight 500. When expanded, a subtle neutral 1px line sits 12px below the panel content. The 26px secondary expand button is centered in a 32px slot. It uses the same chevron as Select, flipping it when expanded. The `flat` prop is deprecated and no longer changes the appearance.
+The header and panel have no surrounding surface or default horizontal padding. The panel has no top padding; the header provides the spacing above the content. The disclosure title uses font weight 500. When expanded, a subtle neutral 1px line sits 12px below the panel content. The 26px secondary expand button is centered in a 32px slot. It uses the same chevron as Select, flipping it when expanded. Remove `flat` from existing calls; it no longer has any effect.
 
 ## Grouping panels
 

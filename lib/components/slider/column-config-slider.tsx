@@ -48,8 +48,6 @@ type ColumnConfigSliderProps = Omit<ComponentProps<typeof ReactAriaSlider>, 'chi
 	disabled?: boolean;
 	/** Additional classes to pass to the label. */
 	labelClassName?: string;
-	/** @deprecated Sliders now use a single surface style. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
@@ -106,7 +104,6 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 		onChangeEnd,
 		disabled,
 		labelClassName,
-		flat: _flat,
 		hidden,
 		...other
 	} = props;

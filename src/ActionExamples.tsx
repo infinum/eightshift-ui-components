@@ -580,7 +580,6 @@ function ImportNotices() {
 			</Button>
 			<Notice
 				type='placeholder'
-				flat
 				label='No import running'
 			/>
 			<Notice

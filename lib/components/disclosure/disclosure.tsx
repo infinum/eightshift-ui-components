@@ -44,8 +44,6 @@ type DisclosureProps = Omit<ComponentPropsWithoutRef<typeof AriaDisclosure>, 'ch
 	customOpenButton?: (props: { open: boolean; toggleOpen: () => void; tooltip: string; disabled?: boolean }) => ReactNode;
 	/** If `true`, component's border radius will not adapt to the surrounding components. */
 	standalone?: boolean;
-	/** @deprecated Disclosures are now flat by default. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	noFocusHandling?: boolean;
@@ -87,7 +85,6 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 		customOpenButton,
 		headerProps,
 		standalone,
-		flat: _flat,
 		hidden,
 		...other
 	} = props;

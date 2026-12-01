@@ -348,7 +348,6 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 								label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(itemIndex + 1))}
 								subtitle={color}
 								icon={<ColorSwatch color={color} />}
-								flat
 								headerClassName='es:bg-transparent es:bg-none es:inset-ring-0 es:inset-shadow-none'
 							>
 								<SolidColorPicker

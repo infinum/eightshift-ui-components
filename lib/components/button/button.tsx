@@ -104,8 +104,6 @@ type SharedButtonProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaButton>, 
 type ButtonProps = SharedButtonProps & {
 	/** Visual variant. Defaults to `secondary`. */
 	type?: ButtonType;
-	/** Remove the shadow from filled buttons. */
-	flat?: boolean;
 };
 
 type GlassButtonProps = SharedButtonProps & {
@@ -199,7 +197,7 @@ const ButtonBase = (props: SharedButtonProps & { appearanceClassName: string }) 
 	);
 };
 
-const StandardButton = ({ type = 'secondary', flat, disabled, pending, ...props }: Prettify<ButtonProps>) => {
+const StandardButton = ({ type = 'secondary', disabled, pending, ...props }: Prettify<ButtonProps>) => {
 	const selected = !disabled && (props['aria-pressed'] === true || props['aria-pressed'] === 'true');
 	const selection = type === 'secondary' ? 'neutral' : 'accent';
 
@@ -209,7 +207,7 @@ const StandardButton = ({ type = 'secondary', flat, disabled, pending, ...props 
 			disabled={disabled}
 			pending={pending}
 			appearanceClassName={clsx(
-				getButtonAppearance({ type, selected: selected ? selection : undefined, disabled, flat, pending }),
+				getButtonAppearance({ type, selected: selected ? selection : undefined, disabled, pending }),
 				pending && !disabled && (selected ? 'es:before:via-white/30' : 'es:before:via-color-1000/20'),
 			)}
 		/>

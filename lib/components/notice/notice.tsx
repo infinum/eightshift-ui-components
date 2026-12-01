@@ -30,8 +30,6 @@ type NoticeProps = {
 	type?: NoticeType;
 	/** If `true`, the icon will be aligned to the first row of title, instead of vertically centered. Defaults to `false`. */
 	alignIconToTitle?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
@@ -48,7 +46,7 @@ type NoticeProps = {
  * <Notice label='This is a notice' />
  */
 export const Notice = (props: Prettify<NoticeProps>) => {
-	const { icon, label, subtitle, className, type = 'default', alignIconToTitle = false, flat, hidden } = props;
+	const { icon, label, subtitle, className, type = 'default', alignIconToTitle = false, hidden } = props;
 
 	if (hidden) {
 		return null;
@@ -63,7 +61,7 @@ export const Notice = (props: Prettify<NoticeProps>) => {
 				'es:flex es:items-center es:gap-10 es:rounded-12 es:p-12 es:inset-ring es:inset-ring-(--es-uic-notice-accent)/22',
 				'es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-notice-tint)_45%)] es:forced-colors:bg-[Canvas] es:forced-colors:outline es:forced-colors:outline-[CanvasText]',
 				'es:selection:bg-(--es-uic-notice-tint) es:selection:text-gray-1400',
-				!flat && 'es:shadow-xs es:shadow-black/5 es:forced-colors:shadow-none',
+				'es:shadow-xs es:shadow-black/5 es:forced-colors:shadow-none',
 				currentStyle.className,
 				className,
 			)}

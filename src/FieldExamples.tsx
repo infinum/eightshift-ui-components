@@ -157,7 +157,6 @@ function ToggleFieldsExample() {
 				subtitle='Display the byline on each post card.'
 				checked={showAuthor}
 				onChange={setShowAuthor}
-				flat
 			/>
 			<Switch
 				checked={showAvatar}

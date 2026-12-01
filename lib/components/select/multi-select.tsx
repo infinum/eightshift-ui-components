@@ -93,8 +93,6 @@ type MultiSelectProps = Omit<
 	noMinWidth?: boolean;
 	/** If `true`, the menu will allow searching through the options. */
 	searchable?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the option for reordering selected items is disabled. */
 	noReorder?: boolean;
 	/** Sets the size of the input field. Defaults to `default`. */
@@ -199,7 +197,6 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 		customValueDisplay,
 		customDropdownArrow,
 		className,
-		flat,
 		size = 'default',
 		noMinWidth = false,
 		noReorder,
@@ -328,7 +325,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, flat, clearable: true, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, clearable: true, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>

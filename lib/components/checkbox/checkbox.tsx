@@ -34,8 +34,6 @@ type CheckboxProps = Omit<
 	alignEnd?: boolean;
 	/** If `true`, the subtitle is shown after the label instead of below it. */
 	inlineSubtitle?: boolean;
-	/** @deprecated Remove this prop. It no longer changes the appearance. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	children?: ReactNode;
@@ -71,7 +69,6 @@ export const Checkbox = (props: Prettify<CheckboxProps>) => {
 		inlineSubtitle,
 		alignEnd,
 		children,
-		flat: _flat,
 		hidden,
 		style,
 		render,

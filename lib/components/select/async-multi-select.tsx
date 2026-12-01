@@ -134,8 +134,6 @@ type AsyncMultiSelectProps = Omit<
 	groupValueMapping?: GroupValueMapping;
 	/** If `true`, the select menu will not have a minimum width. Defaults to `false`. */
 	noMinWidth?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the option for reordering selected items is disabled. */
 	noReorder?: boolean;
 	/** Sets the size of the input field. Defaults to `default`. */
@@ -267,7 +265,6 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 		className,
 		groupKey,
 		groupValueMapping,
-		flat,
 		size = 'default',
 		noMinWidth = false,
 		noReorder,
@@ -450,7 +447,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, flat, clearable: true, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, clearable: true, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>

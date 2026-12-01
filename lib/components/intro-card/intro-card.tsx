@@ -16,8 +16,6 @@ type IntroCardProps = {
 	iconClassName?: string;
 	/** Heading level of the title. Defaults to `3`. */
 	level?: number;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 };
 
 /**
@@ -31,7 +29,7 @@ type IntroCardProps = {
  * @example
  * <IntroCard title='Theme options' />
  */
-export const IntroCard = ({ icon, title, subtitle, className, iconClassName, level = 3, flat, hidden }: Prettify<IntroCardProps>) => {
+export const IntroCard = ({ icon, title, subtitle, className, iconClassName, level = 3, hidden }: Prettify<IntroCardProps>) => {
 	if (hidden) {
 		return null;
 	}
@@ -42,7 +40,7 @@ export const IntroCard = ({ icon, title, subtitle, className, iconClassName, lev
 				'es:relative es:overflow-clip',
 				'es:max-w-lg es:rounded-16 es:px-24 es:py-20',
 				'es:bg-gray-200 es:inset-ring es:inset-ring-gray-1000/5',
-				!flat && 'es:shadow-xs es:shadow-black/5',
+				'es:shadow-xs es:shadow-black/5',
 				className,
 			)}
 		>

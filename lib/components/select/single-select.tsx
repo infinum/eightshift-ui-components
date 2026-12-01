@@ -92,8 +92,6 @@ type SelectProps = Omit<
 	noMinWidth?: boolean;
 	/** If `true`, the menu will allow searching through the options. */
 	searchable?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** Sets the size of the input field. Defaults to `default`. */
 	size?: SelectSize;
 	/** If `true`, the component is not rendered. */
@@ -176,7 +174,6 @@ export const Select = (props: Prettify<SelectProps>) => {
 		customValueDisplay,
 		customDropdownArrow,
 		className,
-		flat,
 		size = 'default',
 		noMinWidth = false,
 		searchable,
@@ -290,7 +287,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, flat, clearable, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, clearable, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>

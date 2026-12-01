@@ -128,8 +128,6 @@ type AsyncSelectProps = Omit<
 	groupKey?: string;
 	/** If provided, the group headers will be mapped to these labels/icons. */
 	groupValueMapping?: GroupValueMapping;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** Sets the size of the input field. Defaults to `default`. */
 	size?: SelectSize;
 	/** If `true`, the select menu will not have a minimum width. Defaults to `false`. */
@@ -246,7 +244,6 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 		animateHeight = true,
 		groupKey,
 		groupValueMapping,
-		flat,
 		size = 'default',
 		noMinWidth = false,
 		onOpenChange,
@@ -406,7 +403,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, flat, clearable, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, clearable, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>

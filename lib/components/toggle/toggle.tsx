@@ -23,8 +23,6 @@ type ToggleProps = {
 	labelClassName?: string;
 	/** If `true`, the switch will render in an indeterminate state. */
 	isIndeterminate?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
@@ -48,7 +46,7 @@ type ToggleProps = {
  * />
  */
 export const Toggle = (props: Prettify<ToggleProps>) => {
-	const { checked, onChange, icon, label, subtitle, disabled, className, labelClassName, isIndeterminate, flat, hidden } = props;
+	const { checked, onChange, icon, label, subtitle, disabled, className, labelClassName, isIndeterminate, hidden } = props;
 
 	if (hidden) {
 		return null;
@@ -61,7 +59,6 @@ export const Toggle = (props: Prettify<ToggleProps>) => {
 			disabled={disabled}
 			className={clsx('es:overridable:my-6', className)}
 			isIndeterminate={isIndeterminate}
-			flat={flat}
 		>
 			<RichLabel
 				icon={icon}

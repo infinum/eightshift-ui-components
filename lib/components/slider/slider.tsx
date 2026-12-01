@@ -73,8 +73,6 @@ type SliderProps = Omit<
 	trackContainerStyle?: CSSProperties;
 	/** If provided, this value is used to generate markers instead of the step value. Useful when using small steps with a larger range. */
 	markerStep?: number;
-	/** @deprecated Sliders now use a single surface style. */
-	flat?: boolean;
 	/** If `true`, parts of the track will get additional background size and position settings to make the gradient more seamless. Supported only in horizontal mode. BETA! */
 	trackBgGradientSupport?: boolean;
 	/** If `true`, the active area highlight will not be shown. */
@@ -132,7 +130,6 @@ export const Slider = (props: Prettify<SliderProps>) => {
 		trackBgGradientSupport,
 		noActiveHighlight,
 		markerStep = step,
-		flat: _flat,
 		hidden,
 		...other
 	} = props;

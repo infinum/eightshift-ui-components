@@ -29,8 +29,6 @@ type RadioButtonProps = Omit<
 	labelClassName?: string;
 	/** Whether the label should be aligned to the end. */
 	alignEnd?: boolean;
-	/** @deprecated Remove this prop. It no longer changes the appearance. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	/** If `true`, the subtitle is shown after the label instead of below it. */
@@ -51,7 +49,6 @@ const RadioButtonComponent = (props: Prettify<RadioButtonProps>) => {
 		alignEnd,
 		children,
 		inlineSubtitle,
-		flat: _flat,
 		hidden,
 		style,
 		render,
@@ -188,8 +185,6 @@ type RadioButtonGroupProps = Omit<ComponentPropsWithoutRef<typeof RadioGroup>, '
 	className?: string;
 	/** Additional classes to add to the label container. */
 	labelClassName?: string;
-	/** @deprecated Remove this prop. It no longer changes the appearance. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	children?: ReactNode;
@@ -234,7 +229,6 @@ export const RadioButtonGroup = (props: Prettify<RadioButtonGroupProps>) => {
 		children,
 		className,
 		labelClassName,
-		flat: _flat,
 		hidden,
 		...rest
 	} = props;

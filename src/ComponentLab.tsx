@@ -60,7 +60,6 @@ function ButtonMatrix() {
 					aria-label='Icon-only button'
 					tooltip='Icon-only button'
 				/>
-				<Button flat>Flat</Button>
 			</div>
 			<div className={rowClass}>
 				<Button
