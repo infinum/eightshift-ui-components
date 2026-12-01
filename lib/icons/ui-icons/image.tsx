@@ -3,23 +3,17 @@ export const image = (
 		aria-hidden='true'
 		focusable='false'
 		xmlns='http://www.w3.org/2000/svg'
-		viewBox='0 0 20 20'
 		width='20'
 		height='20'
+		viewBox='0 0 20 20'
 		fill='none'
 	>
 		<path
-			d='m1 16 3.443-3.06A1.5 1.5 0 0 1 6.5 13l.888.888a1.5 1.5 0 0 0 2.17-.052l2.837-3.12a1.5 1.5 0 0 1 2.215-.005L19 15.5M2.5 1h15A1.5 1.5 0 0 1 19 2.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 17.5v-15A1.5 1.5 0 0 1 2.5 1Z'
+			d='m1.5 15.25 3.293-3.293a1 1 0 0 1 1.414 0l1.551 1.551a1 1 0 0 0 1.447-.034L12.727 9.6a1 1 0 0 1 1.508.033L18.5 14.75M2.5 2.5h15a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Z'
 			stroke='currentColor'
 			fill='none'
 		/>
-		<circle
-			cx='6.5'
-			cy='6.5'
-			r='1.5'
-			fill='currentColor'
-			fillOpacity='0.12'
-			stroke='currentColor'
-		/>
+
+		<circle cx='7' cy='7' r='1.5' fill='currentColor' />
 	</svg>
 );
