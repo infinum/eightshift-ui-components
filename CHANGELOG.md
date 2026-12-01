@@ -7,6 +7,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 - Color tokens now follow the system color scheme. Use `es-uic-light` or `es-uic-dark` to force a mode, or `es-uic-theme-custom` to generate a tint from one color. All tint presets remain available, with per-preset chroma for softer accents. The `color-*` and `gray-*` scales use all 16 React Aria shade stops.
 
+- Loading spinners now use an accent-colored arc on a neutral track and stay still when reduced motion is enabled.
+
 ### Breaking changes
 
 - Published CSS no longer includes utilities used only by the demo. Compile any additional utilities used by your application in your own stylesheet.

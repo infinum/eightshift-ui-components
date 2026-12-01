@@ -6,7 +6,7 @@ interface SpinnerProps {
 }
 
 /**
- * A simple loading indicator.
+ * An accent-colored loading arc on a neutral track. The arc stays still when reduced motion is enabled.
  *
  * @component
  * @param {SpinnerProps} props - Spinner props.
@@ -17,5 +17,5 @@ interface SpinnerProps {
  * <Spinner />
  */
 export const Spinner = ({ className }: SpinnerProps): JSX.Element => (
-	<div className={clsx('es:animate-spin es:anim-duration-1000', 'es:size-32 es:rounded-full es:text-color-1000 es:spinner-5', className)} />
+	<div className={clsx('es:anim-duration-1000 es:motion-safe:animate-spin', 'es:spinner-4 es:size-32 es:rounded-full es:text-color-1000', className)} />
 );

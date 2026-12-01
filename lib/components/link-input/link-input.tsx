@@ -182,7 +182,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 	};
 	let clearIcon = removeIcon;
 	if (shouldShowSuggestions && suggestionList.isLoading) {
-		clearIcon = <Spinner className='es:size-16! es:spinner-4!' />;
+		clearIcon = <Spinner className='es:spinner-3! es:size-16!' />;
 	}
 
 	const noResults = shouldShowSuggestions && !suggestionList.isLoading && suggestionList.items.length === 0;

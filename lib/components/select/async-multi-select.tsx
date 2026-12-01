@@ -28,7 +28,7 @@ import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
 import { SelectedItemsPopover } from './selected-items-popover';
 import { getGroupedOptions, getOptionKey, isPrimitive, isStringValue, MultiSelectSummary, OptionItemBase, SelectClearButton, type Primitive } from './shared';
-import { searchableSelectListClass, selectButtonClass, selectControlClass, selectPopoverClass, selectSearchClass } from './styles';
+import { asyncSelectLoadingClass, searchableSelectListClass, selectButtonClass, selectControlClass, selectPopoverClass, selectSearchClass } from './styles';
 import type { Prettify } from '../../utilities/types';
 
 type IconValue = string | JSX.Element | null;
@@ -531,7 +531,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 						</SearchField>
 
 						{list.isLoading ? (
-							<div className='es:flex es:min-h-64 es:items-center es:justify-center es:p-12'>
+							<div className={asyncSelectLoadingClass}>
 								<Spinner />
 							</div>
 						) : null}

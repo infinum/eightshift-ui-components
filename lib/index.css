@@ -399,9 +399,6 @@ input[data-rac]::-webkit-search-cancel-button {
 }
 
 @utility spinner-* {
-	background:
-		radial-gradient(farthest-side, currentColor 94%, color-mix(in srgb, currentColor 0%, transparent 100%)) top/calc(--value(integer) * 0.0625rem) calc(--value(integer) * 0.0625rem) no-repeat,
-		conic-gradient(color-mix(in srgb, currentColor 0%, transparent 100%) 30%, currentColor);
-
-	mask: radial-gradient(farthest-side, color-mix(in srgb, currentColor 0%, transparent 100%) calc(100% - calc(--value(integer) * 0.0625rem)), #000 0);
+	@apply es:box-border es:border-solid es:border-gray-400 es:border-t-current;
+	border-width: calc(--value(integer) * 0.0625rem);
 }
