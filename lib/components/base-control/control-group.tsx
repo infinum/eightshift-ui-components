@@ -171,7 +171,14 @@ const ControlGroupItemBase = <T extends ElementType = 'div'>(props: ControlGroup
 			ref={elementRef as never}
 			data-control-group-item={variant !== 'invisible' ? '' : undefined}
 			data-control-group-invisible={variant === 'invisible' ? '' : undefined}
-			className={clsx(variant !== 'invisible' && controlGroupItemClasses({ variant, isChild, horizontal, standalone, centered, lessSpaceStart, lessSpaceEnd }), className)}
+			className={clsx(
+				variant === 'invisible' && 'es:[--es-uic-control-group-item-divider-space:5px]',
+				variant !== 'invisible' && [
+					'es:[--es-uic-control-group-item-divider-space:8px]',
+					controlGroupItemClasses({ variant, isChild, horizontal, standalone, centered, lessSpaceStart, lessSpaceEnd }),
+				],
+				className,
+			)}
 		>
 			{children}
 		</ComponentToRender>
@@ -253,15 +260,20 @@ const ControlGroupBase = <T extends ElementType = 'div'>(props: ControlGroupProp
 				'es:flex es:gap-3',
 				!horizontal && ['es:flex-col', 'es:overridable:[&>[data-control-group-invisible]:not([hidden]):has(+[data-control-group-item]:not([hidden]))]:pb-9'],
 				dividers && [
+					'es:[--es-uic-control-group-divider-space:var(--es-uic-control-group-item-divider-space,8px)]',
 					'es:overridable:[&>:not([hidden])~:not([hidden])]:relative',
 					'es:[&>:not([hidden])~:not([hidden])]:before:pointer-events-none es:[&>:not([hidden])~:not([hidden])]:before:absolute',
 					'es:[&>:not([hidden])~:not([hidden])]:before:border-gray-400/40 es:forced-colors:[&>:not([hidden])~:not([hidden])]:before:border-[CanvasText]',
 					'es:[&>[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]):not([hidden])]:before:hidden',
 					'es:[&>[data-control-group-invisible]:not([hidden])+[data-control-group-item]:not([hidden])]:before:hidden',
-					!horizontal &&
-						'es:[&>:not([hidden])~:not([hidden])]:before:inset-x-0 es:[&>:not([hidden])~:not([hidden])]:before:-inset-bs-2 es:[&>:not([hidden])~:not([hidden])]:before:border-bs',
-					horizontal &&
-						'es:[&>:not([hidden])~:not([hidden])]:before:inset-y-0 es:[&>:not([hidden])~:not([hidden])]:before:-inset-s-2 es:[&>:not([hidden])~:not([hidden])]:before:border-s',
+					!horizontal && [
+						'es:[&>:not([hidden])~:not([hidden])]:before:inset-x-0 es:[&>:not([hidden])~:not([hidden])]:before:inset-bs-[calc(-1px-var(--es-uic-control-group-divider-space))] es:[&>:not([hidden])~:not([hidden])]:before:border-bs',
+						'es:overridable:[&>:not([hidden])~:not([hidden],[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]),[data-control-group-invisible]:not([hidden])+[data-control-group-item])]:mbs-[calc(2*var(--es-uic-control-group-divider-space)-2px)]',
+					],
+					horizontal && [
+						'es:[&>:not([hidden])~:not([hidden])]:before:inset-y-0 es:[&>:not([hidden])~:not([hidden])]:before:inset-s-[calc(-1px-var(--es-uic-control-group-divider-space))] es:[&>:not([hidden])~:not([hidden])]:before:border-s',
+						'es:overridable:[&>:not([hidden])~:not([hidden],[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]),[data-control-group-invisible]:not([hidden])+[data-control-group-item])]:ms-[calc(2*var(--es-uic-control-group-divider-space)-2px)]',
+					],
 				],
 				className,
 			)}
