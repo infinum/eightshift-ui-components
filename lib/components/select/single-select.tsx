@@ -9,7 +9,6 @@ import {
 	Label,
 	ListBox,
 	ListBoxSection,
-	Popover,
 	SearchField,
 	Select as ReactAriaSelect,
 	SelectValue,
@@ -19,9 +18,11 @@ import {
 } from 'react-aria-components';
 import { cloneElement, useMemo, useRef, useState, type CSSProperties, type JSX, type ReactNode } from 'react';
 
-import { Icon, dropdownCaret, searchEmpty } from '../../icons/internal';
+import { Icon, dropdownCaret } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
 import { SearchFieldClearButton } from '../input-field/input-clear-button';
+import { ResizingPopover } from '../popover/resizing-popover';
+import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
 import { getGroupedOptions, getOptionKey, isPrimitive, isStringValue, OptionItemBase, SelectClearButton, type Primitive } from './shared';
 import { searchableSelectListClass, selectButtonClass, selectControlClass, selectListClass, selectPopoverClass, selectSearchClass } from './styles';
@@ -97,6 +98,8 @@ type SelectProps = Omit<
 	size?: SelectSize;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
+	/** Animate suggestion dropdown height changes. Defaults to `true`. */
+	animateHeight?: boolean;
 };
 
 const getSelectedKey = (value: SelectValueType, simpleValue: boolean) => {
@@ -178,6 +181,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 		noMinWidth = false,
 		searchable,
 		hidden,
+		animateHeight = true,
 		...rest
 	} = props;
 
@@ -342,11 +346,12 @@ export const Select = (props: Prettify<SelectProps>) => {
 					{clearable && !disabled && <SelectClearButton />}
 				</div>
 
-				<Popover
+				<ResizingPopover
+					animateHeight={animateHeight}
+					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', searchable ? 'es:grid-rows-[auto_minmax(0,1fr)]' : 'es:grid-rows-1')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
 							selectPopoverClass,
-							searchable ? 'es:grid-rows-[auto_minmax(0,1fr)]' : 'es:grid-rows-1',
 							'es:motion-ease-spring-bouncy es:motion-duration-300',
 							'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 							isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
@@ -381,16 +386,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 
 							<ListBox
 								className={searchableSelectListClass}
-								renderEmptyState={() => (
-									<RichLabel
-										icon={searchEmpty}
-										label={__('No results', 'eightshift-ui-components')}
-										subtitle={__('Try a different search term', 'eightshift-ui-components')}
-										className='es:mx-auto es:min-h-56 es:w-fit es:shrink-0 es:motion-preset-slide-up es:p-8 es:motion-ease-spring-bouncy es:motion-duration-200'
-										iconClassName='es:text-color-1100 es:icon:size-28!'
-										noColor
-									/>
-								)}
+								renderEmptyState={SuggestionEmptyState}
 							>
 								{groupedOptions ? (
 									<Collection items={groupedOptions}>
@@ -420,16 +416,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 					) : (
 						<ListBox
 							className={selectListClass}
-							renderEmptyState={() => (
-								<RichLabel
-									icon={searchEmpty}
-									label={__('No results', 'eightshift-ui-components')}
-									subtitle={__('Try a different search term', 'eightshift-ui-components')}
-									className='es:mx-auto es:min-h-56 es:w-fit es:motion-preset-slide-up es:p-8 es:motion-ease-spring-bouncy es:motion-duration-200'
-									iconClassName='es:text-color-1100 es:icon:size-28!'
-									noColor
-								/>
-							)}
+							renderEmptyState={SuggestionEmptyState}
 						>
 							{groupedOptions ? (
 								<Collection items={groupedOptions}>
@@ -456,7 +443,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 							)}
 						</ListBox>
 					)}
-				</Popover>
+				</ResizingPopover>
 			</BaseControl>
 		</ReactAriaSelect>
 	);

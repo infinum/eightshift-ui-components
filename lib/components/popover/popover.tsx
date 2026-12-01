@@ -4,6 +4,7 @@ import type { Prettify } from '../../utilities/types';
 import { type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
 import { Dialog, DialogTrigger, OverlayArrow, Popover as ReactAriaPopover } from 'react-aria-components';
 import { Button } from '../button/button';
+import { ResizingContent } from './resizing-popover';
 import { popoverSurface } from './styles';
 
 type ReactAriaPopoverProps = ComponentPropsWithoutRef<typeof ReactAriaPopover>;
@@ -13,6 +14,8 @@ type PopoverPlacement = ReactAriaPopoverProps['placement'];
 
 export type PopoverProps = DialogProps & {
 	children?: ReactNode;
+	/** Animate content height changes while open. Defaults to `false`. */
+	animateHeight?: boolean;
 	/** Ref of the trigger button. In uncontrolled mode, this element will be used to open the popover. In controlled mode, the popover will be anchored to this element. */
 	triggerRef?: ReactAriaPopoverProps['triggerRef'];
 	/** (**Controlled mode**) If `true`, the popover is open by default. */
@@ -113,6 +116,7 @@ type TriggeredPopoverProps = Omit<PopoverProps, 'triggerRef' | 'isOpen'> & {
 const PopoverBase = (props: Prettify<PopoverProps>) => {
 	const {
 		children,
+		animateHeight = false,
 		triggerRef,
 		openByDefault,
 		isOpen,
@@ -196,7 +200,8 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 				aria-label={ariaLabel}
 				{...other}
 			>
-				{children}
+				{animateHeight && <ResizingContent>{children}</ResizingContent>}
+				{!animateHeight && children}
 			</Dialog>
 		</ReactAriaPopover>
 	);

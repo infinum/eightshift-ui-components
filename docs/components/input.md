@@ -6,7 +6,7 @@
 | `Input.TextArea` | Multiline text, with textarea props such as `rows`. |
 | `Input.Search` | Search text. A magnifying glass appears beside the placeholder while it’s visible. Pressing Escape clears the value via `onChange`. |
 | `Input.Number` | Numeric input. Pass a number as `value` and receive a number through `onChange`. Use `hideStepper` to hide the increment and decrement buttons while keeping keyboard stepping. |
-| `Input.Link` | Picking or entering a link, with optional suggestions in a dropdown with menu-style rows and 18×18px icons. If nothing matches, the dropdown shows a compact `EmptyState`. It uses `url` and emits a structured link value rather than a string. |
+| `Input.Link` | Picking or entering a link, with optional suggestions in a dropdown with menu-style rows and 18×18px icons. The dropdown is capped at 320px. If nothing matches, it shows a compact `EmptyState` with `variant='primary'`, a 19px icon, a 12px title, and an 11px subtitle separated from the title by 1px. It uses `url` and emits a structured link value rather than a string. |
 
 ```tsx
 import { Input } from '@eightshift/ui-components';
@@ -16,6 +16,8 @@ import { Input } from '@eightshift/ui-components';
 ```
 
 Filled, editable search and link inputs show a clear button that returns focus to the input after clearing.
+
+The `Input.Link` suggestions popover animates height changes with a short spring by default. Pass `animateHeight={false}` to turn it off. Reduced-motion preferences are respected.
 
 ## Migrating
 

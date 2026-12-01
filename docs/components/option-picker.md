@@ -7,7 +7,7 @@ Use `OptionPicker` to choose one or more options. Use `Buttons`, `Radios`, or `M
 | One | `OptionPicker.Select` | `OptionPicker.SelectAsync` |
 | Multiple | `OptionPicker.MultiSelect` | `OptionPicker.MultiSelectAsync` |
 
-Dropdowns match their trigger width, with a minimum width of 160px. Selected options use a 14px version of the Menu checkmark.
+Like `Input.Link`, all four Select dropdowns match their trigger width within a 288–320px range and show a compact `primary` EmptyState when there are no results. While open, the dropdown animates height changes with a short spring unless `animateHeight={false}` or reduced motion is enabled. Searchable dropdowns focus the search field when opened. Selected options use a 14px version of the Menu checkmark.
 
 Multi-select triggers show comma-separated labels for up to three selections, then show only the count (for example, `4 items`). When two or more items are selected, use **Reorder** to open **Selected items**. Drag a row by its always-visible handle, or hover over the row or focus it with the keyboard to reveal the three-dot menu at the other end and choose **Move up** or **Move down**. Reordering changes the selection order without fetching options again.
 

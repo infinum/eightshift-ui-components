@@ -2,16 +2,17 @@ import { __ } from '@wordpress/i18n';
 import { cva } from 'class-variance-authority';
 import clsx from 'clsx';
 import { useAsyncList } from 'react-stately';
-import { ComboBox, Group, Input, Label, ListBox, ListBoxItem, Popover } from 'react-aria-components';
+import { ComboBox, Group, Input, Label, ListBox, ListBoxItem } from 'react-aria-components';
 import { useRef, type ReactNode } from 'react';
 
-import { anchor, externalLink, file, formAlt, globe, layoutAlt, searchEmpty } from '../../icons/internal';
+import { anchor, externalLink, file, formAlt, globe, layoutAlt } from '../../icons/internal';
 import { Spinner } from '../../icons/spinner';
 import { randomId } from '../../utilities';
 import { InputClearButton } from '../input-field/input-clear-button';
 import { BaseControl } from '../base-control/base-control';
-import { EmptyState } from '../empty-state/empty-state';
-import { popoverSurface } from '../popover/styles';
+import { popoverSurface, suggestionPopoverWidth } from '../popover/styles';
+import { ResizingPopover } from '../popover/resizing-popover';
+import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 import { fieldDisabled, fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
@@ -70,6 +71,8 @@ type LinkInputProps = {
 	inline?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
+	/** Animate suggestion dropdown height changes. Defaults to `true`. */
+	animateHeight?: boolean;
 };
 
 const inputClass = cva([fieldSurface, fieldFocus, 'es:m-0 es:w-fill es:py-0 es:text-13! es:font-normal es:font-roundness-100'], {
@@ -140,6 +143,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 		keyboardShortcuts,
 		size = 'default',
 		hidden,
+		animateHeight = true,
 	} = props;
 
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -223,12 +227,15 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 			</BaseControl>
 
 			{canShowSuggestions && shouldShowSuggestions ? (
-				<Popover
+				<ResizingPopover
+					animateHeight={animateHeight}
+					contentClassName='es:max-h-[inherit] es:overflow-y-auto'
 					aria-label={__('URL suggestions', 'eightshift-ui-components')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
 							popoverSurface,
-							'es:w-(--trigger-width) es:min-w-288 es:overflow-y-auto',
+							suggestionPopoverWidth,
+							'es:w-(--trigger-width)',
 							'es:motion-ease-spring-bouncy es:motion-duration-250',
 							'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 							isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
@@ -241,15 +248,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 					offset={3}
 					maxHeight={0.8 * (window.innerWidth ?? 1000)}
 				>
-					{noResults ? (
-						<EmptyState
-							compact
-							role='status'
-							icon={searchEmpty}
-							label={__('No results', 'eightshift-ui-components')}
-							subtitle={__('Try a different search term', 'eightshift-ui-components')}
-						/>
-					) : null}
+					{noResults && <SuggestionEmptyState />}
 
 					{suggestionList.items.length > 0 && !suggestionList.isLoading ? (
 						<>
@@ -323,7 +322,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 							) : null}
 						</>
 					) : null}
-				</Popover>
+				</ResizingPopover>
 			) : null}
 		</ComboBox>
 	);

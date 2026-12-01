@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { fieldFocus, fieldSizes, fieldSurface } from '../input-field/styles';
-import { popoverSurface } from '../popover/styles';
+import { popoverSurface, suggestionPopoverWidth } from '../popover/styles';
 
-export const selectPopoverClass = [popoverSurface, 'es:grid es:w-(--select-width) es:min-w-160 es:grid-cols-1 es:overflow-clip'];
+export const selectPopoverClass = [popoverSurface, suggestionPopoverWidth, 'es:w-(--select-width)'];
 const selectListBaseClass = 'es:flex es:h-full es:flex-col es:gap-px es:overflow-y-auto es:any-focus:outline-hidden';
 export const selectListClass = clsx(selectListBaseClass, 'es:p-4');
 export const searchableSelectListClass = clsx(selectListBaseClass, 'es:px-4 es:pt-2 es:pb-4');

@@ -10,7 +10,6 @@ import {
 	Label,
 	ListBox,
 	ListBoxSection,
-	Popover,
 	SearchField,
 	Select as ReactAriaSelect,
 	SelectValue,
@@ -20,10 +19,12 @@ import { cloneElement, useMemo, useRef, type CSSProperties, type JSX, type React
 import { useAsyncList } from 'react-stately';
 import { loadAsyncSelectOptions } from './async-select-loader';
 
-import { Icon, Spinner, dropdownCaret, searchEmpty } from '../../icons/internal';
+import { Icon, Spinner, dropdownCaret } from '../../icons/internal';
 import { unescapeHTML } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
 import { SearchFieldClearButton } from '../input-field/input-clear-button';
+import { ResizingPopover } from '../popover/resizing-popover';
+import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
 import { SelectedItemsPopover } from './selected-items-popover';
 import { getGroupedOptions, getOptionKey, isPrimitive, isStringValue, MultiSelectSummary, OptionItemBase, SelectClearButton, type Primitive } from './shared';
@@ -141,6 +142,8 @@ type AsyncMultiSelectProps = Omit<
 	size?: SelectSize;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
+	/** Animate suggestion dropdown height changes. Defaults to `true`. */
+	animateHeight?: boolean;
 };
 
 const getPopoverStyle = (triggerElement: HTMLDivElement | null) =>
@@ -269,6 +272,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 		noMinWidth = false,
 		noReorder,
 		hidden,
+		animateHeight = true,
 		processLoadedOptions = (options) => options,
 		onOpenChange,
 		...rest
@@ -496,11 +500,12 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 					/>
 				</div>
 
-				<Popover
+				<ResizingPopover
+					animateHeight={animateHeight}
+					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', 'es:grid-rows-[auto_minmax(0,1fr)]')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
 							selectPopoverClass,
-							'es:grid-rows-[auto_minmax(0,1fr)]',
 							'es:motion-ease-spring-bouncy es:motion-duration-300',
 							'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 							isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
@@ -547,16 +552,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 							selectionMode='multiple'
 							selectionBehavior='toggle'
 							onSelectionChange={handleSelectionChange}
-							renderEmptyState={() => (
-								<RichLabel
-									icon={searchEmpty}
-									label={__('No results', 'eightshift-ui-components')}
-									subtitle={__('Try a different search term', 'eightshift-ui-components')}
-									className='es:mx-auto es:min-h-56 es:w-fit es:shrink-0 es:motion-preset-slide-up es:p-8 es:motion-ease-spring-bouncy es:motion-duration-200'
-									iconClassName='es:text-color-1100 es:icon:size-28!'
-									noColor
-								/>
-							)}
+							renderEmptyState={SuggestionEmptyState}
 						>
 							{groupedItems ? (
 								<Collection items={groupedItems}>
@@ -583,7 +579,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 							)}
 						</ListBox>
 					</Autocomplete>
-				</Popover>
+				</ResizingPopover>
 			</BaseControl>
 		</ReactAriaSelect>
 	);
