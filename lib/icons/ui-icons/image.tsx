@@ -14,6 +14,11 @@ export const image = (
 			fill='none'
 		/>
 
-		<circle cx='7' cy='7' r='1.5' fill='currentColor' />
+		<circle
+			cx='7'
+			cy='7'
+			r='1.5'
+			fill='currentColor'
+		/>
 	</svg>
 );

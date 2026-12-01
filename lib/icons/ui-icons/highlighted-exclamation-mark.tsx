@@ -20,6 +20,11 @@ export const highlightedExclamationMark = (
 			stroke='currentColor'
 			fill='none'
 		/>
-		<circle cx='10' cy='12.75' r='0.75' fill='currentColor' />
+		<circle
+			cx='10'
+			cy='12.75'
+			r='0.75'
+			fill='currentColor'
+		/>
 	</svg>
 );

@@ -9,6 +9,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 - Published JavaScript is now compressed and minified by the production build.
 
+- Added `Input.DatePicker`, `Input.DateRangePicker`, `Input.DateField`, and `Input.TimeField` with locale-aware keyboard editing, BaseControl layout, and shared styling for the calendar popovers.
+
 - Loading spinners now use an accent-colored arc on a neutral track and stay still when reduced motion is enabled.
 
 ### Breaking changes
