@@ -13,6 +13,8 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 2. `bun install`
 3. `bun start` to run the example
 
+The preview loads its component styles through [`src/preview.css`](./src/preview.css). Use that entry point rather than importing [`lib/index.css`](./lib/index.css) directly: the shared stylesheet needs the Tailwind `es:` prefix configured by the library style entry point.
+
 ## Component documentation
 
 - [Disclosure](./docs/components/disclosure.md) — standalone panels, grouping, and migration from `Expandable`.
