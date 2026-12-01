@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button, List, MenuItem, OptionPicker, Popover, RichLabel, Toggle } from '../lib';
 import { cursorMove, file, options } from '../lib/icons';
-import '../lib/style';
+import './preview.css';
 import { DemoGallery, type DemoGroup } from './DemoGallery';
 import { fieldGroups } from './FieldExamples';
 import { actionGroups } from './ActionExamples';

@@ -9,6 +9,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ### Breaking changes
 
+- Published CSS no longer includes utilities used only by the demo. Compile any additional utilities used by your application in your own stylesheet.
+
 - Removed the remaining `flat` props from `Button`, `ToggleButton`, `Switch`, `Toggle`, `IntroCard`, `Notice`, all four Select variants, `Checkbox`, `RadioButton`, `RadioButtonGroup`, `Slider`, `ColumnConfigSlider`, `Disclosure`, and `RepeaterItem`. Drop `flat` from existing calls, including any radio picker `wrapperProps` or `itemProps`. Components keep their default appearance.
 - Replaced `MediaPlaceholder` with `EmptyState`. Use `label` or `subtitle` for the message and pass the former children as `actions`. Use `className` for sizing or a surrounding surface. `ImagePlaceholder`, `FilePlaceholder`, and `FilePickerShell` remain available.
 
