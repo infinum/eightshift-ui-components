@@ -9,7 +9,7 @@ export const add = (
 		fill='none'
 	>
 		<path
-			d='M10 19V1m-9 9h18'
+			d='M10 17V3M3 10H17'
 			stroke='currentColor'
 			strokeLinecap='round'
 			strokeLinejoin='round'
