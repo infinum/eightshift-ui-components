@@ -8,7 +8,6 @@ const controlGroupItemClasses = cva(
 	[
 		'es:min-h-40 es:p-9 es:data-container-tall:pt-11',
 		'es:[--es-uic-inline-control-min-height:0px] es:[--es-uic-toggle-label-padding:0px]',
-		'es:[--es-uic-container-label-inset:7px] es:data-container-tall:[--es-uic-container-label-inset:6px]',
 		'es:overridable:not-data-container-tall:content-center es:overridable:not-data-container-tall:items-center',
 		'es:overridable:data-container-tall:content-start es:overridable:data-container-tall:items-start',
 		'es:[--es-uic-container-field-align:center] es:data-container-tall:[--es-uic-container-field-align:start]',

@@ -114,13 +114,7 @@ export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T
 			{leadingIcon}
 
 			{(label || subtitle) && (
-				<div
-					className={clsx(
-						'es:flex es:items-start es:text-start es:text-balance es:overridable:ps-(--es-uic-container-label-inset,0px)',
-						inlineSubtitle ? 'es:gap-6' : 'es:flex-col',
-						labelSubtitleWrapClassName,
-					)}
-				>
+				<div className={clsx('es:flex es:items-start es:text-start es:text-balance', inlineSubtitle ? 'es:gap-6' : 'es:flex-col', labelSubtitleWrapClassName)}>
 					{label && <span className={clsx(labelBaseClassName, labelClassName)}>{label}</span>}
 					{subtitle && <span className={clsx(!fullSizeSubtitle && 'es:text-12', subtitleBaseClassName, 'es:not-contrast-more:opacity-65', subtitleClassName)}>{subtitle}</span>}
 				</div>

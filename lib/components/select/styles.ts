@@ -16,7 +16,7 @@ export const selectSearchClass = clsx(
 	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal',
 );
 
-export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:[--es-uic-container-label-inset:0px] es:any-focus:outline-hidden', {
+export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
 	variants: {
 		size: {
 			small: ['es:min-h-32', 'es:px-10'],
