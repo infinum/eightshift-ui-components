@@ -1,4 +1,10 @@
 
+## Documentation
+
+- Document every change in the same patch. Before marking work complete, check `docs/` and update any affected guides, examples, and migration prompts to match the implementation. Add documentation if there is no suitable page, and remove or correct stale guidance.
+- Update `README.md` when setup, usage, or documentation links change. Record user-facing changes in `CHANGELOG.md` and explain required consumer steps in `docs/migrations/` for breaking changes.
+- If a change has no documentation impact (for example, a formatting-only edit), say so in the change summary rather than adding a redundant docs entry.
+
 ## Formatting
 
 Bun 1.4.4 or newer is required. Run commands from this package directory.

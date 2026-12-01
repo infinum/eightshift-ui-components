@@ -29,6 +29,7 @@ The preview loads its component styles through [`src/preview.css`](./src/preview
 
 ## Migration prompts
 
+- [v8.x → v9](./docs/migrations/v8-to-v9.md) — a copyable prompt for migrating a consumer project, including component APIs, styles, and verification.
 - [Button](./docs/migrations/button.md) — replace legacy types with variants, tints, or `Button.Glass`.
 - [ComponentToggle](./docs/migrations/component-toggle.md) — use a `Toggle` and conditionally render the settings.
 - [ContainerPanel](./docs/migrations/container-panel.md) — migrate layout-only usages and review toggled or collapsible panels.
