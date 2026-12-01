@@ -1,9 +1,53 @@
 import { clsx } from 'clsx';
-import { useRef, type ReactNode, type RefObject } from 'react';
+import { useCallback, useContext, useEffect, useRef, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { Prettify } from '../../utilities/types';
 import { useTooltipTrigger } from 'react-aria';
-import { OverlayArrow as ReactAriaOverlayArrow, Tooltip as ReactAriaTooltip, TooltipTrigger as ReactAriaTooltipTrigger } from 'react-aria-components';
+import {
+	OverlayArrow as ReactAriaOverlayArrow,
+	Tooltip as ReactAriaTooltip,
+	TooltipContext,
+	TooltipTrigger as ReactAriaTooltipTrigger,
+	TooltipTriggerStateContext,
+} from 'react-aria-components';
 import { useTooltipTriggerState } from 'react-stately';
+
+const tooltipThemeTokens = ['color-1100', 'on-accent', 'canvas', 'ink'] as const;
+
+function applyTooltipTheme(element: HTMLDivElement, anchorRef?: RefObject<Element>) {
+	const anchor = anchorRef?.current;
+	const theme = anchor && anchor.ownerDocument.defaultView?.getComputedStyle(anchor);
+
+	for (const token of tooltipThemeTokens) {
+		element.style.setProperty(`--es-uic-tooltip-anchor-${token}`, theme?.getPropertyValue(`--es-uic-${token}`).trim() ?? '');
+	}
+	element.style.setProperty('--es-uic-tooltip-anchor-scheme', theme?.colorScheme ?? '');
+}
+
+function ThemedTooltip({ triggerRef, disabled, ...props }: ComponentPropsWithoutRef<typeof ReactAriaTooltip> & { disabled?: boolean }) {
+	const state = useContext(TooltipTriggerStateContext);
+	const context = useContext(TooltipContext);
+
+	useEffect(() => {
+		if (disabled && state?.isOpen) state.close(true);
+	}, [disabled, state]);
+	const anchorRef = triggerRef ?? (context && 'triggerRef' in context ? context.triggerRef : undefined);
+	const applyTheme = useCallback(
+		(element: HTMLDivElement | null) => {
+			if (element) applyTooltipTheme(element, anchorRef);
+		},
+		[anchorRef],
+	);
+
+	if (disabled) return null;
+
+	return (
+		<ReactAriaTooltip
+			{...props}
+			triggerRef={anchorRef}
+			ref={applyTheme}
+		/>
+	);
+}
 
 type TooltipVariant = 'primary' | 'secondary';
 type TooltipPlacement =
@@ -113,12 +157,13 @@ export const Tooltip = (props: Prettify<TooltipProps>) => {
 			delay={openDelay}
 			closeDelay={closeDelay}
 			isDisabled={disabled}
-			isOpen={open}
+			isOpen={open === undefined ? undefined : !disabled && open}
 			onOpenChange={onOpenChange}
 			defaultOpen={defaultOpen}
 		>
 			{children}
-			<ReactAriaTooltip
+			<ThemedTooltip
+				disabled={disabled}
 				containerPadding={containerPadding}
 				placement={placement}
 				shouldFlip={shouldFlip}
@@ -128,12 +173,12 @@ export const Tooltip = (props: Prettify<TooltipProps>) => {
 				className={({ isEntering, isExiting }) =>
 					clsx(
 						'es:group es:pointer-events-none',
-						'es:font-normal es:font-roundness-100',
+						'es:font-normal es:overridable:[color-scheme:var(--es-uic-tooltip-anchor-scheme,inherit)]',
 						'es:z-40 es:rounded-8 es:bg-(--es-uic-tooltip-surface) es:px-10 es:py-6 es:text-13 es:text-balance es:wrap-break-word es:shadow-[0_8px_20px_rgb(0_0_0/0.1)] es:select-none es:overridable:max-w-150',
-						'es:forced-colors:bg-[CanvasText] es:forced-colors:text-[Canvas] es:forced-colors:shadow-none es:forced-colors:outline es:forced-colors:outline-[Canvas] es:forced-colors:forced-color-adjust-none',
-						variant === 'primary' && 'es:text-on-accent es:[--es-uic-tooltip-surface:var(--es-uic-color-1100)]',
+						variant === 'primary' &&
+							'es:overridable:text-(--es-uic-tooltip-anchor-on-accent,var(--es-uic-on-accent)) es:overridable:[--es-uic-tooltip-surface:var(--es-uic-tooltip-anchor-color-1100,var(--es-uic-color-1100))]',
 						variant === 'secondary' &&
-							'es:text-canvas es:backdrop-blur-xs es:[--es-uic-tooltip-surface:color-mix(in_oklab,var(--es-uic-ink)_92%,transparent)] es:forced-colors:backdrop-blur-none',
+							'es:backdrop-blur-xs es:overridable:text-(--es-uic-tooltip-anchor-canvas,var(--es-uic-canvas)) es:overridable:[--es-uic-tooltip-surface:color-mix(in_oklab,var(--es-uic-tooltip-anchor-ink,var(--es-uic-ink))_92%,transparent)]',
 						'es:motion-ease-out es:motion-duration-200',
 						isEntering &&
 							'es:motion-safe:motion-opacity-in-0 es:motion-safe:placement-left:motion-translate-x-in-[4px] es:motion-safe:placement-right:motion-translate-x-in-[-4px] es:motion-safe:placement-top:motion-translate-y-in-[4px] es:motion-safe:placement-bottom:motion-translate-y-in-[-4px]',
@@ -149,14 +194,14 @@ export const Tooltip = (props: Prettify<TooltipProps>) => {
 							width={8}
 							height={8}
 							viewBox='0 0 8 8'
-							className='es:pointer-events-none es:block es:fill-(--es-uic-tooltip-surface) es:group-placement-left:-rotate-90 es:group-placement-right:rotate-90 es:group-placement-bottom:rotate-180 es:forced-colors:fill-[CanvasText]'
+							className='es:pointer-events-none es:block es:fill-(--es-uic-tooltip-surface) es:group-placement-left:-rotate-90 es:group-placement-right:rotate-90 es:group-placement-bottom:rotate-180'
 						>
 							<path d='M0 0 L4 4 L8 0' />
 						</svg>
 					</ReactAriaOverlayArrow>
 				) : null}
 				{text}
-			</ReactAriaTooltip>
+			</ThemedTooltip>
 		</ReactAriaTooltipTrigger>
 	);
 };

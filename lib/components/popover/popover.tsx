@@ -1,18 +1,17 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import type { Prettify } from '../../utilities/types';
-import { type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
-import { Dialog, DialogTrigger, OverlayArrow, Popover as ReactAriaPopover } from 'react-aria-components';
+import { useContext, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
+import { Dialog, DialogTrigger, OverlayArrow, OverlayTriggerStateContext, Popover as ReactAriaPopover } from 'react-aria-components';
 import { Button } from '../button/button';
 import { ResizingContent } from './resizing-popover';
 
 type ReactAriaPopoverProps = ComponentPropsWithoutRef<typeof ReactAriaPopover>;
-type DialogProps = Omit<ComponentPropsWithoutRef<typeof Dialog>, 'children' | 'className' | 'aria-label'>;
+type DialogProps = Omit<ComponentPropsWithoutRef<typeof Dialog>, 'className' | 'aria-label'>;
 
 type PopoverPlacement = ReactAriaPopoverProps['placement'];
 
 export type PopoverProps = DialogProps & {
-	children?: ReactNode;
 	/** Animate content height changes while open. Defaults to `false`. */
 	animateHeight?: boolean;
 	/** Ref of the trigger button. In uncontrolled mode, this element will be used to open the popover. In controlled mode, the popover will be anchored to this element. */
@@ -63,6 +62,18 @@ export type PopoverProps = DialogProps & {
 	/** If `true`, the popover will display an arrow pointing to the trigger element. */
 	showArrow?: boolean;
 };
+
+function PopoverTriggerButton({ tooltipProps, ...props }: ComponentPropsWithoutRef<typeof Button>) {
+	const state = useContext(OverlayTriggerStateContext);
+	const resolvedTooltipProps = state?.isOpen ? { ...tooltipProps, disabled: true } : tooltipProps;
+
+	return (
+		<Button
+			{...props}
+			tooltipProps={resolvedTooltipProps}
+		/>
+	);
+}
 
 type TriggeredPopoverProps = Omit<PopoverProps, 'triggerRef' | 'isOpen'> & {
 	/** Allows using a custom trigger element. */
@@ -136,6 +147,13 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 		...other
 	} = props;
 
+	let content = children;
+	if (animateHeight) {
+		// oxlint-disable-next-line anti-slop/no-runtime-typeof -- React Aria's children API accepts either a node or a render function.
+		const renderContent = typeof children === 'function' ? children : () => children;
+		content = (dialog) => <ResizingContent>{renderContent(dialog)}</ResizingContent>;
+	}
+
 	let ariaLabel = rawAriaLabel;
 
 	if (ariaLabel === false) {
@@ -198,8 +216,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 				aria-label={ariaLabel}
 				{...other}
 			>
-				{animateHeight && <ResizingContent>{children}</ResizingContent>}
-				{!animateHeight && children}
+				{content}
 			</Dialog>
 		</ReactAriaPopover>
 	);
@@ -244,19 +261,21 @@ const PopoverWithTrigger = (props: Prettify<TriggeredPopoverProps>) => {
 	}
 
 	return (
-		<DialogTrigger onOpenChange={onOpenChange}>
+		<DialogTrigger
+			defaultOpen={openByDefault}
+			onOpenChange={onOpenChange}
+		>
 			{trigger}
 			{!trigger ? (
-				<Button
+				<PopoverTriggerButton
 					icon={triggerButtonIcon}
 					{...triggerButtonProps}
 				>
 					{triggerButtonLabel}
-				</Button>
+				</PopoverTriggerButton>
 			) : null}
 			<PopoverBase
 				placement={placement}
-				openByDefault={openByDefault}
 				offset={offset}
 				crossOffset={crossOffset}
 				containerPadding={containerPadding}

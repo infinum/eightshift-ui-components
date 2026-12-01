@@ -13,13 +13,6 @@ export type PromptPopoverType = 'default' | 'ai' | 'danger' | 'success';
 
 type PromptPopoverAction = (close: () => void, event: Parameters<NonNullable<ComponentPropsWithoutRef<typeof Button>['onPress']>>[0]) => void;
 
-type TriggeredPopoverWithCloseProps = Omit<ComponentPropsWithoutRef<typeof Popover.WithTrigger>, 'children'> & {
-	children?: ReactNode | ((props: { close: () => void }) => ReactNode);
-};
-
-// SAFETY: Popover.WithTrigger forwards children unchanged through Popover to React Aria Dialog, which supports the close render prop.
-const TypedTriggeredPopover = Popover.WithTrigger as (props: TriggeredPopoverWithCloseProps) => ReactNode;
-
 export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof Popover.WithTrigger>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'> & {
 	/** Content to display between the label and action buttons. */
 	children?: ReactNode;
@@ -47,7 +40,7 @@ export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof Popover.Wi
 	primaryLabel?: ReactNode;
 	/** Label for the secondary action. */
 	secondaryLabel?: ReactNode;
-	/** Tooltip and accessible label for the trigger button. */
+	/** Tooltip for the trigger button. A string also labels an icon-only trigger unless an accessible label is supplied. */
 	tooltip?: ReactNode;
 	/** Additional actions to display before the primary and secondary actions. */
 	additionalActions?: ReactNode;
@@ -107,20 +100,18 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 
 	const typeClassName = typeClassNames[type];
 	const StackComponent = verticalActions ? VStack : HStack;
-	const triggerAriaLabel = isString(tooltip) ? tooltip : undefined;
+	const triggerLabel = popoverProps?.triggerButtonLabel ?? rest.triggerButtonLabel;
+	const triggerAriaLabel = !triggerLabel && isString(tooltip) ? tooltip : undefined;
 
 	return (
-		<TypedTriggeredPopover
+		<Popover.WithTrigger
 			className='es:w-240! es:p-12!'
 			triggerButtonIcon={triggerButtonIcon}
 			triggerButtonProps={{ type: 'primary', 'aria-label': triggerAriaLabel, tooltip, className: typeClassName, ...triggerButtonProps }}
 			showArrow
 			{...rest}
 			{...popoverProps}
-			wrapperClassName={clsx(
-				'es:bg-linear-to-b es:from-color-900/0 es:to-color-900/8 es:forced-colors:bg-none',
-				popoverProps?.wrapperClassName ?? wrapperClassName ?? typeClassName,
-			)}
+			wrapperClassName={clsx('es:bg-linear-to-b es:from-color-900/0 es:to-color-900/8', popoverProps?.wrapperClassName ?? wrapperClassName ?? typeClassName)}
 		>
 			{({ close }) => (
 				<>
@@ -162,6 +153,6 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 					</StackComponent>
 				</>
 			)}
-		</TypedTriggeredPopover>
+		</Popover.WithTrigger>
 	);
 };

@@ -9,7 +9,8 @@ import clsx from 'clsx';
 import { RichLabel, type RichLabelProps } from '../rich-label/rich-label';
 import { helpAlt } from '../../icons/ui-icons/help-alt';
 
-type ContextualHelpProps = PopoverProps & {
+type ContextualHelpProps = Omit<PopoverProps, 'children'> & {
+	children?: ReactNode;
 	/** The icon for the built-in trigger button. */
 	triggerButtonIcon?: ReactNode;
 	/** The label for the built-in trigger button. */

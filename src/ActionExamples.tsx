@@ -378,7 +378,7 @@ function PublishingPrompts() {
 						type={type}
 						icon={icon}
 						triggerButtonLabel={action}
-						tooltip={action}
+						tooltip={subtitle}
 						label={label}
 						subtitle={subtitle}
 						primaryLabel={action}
