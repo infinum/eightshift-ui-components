@@ -115,35 +115,37 @@ export const Checkbox = (props: Prettify<CheckboxProps>) => {
 							/>
 						)}
 						<div
+							className='es:grid es:size-32 es:shrink-0 es:place-items-center'
 							aria-hidden='true'
-							className={clsx(selectionIndicator(state, state.isSelected || state.isIndeterminate), 'es:rounded-5')}
 						>
-							<svg
-								className='es:size-14'
-								viewBox='0 0 16 16'
-								fill='none'
-							>
-								{state.isIndeterminate && (
-									<path
-										d='M2.5 8h11'
-										stroke='currentColor'
-										strokeWidth='2'
-									/>
-								)}
-								{!state.isIndeterminate && (
-									<path
-										d='m3 8 3.2 3.2L13 4.5'
-										pathLength='1'
-										stroke='currentColor'
-										strokeWidth='2'
-										strokeLinecap='round'
-										strokeLinejoin='round'
-										strokeDasharray='1'
-										strokeDashoffset={state.isSelected ? 0 : 1}
-										className='es:duration-200 es:motion-safe:transition-[stroke-dashoffset]'
-									/>
-								)}
-							</svg>
+							<div className={clsx(selectionIndicator(state, state.isSelected || state.isIndeterminate), 'es:rounded-5')}>
+								<svg
+									className='es:size-14'
+									viewBox='0 0 16 16'
+									fill='none'
+								>
+									{state.isIndeterminate && (
+										<path
+											d='M2.5 8h11'
+											stroke='currentColor'
+											strokeWidth='2'
+										/>
+									)}
+									{!state.isIndeterminate && (
+										<path
+											d='m3 8 3.2 3.2L13 4.5'
+											pathLength='1'
+											stroke='currentColor'
+											strokeWidth='2'
+											strokeLinecap='round'
+											strokeLinejoin='round'
+											strokeDasharray='1'
+											strokeDashoffset={state.isSelected ? 0 : 1}
+											className='es:duration-200 es:motion-safe:transition-[stroke-dashoffset]'
+										/>
+									)}
+								</svg>
+							</div>
 						</div>
 
 						{alignEnd && (label || subtitle) && (

@@ -399,3 +399,36 @@
 	@apply es:box-border es:border-solid es:border-gray-400 es:border-t-current;
 	border-width: calc(--value(integer) * 0.0625rem);
 }
+
+@property --es-uic-tab-fade-start {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --es-uic-tab-fade-end {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@keyframes es-uic-tab-fade-start {
+	from { --es-uic-tab-fade-start: 0px; }
+	to { --es-uic-tab-fade-start: 12px; }
+}
+
+@keyframes es-uic-tab-fade-end {
+	from { --es-uic-tab-fade-end: 12px; }
+	to { --es-uic-tab-fade-end: 0px; }
+}
+
+@utility tab-overflow-indicator {
+	@supports (animation-timeline: scroll(self inline)) and (animation-range: calc(100% - 12px) 100%) {
+		--es-uic-tab-fade-direction: to right;
+		&:dir(rtl) { --es-uic-tab-fade-direction: to left; }
+		mask-image: linear-gradient(var(--es-uic-tab-fade-direction), transparent, black var(--es-uic-tab-fade-start), black calc(100% - var(--es-uic-tab-fade-end)), transparent);
+		animation: es-uic-tab-fade-start auto linear both, es-uic-tab-fade-end auto linear both;
+		animation-timeline: scroll(self inline);
+		animation-range: 0px 12px, calc(100% - 12px) 100%;
+	}
+}

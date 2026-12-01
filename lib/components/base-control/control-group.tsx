@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
-import { Children, cloneElement, forwardRef, type ComponentPropsWithoutRef, type ElementType, type ReactElement, type ReactNode, isValidElement, useEffect } from 'react';
+import { Children, cloneElement, forwardRef, type ComponentPropsWithoutRef, type ElementType, type ReactElement, type ReactNode, isValidElement, useEffect, useId } from 'react';
 import { useObjectRef } from 'react-aria';
 import type { Prettify } from '../../utilities/types';
 
@@ -16,7 +16,7 @@ const controlGroupItemClasses = cva(
 		variants: {
 			variant: {
 				outline: 'es:inset-shadow-[0_0_0_1px_light-dark(rgb(0_0_0/0.12),#fff3),0_0_0_2px_light-dark(rgb(255_255_255/0.1),rgb(255_255_255/0.06))]',
-				secondary: 'es:bg-gray-200/35 es:inset-ring es:inset-ring-gray-400/50',
+				secondary: 'es:bg-gray-200/25 es:inset-ring es:inset-ring-gray-400/40',
 				primary: 'es:bg-color-900/6 es:inset-ring es:inset-ring-color-500/60',
 				raised: 'es:bg-color-100 es:text-color-1400 es:[--es-uic-container-edge:var(--es-uic-color-300)] es:[--es-uic-container-highlight:light-dark(#fffc,#fff3)]',
 				solid:
@@ -104,8 +104,8 @@ export type ControlGroupItemProps<T extends ElementType = 'div'> = {
 	className?: string;
 	/** If `true`, the container is not rendered. */
 	hidden?: boolean;
-	/** Surface style. Defaults to `invisible`, which adds no padding, minimum height, or surface styling. */
-	variant?: NonNullable<ControlGroupItemVariantProps['variant']> | 'invisible';
+	/** Surface style. Defaults to `secondary`. */
+	variant?: NonNullable<ControlGroupItemVariantProps['variant']>;
 	isChild?: boolean;
 	/** If `true`, the container does not rely on a parent `ControlGroup` to adjust the border radius. */
 	standalone?: boolean;
@@ -122,14 +122,14 @@ export type ControlGroupItemProps<T extends ElementType = 'div'> = {
 type ControlGroupItemComponent = <T extends ElementType = 'div'>(props: Prettify<ControlGroupItemProps<T> & { ref?: React.Ref<Element> }>) => ReactNode;
 
 const ControlGroupItemBase = <T extends ElementType = 'div'>(props: ControlGroupItemProps<T>, ref: React.ForwardedRef<Element>) => {
-	const { className, children, as, hidden, variant = 'invisible', isChild, standalone, horizontal, centered, lessSpaceStart, lessSpaceEnd, ...rest } = props;
+	const { className, children, as, hidden, variant = 'secondary', isChild, standalone, horizontal, centered, lessSpaceStart, lessSpaceEnd, ...rest } = props;
 	const ComponentToRender = as ?? 'div';
 	const elementRef = useObjectRef(ref);
 
 	useEffect(() => {
 		const element = elementRef.current;
 		const view = element?.ownerDocument.defaultView;
-		if (variant === 'invisible' || !element || !view || !view.ResizeObserver) {
+		if (!element || !view || !view.ResizeObserver) {
 			return undefined;
 		}
 
@@ -165,16 +165,8 @@ const ControlGroupItemBase = <T extends ElementType = 'div'>(props: ControlGroup
 			{...rest}
 			// SAFETY: The forwarded Element ref targets the element selected by the polymorphic `as` prop.
 			ref={elementRef as never}
-			data-control-group-item={variant !== 'invisible' ? '' : undefined}
-			data-control-group-invisible={variant === 'invisible' ? '' : undefined}
-			className={clsx(
-				variant === 'invisible' && 'es:[--es-uic-control-group-item-divider-space:5px]',
-				variant !== 'invisible' && [
-					'es:[--es-uic-control-group-item-divider-space:8px]',
-					controlGroupItemClasses({ variant, isChild, horizontal, standalone, centered, lessSpaceStart, lessSpaceEnd }),
-				],
-				className,
-			)}
+			data-control-group-item=''
+			className={clsx(controlGroupItemClasses({ variant, isChild, horizontal, standalone, centered, lessSpaceStart, lessSpaceEnd }), className)}
 		>
 			{children}
 		</ComponentToRender>
@@ -214,14 +206,12 @@ type ControlGroupProps<T extends ElementType = 'div'> = {
 	hidden?: boolean;
 	/** If `true`, the container group is adjusted for horizontal items. */
 	horizontal?: boolean;
-	/** Adds a subtle 1px divider between direct children, except between adjacent items if either has a surface. Defaults to `false`. */
-	dividers?: boolean;
 } & Omit<ComponentPropsWithoutRef<T>, 'as' | 'children' | 'className'>;
 
 type ControlGroupComponent = <T extends ElementType = 'div'>(props: Prettify<ControlGroupProps<T> & { ref?: React.Ref<Element> }>) => ReactNode;
 
 const ControlGroupBase = <T extends ElementType = 'div'>(props: ControlGroupProps<T>, ref: React.ForwardedRef<Element>) => {
-	const { className, children, as, hidden, horizontal, dividers, label, wrapClassName, ...rest } = props;
+	const { className, children, as, hidden, horizontal, label, wrapClassName, ...rest } = props;
 	const ComponentToRender = as ?? 'div';
 
 	if (hidden) {
@@ -252,27 +242,7 @@ const ControlGroupBase = <T extends ElementType = 'div'>(props: ControlGroupProp
 			{...rest}
 			// SAFETY: The forwarded Element ref targets the element selected by the polymorphic `as` prop.
 			ref={ref as never}
-			className={clsx(
-				'es:flex es:gap-3',
-				!horizontal && ['es:flex-col', 'es:overridable:[&>[data-control-group-invisible]:not([hidden]):has(+[data-control-group-item]:not([hidden]))]:pb-9'],
-				dividers && [
-					'es:[--es-uic-control-group-divider-space:var(--es-uic-control-group-item-divider-space,8px)]',
-					'es:overridable:[&>:not([hidden])~:not([hidden])]:relative',
-					'es:[&>:not([hidden])~:not([hidden])]:before:pointer-events-none es:[&>:not([hidden])~:not([hidden])]:before:absolute',
-					'es:[&>:not([hidden])~:not([hidden])]:before:border-gray-400/40',
-					'es:[&>[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]):not([hidden])]:before:hidden',
-					'es:[&>[data-control-group-invisible]:not([hidden])+[data-control-group-item]:not([hidden])]:before:hidden',
-					!horizontal && [
-						'es:[&>:not([hidden])~:not([hidden])]:before:inset-x-0 es:[&>:not([hidden])~:not([hidden])]:before:inset-bs-[calc(-1px-var(--es-uic-control-group-divider-space))] es:[&>:not([hidden])~:not([hidden])]:before:border-bs',
-						'es:overridable:[&>:not([hidden])~:not([hidden],[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]),[data-control-group-invisible]:not([hidden])+[data-control-group-item])]:mbs-[calc(2*var(--es-uic-control-group-divider-space)-2px)]',
-					],
-					horizontal && [
-						'es:[&>:not([hidden])~:not([hidden])]:before:inset-y-0 es:[&>:not([hidden])~:not([hidden])]:before:inset-s-[calc(-1px-var(--es-uic-control-group-divider-space))] es:[&>:not([hidden])~:not([hidden])]:before:border-s',
-						'es:overridable:[&>:not([hidden])~:not([hidden],[data-control-group-item]:not([hidden])+:is([data-control-group-item],[data-control-group-invisible]),[data-control-group-invisible]:not([hidden])+[data-control-group-item])]:ms-[calc(2*var(--es-uic-control-group-divider-space)-2px)]',
-					],
-				],
-				className,
-			)}
+			className={clsx('es:flex es:gap-3', !horizontal && 'es:flex-col', className)}
 		>
 			{processedChildren}
 		</ComponentToRender>
@@ -284,7 +254,7 @@ const ControlGroupBase = <T extends ElementType = 'div'>(props: ControlGroupProp
 
 	return (
 		<div className={wrapClassName}>
-			<span className='es:mb-4 es:ml-8 es:inline-block es:text-12 es:font-normal es:text-gray-1000'>{label}</span>
+			<div className='es:mb-10 es:text-12 es:font-[450] es:text-gray-1000'>{label}</div>
 			{inner}
 		</div>
 	);
@@ -309,4 +279,33 @@ const ForwardedControlGroup = forwardRef(ControlGroupBase);
 const TypedControlGroup = ForwardedControlGroup as ControlGroupComponent & { displayName?: string };
 
 TypedControlGroup.displayName = 'ControlGroup';
-export const ControlGroup = Object.assign(TypedControlGroup, { Item: ControlGroupItem });
+type ControlGroupSectionProps = ComponentPropsWithoutRef<'div'> & {
+	/** Visible label for the group of full-width controls. */
+	label: ReactNode;
+};
+
+const ControlGroupSection = forwardRef<HTMLDivElement, ControlGroupSectionProps>(({ label, children, className, ...rest }, ref) => {
+	const labelId = useId();
+
+	return (
+		<div
+			role='group'
+			aria-labelledby={labelId}
+			{...rest}
+			ref={ref}
+			data-control-group-section=''
+			className={clsx('es:min-w-0 es:overridable:[[data-control-group-section]:not([hidden])+&]:mt-16', className)}
+		>
+			<div
+				id={labelId}
+				className='es:mb-10 es:text-12 es:font-[450] es:text-color-1200'
+			>
+				{label}
+			</div>
+			<div className='es:flex es:flex-col es:gap-10'>{children}</div>
+		</div>
+	);
+});
+
+ControlGroupSection.displayName = 'ControlGroup.Section';
+export const ControlGroup = Object.assign(TypedControlGroup, { Item: ControlGroupItem, Section: ControlGroupSection });

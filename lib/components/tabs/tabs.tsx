@@ -38,6 +38,8 @@ type TabListProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTabList>, 'chi
 	children?: ReactNode;
 	/** Classes to pass to the tab list. */
 	className?: string;
+	/** Show edge fades when the horizontal tab list overflows. Defaults to true. */
+	showOverflowIndicator?: boolean;
 };
 
 type TabProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTab>, 'className' | 'children' | 'isDisabled'> & {
@@ -88,7 +90,7 @@ const listStyles = {
 	segmented: 'es:gap-4 es:rounded-16 es:bg-gray-200 es:p-4 es:inset-shadow-[0_0_0_1px_light-dark(#0001,#fff1),0_-1px_light-dark(#fff8,#fff2),0_1px_4px_light-dark(#0002,#0005)]',
 	pill: 'es:gap-4',
 	sidebar: 'es:flex-col es:gap-4',
-	iconSidebar: 'es:flex-col es:items-stretch es:gap-12',
+	iconSidebar: 'es:flex-col es:items-stretch es:justify-start es:self-start es:gap-2',
 };
 
 const tabStyles = {
@@ -96,7 +98,7 @@ const tabStyles = {
 	segmented: 'es:gap-6 es:rounded-12 es:px-16 es:py-8',
 	pill: 'es:gap-6 es:rounded-full es:px-16 es:py-8',
 	sidebar: 'es:justify-start es:gap-10 es:rounded-12 es:px-12 es:py-10 es:text-start',
-	iconSidebar: 'es:flex-col es:gap-6 es:rounded-12 es:px-8 es:py-8 es:selected:text-color-1200',
+	iconSidebar: 'es:flex-col es:justify-start es:gap-6 es:rounded-12 es:px-8 es:py-8 es:selected:text-color-1200',
 };
 
 const indicatorStyles = {
@@ -105,7 +107,7 @@ const indicatorStyles = {
 		'es:inset-0 es:rounded-12 es:bg-canvas es:shadow-sm es:inset-shadow-[0_-1px_light-dark(#0001,#0003),0_0_0_1px_light-dark(#0001,#fff1),0_2px_light-dark(#fffc,#fff3),0_-2px_3px_light-dark(#0001,#0003)]',
 	pill: 'es:inset-0 es:rounded-full es:bg-gray-300',
 	sidebar: 'es:inset-0 es:rounded-12 es:bg-gray-200',
-	iconSidebar: 'es:inset-0 es:rounded-full es:bg-color-200',
+	iconSidebar: 'es:inset-0 es:rounded-8 es:bg-color-200',
 };
 
 // Keep foreground layers above the indicator even while it crosses neighboring tabs.
@@ -284,7 +286,7 @@ export const Tabs = Object.assign(BasicTabs, {
  * @see {@link Tabs} for usage example.
  */
 export const TabList = (props: Prettify<TabListProps>) => {
-	const { children, 'aria-label': ariaLabel, className, ...other } = props;
+	const { children, 'aria-label': ariaLabel, className, showOverflowIndicator = true, ...other } = props;
 
 	const { design, align, fullWidth } = useContext(TabDesign);
 
@@ -296,6 +298,7 @@ export const TabList = (props: Prettify<TabListProps>) => {
 					'es:isolate es:flex es:min-w-0',
 					listStyles[design],
 					orientation === 'horizontal' && 'es:overflow-x-auto',
+					orientation === 'horizontal' && showOverflowIndicator && 'es:tab-overflow-indicator',
 					(design === 'basic' || design === 'pill') && stripAlignment[orientation][align],
 					design === 'pill' && (orientation === 'vertical' ? 'es:flex-col es:items-start' : 'es:py-4'),
 					design === 'segmented' && !fullWidth && 'es:w-fit es:max-w-full es:self-start',
@@ -351,7 +354,7 @@ export const Tab = (props: Prettify<TabProps>) => {
 				onFocus?.(event);
 			}}
 			className={clsx(
-				'es:group es:relative es:flex es:min-h-36 es:shrink-0 es:items-center es:justify-center es:text-sm es:font-medium es:text-gray-1100 es:outline-none es:hover:text-gray-1600',
+				'es:group es:relative es:flex es:min-h-36 es:shrink-0 es:items-center es:justify-center es:text-sm es:font-normal es:text-gray-1100 es:outline-none es:hover:text-gray-1600',
 				cursorClass,
 				'es:focus-visible:after:pointer-events-none es:focus-visible:after:absolute es:focus-visible:after:inset-0 es:focus-visible:after:z-20 es:focus-visible:after:rounded-[inherit] es:focus-visible:after:outline-2 es:focus-visible:after:-outline-offset-2 es:focus-visible:after:outline-color-1000',
 				tabStyles[design],
@@ -363,9 +366,9 @@ export const Tab = (props: Prettify<TabProps>) => {
 		>
 			{!iconSidebar && <TabIndicator design={design} />}
 			{iconSidebar && (
-				<span className='es:relative es:grid es:h-44 es:w-64 es:place-items-center'>
+				<span className='es:relative es:grid es:h-32 es:w-36 es:place-items-center'>
 					<TabIndicator design={design} />
-					<span className={clsx(tabForeground, 'es:icon:size-18')}>{icon}</span>
+					<span className={clsx(tabForeground, 'es:icon:size-20')}>{icon}</span>
 				</span>
 			)}
 			{!iconSidebar && icon && <span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' ? 'es:icon:size-20' : 'es:icon:size-18')}>{icon}</span>}

@@ -5,6 +5,20 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Lowered tab label font weight from 500 to 400 across all variants.
+
+- Top-aligned icon sidebar tabs with 2px gaps and gave their 20px icons smaller rounded-rectangle backplates.
+
+- Added optional CSS-only overflow fades to horizontal tab lists, enabled by default.
+
+- Made `IntroCard` more compact and removed its drop shadow. It now uses a subtly accent-tinted background and inset border, and uses the large `EmptyState` text sizes with a lighter 450-weight title and its own text colors.
+
+- Removed top padding from panels that are direct children of a tab panel.
+
+- Centered the checkbox indicator in a 32 × 32px container without changing the indicator size.
+
+- Added `ControlGroup.Section` for grouping full-width controls under an accent-colored section label, with extra spacing between adjacent sections.
+
 - SmartImage now exposes a versioned worker manifest and a dedicated worker factory module for integrations that host the worker themselves. Default Vite worker behavior is unchanged.
 
 - Fixed the Gutenberg sidebar width and toolbar button minimum width for the 1px spacing scale. The 320px sidebar override now applies to both the sidebar wrapper and the editor sidebar, without the legacy WordPress 6.x selectors.
@@ -32,7 +46,7 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 - Removed `size='small'` from `Button`, `Button.Glass`, and `ToggleButton`. Omit `size` to use the 32px default; `large` remains 40px.
 
-- `ControlGroup.Item` uses a single `variant` prop: `invisible` (default), `outline`, `secondary`, `primary`, `raised`, or `solid`. An invisible item is an unstyled wrapper and supports `hidden`. Dividers can appear between invisible items, but not between invisible and surfaced items. In a vertical group, an invisible item immediately before a surfaced item gets matching bottom padding. `secondary` and `primary` use flat fills with subtle inset borders. `raised` and `solid` use the switch’s three crisp inset layers on soft and strong accent fills, respectively. The solid fill softly darkens toward the bottom. Replace `accent` with `variant='primary'`, remove `elevated`, and remove the old `primary` flag. Use `variant='secondary'` to keep the previous default surface. If you still need pill corners, apply `es:rounded-full!` through `className`.
+- `ControlGroup.Item` now defaults to a softer `secondary` surface; `outline`, `primary`, `raised`, and `solid` remain available. Replace `accent` with `variant='primary'` and remove `elevated` and the old `primary` flag. Migrate v8 groups to `ControlGroup.Section`, remove item wrappers and `dividers`, and pass `hidden` to controls that support it or render them conditionally. Group titles now match section title typography with muted text.
 
 - The `es:rounded-*` scale now uses [numeric corner-radius tokens](./README.md#corner-radius) instead of named sizes such as `sm`, `md`, and `xl`.
 

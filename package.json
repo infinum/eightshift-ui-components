@@ -1,6 +1,6 @@
 {
 	"name": "@eightshift/ui-components",
-	"version": "9.0.0-beta.3",
+	"version": "9.0.0-beta.4",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",

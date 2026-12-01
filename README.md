@@ -17,6 +17,7 @@ The preview loads its component styles through [`src/preview.css`](./src/preview
 
 ## Component documentation
 
+- [ControlGroup](./docs/components/control-group.md) — surfaced groups and full-width settings sections.
 - [Disclosure](./docs/components/disclosure.md) — standalone panels, grouping, and migration from `Expandable`.
 - [Draggable](./docs/components/draggable.md) — sortable custom layouts and wrapper-free items.
 - [FilePickerShell](./docs/components/file-picker-shell.md) — file and image previews.

@@ -3,6 +3,7 @@ import {
 	AnimatedVisibility,
 	BaseControl,
 	Button,
+	Checkbox,
 	ColumnConfigSlider,
 	ControlGroup,
 	Disclosure,
@@ -38,6 +39,7 @@ import {
 	options,
 	previewResponsive,
 	responsive,
+	search,
 	textAlignLeft,
 	verticalSpacing,
 } from '../lib/icons';
@@ -111,6 +113,14 @@ function ContainerFieldsExample({ layout, label, showDetails }: { layout: 'stack
 
 function StackExample() {
 	const [wrap, setWrap] = useState(true);
+	const [postType, setPostType] = useState<string | null>('case-study');
+	const [excludedPost, setExcludedPost] = useState<string | null>(null);
+	const [pageSize, setPageSize] = useState(6);
+	const [pagination, setPagination] = useState<string | null>('load-more');
+	const [showSector, setShowSector] = useState(true);
+	const [showRegion, setShowRegion] = useState(false);
+	const [linkLabel, setLinkLabel] = useState('');
+	const [emptyMessage, setEmptyMessage] = useState('No matching posts.');
 	const [category, setCategory] = useState('All events');
 	const [showFieldDetails, setShowFieldDetails] = useState(false);
 	return (
@@ -120,17 +130,98 @@ function StackExample() {
 				checked={wrap}
 				onChange={setWrap}
 			/>
-			<ControlGroup
-				label='Control group item variants'
-				dividers
-			>
-				<ControlGroup.Item>Invisible (default)</ControlGroup.Item>
+			<ControlGroup label='Control group item variants'>
 				<ControlGroup.Item variant='outline'>Outline</ControlGroup.Item>
-				<ControlGroup.Item variant='secondary'>Secondary</ControlGroup.Item>
+				<ControlGroup.Item>Secondary (default)</ControlGroup.Item>
 				<ControlGroup.Item variant='primary'>Primary</ControlGroup.Item>
 				<ControlGroup.Item variant='raised'>Raised</ControlGroup.Item>
 				<ControlGroup.Item variant='solid'>Solid</ControlGroup.Item>
 			</ControlGroup>
+			<Panel>
+				<ControlGroup.Section label='Source'>
+					<OptionPicker.Select
+						label='Post type'
+						icon={group}
+						inline
+						simpleValue
+						value={postType}
+						onChange={(next) => setPostType(isString(next) ? next : null)}
+						options={[
+							{ value: 'case-study', label: 'Case study' },
+							{ value: 'article', label: 'Article' },
+						]}
+					/>
+					<OptionPicker.Select
+						label='Exclude'
+						icon={dropdownClose}
+						subtitle='Not shown in the editor preview'
+						simpleValue
+						value={excludedPost}
+						onChange={(next) => setExcludedPost(isString(next) ? next : null)}
+						options={[
+							{ value: 'launch', label: 'Product launch' },
+							{ value: 'redesign', label: 'Site redesign' },
+						]}
+					/>
+				</ControlGroup.Section>
+				<ControlGroup.Section label='Display'>
+					<Input.Number
+						label='Items per page'
+						icon={listUnordered}
+						inline
+						value={pageSize}
+						onChange={setPageSize}
+						min={1}
+						max={24}
+					/>
+					<OptionPicker.Select
+						label='Further content'
+						icon={layoutAlt}
+						inline
+						simpleValue
+						value={pagination}
+						onChange={(next) => setPagination(isString(next) ? next : null)}
+						options={[
+							{ value: 'load-more', label: 'Load more' },
+							{ value: 'pages', label: 'Page numbers' },
+						]}
+					/>
+					<Toggle
+						label='Wrap filters'
+						icon={responsive}
+						checked={wrap}
+						onChange={setWrap}
+					/>
+				</ControlGroup.Section>
+				<ControlGroup.Section label='Taxonomy filters'>
+					<Checkbox
+						label='Sector'
+						icon={options}
+						checked={showSector}
+						onChange={setShowSector}
+					/>
+					<Checkbox
+						label='Region'
+						icon={previewResponsive}
+						checked={showRegion}
+						onChange={setShowRegion}
+					/>
+				</ControlGroup.Section>
+				<ControlGroup.Section label='Dynamic content'>
+					<Input.Text
+						label='Learn more button label'
+						icon={fieldLabel}
+						value={linkLabel}
+						onChange={setLinkLabel}
+					/>
+					<Input.Text
+						label='Empty results message'
+						icon={textAlignLeft}
+						value={emptyMessage}
+						onChange={setEmptyMessage}
+					/>
+				</ControlGroup.Section>
+			</Panel>
 			<Toggle
 				label='Show field icons and subtitles'
 				checked={showFieldDetails}
@@ -475,6 +566,7 @@ function SettingsExample() {
 				<TabPanel>
 					<IntroCard
 						title='Search visibility'
+						icon={search}
 						subtitle='Choose whether search engines should index the journal.'
 					/>
 					<ControlGroup label='Indexing'>

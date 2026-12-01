@@ -8,7 +8,7 @@ Use `Tabs` for basic underline tabs, or choose a named variant. Only `Tabs.Pill`
 | `Tabs.Segmented` | Horizontal | Raised, softly shaded segment in a recessed strip |
 | `Tabs.Pill` | Horizontal by default; set `orientation='vertical'` for vertical pills | Rounded highlight behind the label |
 | `Tabs.Sidebar` | Vertical | Subtle row highlight; supports a subtitle |
-| `Tabs.IconSidebar` | Vertical | Accent backplate behind the icon, above the label |
+| `Tabs.IconSidebar` | Vertical | Top-aligned tabs with 2px gaps and 20 × 20px icons in compact rounded-rectangle backplates above the labels |
 
 All layouts animate the selected indicator and respect reduced motion. Keyboard focus is drawn inside the tab, above the selection indicator, so it stays visible at the edges of a horizontally scrolling tab strip. Tabs can have text and an optional icon. Basic tabs use 20×20px icons; all named variants use 18×18px icons. Supply an icon for `iconSidebar` to get the backplate treatment shown in the demo.
 
@@ -37,3 +37,7 @@ All layouts use `es:overridable:gap-16` between the strip and the active panel. 
 Remove `type`, `vertical`, and `flat`. Replace `basic`, `underline`, and `underlineSecondary` with `<Tabs>`. Use `<Tabs.Segmented>`, `<Tabs.Sidebar>`, or `<Tabs.IconSidebar>` for the corresponding designs. Replace `pill` with `<Tabs.Pill>` and `pillVertical` (or `pill` with `vertical`) with `<Tabs.Pill orientation='vertical'>`. For `pillCompact`, `bubble`, or `chips`, choose the closest named variant.
 
 The `Tabs` / `TabList` / `Tab` / `TabPanel` composition and selection props are unchanged. Panels still match tabs in order.
+
+A `Panel` rendered directly inside a `TabPanel` omits its top padding. Nested panels keep their normal padding.
+
+Horizontal tab lists show subtle edge fades when more tabs can be scrolled into view. Pass `showOverflowIndicator={false}` to `TabList` to opt out. Browsers without CSS scroll-driven animations keep normal scrolling without the fades.

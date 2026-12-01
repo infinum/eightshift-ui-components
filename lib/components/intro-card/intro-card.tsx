@@ -35,23 +35,15 @@ export const IntroCard = ({ icon, title, subtitle, className, iconClassName, lev
 	}
 
 	return (
-		<div
-			className={clsx(
-				'es:relative es:overflow-clip',
-				'es:max-w-lg es:rounded-16 es:px-24 es:py-20',
-				'es:bg-gray-200 es:inset-ring es:inset-ring-gray-1000/5',
-				'es:shadow-xs es:shadow-black/5',
-				className,
-			)}
-		>
+		<div className={clsx('es:relative es:overflow-clip', 'es:max-w-lg es:rounded-12 es:p-16', 'es:bg-color-900/5 es:inset-ring es:inset-ring-color-900/15', className)}>
 			<Heading
-				className='es:my-0! es:text-3xl es:font-normal es:text-color-1400'
+				className='es:my-0! es:text-base es:font-[450] es:text-balance es:text-color-1400'
 				level={level}
 			>
 				{title}
 			</Heading>
 
-			{subtitle && <p className='es:my-0! es:mt-3 es:text-13 es:font-normal es:text-gray-900 es:font-roundness-0'>{subtitle}</p>}
+			{subtitle && <p className='es:mt-4! es:mb-0! es:text-xs es:font-normal es:text-balance es:text-gray-900'>{subtitle}</p>}
 
 			{icon && cloneElement(icon, { className: clsx('es:absolute es:-top-8 es:right-10 es:size-72 es:rotate-12 es:text-gray-900/10', iconClassName) })}
 		</div>
