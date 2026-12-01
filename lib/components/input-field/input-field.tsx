@@ -7,6 +7,7 @@ import { BaseControl, type BaseControlProps } from '../base-control/base-control
 import type { Prettify } from '../../utilities/types';
 
 import { InputClearButton } from './input-clear-button';
+import { UrlOriginPreview } from './url-origin-preview';
 import { fieldSizes } from './styles';
 
 const inputClass = cva(['es:field-surface', 'es:focus-highlight', 'es:m-0 es:w-fill'], {
@@ -55,7 +56,13 @@ type CommonInputProps = SharedFieldProps &
 		children?: ReactNode;
 	};
 
-type TextInputProps = CommonInputProps & Omit<InputElementProps, 'size'> & { type?: Exclude<InputType, 'multiline' | 'search'> };
+type TextInputProps = {
+	/** Dim the current origin when a URL field is unfocused. Defaults to true. */
+	fadeCurrentOrigin?: boolean;
+	/** Hide the matching origin until hover or focus. Defaults to the inline layout setting. */
+	hideCurrentOrigin?: boolean;
+} & CommonInputProps &
+	Omit<InputElementProps, 'size'> & { type?: Exclude<InputType, 'multiline' | 'search'> };
 type SearchInputProps = Omit<TextInputProps, 'type'>;
 type TextAreaInputProps = CommonInputProps & TextAreaElementProps;
 
@@ -146,7 +153,7 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 };
 
 const SingleLineInput = (props: SingleLineProps) => {
-	const { type = 'text', onKeyUp, ...rest } = props;
+	const { type = 'text', onKeyUp, fadeCurrentOrigin = true, hideCurrentOrigin = props.inline ?? false, ...rest } = props;
 	const inputRef = useRef<HTMLInputElement>(null);
 	const canClear = type === 'search' && !props.disabled && !props.readOnly && Boolean(props.value && props.onChange);
 	const clear = () => props.onChange?.('');
@@ -168,6 +175,19 @@ const SingleLineInput = (props: SingleLineProps) => {
 				}}
 			/>
 		);
+
+		if (type === 'url' && fadeCurrentOrigin) {
+			return (
+				<UrlOriginPreview
+					value={props.value ?? ''}
+					enabled
+					hideOrigin={hideCurrentOrigin}
+					className={className}
+				>
+					{input}
+				</UrlOriginPreview>
+			);
+		}
 
 		if (type !== 'search') {
 			return input;

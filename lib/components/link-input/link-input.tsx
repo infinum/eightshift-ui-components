@@ -16,6 +16,7 @@ import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
 import { OptionCheckmark } from '../option-checkmark';
 import type { Prettify } from '../../utilities/types';
+import { UrlOriginPreview } from '../input-field/url-origin-preview';
 import { fieldSizes } from '../input-field/styles';
 
 type InputSize = 'small' | 'medium' | 'default' | 'large';
@@ -34,6 +35,10 @@ type LinkSuggestionItem = {
 };
 
 type LinkInputProps = {
+	/** Dim the current origin when unfocused. Defaults to true. */
+	fadeCurrentOrigin?: boolean;
+	/** Hide the matching origin until hover or focus. Defaults to the inline layout setting. */
+	hideCurrentOrigin?: boolean;
 	/** The current URL. Defaults to `''`. */
 	url?: string;
 	/** Function to run when the URL changes. */
@@ -145,6 +150,8 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 		size = 'default',
 		hidden,
 		animateHeight = true,
+		fadeCurrentOrigin = true,
+		hideCurrentOrigin = inline ?? false,
 	} = props;
 
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -185,6 +192,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 		clearIcon = <Spinner className='es:spinner-3! es:size-16!' />;
 	}
 
+	const urlClassName = clsx(inputClass({ disabled, size, inline, hasValue: canClear }), className);
 	const noResults = shouldShowSuggestions && !suggestionList.isLoading && suggestionList.items.length === 0;
 
 	return (
@@ -211,11 +219,18 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 				help={help}
 			>
 				<Group className='es:group es:relative'>
-					<Input
-						ref={inputRef}
-						placeholder={placeholder}
-						className={clsx(inputClass({ disabled, size, inline, hasValue: canClear }), className)}
-					/>
+					<UrlOriginPreview
+						value={url}
+						enabled={fadeCurrentOrigin}
+						hideOrigin={hideCurrentOrigin}
+						className={urlClassName}
+					>
+						<Input
+							ref={inputRef}
+							placeholder={placeholder}
+							className={urlClassName}
+						/>
+					</UrlOriginPreview>
 
 					{canClear && (
 						<InputClearButton

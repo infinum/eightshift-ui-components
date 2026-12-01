@@ -19,6 +19,8 @@ Input fields share the `es:field-surface` utility for their inset shading and th
 
 Filled, editable search and link inputs show a clear button that returns focus to the input after clearing.
 
+`Input.Link` and `Input.Text type='url'` dim a matching current origin by 30% while unfocused. Pass `fadeCurrentOrigin={false}` to opt out. Inline URL fields hide a matching origin until hover or focus. An accent-colored horizontal ellipsis (`⋯`) marks the hidden origin. On hover, the origin animates into view at 70% opacity; on focus it appears at full opacity. Set `hideCurrentOrigin={true}` to enable this in stacked fields, or `hideCurrentOrigin={false}` to keep the fade in inline fields. `fadeCurrentOrigin={false}` disables both treatments. Editing and the underlying value are unchanged. In the demo’s Component Lab, see **URL inputs · Current-origin display** to compare hidden, dimmed, and unstyled origins in both layouts.
+
 Selected `Input.Link` suggestions use the same checkmark as menu items. The suggestions popover animates height changes with a short spring by default. Pass `animateHeight={false}` to turn it off. Reduced-motion preferences are respected.
 
 ## Date and time

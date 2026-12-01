@@ -5,6 +5,10 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Dimmed the current origin in unfocused URL fields, with a `fadeCurrentOrigin` opt-out. Inline URL fields hide the matching origin until hover or focus, with an accent-colored horizontal ellipsis (`⋯`) at rest and an animated fade on hover; use `hideCurrentOrigin` to override that behavior.
+
+- Made `OptionPicker.Buttons` use the secondary ToggleButton style by default.
+
 - Increased the Select dropdown maximum height from 260px to 276px.
 
 - Matched Select group headings to `ControlGroup.Section` typography and accent color, with 8px of leading padding.

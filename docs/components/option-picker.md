@@ -1,5 +1,7 @@
 # OptionPicker
 
+`OptionPicker.Buttons` uses the secondary ToggleButton style by default. Override it with `itemProps.type`.
+
 Use `OptionPicker` to choose one or more options. Use `Buttons`, `Radios`, or `Menu` for a single choice, or pick a dropdown variant:
 
 | Choices | Local options | Remote options |

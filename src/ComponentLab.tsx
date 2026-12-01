@@ -11,6 +11,53 @@ const buttonTypes = ['primary', 'secondary', 'ghost', 'outline'] as const satisf
 
 const buttonSizes = ['default', 'large'] as const;
 
+function UrlOriginLab() {
+	const [textUrl, setTextUrl] = useState(() => `${window.location.origin}/docs/getting-started`);
+	const [linkUrl, setLinkUrl] = useState(() => `${window.location.origin}/docs/components?view=all#inputs`);
+	const [inline, setInline] = useState(true);
+	const [hideWhenStacked, setHideWhenStacked] = useState(false);
+	const [fadeCurrentOrigin, setFadeCurrentOrigin] = useState(true);
+
+	return (
+		<>
+			<p>Hover an inline field to see the origin animate in at reduced opacity, or focus it to see the full URL. In stacked mode, the origin is dimmed unless hiding is enabled.</p>
+			<Toggle
+				label='Inline layout'
+				checked={inline}
+				onChange={setInline}
+			/>
+			<Toggle
+				label='Hide origin in stacked layout'
+				checked={hideWhenStacked}
+				onChange={setHideWhenStacked}
+				disabled={inline || !fadeCurrentOrigin}
+			/>
+			<Toggle
+				label='Enable origin styling'
+				checked={fadeCurrentOrigin}
+				onChange={setFadeCurrentOrigin}
+			/>
+			<Input.Text
+				type='url'
+				label='Plain URL'
+				value={textUrl}
+				onChange={setTextUrl}
+				fadeCurrentOrigin={fadeCurrentOrigin}
+				inline={inline}
+				hideCurrentOrigin={inline || hideWhenStacked}
+			/>
+			<Input.Link
+				label='Link URL'
+				url={linkUrl}
+				onChange={({ url }) => setLinkUrl(url ?? '')}
+				fadeCurrentOrigin={fadeCurrentOrigin}
+				inline={inline}
+				hideCurrentOrigin={inline || hideWhenStacked}
+			/>
+		</>
+	);
+}
+
 function ButtonMatrix() {
 	return (
 		<>
@@ -411,6 +458,7 @@ const matrices = new Map<string, LabEntry[]>([
 	['button-options', [{ id: 'picker-actions', title: 'OptionPicker.Buttons · Actions and split layout', content: <PickerActionsLab /> }]],
 	['select', [{ id: 'local-select-states', title: 'OptionPicker.Select & MultiSelect · Disabled and empty', content: <LocalSelectStatesLab /> }]],
 	['async-select', [{ id: 'async-select-states', title: 'OptionPicker.SelectAsync & MultiSelectAsync · Loading and no results', content: <AsyncSelectStatesLab /> }]],
+	['link-input', [{ id: 'url-origin-fade', title: 'URL inputs · Current-origin display', content: <UrlOriginLab /> }]],
 	['notice', [{ id: 'notice', title: 'Notice', content: <NoticeMatrix /> }]],
 	['file-picker-shell', [{ id: 'file-picker-shell', title: 'FilePickerShell', content: <FilePickerShellLabExample /> }]],
 	['smart-img', [{ id: 'smart-img', title: 'SmartImage', content: <SmartImageLabExample /> }]],

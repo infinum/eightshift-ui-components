@@ -76,6 +76,7 @@ export const Buttons = ({
 					}) => (
 						<ToggleButton
 							key={getOptionKey(optionValue)}
+							type='secondary'
 							selected={optionValue === value}
 							onChange={() => onChange(optionValue)}
 							disabled={optionDisabled || disabled}
