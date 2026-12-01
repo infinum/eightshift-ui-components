@@ -7,6 +7,6 @@
 .editor-header__center,
 .editor-header__settings {
 	.components-button {
-		@apply es:min-h-36! es:min-w-9!;
+		@apply es:min-h-36! es:min-w-36!;
 	}
 }
