@@ -15,12 +15,19 @@ import {
 	SelectValue,
 	type SelectProps as ReactAriaSelectProps,
 } from 'react-aria-components';
-import { cloneElement, useMemo, useRef, type CSSProperties, type JSX, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, useMemo, useRef, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { useAsyncList } from 'react-stately';
-import { loadAsyncSelectOptions } from './async-select-loader';
+import {
+	getRawItemValue,
+	loadAsyncSelectOptions,
+	mapAsyncSelectOptions,
+	type AsyncFetchedData,
+	type AsyncSelectOption as AsyncMultiSelectOption,
+	type IconValue,
+	type RawAsyncItem,
+} from './async-select-loader';
 
 import { Icon, Spinner, dropdownCaret } from '../../icons/internal';
-import { unescapeHTML } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
 import { SearchFieldClearButton } from '../input-field/input-clear-button';
 import { ResizingPopover } from '../popover/resizing-popover';
@@ -31,40 +38,11 @@ import { getGroupedOptions, getOptionKey, isPrimitive, isStringValue, MultiSelec
 import { asyncSelectLoadingClass, searchableSelectListClass, selectButtonClass, selectControlClass, selectPopoverClass, selectSearchClass } from './styles';
 import type { Prettify } from '../../utilities/types';
 
-type IconValue = string | JSX.Element | null;
 type SelectSize = 'small' | 'medium' | 'default' | 'large';
-
-interface RawAsyncItem {
-	toString(): string;
-}
-
-type AsyncFetchedData = RawAsyncItem[] | { jokes?: RawAsyncItem[] };
-type RawItemValue = string | number | boolean | bigint | symbol | null | undefined | object;
-
-type AsyncMultiSelectOption = {
-	label: string;
-	value: Primitive;
-	metadata?: RawAsyncItem | null;
-	meta?: RawAsyncItem | null;
-	subtitle?: string;
-	icon?: IconValue;
-	className?: string;
-};
 
 type AsyncMultiSelectValue = AsyncMultiSelectOption[] | Primitive[] | '' | null;
 
 type GroupValueMapping = object;
-
-const getRawItemValue = (item: RawAsyncItem, key: string): RawItemValue => {
-	// SAFETY: RawItemValue covers every JavaScript property value exposed by fetched items.
-	const entries = Object.entries(item) as Array<[string, RawItemValue]>;
-
-	return entries.find(([entryKey]) => entryKey === key)?.[1];
-};
-
-const setRawItemValue = <Value,>(item: RawAsyncItem, key: string, value: Value): void => {
-	Object.defineProperty(item, key, { configurable: true, enumerable: true, value, writable: true });
-};
 
 const isNumberValue = <T,>(value: T): value is T & number => Object.prototype.toString.call(value) === '[object Number]';
 
@@ -286,38 +264,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 			const loadedData = (await loadAsyncSelectOptions({ fetchFunction, fetchUrl, fetchConfig }, filterText, signal)) ?? [];
 
 			const processedItems = processLoadedOptions(getData(loadedData));
-			const output = processedItems.map((item, index) => {
-				const id = getValue(item) ?? String(index);
-				const optionLabel = unescapeHTML(getLabel(item) ?? '') ?? '';
-				const entry: AsyncMultiSelectOption = {
-					...item,
-					label: optionLabel,
-					value: id,
-				};
-
-				if (getMeta) {
-					const metadata = getMeta(item) ?? null;
-
-					entry.metadata = metadata;
-					entry.meta = metadata;
-				}
-
-				if (getSubtitle) {
-					const optionSubtitle = unescapeHTML(getSubtitle(item) ?? '') ?? '';
-
-					entry.subtitle = optionSubtitle || undefined;
-				}
-
-				if (getIcon) {
-					entry.icon = getIcon(item);
-				}
-
-				if (getGroup) {
-					setRawItemValue(entry, groupKey ?? '_group', getGroup(item));
-				}
-
-				return entry;
-			});
+			const output = mapAsyncSelectOptions(processedItems, { getValue, getLabel, getMeta, getSubtitle, getIcon, getGroup, groupKey });
 
 			if ((filterText ?? '').length > 0) {
 				return {
