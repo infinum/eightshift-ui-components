@@ -11,7 +11,7 @@ export const menuItemCheck = (
 		<path
 			d='m3 8 3.2 3.2L13 4.5'
 			stroke='currentColor'
-			strokeWidth='2'
+			strokeWidth='1.25'
 			strokeLinecap='round'
 			strokeLinejoin='round'
 			fill='none'

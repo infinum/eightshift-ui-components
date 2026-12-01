@@ -19,7 +19,7 @@ Input fields share the `es:field-surface` utility for their inset shading and th
 
 Filled, editable search and link inputs show a clear button that returns focus to the input after clearing.
 
-The `Input.Link` suggestions popover animates height changes with a short spring by default. Pass `animateHeight={false}` to turn it off. Reduced-motion preferences are respected.
+Selected `Input.Link` suggestions use the same checkmark as menu items. The suggestions popover animates height changes with a short spring by default. Pass `animateHeight={false}` to turn it off. Reduced-motion preferences are respected.
 
 ## Migrating
 

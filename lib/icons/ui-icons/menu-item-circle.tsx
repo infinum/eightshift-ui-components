@@ -11,7 +11,7 @@ export const menuItemCircle = (
 		<circle
 			cx='10'
 			cy='10'
-			r='5'
+			r='4'
 			fill='currentColor'
 		/>
 	</svg>

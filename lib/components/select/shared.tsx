@@ -5,7 +5,8 @@ import { Button, ListBoxItem, SelectStateContext } from 'react-aria-components';
 
 import { Icon, reorder } from '../../icons/internal';
 import { Tooltip } from '../tooltip/tooltip';
-import { menuItemCheck, clear } from '../../icons/ui-icons';
+import { clear } from '../../icons/ui-icons';
+import { OptionCheckmark } from '../option-checkmark';
 import { inputActionButtonClass } from '../input-field/input-clear-button';
 import type { Prettify } from '../../utilities/types';
 
@@ -118,14 +119,7 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 
 				{props.children}
 
-				{props.selectIndicator && (
-					<span
-						aria-hidden='true'
-						className='es:ms-auto es:grid es:size-16 es:shrink-0 es:place-items-center es:icon:size-14!'
-					>
-						{isSelected && menuItemCheck}
-					</span>
-				)}
+				{props.selectIndicator && <OptionCheckmark selected={isSelected} />}
 
 				{props.extraAfter}
 			</>
