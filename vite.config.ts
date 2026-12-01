@@ -27,7 +27,33 @@ const buildInputs: Array<[string, string]> = [
 export default defineConfig((): UserConfig => {
 	return {
 		base: './',
-		plugins: [react(), libInjectCss(), tailwindcss(), tw4Prefixer(), tw4PrefixerBuild(), externalizeFontsourceFonts()],
+		plugins: [
+			react(),
+			libInjectCss(),
+			tailwindcss(),
+			tw4Prefixer(),
+			tw4PrefixerBuild(),
+			externalizeFontsourceFonts(),
+			{
+				name: 'smart-image-worker-manifest',
+				apply: 'build',
+				generateBundle: {
+					order: 'post',
+					handler(_options, bundle) {
+						const workers = Object.keys(bundle).filter((file) => /^assets\/image-analysis-worker-[\w-]+\.js$/.test(file));
+						if (workers.length !== 1) {
+							this.error(`Expected one SmartImage worker asset, found ${workers.length}.`);
+						}
+
+						this.emitFile({
+							type: 'asset',
+							fileName: 'smart-image-worker-manifest.json',
+							source: JSON.stringify({ version: 1, worker: `./${workers[0]}` }) + '\n',
+						});
+					},
+				},
+			},
+		],
 		build: {
 			copyPublicDir: true,
 			lib: {

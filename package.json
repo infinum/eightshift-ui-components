@@ -1,6 +1,6 @@
 {
 	"name": "@eightshift/ui-components",
-	"version": "9.0.0-beta.2",
+	"version": "9.0.0-beta.3",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -45,6 +45,7 @@
 		"./dist/assets/wp-overrides/replace-fonts.css": "./dist/assets/wp-overrides/replace-fonts.css",
 		"./dist/assets/wp-overrides/allow-full-width-blocks.css": "./dist/assets/wp-overrides/allow-full-width-blocks.css",
 		"./dist/assets/fonts-manifest.json": "./dist/assets/fonts-manifest.json",
+		"./smart-image-worker-manifest": "./dist/smart-image-worker-manifest.json",
 		"./fonts-manifest": "./dist/assets/fonts-manifest.json",
 		"./font-allo": "./dist/assets/font-allo.css",
 		"./font-dm-mono": "./dist/assets/font-dm-mono.css",

@@ -6,6 +6,8 @@ import { cyrb64Hash } from '../../utilities/hash';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import type { Prettify } from '../../utilities/types';
 
+import { createImageAnalysisWorker } from './create-image-analysis-worker';
+
 type AnalysisSource = 'worker' | 'cache' | 'analysisData';
 
 type ImageAnalysisSettings = {
@@ -199,7 +201,7 @@ const SmartImage = (props: Prettify<SmartImageProps>) => {
 	const lastAnalysisNotificationKeyRef = useRef<string | null>(null);
 
 	useEffect(() => {
-		workerRef.current = new Worker(new URL('./image-analysis-worker.ts', import.meta.url), { type: 'module' });
+		workerRef.current = createImageAnalysisWorker();
 
 		return () => {
 			workerRef.current?.terminate();

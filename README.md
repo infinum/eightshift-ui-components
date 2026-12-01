@@ -102,6 +102,12 @@ Allo uses full roundness (`ROND` 100) by default. Use `es:font-roundness-0` to o
 
 For hosts managing shared DM Mono assets, `fonts-manifest` exports `{ version: 1, fonts: [{ hash, file }], css }`. Each hash is a lowercase SHA-256 of the font bytes. Each file path is relative to `dist/assets/`, and the CSS uses matching `./fonts/<filename>` URLs. Validate the manifest, publish the font files at shared URLs, rewrite the URLs in the CSS, and load that CSS once instead of importing `font-dm-mono`. Allo is separate from this manifest.
 
+### SmartImage worker hosting
+
+SmartImage uses Vite’s default worker handling without any consumer configuration. Integrations that host the worker themselves can resolve `@eightshift/ui-components/smart-image-worker-manifest` to `dist/smart-image-worker-manifest.json`. The JSON has the shape `{ "version": 1, "worker": "./assets/image-analysis-worker-HASH.js" }`. Resolve `worker` relative to the manifest file and publish that asset from the same package build.
+
+To use the hosted URL, intercept the built module `dist/components/smart-image/create-image-analysis-worker.js` and replace its named `createImageAnalysisWorker()` export with a factory returning `new Worker(hostedUrl, { type: "module" })`. SmartImage imports this module directly; integrations do not need to parse minified JavaScript.
+
 ## Who do I talk to?
 
 If you have any questions or problems, please [open an issue](https://github.com/infinum/eightshift-ui-components/issues) on GitHub and we will do our best to give you a timely answer.

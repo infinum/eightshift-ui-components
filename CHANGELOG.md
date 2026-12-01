@@ -5,6 +5,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- SmartImage now exposes a versioned worker manifest and a dedicated worker factory module for integrations that host the worker themselves. Default Vite worker behavior is unchanged.
+
 - Fixed the Gutenberg sidebar width and toolbar button minimum width for the 1px spacing scale. The 320px sidebar override now applies to both the sidebar wrapper and the editor sidebar, without the legacy WordPress 6.x selectors.
 
 - Color tokens now follow the system color scheme. Use `es-uic-light` or `es-uic-dark` to force a mode, or `es-uic-theme-custom` to generate a tint from one color. All tint presets remain available, with per-preset chroma for softer accents. The `color-*` and `gray-*` scales use all 16 React Aria shade stops.
