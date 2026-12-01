@@ -8,20 +8,17 @@ export const checkSquare = (
 		height='20'
 		fill='none'
 	>
-		<rect
-			x='1'
-			y='1'
-			width='18'
-			height='18'
-			rx='3'
+		<path
+			d='M4.5 18.5h11a3 3 0 0 0 3-3v-11a3 3 0 0 0-3-3h-11a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3Z'
 			stroke='currentColor'
 			fill='none'
 		/>
+
 		<path
-			d='M5 10.667 8.333 14 15 6'
-			stroke='currentColor'
+			d='m4.75 10.425 3.36 3.36 7.14-7.035'
 			strokeLinecap='round'
 			strokeLinejoin='round'
+			stroke='currentColor'
 			fill='none'
 		/>
 	</svg>
