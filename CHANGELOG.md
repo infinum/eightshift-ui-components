@@ -5,6 +5,12 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [Unreleased]
 
+- Increased the Select dropdown maximum height from 260px to 276px.
+
+- Matched Select group headings to `ControlGroup.Section` typography and accent color, with 8px of leading padding.
+
+- Moved Select clear actions into the dropdown footer with a clear icon and neutral colors, and improved trigger layout for long selected labels.
+
 - Lowered tab label font weight from 500 to 400 across all variants.
 
 - Top-aligned icon sidebar tabs with 2px gaps and gave their 20px icons smaller rounded-rectangle backplates.

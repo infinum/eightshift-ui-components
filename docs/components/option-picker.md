@@ -7,7 +7,11 @@ Use `OptionPicker` to choose one or more options. Use `Buttons`, `Radios`, or `M
 | One | `OptionPicker.Select` | `OptionPicker.SelectAsync` |
 | Multiple | `OptionPicker.MultiSelect` | `OptionPicker.MultiSelectAsync` |
 
-Like `Input.Link`, all four Select dropdowns match their trigger width within a 288–320px range and show a compact `primary` EmptyState when there are no results. While open, the dropdown animates height changes with a short spring unless `animateHeight={false}` or reduced motion is enabled. Async dropdowns reserve the same height for the loading spinner and the compact no-results message. Searchable dropdowns focus the search field when opened. Selected options use the same 18px checkmark as Menu items.
+Grouped Select dropdowns use the same accent-colored, 450-weight titles as `ControlGroup.Section`, with 8px of leading padding.
+
+When `clearable` is enabled, clear the selection from the bottom of the dropdown: **Clear value** for single selects and **Clear all** for multi-selects. Both actions use a clear icon and neutral colors, with space above the footer divider. Long selected labels truncate in the trigger without covering the caret.
+
+Like `Input.Link`, all four Select dropdowns match their trigger width within a 288–320px range and show a compact `primary` EmptyState when there are no results. Dropdowns have a maximum height of 276px. While open, the dropdown animates height changes with a short spring unless `animateHeight={false}` or reduced motion is enabled. Async dropdowns reserve the same height for the loading spinner and the compact no-results message. Searchable dropdowns focus the search field when opened. Selected options use the same 18px checkmark as Menu items.
 
 Multi-select triggers show comma-separated labels for up to three selections, then show only the count (for example, `4 items`). When two or more items are selected, use **Reorder** to open **Selected items**. Drag a row by its always-visible handle, or hover over the row or focus it with the keyboard to reveal the three-dot menu at the other end and choose **Move up** or **Move down**. Reordering changes the selection order without fetching options again.
 

@@ -325,7 +325,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, clearable: true, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, hasReorder: !noReorder && !disabled && currentValue.length > 1, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>
@@ -357,8 +357,6 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 						</div>
 					</Button>
 
-					{clearable && !disabled && <SelectClearButton multi />}
-
 					<SelectedItemsPopover
 						items={currentValue}
 						getIcon={(item) => getOptionIcon(item.icon)}
@@ -385,7 +383,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 
 				<ResizingPopover
 					animateHeight={animateHeight}
-					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', searchable ? 'es:grid-rows-[auto_minmax(0,1fr)]' : 'es:grid-rows-1')}
+					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', searchable ? 'es:grid-rows-[auto_minmax(0,1fr)_auto]' : 'es:grid-rows-[minmax(0,1fr)_auto]')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
 							selectPopoverClass,
@@ -398,7 +396,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 						)
 					}
 					placement='bottom left'
-					maxHeight={260}
+					maxHeight={276}
 					triggerRef={ref}
 					style={getPopoverStyle(null)}
 				>
@@ -432,8 +430,9 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 												id={item.key}
 												className='es:flex es:shrink-0 es:flex-col es:gap-px'
 											>
-												<Header className='es:px-10 es:pt-12 es:pb-4 es:select-none'>
+												<Header className='es:ps-8 es:pe-10 es:pt-12 es:pb-4 es:select-none'>
 													<RichLabel
+														labelClassName='es:text-12 es:font-[450] es:text-color-1200'
 														icon={item.icon}
 														label={item.label}
 														subtitle={item.subtitle}
@@ -462,8 +461,9 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 											id={item.key}
 											className='es:flex es:shrink-0 es:flex-col es:gap-px'
 										>
-											<Header className='es:px-10 es:pt-12 es:pb-4 es:select-none'>
+											<Header className='es:ps-8 es:pe-10 es:pt-12 es:pb-4 es:select-none'>
 												<RichLabel
+													labelClassName='es:text-12 es:font-[450] es:text-color-1200'
 													icon={item.icon}
 													label={item.label}
 													subtitle={item.subtitle}
@@ -480,6 +480,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 							)}
 						</ListBox>
 					)}
+					{clearable && !disabled && <SelectClearButton multi />}
 				</ResizingPopover>
 			</BaseControl>
 		</ReactAriaSelect>

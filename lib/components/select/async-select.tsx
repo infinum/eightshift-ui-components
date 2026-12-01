@@ -344,7 +344,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, clearable, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>
@@ -367,8 +367,9 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 										icon={renderOptionIcon(selectedIcon)}
 										label={selectedItem.label}
 										subtitle={selectedItem.subtitle}
-										className={clsx('es:w-full es:grow', disabled && 'es:pointer-events-none es:grayscale')}
+										className={clsx('es:w-full es:grow es:pe-24', disabled && 'es:pointer-events-none es:grayscale')}
 										iconClassName='es:pointer-events-none es:select-none'
+										labelSubtitleWrapClassName='es:min-w-0 es:max-w-full'
 										labelClassName='es:line-clamp-1'
 										fullSizeSubtitle
 										subtitleClassName='es:-mt-px es:text-xs es:line-clamp-1'
@@ -390,13 +391,11 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 							{customDropdownArrow ? <div aria-hidden='true'>{customDropdownArrow}</div> : null}
 						</div>
 					</Button>
-
-					{clearable && !disabled && <SelectClearButton />}
 				</div>
 
 				<ResizingPopover
 					animateHeight={animateHeight}
-					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', 'es:grid-rows-[auto_minmax(0,1fr)]')}
+					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', 'es:grid-rows-[auto_minmax(0,1fr)_auto]')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
 							selectPopoverClass,
@@ -409,7 +408,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 						)
 					}
 					placement='bottom left'
-					maxHeight={260}
+					maxHeight={276}
 					triggerRef={ref}
 					style={getPopoverStyle(null)}
 				>
@@ -456,8 +455,9 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 											id={section.key}
 											className='es:flex es:shrink-0 es:flex-col es:gap-px'
 										>
-											<Header className='es:px-10 es:pt-12 es:pb-4 es:select-none'>
+											<Header className='es:ps-8 es:pe-10 es:pt-12 es:pb-4 es:select-none'>
 												<RichLabel
+													labelClassName='es:text-12 es:font-[450] es:text-color-1200'
 													icon={section.icon}
 													label={section.label}
 													subtitle={section.subtitle}
@@ -474,6 +474,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 							)}
 						</ListBox>
 					</Autocomplete>
+					{clearable && !disabled && <SelectClearButton />}
 				</ResizingPopover>
 			</BaseControl>
 		</ReactAriaSelect>

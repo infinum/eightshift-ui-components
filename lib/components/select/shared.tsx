@@ -4,8 +4,8 @@ import { useContext, type ComponentPropsWithoutRef, type ReactNode } from 'react
 import { Button, ListBoxItem, SelectStateContext } from 'react-aria-components';
 
 import { Icon, reorder } from '../../icons/internal';
-import { Tooltip } from '../tooltip/tooltip';
 import { clear } from '../../icons/ui-icons';
+import { Tooltip } from '../tooltip/tooltip';
 import { OptionCheckmark } from '../option-checkmark';
 import { inputActionButtonClass } from '../input-field/input-clear-button';
 import type { Prettify } from '../../utilities/types';
@@ -94,6 +94,7 @@ type SelectClearButtonProps = {
 type SelectStateValue = {
 	value: unknown[] | object | string | null;
 	setValue: (value: null) => void;
+	close: () => void;
 };
 
 export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
@@ -198,14 +199,24 @@ export const SelectClearButton = ({ multi = false }: Prettify<SelectClearButtonP
 	}
 
 	return (
-		<Button
-			aria-label={__('Clear value', 'eightshift-ui-components')}
-			className={inputActionButtonClass}
-			onPress={() => state?.setValue(null)}
-			slot={null}
-		>
-			{clear}
-		</Button>
+		<div className='es:mt-4 es:border-t es:border-gray-400/40 es:p-4'>
+			<Button
+				className='es:flex es:min-h-32 es:w-full es:items-center es:gap-8 es:rounded-8 es:px-8 es:text-start es:text-sm es:text-gray-1200 es:hover:bg-gray-200 es:focus-visible:bg-gray-200'
+				onPress={() => {
+					state.setValue(null);
+					state.close();
+				}}
+				slot={null}
+			>
+				<span
+					aria-hidden='true'
+					className='es:shrink-0 es:icon:size-16'
+				>
+					{clear}
+				</span>
+				{multi ? __('Clear all', 'eightshift-ui-components') : __('Clear value', 'eightshift-ui-components')}
+			</Button>
+		</div>
 	);
 };
 

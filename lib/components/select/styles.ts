@@ -16,7 +16,7 @@ export const selectSearchClass = clsx(
 	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal es:native-search-cancel:hidden',
 );
 
-export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
+export const selectButtonClass = cva('es:group es:inline-block es:size-full es:min-w-0 es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
 	variants: {
 		size: {
 			small: ['es:min-h-32', 'es:px-10'],
@@ -35,7 +35,7 @@ export const selectControlClass = cva(
 	{
 		variants: {
 			disabled: { true: 'es:bg-gray-300 es:text-gray-1000', false: null },
-			clearable: { true: 'es:pr-32', false: null },
+			hasReorder: { true: 'es:pr-32', false: null },
 			hasMinWidth: { true: 'es:min-w-192', false: null },
 			inline: { false: 'es:w-fill', true: null },
 		},
@@ -49,6 +49,6 @@ export const selectControlClass = cva(
 				class: 'es-control-neutral-shadow',
 			},
 		],
-		defaultVariants: { disabled: false, clearable: false, hasMinWidth: true, inline: false },
+		defaultVariants: { disabled: false, hasReorder: false, hasMinWidth: true, inline: false },
 	},
 );
