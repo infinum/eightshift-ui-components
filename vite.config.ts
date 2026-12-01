@@ -47,13 +47,7 @@ export default defineConfig((): UserConfig => {
 				output: {
 					assetFileNames: 'assets/[name][extname]',
 					entryFileNames: '[name].js',
-					minify: {
-						mangle: false,
-						compress: false,
-						codegen: {
-							removeWhitespace: false,
-						},
-					},
+					minify: true,
 					comments: {
 						legal: true,
 						annotation: false,
