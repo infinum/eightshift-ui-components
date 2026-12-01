@@ -14,6 +14,8 @@ type PointProps = {
 	value: PointValue;
 	onChange: (value: PointValue) => void;
 	label?: ReactNode;
+	/** Optional icon beside the field label. */
+	icon?: ReactNode;
 	'aria-label'?: string;
 	disabled?: boolean;
 	hidden?: boolean;
@@ -22,7 +24,7 @@ type PointProps = {
 const coordinate = (value: number) => Math.min(100, Math.max(0, Math.round(Number.isFinite(value) ? value : 0)));
 
 /** Pick a point on a plane, with both coordinates ranging from 0 to 100. */
-export const Point = ({ value, onChange, label, 'aria-label': ariaLabel, disabled, hidden }: PointProps) => {
+export const Point = ({ value, onChange, label, icon, 'aria-label': ariaLabel, disabled, hidden }: PointProps) => {
 	if (hidden) return null;
 
 	const name = ariaLabel ?? __('Position', 'eightshift-ui-components');
@@ -40,6 +42,7 @@ export const Point = ({ value, onChange, label, 'aria-label': ariaLabel, disable
 	return (
 		<BaseControl
 			label={label}
+			icon={icon}
 			inline
 		>
 			<Popover.WithTrigger
