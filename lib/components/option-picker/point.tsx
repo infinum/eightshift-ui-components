@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import type { PointerEvent, ReactNode } from 'react';
 import { position3x3CenterCenter } from '../../icons/internal';
@@ -30,6 +30,7 @@ export const Point = ({ value, onChange, label, icon, 'aria-label': ariaLabel, d
 	const name = ariaLabel ?? __('Position', 'eightshift-ui-components');
 	const x = coordinate(value.x);
 	const y = coordinate(value.y);
+	const tooltip = sprintf(__('X: %1$d%%, Y: %2$d%%', 'eightshift-ui-components'), x, y);
 	const update = (nextX: number, nextY: number) => {
 		const next = { x: coordinate(nextX), y: coordinate(nextY) };
 		if (next.x !== x || next.y !== y) onChange(next);
@@ -48,7 +49,7 @@ export const Point = ({ value, onChange, label, icon, 'aria-label': ariaLabel, d
 			<Popover.WithTrigger
 				showArrow
 				triggerButtonIcon={position3x3CenterCenter}
-				triggerButtonProps={{ 'aria-label': name, tooltip: name, disabled }}
+				triggerButtonProps={{ 'aria-label': name, tooltip, disabled }}
 			>
 				<div
 					aria-hidden='true'

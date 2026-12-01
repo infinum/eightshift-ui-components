@@ -15,7 +15,7 @@ Use `OptionPicker.Checkboxes` when multiple choices should stay visible, such as
 
 Use `OptionPicker.Alignment` to pick a position from a built-in `3x3` or `2x2` grid. Click a dot, drag the thumb to snap between dots as you move, or use the arrow keys. The thumb animates to the latest selection without waiting for an earlier move to finish, and skips animation when reduced motion is enabled. It replaces `MatrixAlign` with the same props.
 
-Use `OptionPicker.Point` when positions should not snap to the preset grid. Pass a `value` of `{ x, y }` and an `onChange` callback. Both coordinates are integers from 0 to 100, with `{ x: 0, y: 0 }` at the top-left. Click or drag anywhere on the plane, or edit the X and Y percentage fields with the keyboard. The fading dot grid is decorative; the point does not snap to the dots.
+Use `OptionPicker.Point` when positions should not snap to the preset grid. Pass a `value` of `{ x, y }` and an `onChange` callback. Both coordinates are integers from 0 to 100, with `{ x: 0, y: 0 }` at the top-left. Click or drag anywhere on the plane, or edit the X and Y percentage fields with the keyboard. The fading dot grid is decorative; the point does not snap to the dots. The trigger tooltip shows the current X and Y percentages.
 
 In v9, import `OptionPicker` instead of `MatrixAlign`, `Select`, `AsyncSelect`, `MultiSelect`, or `AsyncMultiSelect`. The dropdown replacements keep the same props.
 
