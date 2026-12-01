@@ -34,6 +34,27 @@ async function searchFixture<Item extends { label: string; value: string }>(item
 	return matchFixture(items, query);
 }
 
+function DateTimeExample() {
+	return (
+		<VStack>
+			<Input.DatePicker
+				label='Publish date'
+				help='Choose a date or enter it with the keyboard.'
+			/>
+			<Input.DateRangePicker label='Campaign dates' />
+			<Input.DateField
+				label='Review deadline'
+				inline
+			/>
+			<Input.TimeField
+				label='Publish time'
+				hourCycle={24}
+				inline
+			/>
+		</VStack>
+	);
+}
+
 function TextFieldsExample() {
 	const [title, setTitle] = useState('Studio journal');
 	const [excerpt, setExcerpt] = useState('Notes on design, accessibility, and the work behind our projects.');
@@ -477,6 +498,7 @@ export const fieldGroups: [DemoGroup, DemoGroup] = [
 		description: 'Edit content and block settings with text fields, toggles, and sliders.',
 		examples: [
 			{ id: 'input', title: 'Text, search & multiline', icon: inputField, content: <TextFieldsExample /> },
+			{ id: 'date-time', title: 'Date & time', icon: inputField, content: <DateTimeExample /> },
 			{ id: 'num-pick', title: 'Input.Number', icon: num2CircleAlt, content: <NumberFieldsExample /> },
 			{ id: 'link-input', title: 'Input.Link', icon: link, content: <LinkFieldsExample /> },
 			{ id: 'toggle', title: 'Toggle & Switch', icon: toggleOnAlt, content: <ToggleFieldsExample /> },

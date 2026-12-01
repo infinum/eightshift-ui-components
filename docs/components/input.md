@@ -21,6 +21,29 @@ Filled, editable search and link inputs show a clear button that returns focus t
 
 Selected `Input.Link` suggestions use the same checkmark as menu items. The suggestions popover animates height changes with a short spring by default. Pass `animateHeight={false}` to turn it off. Reduced-motion preferences are respected.
 
+## Date and time
+
+- `Input.DateField` edits a date with keyboard-editable segments. `Input.TimeField` does the same for time, with optional `hourCycle` and `granularity` settings.
+- `Input.DatePicker` adds a calendar popover. `Input.DateRangePicker` edits and selects a `{ start, end }` range in one control.
+
+Date fields and both pickers show two-digit months and days by default, while preserving locale-specific date order and digits. Pass `shouldForceLeadingZeros={false}` to use the locale’s default padding. `Input.TimeField` is unchanged.
+
+Both calendar popovers show an arrow pointing to the calendar button and animate height changes between months with different week counts. The height change is instant when reduced motion is enabled.
+
+The focus highlight on editable date and time segments fades in and out unless reduced motion is enabled. When the calendar button has keyboard focus, only the button shows a focus ring.
+
+These controls use the same BaseControl layout as other inputs: `label`, `icon`, `subtitle`, `action`/`actions`, `help`, and `inline` are supported, along with `size`, `disabled`, and `readOnly`. Use `isRequired`, `isInvalid`, and `errorMessage` for validation. If you omit the visible label, supply an `aria-label`.
+
+For `value` and `defaultValue`, use date/time objects from [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date), not strings or native `Date` objects. For calendar controls, you can also pass `minValue`, `maxValue`, and `isDateUnavailable`.
+
+```tsx
+import { parseDate, parseTime } from '@internationalized/date';
+import { Input } from '@eightshift/ui-components';
+
+<Input.DatePicker label='Publish date' defaultValue={parseDate('2026-12-01')} />;
+<Input.TimeField label='Publish time' defaultValue={parseTime('09:30')} hourCycle={24} />;
+```
+
 ## Migrating
 
 In v9, import `Input` instead of `InputField`, `NumberPicker`, or `LinkInput`. Use `Input.TextArea` instead of `InputField type='multiline'`, `Input.Search` instead of `InputField type='search'`, and `Input.Text` for other `InputField` calls. Drop the `type` prop when switching to `Input.TextArea` or `Input.Search`. `Input.Number` and `Input.Link` otherwise keep the props of `NumberPicker` and `LinkInput`. Remove `flat` from all input variants; they now use a single inset style. For a plain URL string without suggestions, use `Input.Text type='url'`.

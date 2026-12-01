@@ -20,7 +20,7 @@ export { FilePlaceholder } from './placeholders/file-placeholder';
 export { GradientEditor } from './color-pickers/gradient-editor';
 export { HStack } from './layout/hstack';
 export { RichLabel } from './rich-label/rich-label';
-export { Input } from './input-field/input';
+export { Input, type DateFieldProps, type DatePickerProps, type DateRangePickerProps, type TimeFieldProps } from './input-field/input';
 export { ImagePlaceholder } from './placeholders/image-placeholder';
 export { List } from './list/list';
 export { Menu, MenuItem, MenuSection, MenuSeparator, SubMenuItem, MenuSectionHeader } from './menu/menu';
