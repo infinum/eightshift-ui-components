@@ -56,6 +56,7 @@ The old component exports below were removed. Update imports and JSX as follows:
 
 ### Other changes
 
+- Restyled tooltips to follow React Aria’s Vanilla CSS example. They use the active accent color and a matching arrow by default, with a short fade-and-slide that respects reduced motion. The `variant` prop replaces `theme`: use `primary` (the default) for the accent surface or `secondary` for a high-contrast neutral surface with subtle backdrop blur. Tooltips use 6px vertical and 10px horizontal padding, with balanced wrapping for multiline text. Use `arrow={false}` to hide the arrow.
 - `Modal` now follows React Aria’s Vanilla CSS example more closely, with a neutral backdrop, flat surface, 16px corners, and a bold title. The default width is capped at 500px. Interior horizontal padding is 12px on narrow screens and 20px on wider screens, with 24px of space above the actions.
 
 - `ImagePlaceholder` keeps the same 12px frame and subtle inset shading in both states, so the image can fade in without the border or shadow shifting. `FilePlaceholder` offers `primary`, `secondary` (default), and `outline` icon backplates with 20×20px icons and an optional `subtitle` below the filename. Its `flat` prop has been removed. `EmptyState` offers `primary`, `secondary` (default), and `outline` backplates with 24px icons, plus a `ghost` variant with a 32px icon and 4px padding on each side. Its 16px medium-weight title sits above a 12px subtitle. Use `bordered` to add a subtle border.

@@ -5,7 +5,7 @@ import { useTooltipTrigger } from 'react-aria';
 import { OverlayArrow as ReactAriaOverlayArrow, Tooltip as ReactAriaTooltip, TooltipTrigger as ReactAriaTooltipTrigger } from 'react-aria-components';
 import { useTooltipTriggerState } from 'react-stately';
 
-type TooltipTheme = 'light' | 'dark';
+type TooltipVariant = 'primary' | 'secondary';
 type TooltipPlacement =
 	| 'bottom'
 	| 'bottom left'
@@ -34,8 +34,8 @@ export type TooltipProps = {
 	children?: ReactNode;
 	/** The text to display in the tooltip. */
 	text: ReactNode;
-	/** The theme of the tooltip. Defaults to `dark`. */
-	theme?: TooltipTheme;
+	/** The tooltip surface style. Defaults to `primary`. */
+	variant?: TooltipVariant;
 	/** Additional offset between the tooltip and the element on the main axis (same axis as element). Defaults to `5`. */
 	offset?: number;
 	/** Additional offset between the tooltip and the element on the cross axis (opposite axis as element). Defaults to `0`. */
@@ -61,7 +61,7 @@ export type TooltipProps = {
 	wrapperClassName?: string;
 	/** Ref to anchor the tooltip to. If not provided, the tooltip will be anchored to the trigger element. */
 	triggerRef?: RefObject<Element>;
-	/** If `true`, an arrow is shown on the tooltip. */
+	/** Show an arrow on the tooltip. Defaults to `true`. */
 	arrow?: boolean;
 	disabled?: boolean;
 };
@@ -91,14 +91,14 @@ export const Tooltip = (props: Prettify<TooltipProps>) => {
 	const {
 		children,
 		text,
-		theme = 'dark',
+		variant = 'primary',
 		offset = 5,
 		crossOffset = 0,
 		containerPadding = 12,
 		openDelay = 1200,
 		closeDelay = 500,
 		shouldFlip = true,
-		arrow,
+		arrow = true,
 		open,
 		defaultOpen,
 		onOpenChange,
@@ -129,13 +129,16 @@ export const Tooltip = (props: Prettify<TooltipProps>) => {
 					clsx(
 						'es:group es:pointer-events-none',
 						'es:font-normal es:font-roundness-100',
-						'es:z-40 es:rounded-8 es:px-10 es:py-8 es:text-13 es:leading-none es:shadow-sm es:inset-ring es:backdrop-blur-xl es:backdrop-brightness-105 es:backdrop-saturate-125 es:will-change-[transform,opacity] es:select-none es:[animation-fill-mode:forwards]',
-						theme === 'light' && 'es:bg-gray-100/90 es:text-gray-1100 es:inset-ring-gray-1200/5',
-						theme === 'dark' && 'es:bg-gray-1200/80 es:text-gray-200 es:inset-ring-gray-300/15',
+						'es:z-40 es:rounded-8 es:bg-(--es-uic-tooltip-surface) es:px-10 es:py-6 es:text-13 es:text-balance es:wrap-break-word es:shadow-[0_8px_20px_rgb(0_0_0/0.1)] es:select-none es:overridable:max-w-150',
+						'es:forced-colors:bg-[CanvasText] es:forced-colors:text-[Canvas] es:forced-colors:shadow-none es:forced-colors:outline es:forced-colors:outline-[Canvas] es:forced-colors:forced-color-adjust-none',
+						variant === 'primary' && 'es:text-on-accent es:[--es-uic-tooltip-surface:var(--es-uic-color-1100)]',
+						variant === 'secondary' &&
+							'es:text-canvas es:backdrop-blur-xs es:[--es-uic-tooltip-surface:color-mix(in_oklab,var(--es-uic-ink)_92%,transparent)] es:forced-colors:backdrop-blur-none',
+						'es:motion-ease-out es:motion-duration-200',
 						isEntering &&
-							'es:motion-preset-fade-sm es:motion-ease-linear/opacity es:motion-ease-spring-smooth es:placement-left:motion-translate-x-in-[5%] es:placement-right:motion-translate-x-in-[-5%] es:placement-top:motion-translate-y-in-[5%] es:placement-bottom:motion-translate-y-in-[-5%]',
+							'es:motion-safe:motion-opacity-in-0 es:motion-safe:placement-left:motion-translate-x-in-[4px] es:motion-safe:placement-right:motion-translate-x-in-[-4px] es:motion-safe:placement-top:motion-translate-y-in-[4px] es:motion-safe:placement-bottom:motion-translate-y-in-[-4px]',
 						isExiting &&
-							'es:motion-opacity-out es:motion-ease-linear/opacity es:motion-ease-spring-smooth es:motion-duration-200 es:placement-left:motion-translate-x-out-[12.5%] es:placement-right:motion-translate-x-out-[-12.5%] es:placement-top:motion-translate-y-out-[12.5%] es:placement-bottom:motion-translate-y-out-[-12.5%]',
+							'es:motion-safe:motion-opacity-out-0 es:motion-safe:placement-left:motion-translate-x-out-[4px] es:motion-safe:placement-right:motion-translate-x-out-[-4px] es:motion-safe:placement-top:motion-translate-y-out-[4px] es:motion-safe:placement-bottom:motion-translate-y-out-[-4px]',
 						className,
 					)
 				}
@@ -146,14 +149,7 @@ export const Tooltip = (props: Prettify<TooltipProps>) => {
 							width={8}
 							height={8}
 							viewBox='0 0 8 8'
-							className={clsx(
-								'es:m-px es:stroke-none es:drop-shadow-sm',
-								'es:pointer-events-none',
-								theme === 'light' && 'es:fill-gray-300',
-								theme === 'dark' && 'es:fill-gray-1000',
-								'es:group-placement-left:-rotate-90 es:group-placement-right:rotate-90 es:group-placement-bottom:rotate-180',
-								'es:forced-colors:fill-[Canvas] es:forced-colors:stroke-[ButtonBorder]',
-							)}
+							className='es:pointer-events-none es:block es:fill-(--es-uic-tooltip-surface) es:group-placement-left:-rotate-90 es:group-placement-right:rotate-90 es:group-placement-bottom:rotate-180 es:forced-colors:fill-[CanvasText]'
 						>
 							<path d='M0 0 L4 4 L8 0' />
 						</svg>

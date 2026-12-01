@@ -507,21 +507,21 @@ function MediaTooltips() {
 				</DecorativeTooltip>
 				<DecorativeTooltip
 					text='Original width × height in pixels'
-					theme='light'
+					variant='secondary'
 					placement='bottom'
 				>
 					1600 × 900
 				</DecorativeTooltip>
 				<DecorativeTooltip
 					text='Size of the optimized file'
-					theme='light'
+					variant='secondary'
 					placement='left'
 				>
 					320 KB
 				</DecorativeTooltip>
 				<DecorativeTooltip
 					text='Alternative text is set'
-					theme='light'
+					variant='secondary'
 					placement='right'
 				>
 					Alt text ready

@@ -198,7 +198,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 			<DecorativeTooltip
 				placement='left'
 				className='es:max-w-384! es:rounded-16! es:p-16!'
-				theme='light'
+				variant='secondary'
 				offset={7.5}
 				arrow
 				text={
@@ -481,7 +481,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 						>
 							<DecorativeTooltip
 								placement='left'
-								theme='light'
+								variant='secondary'
 								className='es:max-w-384! es:rounded-16! es:p-16!'
 								offset={7.5}
 								arrow

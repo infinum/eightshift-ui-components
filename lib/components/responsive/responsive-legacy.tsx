@@ -181,7 +181,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 		<DecorativeTooltip
 			placement='left'
 			className='es:p-12'
-			theme='light'
+			variant='secondary'
 			offset={7.5}
 			arrow
 			text={
@@ -337,7 +337,7 @@ export const ResponsiveLegacy = (props: Prettify<ResponsiveLegacyProps>) => {
 						>
 							<DecorativeTooltip
 								placement='left'
-								theme='light'
+								variant='secondary'
 								offset={7.5}
 								arrow
 								text={
