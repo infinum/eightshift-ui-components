@@ -93,7 +93,7 @@ const listStyles = {
 };
 
 const tabStyles = {
-	basic: 'es:flex-col es:gap-6 es:px-12 es:pt-8 es:pb-12 es:selected:text-color-1200',
+	basic: 'es:overridable:max-w-112 es:flex-col es:gap-6 es:px-12 es:pt-8 es:pb-12 es:selected:text-color-1200',
 	segmented: 'es:gap-6 es:rounded-12 es:px-16 es:py-8',
 	pill: 'es:gap-6 es:rounded-full es:px-16 es:py-8',
 	sidebar: 'es:justify-start es:gap-10 es:rounded-12 es:px-12 es:py-10 es:text-start',
@@ -371,7 +371,9 @@ export const Tab = (props: Prettify<TabProps>) => {
 				</span>
 			)}
 			{!iconSidebar && icon && <span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' ? 'es:icon:size-20' : 'es:icon:size-18')}>{icon}</span>}
-			<span className={clsx(tabForeground, 'es:min-w-0', design !== 'sidebar' && design !== 'iconSidebar' && 'es:whitespace-nowrap')}>
+			<span
+				className={clsx(tabForeground, 'es:min-w-0', design === 'basic' && 'es:max-w-full es:truncate', design !== 'sidebar' && design !== 'iconSidebar' && 'es:whitespace-nowrap')}
+			>
 				{label ?? children}
 				{design === 'sidebar' && subtitle && <span className='es:block es:text-xs es:font-normal es:text-gray-1000'>{subtitle}</span>}
 			</span>

@@ -12,6 +12,8 @@ Use `Tabs` for basic underline tabs, or choose a named variant. Only `Tabs.Pill`
 
 All layouts animate the selected indicator and respect reduced motion. Keyboard focus is drawn inside the tab, above the selection indicator, so it stays visible at the edges of a horizontally scrolling tab strip. Tabs can have text and an optional icon. Basic tabs use 20×20px icons; all named variants use 18×18px icons. Supply an icon for `iconSidebar` to get the backplate treatment shown in the demo.
 
+Basic tab items are capped at 112px wide by default. Longer labels display an ellipsis while retaining their full accessible name. Named variants are not affected.
+
 Panel-switching tabs use the default cursor. Enabled tabs with an `href` use the pointer cursor.
 
 All layouts use `es:overridable:gap-16` between the strip and the active panel. Override it on the Tabs root with a plain gap utility such as `className='es:gap-0'`; no `!important` is needed.
