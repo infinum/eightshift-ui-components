@@ -5,6 +5,8 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [9.0.1] - 2026-12-02
 
+- Made ColumnConfigSlider gutter chevrons thicker and centered the slider thumbs on the outer track borders.
+
 - Replaced the Responsive overflow menu with an outlined Preview button and a mode menu in the expanded view. Full-size Responsive places the red-tinted Clear all overrides action at the end of the Default row. Expanded breakpoint rows use thin dividers instead of individual outlines. A row’s red-tinted Clear button appears only when that breakpoint has an override.
 - Moved compact Responsive actions into a secondary-style ellipsis menu beside the title and restored standard popover styling with an arrow and no extra horizontal row padding. Kept breakpoint preview text at normal contrast.
 

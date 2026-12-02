@@ -192,6 +192,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 											column <= value[1] &&
 											'es:bg-color-200 es:bg-linear-to-b es:from-color-100 es:to-color-300 es:font-medium es:text-color-1400 es:inset-ring-color-600',
 										(column < value[0] || column > value[1]) && 'es:bg-canvas/65 es:text-gray-1100 es:inset-ring-gray-400/65',
+										showOuterAsGutter && (column === 1 || column === columns) && 'es:icon:stroke-2 es:icon:text-ink',
 										state.isDisabled && 'es:opacity-50',
 									)}
 									style={{ gridColumn: column }}
@@ -295,10 +296,9 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 											'es:relative! es:inset-auto! es:row-1 es:transform-none! es:self-center',
 											index === 0 && disableOffset && 'es:hidden',
 											index === 1 && disableWidth && 'es:hidden',
-											index === 0 && startValue === 1 && 'es:justify-self-start',
-											index === 0 && startValue > 1 && 'es:justify-self-center',
-											index === 1 && endValue < columns && 'es:justify-self-center',
-											index === 1 && endValue === columns && 'es:justify-self-end',
+											index === 0 && startValue === 1 && 'es:-translate-x-1/2 es:justify-self-start es:rtl:translate-x-1/2',
+											index === 1 && endValue === columns && 'es:translate-x-1/2 es:justify-self-end es:rtl:-translate-x-1/2',
+											((index === 0 && startValue > 1) || (index === 1 && endValue < columns)) && 'es:justify-self-center',
 										)}
 										style={{
 											gridColumn,
