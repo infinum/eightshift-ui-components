@@ -157,6 +157,10 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 
 	const addItem = useCallback(
 		(additional: Partial<RepeaterListItemValue<Item>> = {}) => {
+			if (!canAdd) {
+				return undefined;
+			}
+
 			// SAFETY: Repeater's documented add defaults and additions together define a complete Item supplied by the consumer.
 			const newItem = mergeItem(addDefaultItem, additional) as Item;
 
@@ -164,7 +168,7 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 			onAfterItemAdd?.(newItem);
 			return newItem;
 		},
-		[addDefaultItem, items, onAfterItemAdd, onChange],
+		[addDefaultItem, canAdd, items, onAfterItemAdd, onChange],
 	);
 
 	const rows = useReorderableRows(items);
@@ -246,11 +250,11 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 							icon={add}
 							className={!hideEmptyState && items.length < 1 ? 'es:invisible' : undefined}
 							tooltip={__('Add item', 'eightshift-ui-components')}
-							disabled={addDisabled || !canAdd}
+							disabled={!canAdd}
 						/>
 					) : null}
 
-					{addButton ? <div className={clsx(!hideEmptyState && items.length < 1 && 'es:invisible')}>{addButton({ addItem, disabled: addDisabled })}</div> : null}
+					{addButton ? <div className={clsx(!hideEmptyState && items.length < 1 && 'es:invisible')}>{addButton({ addItem, disabled: !canAdd })}</div> : null}
 				</>
 			}
 			className='es:w-full'
@@ -344,13 +348,13 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 								onPress={() => addItem()}
 								icon={add}
 								className='es:icon:size-16'
-								disabled={addDisabled}
+								disabled={!canAdd}
 							>
 								{__('Add item', 'eightshift-ui-components')}
 							</Button>
 						) : null}
 
-						{addButton && !hideEmptyState ? addButton({ addItem, disabled: addDisabled }) : null}
+						{addButton && !hideEmptyState ? addButton({ addItem, disabled: !canAdd }) : null}
 					</div>
 				) : null}
 			</AnimatedVisibility>
