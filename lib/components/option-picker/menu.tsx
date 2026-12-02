@@ -136,7 +136,7 @@ export const Submenu = ({ hidden, icon, label, subtitle, noTriggerLabel, noTrigg
 	}
 
 	const currentItem = items.options.find(({ value }) => value === items.value);
-	const resolvedTriggerLabel = noTriggerLabel ? null : (label ?? (isStringValue(currentItem?.label) ? currentItem.label : undefined) ?? getNotSetLabel());
+	const resolvedTriggerLabel = noTriggerLabel ? null : (label ?? currentItem?.label ?? getNotSetLabel());
 	const resolvedTriggerIcon = getTriggerIcon(currentItem, icon, noTriggerLabel, noTriggerIcon);
 
 	return (

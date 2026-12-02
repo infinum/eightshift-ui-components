@@ -248,10 +248,6 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 			const needsSelectedValue = value && !output.find((item) => item.value === value.value);
 			const extraItems = needsSelectedValue && value ? [value] : [];
 
-			if (extraItems.length > 0) {
-				output.pop();
-			}
-
 			return {
 				items: [...extraItems, ...output],
 			};

@@ -5,6 +5,7 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [9.0.1] - 2026-12-02
 
+- Preserved JSX submenu labels and fetched AsyncSelect options.
 - Preserved explicit color modes and exported the dark sidebar override at its direct asset path.
 - Made ColumnConfigSlider gutter chevrons thicker and centered the slider thumbs on the outer track borders.
 
