@@ -295,70 +295,69 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 						inline
 						label={__('Responsive overrides', 'eightshift-ui-components')}
 					>
-						{(responsiveOverridesApplied || !noModeSelect) && (
-							<Menu
-								triggerIcon={moreH}
-								aria-label={__('Responsive options', 'eightshift-ui-components')}
-								triggerProps={{ type: 'secondary', 'aria-label': __('Responsive options', 'eightshift-ui-components') }}
-							>
-								{responsiveOverridesApplied && (
-									<>
-										<SubMenuItem
-											manualWidth
-											trigger={<MenuItem icon={previewResponsive}>{__('Preview', 'eightshift-ui-components')}</MenuItem>}
-										>
-											<MenuItem
-												disabled
-												className='es:text-ink!'
-											>
-												<ResponsivePreview
-													value={value}
-													isDesktopFirst={isDesktopFirst}
-													breakpoints={breakpoints}
-													desktopFirstBreakpoints={desktopFirstBreakpoints}
-													options={options}
-													breakpointData={breakpointData}
-													breakpointUiData={breakpointUiData}
-												/>
-											</MenuItem>
-										</SubMenuItem>
+						<Menu
+							triggerIcon={moreH}
+							aria-label={__('Responsive options', 'eightshift-ui-components')}
+							triggerProps={{ type: 'secondary', 'aria-label': __('Responsive options', 'eightshift-ui-components') }}
+						>
+							{!responsiveOverridesApplied && noModeSelect && <MenuItem disabled>{__('No overrides', 'eightshift-ui-components')}</MenuItem>}
+							{responsiveOverridesApplied && (
+								<>
+									<SubMenuItem
+										manualWidth
+										trigger={<MenuItem icon={previewResponsive}>{__('Preview', 'eightshift-ui-components')}</MenuItem>}
+									>
 										<MenuItem
-											icon={clearAlt}
-											danger
-											onClick={() => {
-												const newValue = { ...value };
-
-												[...breakpoints, ...desktopFirstBreakpoints].forEach((breakpoint) => {
-													delete newValue[breakpoint];
-												});
-
-												onChange(newValue);
-											}}
+											disabled
+											className='es:text-ink!'
 										>
-											{__('Clear all overrides', 'eightshift-ui-components')}
+											<ResponsivePreview
+												value={value}
+												isDesktopFirst={isDesktopFirst}
+												breakpoints={breakpoints}
+												desktopFirstBreakpoints={desktopFirstBreakpoints}
+												options={options}
+												breakpointData={breakpointData}
+												breakpointUiData={breakpointUiData}
+											/>
 										</MenuItem>
-									</>
-								)}
-								{!noModeSelect && (
-									<>
-										<MenuSectionHeader>{__('Mode', 'eightshift-ui-components')}</MenuSectionHeader>
-										<MenuItems
-											value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
-											onChange={(newMode) => {
-												onChange({
-													[defaultKey]: getResponsiveValue(value, defaultKey),
-													[desktopFirstKey]: newMode === desktopFirstMode,
-												});
-											}}
-											options={[
-												{ icon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
-												{ icon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
-											]}
-										/>
-									</>
-								)}
-							</Menu>
-						)}
+									</SubMenuItem>
+									<MenuItem
+										icon={clearAlt}
+										danger
+										onClick={() => {
+											const newValue = { ...value };
+
+											[...breakpoints, ...desktopFirstBreakpoints].forEach((breakpoint) => {
+												delete newValue[breakpoint];
+											});
+
+											onChange(newValue);
+										}}
+									>
+										{__('Clear all overrides', 'eightshift-ui-components')}
+									</MenuItem>
+								</>
+							)}
+							{!noModeSelect && (
+								<>
+									<MenuSectionHeader>{__('Mode', 'eightshift-ui-components')}</MenuSectionHeader>
+									<MenuItems
+										value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
+										onChange={(newMode) => {
+											onChange({
+												[defaultKey]: getResponsiveValue(value, defaultKey),
+												[desktopFirstKey]: newMode === desktopFirstMode,
+											});
+										}}
+										options={[
+											{ icon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
+											{ icon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
+										]}
+									/>
+								</>
+							)}
+						</Menu>
 					</BaseControl>
 
 					<div className='es:mt-4'>
@@ -422,6 +421,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 										innerContentAlign === 'stretch' && 'es:justify-items-stretch',
 									)}
 									key={realBreakpointName}
+									tabIndex={-1}
 								>
 									<DecorativeTooltip
 										placement='left'
@@ -577,9 +577,10 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 
 									{value[breakpoint] !== undefined && (
 										<Button
-											onPress={() => {
+											onPress={(event) => {
 												const newValue = { ...value };
 												delete newValue[breakpoint];
+												event.target.parentElement?.focus();
 												onChange(newValue);
 											}}
 											icon={clearAlt}

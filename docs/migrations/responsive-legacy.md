@@ -4,7 +4,7 @@
 
 Expanded breakpoint rows use thin dividers. Each override has a red-tinted Clear button, and in full-size `Responsive`, **Clear all overrides** appears at the end of the Default row when overrides exist. In full-size `Responsive`, the mode menu sits beside **Preview** and respects `noModeSelect`. To try it, open **Responsive → Responsive mode selector** in the demo.
 
-`MiniResponsive` keeps its default control separate from the accent-tinted overrides trigger. Its standard popover keeps the arrow, removes extra horizontal padding from breakpoint rows, and places Preview, Clear all overrides, and Mode in the ellipsis menu beside the title, when applicable.
+`MiniResponsive` keeps its default control separate from the accent-tinted overrides trigger. Its standard popover keeps the arrow and has no extra horizontal row padding. The title and ellipsis menu stay visible whenever the popover is open. Preview, Clear all overrides, and Mode appear in the menu when applicable. If there are no overrides and mode selection is disabled, the menu shows “No overrides”.
 
 ## Copyable migration prompt
 

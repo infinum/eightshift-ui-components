@@ -1,6 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { clsx } from 'clsx';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 import { Icon, clearAlt, previewResponsive, responsiveOverridesAlt2Fill, responsiveOverridesAlt3Fill, responsiveOverridesAltFill } from '../../icons/internal';
 import { upperFirst } from '../../utilities';
@@ -163,6 +163,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 		className,
 	} = props;
 
+	const overridesToggle = useRef<HTMLSpanElement>(null);
 	const [detailsVisible, setDetailsVisible] = useState(false);
 
 	if (rawBreakpoints === undefined || !Array.isArray(rawBreakpoints)) {
@@ -281,6 +282,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 			onPress={() => {
 				const newValue = { ...value };
 				[...breakpoints, ...desktopFirstBreakpoints].forEach((breakpoint) => delete newValue[breakpoint]);
+				overridesToggle.current?.querySelector('button')?.focus();
 				onChange(newValue);
 			}}
 		>
@@ -342,7 +344,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 					{detailsVisible && !noModeSelect && (
 						<MenuPicker
 							aria-label={__('Responsive mode', 'eightshift-ui-components')}
-							wrapperProps={{ triggerProps: { type: 'outline' } }}
+							wrapperProps={{ triggerProps: { type: 'outline', 'aria-label': undefined } }}
 							value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
 							onChange={(newMode) => {
 								if (newMode !== mobileFirstMode && newMode !== desktopFirstMode) {
@@ -356,12 +358,17 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							]}
 						/>
 					)}
-					<ToggleButton
-						icon={responsiveOverridesAlt3Fill}
-						onChange={() => setDetailsVisible(!detailsVisible)}
-						selected={detailsVisible}
-						tooltip={detailsVisible ? __('Hide responsive overrides', 'eightshift-ui-components') : __('Show responsive overrides', 'eightshift-ui-components')}
-					/>
+					<span
+						ref={overridesToggle}
+						className='es:contents'
+					>
+						<ToggleButton
+							icon={responsiveOverridesAlt3Fill}
+							onChange={() => setDetailsVisible(!detailsVisible)}
+							selected={detailsVisible}
+							tooltip={detailsVisible ? __('Hide responsive overrides', 'eightshift-ui-components') : __('Show responsive overrides', 'eightshift-ui-components')}
+						/>
+					</span>
 				</>
 			}
 		>
@@ -461,6 +468,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 								innerContentAlign === 'stretch' && 'es:justify-items-stretch',
 							)}
 							key={realBreakpointName}
+							tabIndex={-1}
 						>
 							<DecorativeTooltip
 								placement='left'
@@ -616,9 +624,10 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 
 							{value[breakpoint] !== undefined && (
 								<Button
-									onPress={() => {
+									onPress={(event) => {
 										const newValue = { ...value };
 										delete newValue[breakpoint];
+										event.target.parentElement?.focus();
 										onChange(newValue);
 									}}
 									icon={clearAlt}
