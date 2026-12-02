@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { file, imageError } from '../../icons/internal';
+import { image as imageIcon } from '../../icons/ui-icons/image';
 import type { Prettify } from '../../utilities/types';
 import { truncateMiddle } from '../../utilities';
 import { SmartImage } from '../smart-image/smart-image';
@@ -37,6 +38,9 @@ type ImageShellProps = SharedShellProps & {
 const shellFrame =
 	'es:after:pointer-events-none es:after:absolute es:after:inset-0 es:after:rounded-[inherit] es:after:inset-shadow-[0_-2px_2px_light-dark(#0001,#0003),0_0_0_1px_var(--es-uic-file-shell-edge,var(--es-uic-gray-300)),0_2px_light-dark(#fff5,#fff3)]';
 
+const framedShellClass =
+	'es:group es:relative es:isolate es:flex es:flex-col es:gap-8 es:overflow-clip es:rounded-16 es:border es:border-transparent es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-gray-100)_50%)] es:p-8';
+
 const isRenderFunction = (value: ImageShellProps['children']): value is FilePickerShellRender => Object.prototype.toString.call(value) === '[object Function]';
 
 const renderEmptyShell = (content: ReactNode) => {
@@ -60,20 +64,19 @@ const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden
 	return (
 		<div
 			{...rest}
-			className={clsx(
-				'es:group es:relative es:isolate es:flex es:flex-col es:justify-between es:gap-8 es:overflow-clip es:rounded-16 es:border es:border-transparent es:bg-[color-mix(in_oklab,var(--es-uic-canvas),var(--es-uic-gray-100)_50%)] es:p-8',
-				shellFrame,
-				className,
-			)}
+			className={clsx(framedShellClass, 'es:justify-between', shellFrame, className)}
 		>
-			{url && (
-				<div className='es:flex es:grow es:flex-col es:items-center-safe es:justify-center es:gap-8 es:rounded-12 es:bg-canvas/50 es:px-8 es:py-16 es:font-mono es:text-sm es:text-gray-1100 es:outline es:-outline-offset-1 es:outline-gray-200 es:icon:size-24 es:icon:text-gray-900'>
+			<div className='es:flex es:min-h-72 es:grow es:items-center-safe es:justify-center es:gap-8 es:rounded-12 es:bg-canvas/50 es:px-8 es:py-8 es:font-mono es:text-12 es:text-gray-1100 es:inset-shadow-[0_1px_4px_light-dark(#0002,#0006),0_0_0_1px_var(--es-uic-gray-300)] es:icon:size-24 es:icon:text-gray-900'>
+				<span
+					aria-hidden='true'
+					className={clsx('es:grid es:shrink-0 es:place-items-center', !url && 'es:rounded-8 es:bg-gray-200 es:p-8')}
+				>
 					{icon}
-					<span className='es:line-clamp-1'>{truncateMiddle(url, 34)}</span>
-				</div>
-			)}
+				</span>
+				{url && <span className='es:min-w-0 es:truncate'>{truncateMiddle(url, 34)}</span>}
+			</div>
 
-			{url && Boolean(children) && <div className='es:flex es:items-center-safe es:gap-8'>{children}</div>}
+			{url && Boolean(children) && <div className='es:flex es:items-center-safe es:gap-8 es:p-px'>{children}</div>}
 			{!url && renderEmptyShell(noUrlContent)}
 		</div>
 	);
@@ -86,7 +89,23 @@ const ImageShell = ({ url, children, className, noUrlContent, hidden }: Prettify
 	}
 
 	if (!url) {
-		return renderEmptyShell(noUrlContent);
+		if (!noUrlContent) {
+			return null;
+		}
+
+		return (
+			<div className={clsx(framedShellClass, 'es:aspect-3-2 es:w-full es:shrink-0', shellFrame, className)}>
+				<div className='es:grid es:grow es:place-items-center'>
+					<span
+						aria-hidden='true'
+						className='es:grid es:place-items-center es:rounded-8 es:bg-gray-200 es:p-8 es:text-gray-1000 es:icon:size-24'
+					>
+						{imageIcon}
+					</span>
+				</div>
+				{renderEmptyShell(noUrlContent)}
+			</div>
+		);
 	}
 
 	return (

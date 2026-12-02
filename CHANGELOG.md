@@ -5,6 +5,9 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [9.0.1] - 2026-12-02
 
+- Framed empty image pickers, added a muted image icon, and matched their default size to the 3:2 image preview.
+- Placed the file icon beside the filename, strengthened the preview inset shading and kept its space reserved with a centered, muted file icon when empty.
+
 - Hid the reorder grabber and blocked dragging for open `List.Editable` items.
 - Kept reorderable list item controls on one row by default, with an `allowWrap` opt-in per item.
 - Added an opt-in dark-mode override for the WordPress block editor settings sidebar.
