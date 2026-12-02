@@ -9,10 +9,11 @@ export const heading = (
 		fill='none'
 	>
 		<path
-			d='M4.449 18H2l2.449-.286m0 .286h2.449l-2.449-.286m0 .286v-.286M4.449 2H2l2.449.321m0-.321h2.449l-2.449.321m0-.321v.321m0 7.679h11.102M4.449 10v7.714m0-7.714V2.321M15.551 10v7.714m0-7.714V2.321m0-.321h-2.449l2.449.321m0-.321H18l-2.449.321m0-.321v.321m0 15.679h-2.449l2.449-.286m0 .286H18l-2.449-.286m0 .286v-.286'
-			stroke='currentColor'
+			d='M5.5 3.5v7m0 0v6m0-6h9m0 0v-7m0 7v6'
+			strokeWidth='1.667'
 			strokeLinecap='round'
 			strokeLinejoin='round'
+			stroke='currentColor'
 			fill='none'
 		/>
 	</svg>

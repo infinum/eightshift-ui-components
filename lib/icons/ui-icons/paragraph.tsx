@@ -9,15 +9,15 @@ export const paragraph = (
 		fill='none'
 	>
 		<path
-			d='M10.422 2.577v8.076H8.6c-2.004 0-4.053-1.074-4.1-4.038-.046-2.964 1.823-4.038 4.1-4.038h1.822Z'
+			d='M11.5 2.5v9H8.75a4.5 4.5 0 0 1 0-9h2.75Z'
 			fill='currentColor'
-			fillOpacity='0.3'
 		/>
+
 		<path
-			d='M10.422 18v-7.347m0-8.076v8.076m0-8.076H8.6c-2.277 0-4.146 1.074-4.1 4.038.047 2.964 2.096 4.038 4.1 4.038h1.822m0-8.076h3.507m0 0V18m0-15.423c.349 0 1.047 0 1.571-.577'
-			stroke='currentColor'
+			d='M11.5 18v-6.5m0 0v-9m0 9H8.75a4.5 4.5 0 0 1 0-9m7.245 0H11.5m0 0H8.75m5.75 0V18M8.72 2.5h.03'
 			strokeLinecap='round'
 			strokeLinejoin='round'
+			stroke='currentColor'
 			fill='none'
 		/>
 	</svg>
