@@ -5,6 +5,9 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [9.0.1] - 2026-12-02
 
+- Replaced the Responsive overflow menu with an outlined Preview button and a mode menu in the expanded view. Full-size Responsive places the red-tinted Clear all overrides action at the end of the Default row. Expanded breakpoint rows use thin dividers instead of individual outlines. A row’s red-tinted Clear button appears only when that breakpoint has an override.
+- Moved compact Responsive actions into a secondary-style ellipsis menu beside the title and restored standard popover styling with an arrow and no extra horizontal row padding. Kept breakpoint preview text at normal contrast.
+
 - Refreshed the heading and paragraph icons in both the UI and block icon sets.
 - Updated `ContextualHelp` triggers to use default Button sizing while staying fully rounded.
 - Framed empty image pickers, added a muted image icon, and matched their default size to the 3:2 image preview.

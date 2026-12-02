@@ -2,14 +2,14 @@ import { __, sprintf } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import { useState, type ReactNode } from 'react';
 
-import { Icon, clearAlt, dropdownCaretAlt, previewResponsive, responsiveOverridesAlt2Fill, responsiveOverridesAlt3Fill, responsiveOverridesAltFill } from '../../icons/internal';
+import { Icon, clearAlt, previewResponsive, responsiveOverridesAlt2Fill, responsiveOverridesAlt3Fill, responsiveOverridesAltFill } from '../../icons/internal';
 import { upperFirst } from '../../utilities';
 import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
 import { BaseControl } from '../base-control/base-control';
 import { BreakpointPreview } from '../breakpoint-preview/breakpoint-preview';
-import { Button, ButtonGroup } from '../button/button';
-import { Menu, MenuItem, MenuSectionHeader, MenuSeparator, SubMenuItem } from '../menu/menu';
-import { MenuItems as PickerMenuItems } from '../option-picker/menu';
+import { Button } from '../button/button';
+import { MenuPicker } from '../option-picker/menu';
+import { Popover } from '../popover/popover';
 import { ResponsivePreview } from '../responsive-preview/responsive-preview';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import { ToggleButton } from '../toggle-button/toggle-button';
@@ -273,6 +273,21 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 		);
 	};
 
+	const clearAllOverrides = responsiveOverridesApplied && (
+		<Button
+			icon={clearAlt}
+			type='outline'
+			className='es-uic-theme-red'
+			onPress={() => {
+				const newValue = { ...value };
+				[...breakpoints, ...desktopFirstBreakpoints].forEach((breakpoint) => delete newValue[breakpoint]);
+				onChange(newValue);
+			}}
+		>
+			{__('Clear all overrides', 'eightshift-ui-components')}
+		</Button>
+	);
+
 	return (
 		<BaseControl
 			icon={icon}
@@ -305,80 +320,48 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 						</AnimatedVisibility>
 					) : null}
 
-					<ButtonGroup>
-						<ToggleButton
-							icon={responsiveOverridesAlt3Fill}
-							onChange={() => setDetailsVisible(!detailsVisible)}
-							selected={detailsVisible}
-							tooltip={detailsVisible ? __('Hide responsive overrides', 'eightshift-ui-components') : __('Show responsive overrides', 'eightshift-ui-components')}
-						/>
-
-						<Menu
-							aria-label={__('Responsive options', 'eightshift-ui-components')}
-							tooltip={__('Responsive options', 'eightshift-ui-components')}
-							popoverProps={{ placement: 'bottom right' }}
-							triggerProps={{ className: 'es:w-24 es:stroke-[1.25]' }}
-							triggerIcon={dropdownCaretAlt}
+					{detailsVisible && responsiveOverridesApplied && (
+						<Popover.WithTrigger
+							placement='bottom right'
+							triggerButtonIcon={previewResponsive}
+							triggerButtonLabel={__('Preview', 'eightshift-ui-components')}
+							triggerButtonProps={{ type: 'outline' }}
+							aria-label={__('Breakpoint preview', 'eightshift-ui-components')}
 						>
-							{!noModeSelect ? (
-								<>
-									<MenuSectionHeader>{__('Mode', 'eightshift-ui-components')}</MenuSectionHeader>
-									<PickerMenuItems
-										value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
-										onChange={(newMode) => {
-											onChange({
-												[defaultKey]: getResponsiveValue(value, defaultKey),
-												[desktopFirstKey]: newMode === desktopFirstMode,
-											});
-										}}
-										options={[
-											{ endIcon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
-											{ endIcon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
-										]}
-									/>
-									<MenuSeparator />
-								</>
-							) : null}
-
-							{responsiveOverridesApplied ? (
-								<SubMenuItem
-									manualWidth
-									popoverProps={{ className: 'es:max-w-full!' }}
-									trigger={<MenuItem icon={previewResponsive}>{__('Breakpoint preview', 'eightshift-ui-components')}</MenuItem>}
-								>
-									<MenuItem disabled>
-										<ResponsivePreview
-											value={value}
-											isDesktopFirst={isDesktopFirst}
-											breakpoints={breakpoints}
-											desktopFirstBreakpoints={desktopFirstBreakpoints}
-											options={options}
-											breakpointData={breakpointData}
-											breakpointUiData={breakpointUiData}
-										/>
-									</MenuItem>
-								</SubMenuItem>
-							) : null}
-
-							{responsiveOverridesApplied ? <MenuSeparator /> : null}
-
-							<MenuItem
-								icon={clearAlt}
-								onClick={() => {
-									const newValue = { ...value };
-
-									[...breakpoints, ...desktopFirstBreakpoints].forEach((breakpoint) => {
-										delete newValue[breakpoint];
-									});
-
-									onChange(newValue);
-								}}
-								danger
-							>
-								{__('Clear overrides', 'eightshift-ui-components')}
-							</MenuItem>
-						</Menu>
-					</ButtonGroup>
+							<ResponsivePreview
+								value={value}
+								isDesktopFirst={isDesktopFirst}
+								breakpoints={breakpoints}
+								desktopFirstBreakpoints={desktopFirstBreakpoints}
+								options={options}
+								breakpointData={breakpointData}
+								breakpointUiData={breakpointUiData}
+							/>
+						</Popover.WithTrigger>
+					)}
+					{detailsVisible && !noModeSelect && (
+						<MenuPicker
+							aria-label={__('Responsive mode', 'eightshift-ui-components')}
+							wrapperProps={{ triggerProps: { type: 'outline' } }}
+							value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
+							onChange={(newMode) => {
+								if (newMode !== mobileFirstMode && newMode !== desktopFirstMode) {
+									return;
+								}
+								onChange({ [defaultKey]: getResponsiveValue(value, defaultKey), [desktopFirstKey]: newMode === desktopFirstMode });
+							}}
+							options={[
+								{ icon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
+								{ icon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
+							]}
+						/>
+					)}
+					<ToggleButton
+						icon={responsiveOverridesAlt3Fill}
+						onChange={() => setDetailsVisible(!detailsVisible)}
+						selected={detailsVisible}
+						tooltip={detailsVisible ? __('Hide responsive overrides', 'eightshift-ui-components') : __('Show responsive overrides', 'eightshift-ui-components')}
+					/>
 				</>
 			}
 		>
@@ -386,7 +369,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<div
 					className={clsx(
 						'es:grid es:items-center es:gap-x-8 es:transition-[grid-template-columns,margin-block-end] es:duration-200',
-						detailsVisible && 'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
+						detailsVisible && 'es:border-be es:border-gray-400/40 es:p-6',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -409,6 +392,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							key: Object.keys(value),
 						})}
 					</div>
+					{detailsVisible && clearAllOverrides && <div className='es:col-span-2 es:col-start-2 es:justify-self-end'>{clearAllOverrides}</div>}
 				</div>
 			) : null}
 
@@ -416,7 +400,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<AnimatedVisibility
 					className={clsx(
 						'es:mb-2 es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-						'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
+						'es:border-be es:border-gray-400/40 es:p-6',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -440,6 +424,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							isInlineExpandedView: true,
 						})}
 					</div>
+					{detailsVisible && clearAllOverrides && <div className='es:col-span-2 es:col-start-2 es:justify-self-end'>{clearAllOverrides}</div>}
 				</AnimatedVisibility>
 			) : null}
 
@@ -469,9 +454,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 						<div
 							className={clsx(
 								'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-								'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60',
-								!isDesktopFirst && 'es:last:rounded-b-16',
-								isDesktopFirst && 'es:first:rounded-t-16',
+								'es:border-gray-400/40 es:p-6 es:not-last:border-be',
 								innerContentAlign === 'start' && 'es:justify-items-start',
 								innerContentAlign === 'center' && 'es:justify-items-center',
 								innerContentAlign === 'end' && 'es:justify-items-end',
@@ -631,16 +614,19 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 								key: Object.keys(value),
 							})}
 
-							<Button
-								onPress={() => {
-									const newValue = { ...value };
-									delete newValue[breakpoint];
-									onChange(newValue);
-								}}
-								icon={clearAlt}
-								disabled={value[breakpoint] === undefined}
-								type='ghost'
-							/>
+							{value[breakpoint] !== undefined && (
+								<Button
+									onPress={() => {
+										const newValue = { ...value };
+										delete newValue[breakpoint];
+										onChange(newValue);
+									}}
+									icon={clearAlt}
+									aria-label={__('Clear override', 'eightshift-ui-components')}
+									className='es-uic-theme-red es:text-color-1400'
+									type='ghost'
+								/>
+							)}
 						</div>
 					);
 				})}
@@ -650,7 +636,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<div
 					className={clsx(
 						'es:grid es:items-center es:gap-x-8 es:transition-[grid-template-columns,margin-block-start] es:duration-150',
-						detailsVisible && 'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:transition-plus es:first:rounded-t-16 es:last:rounded-b-16',
+						detailsVisible && 'es:border-bs es:border-gray-400/40 es:p-6 es:transition-plus',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -673,6 +659,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							key: Object.keys(value),
 						})}
 					</div>
+					{detailsVisible && clearAllOverrides && <div className='es:col-span-2 es:col-start-2 es:justify-self-end'>{clearAllOverrides}</div>}
 				</div>
 			) : null}
 
@@ -680,7 +667,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<AnimatedVisibility
 					className={clsx(
 						'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8 es:pt-4',
-						'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
+						'es:border-bs es:border-gray-400/40 es:p-6',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -704,6 +691,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							isInlineExpandedView: true,
 						})}
 					</div>
+					{detailsVisible && clearAllOverrides && <div className='es:col-span-2 es:col-start-2 es:justify-self-end'>{clearAllOverrides}</div>}
 				</AnimatedVisibility>
 			) : null}
 		</BaseControl>
