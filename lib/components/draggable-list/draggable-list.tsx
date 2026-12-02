@@ -142,6 +142,13 @@ export const DraggableList = <TItem extends object>(props: Prettify<DraggableLis
 				onReorder={onChange}
 				dividers={dividers}
 				itemControlsPlacement='custom'
+				getRowLabel={(item, index) => {
+					const content = children(getItemContext(item, index), {});
+					if (isValidElement<ComponentProps<typeof DraggableListItem>>(content) && content.type === DraggableListItem) {
+						return content.props.textValue || content.props.label;
+					}
+					return undefined;
+				}}
 				getItemMenuOptions={itemMenuOptions && (({ item }, index) => itemMenuOptions(getItemContext(item, index)))}
 			>
 				{({ item }, index, dragging, controls) => {

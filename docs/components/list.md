@@ -22,6 +22,8 @@ Use the item menu’s **Remove** action in `List.Editable`. Dragging only reorde
 
 Use **Move up** or **Move down** in a row’s menu to reorder without dragging. In `List.Reorderable`, open **Reorder options** next to the handle; in `List.Editable`, use the item’s **More options** menu. In both lists, the row’s menu button fades in when the row is hovered or contains keyboard focus. It stays visible while the menu is open or on touch devices. Interactive controls inside a row don’t start a list drag. For custom widgets that aren’t recognized as interactive, add `data-no-row-drag` to their wrapper.
 
+For `List.Reorderable` rows that return a `DraggableListItem` directly, the drag preview and accessible row name use `textValue`, then `label`, and fall back to **Item N** when neither is set.
+
 ## Custom row controls
 
 `RepeaterItem` puts the drag handle in its header. You can also start a pointer drag from the icon, label, or subtitle of a collapsed item. It stays keyboard-focusable but is only visible when the row is hovered, contains focus, or is being dragged. In selection mode, the checkbox replaces the item icon and the drag handle is hidden. If you render your own item instead of using `RepeaterItem`, place the `dragHandle` and `selectionCheckbox` supplied as the render callback’s second argument in your markup. Do not render these again inside `RepeaterItem`.

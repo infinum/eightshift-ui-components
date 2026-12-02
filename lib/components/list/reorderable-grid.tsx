@@ -131,7 +131,7 @@ type ReorderableGridProps<Item> = {
 	itemControlsPlacement?: ItemControlsPlacement;
 	selection?: { keys: Set<Key>; onChange: (selection: Selection) => void };
 	getItemMenuOptions?: (row: Row<Item>, index: number) => ReactNode;
-	getRowLabel?: (item: Item) => string | undefined;
+	getRowLabel?: (item: Item, index: number) => string | undefined;
 	isDragDisabled?: (id: string) => boolean;
 	children: (row: Row<Item>, index: number, dragging: boolean, controls: ListItemControls) => ReactNode;
 };
@@ -160,7 +160,7 @@ export const ReorderableGrid = <Item extends object>({
 	const [announcement, setAnnouncement] = useState('');
 	const reducedMotion = useReducedMotion();
 	const dropType = `application/x-eightshift-row-${useId().replaceAll(':', '').toLowerCase()}`;
-	const getLabel = (item: Item, index: number) => getRowLabel?.(item) || `${__('Item', 'eightshift-ui-components')} ${index + 1}`;
+	const getLabel = (item: Item, index: number) => getRowLabel?.(item, index) || `${__('Item', 'eightshift-ui-components')} ${index + 1}`;
 	const { dragAndDropHooks } = useDragAndDrop({
 		isDisabled: Boolean(selection),
 		getItems: (keys) => rows.filter(({ id }) => keys.has(id) && !isDragDisabled?.(id)).map(({ id }) => ({ [dropType]: id })),

@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a CHANGELOG](https://keepachangelog.com/).
 
+## [9.0.1] - 2026-12-02
+
+- Fixed `List.Reorderable` drag previews and accessible row names to use the row’s `textValue` or `label` instead of a generic item number.
+
 ## [9.0.0] - 2026-12-01
 
 - Updated Motion and build dependencies while retaining React 18 compatibility.
@@ -825,6 +829,7 @@ Co-authored with @piqusy
 ## [1.0.0] - 2024-06-20
 - Initial release
 
+[9.0.1]: https://github.com/infinum/eightshift-ui-components/compare/9.0.0...9.0.1
 [9.0.0]: https://github.com/infinum/eightshift-ui-components/compare/8.5.0...9.0.0
 
 [8.5.0]: https://github.com/infinum/eightshift-ui-components/compare/8.4.1...8.5.0

@@ -10,6 +10,8 @@ type DraggableListItemProps = HTMLAttributes<HTMLDivElement> & {
 	icon?: ReactElement;
 	/** Label to display. */
 	label?: string;
+	/** Plain-text name for drag previews and accessibility. */
+	textValue?: string;
 	/** Subtitle to display. */
 	subtitle?: string;
 	/** Classes to pass to the label. */
@@ -37,7 +39,7 @@ type DraggableListItemHandleProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  * @see {@link DraggableList} for usage example.
  */
 export const DraggableListItem = (props: Prettify<DraggableListItemProps>) => {
-	const { children, icon, label, subtitle, className, iconClassName, labelClassName, subtitleClassName, labelContainerClassName, ...rest } = props;
+	const { children, icon, label, textValue: _textValue, subtitle, className, iconClassName, labelClassName, subtitleClassName, labelContainerClassName, ...rest } = props;
 
 	return (
 		<HStack
