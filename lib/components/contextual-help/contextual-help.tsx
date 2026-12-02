@@ -82,7 +82,7 @@ export const ContextualHelp = (props: Prettify<ContextualHelpProps>) => {
 				icon={triggerButtonIcon || typeIcons?.[type] || typeIcons.help}
 				aria-label={typeAriaLabels?.[type] || typeAriaLabels.help}
 				type='ghost'
-				className='es:size-24! es:rounded-full! es:p-0! es:icon:size-16!'
+				className='es:rounded-full!'
 				{...triggerButtonProps}
 			>
 				{triggerButtonLabel}

@@ -5,6 +5,7 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [9.0.1] - 2026-12-02
 
+- Updated `ContextualHelp` triggers to use default Button sizing while staying fully rounded.
 - Framed empty image pickers, added a muted image icon, and matched their default size to the 3:2 image preview.
 - Placed the file icon beside the filename, strengthened the preview inset shading and kept its space reserved with a centered, muted file icon when empty.
 
