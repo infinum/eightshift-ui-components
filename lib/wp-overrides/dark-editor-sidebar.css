@@ -1,0 +1,25 @@
+@reference '../style-editor.css';
+
+@media (prefers-color-scheme: dark) {
+	.interface-complementary-area.editor-sidebar {
+		@apply es:scheme-dark es:bg-canvas es:text-ink es:border-gray-400;
+		--wp-components-color-background: var(--es-uic-canvas);
+		--wp-components-color-foreground: var(--es-uic-ink);
+	}
+
+	.interface-complementary-area.editor-sidebar :is(.interface-complementary-area-header, .components-panel, .components-panel__body, .block-editor-block-inspector__tabs) {
+		@apply es:bg-canvas es:text-ink es:border-gray-400;
+	}
+
+	.interface-complementary-area.editor-sidebar .components-button:not(.is-primary):not(.is-destructive):not(:disabled) {
+		@apply es:text-ink;
+	}
+
+	.interface-complementary-area.editor-sidebar .components-button:not(.is-primary):not(.is-destructive):not(:disabled):hover {
+		@apply es:bg-gray-300 es:text-ink;
+	}
+
+	.interface-complementary-area.editor-sidebar :is(.components-text-control__input, .components-textarea-control__input, .components-select-control__input, .components-input-control__backdrop) {
+		@apply es:bg-transparent es:text-ink es:border-gray-700;
+	}
+}

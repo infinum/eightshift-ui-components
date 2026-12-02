@@ -58,7 +58,7 @@ The `es:rounded-*` scale uses numbers that match pixels at a 16px root font size
 
 ## Color themes
 
-The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. Use neither class to follow the system preference at the page level. Most portaled overlays inherit from their portal container; use `<html>` to cover overlays outside a locally themed subtree. Tooltips are an exception: they pick up the anchor’s color scheme when they open, and primary tooltips also pick up its tint. Secondary tooltips stay neutral.
+The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. The standalone `styles` entry follows the system preference by default. The `styles-admin` and `styles-editor` entries leave the WordPress page’s color scheme unchanged; use the explicit mode classes to opt in locally. Most portaled overlays inherit from their portal container; use `<html>` to cover overlays outside a locally themed subtree. Tooltips are an exception: they pick up the anchor’s color scheme when they open, and primary tooltips also pick up its tint. Secondary tooltips stay neutral.
 
 All existing `es-uic-theme-*` presets remain available. The default uses React Aria’s turquoise seed, and Purple uses its indigo seed. Most other colored presets use the corresponding React Aria seeds; Mist, Mauve, Olive, and Slate keep their low-chroma Tailwind seeds. Both scales use all 16 React Aria lightness stops. The first five colored stops scale chroma by the seed’s lightness; the remaining stops use the seed’s chroma directly. The `gray-*` scale and the monochrome preset stay neutral.
 
@@ -82,7 +82,9 @@ Use `es:bg-canvas` and `es:text-ink` for adaptive surfaces and text. Literal uti
 
 `styles-editor` and `styles-admin` apply the reset only inside elements with the literal `es:css-reset` class. Put it on the Eightshift mount, not on `body` or a wrapper shared with WordPress controls. If overlays render outside the mount, use `PortalProvider` with a dedicated `portalElement` carrying the same class. The admin stylesheet no longer changes the page background when a reset wrapper is present; set a background on your mount in your app stylesheet if needed.
 
-The standalone `styles` export still applies a page-wide reset. The shared root color scheme is unchanged.
+The standalone `styles` export still applies a page-wide reset. Starting in 9.0.1, only the standalone export sets the root color scheme; the WordPress exports leave it unchanged.
+
+To opt into system dark mode for the block editor settings sidebar, import `@eightshift/ui-components/wp-overrides/dark-editor-sidebar` after `@eightshift/ui-components/styles-editor` in your editor entrypoint. The override leaves the top toolbar and editor canvas unchanged. Overlays rendered outside the sidebar do not inherit its color scheme.
 
 ## UI font
 

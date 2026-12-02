@@ -49,3 +49,5 @@ import { Input } from '@eightshift/ui-components';
 ## Migrating
 
 In v9, import `Input` instead of `InputField`, `NumberPicker`, or `LinkInput`. Use `Input.TextArea` instead of `InputField type='multiline'`, `Input.Search` instead of `InputField type='search'`, and `Input.Text` for other `InputField` calls. Drop the `type` prop when switching to `Input.TextArea` or `Input.Search`. `Input.Number` and `Input.Link` otherwise keep the props of `NumberPicker` and `LinkInput`. Remove `flat` from all input variants; they now use a single inset style. For a plain URL string without suggestions, use `Input.Text type='url'`.
+
+In WordPress admin and the block editor, Eightshift text fields keep their own focus styling. Tabbing into a field shows the keyboard focus outline; clicking into it and typing does not add a ring.

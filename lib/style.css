@@ -3,3 +3,7 @@
 @import 'tailwindcss' prefix(es) source(none);
 
 @import './radii.css';
+
+:root {
+	color-scheme: light dark;
+}
