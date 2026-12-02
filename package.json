@@ -1,6 +1,6 @@
 {
 	"name": "@eightshift/ui-components",
-	"version": "9.0.0",
+	"version": "9.0.1",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -36,6 +36,7 @@
 		"./dist/assets/style.css": "./dist/assets/style.css",
 		"./dist/assets/style-editor.css": "./dist/assets/style-editor.css",
 		"./dist/assets/style-admin.css": "./dist/assets/style-admin.css",
+		"./dist/assets/wp-overrides/dark-editor-sidebar.css": "./dist/assets/wp-overrides/dark-editor-sidebar.css",
 		"./dist/assets/wp-overrides/fix-label-text-case.css": "./dist/assets/wp-overrides/fix-label-text-case.css",
 		"./dist/assets/wp-overrides/increase-sidebar-width.css": "./dist/assets/wp-overrides/increase-sidebar-width.css",
 		"./dist/assets/wp-overrides/make-block-messages-nicer.css": "./dist/assets/wp-overrides/make-block-messages-nicer.css",
@@ -53,6 +54,7 @@
 		"./styles-editor": "./dist/assets/style-editor.css",
 		"./styles-admin": "./dist/assets/style-admin.css",
 		"./wp-overrides/allow-full-width-blocks": "./dist/assets/wp-overrides/allow-full-width-blocks.css",
+		"./wp-overrides/dark-editor-sidebar": "./dist/assets/wp-overrides/dark-editor-sidebar.css",
 		"./wp-overrides/fix-label-text-case": "./dist/assets/wp-overrides/fix-label-text-case.css",
 		"./wp-overrides/increase-sidebar-width": "./dist/assets/wp-overrides/increase-sidebar-width.css",
 		"./wp-overrides/make-block-messages-nicer": "./dist/assets/wp-overrides/make-block-messages-nicer.css",

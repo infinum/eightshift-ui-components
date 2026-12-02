@@ -1,9 +1,8 @@
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { fieldSizes } from '../input-field/styles';
-import { suggestionPopoverWidth } from '../popover/styles';
 
-export const selectPopoverClass = ['es:font-sans es:popover-surface', suggestionPopoverWidth, 'es:w-(--select-width)'];
+export const selectPopoverClass = ['es:font-sans es:popover-surface', 'es:max-w-320 es:min-w-220', 'es:w-(--select-width)'];
 const selectListBaseClass = 'es:flex es:h-full es:flex-col es:gap-px es:overflow-y-auto es:any-focus:outline-hidden';
 export const selectListClass = clsx(selectListBaseClass, 'es:p-4');
 export const searchableSelectListClass = clsx(selectListBaseClass, 'es:px-4 es:pt-2 es:pb-4');
@@ -31,12 +30,12 @@ export const selectButtonClass = cva('es:group es:inline-block es:size-full es:m
 });
 
 export const selectControlClass = cva(
-	'es:relative es:flex es:items-center es:gap-px es:rounded-8 es:leading-none es:outline-color-900 es:has-[>button:first-child[data-focus-visible]]:outline-2 es:has-[>button:first-child[data-focus-visible]]:outline-offset-2 es:has-[>button:first-child[data-focus-visible]]:outline-solid',
+	'es:relative es:flex es:max-w-full es:items-center es:gap-px es:rounded-8 es:leading-none es:outline-color-900 es:has-[>button:first-child[data-focus-visible]]:outline-2 es:has-[>button:first-child[data-focus-visible]]:outline-offset-2 es:has-[>button:first-child[data-focus-visible]]:outline-solid',
 	{
 		variants: {
 			disabled: { true: 'es:bg-gray-300 es:text-gray-1000', false: null },
 			hasReorder: { true: 'es:pr-32', false: null },
-			hasMinWidth: { true: 'es:min-w-192', false: null },
+			hasMinWidth: { true: 'es:min-w-[min(80px,100%)]', false: 'es:min-w-0' },
 			inline: { false: 'es:w-fill', true: null },
 		},
 		compoundVariants: [

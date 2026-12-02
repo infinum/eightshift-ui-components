@@ -21,6 +21,7 @@ import {
 	getRawItemValue,
 	loadAsyncSelectOptions,
 	mapAsyncSelectOptions,
+	getDefaultAsyncSelectData,
 	type AsyncFetchedData,
 	type AsyncSelectOption as AsyncMultiSelectOption,
 	type IconValue,
@@ -236,7 +237,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 		getIcon,
 		getSubtitle,
 		getGroup,
-		getData = (data) => (Array.isArray(data) ? data : (data.jokes ?? [])),
+		getData = getDefaultAsyncSelectData,
 		customMenuOption,
 		customValueDisplay,
 		customDropdownArrow,
@@ -391,6 +392,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 				actions={actions}
 				help={help}
 				inline={inline}
+				controlContainerClassName='es:min-w-0'
 				labelAs={Label}
 			>
 				<div

@@ -282,25 +282,44 @@ TypedControlGroup.displayName = 'ControlGroup';
 type ControlGroupSectionProps = ComponentPropsWithoutRef<'div'> & {
 	/** Visible label for the group of full-width controls. */
 	label: ReactNode;
+	/** Decorative icon shown before the label. */
+	icon?: ReactNode;
+	/** Supporting text shown beside the label. */
+	subtitle?: ReactNode;
 };
 
-const ControlGroupSection = forwardRef<HTMLDivElement, ControlGroupSectionProps>(({ label, children, className, ...rest }, ref) => {
+const ControlGroupSection = forwardRef<HTMLDivElement, ControlGroupSectionProps>(({ label, icon, subtitle, children, className, ...rest }, ref) => {
 	const labelId = useId();
+	const subtitleId = useId();
 
 	return (
 		<div
 			role='group'
 			aria-labelledby={labelId}
+			aria-describedby={subtitle ? subtitleId : undefined}
 			{...rest}
 			ref={ref}
 			data-control-group-section=''
 			className={clsx('es:min-w-0 es:overridable:[[data-control-group-section]:not([hidden])+&]:mt-16', className)}
 		>
-			<div
-				id={labelId}
-				className='es:mb-10 es:text-12 es:font-[450] es:text-color-1200'
-			>
-				{label}
+			<div className='es:mb-10 es:flex es:items-baseline es:gap-6 es:text-12 es:font-medium es:text-color-1200'>
+				{icon && (
+					<span
+						aria-hidden='true'
+						className='es:flex es:shrink-0 es:self-center es:icon:size-12'
+					>
+						{icon}
+					</span>
+				)}
+				<span id={labelId}>{label}</span>
+				{subtitle && (
+					<span
+						id={subtitleId}
+						className='es:text-[0.6875rem] es:font-normal es:text-color-1200/75'
+					>
+						{subtitle}
+					</span>
+				)}
 			</div>
 			<div className='es:flex es:flex-col es:gap-10'>{children}</div>
 		</div>

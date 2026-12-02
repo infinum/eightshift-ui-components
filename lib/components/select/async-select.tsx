@@ -22,6 +22,7 @@ import {
 	getRawItemValue,
 	loadAsyncSelectOptions,
 	mapAsyncSelectOptions,
+	getDefaultAsyncSelectData,
 	type AsyncFetchedData,
 	type AsyncSelectOption,
 	type IconValue,
@@ -216,7 +217,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 		getIcon,
 		getSubtitle,
 		getGroup,
-		getData = (data) => (Array.isArray(data) ? data : (data.jokes ?? [])),
+		getData = getDefaultAsyncSelectData,
 		extraItemProps,
 		hidden,
 		animateHeight = true,
@@ -246,10 +247,6 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 
 			const needsSelectedValue = value && !output.find((item) => item.value === value.value);
 			const extraItems = needsSelectedValue && value ? [value] : [];
-
-			if (extraItems.length > 0) {
-				output.pop();
-			}
 
 			return {
 				items: [...extraItems, ...output],
@@ -341,6 +338,7 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 				actions={actions}
 				help={help}
 				inline={inline}
+				controlContainerClassName='es:min-w-0'
 				labelAs={Label}
 			>
 				<div
@@ -349,10 +347,10 @@ export const AsyncSelect = (props: Prettify<AsyncSelectProps>) => {
 				>
 					<Button className={selectButtonClass({ size })}>
 						<SelectValue<AsyncSelectOption>>
-							{({ isPlaceholder, selectedItems }: SelectValueRenderProps<AsyncSelectOption>) => {
-								const [selectedItem] = selectedItems;
+							{({ selectedItems }: SelectValueRenderProps<AsyncSelectOption>) => {
+								const selectedItem = selectedItems[0] ?? value;
 
-								if (!isPlaceholder && selectedItem && customValueDisplay) {
+								if (selectedItem && customValueDisplay) {
 									return customValueDisplay(selectedItem);
 								}
 

@@ -8,7 +8,9 @@ export interface RawAsyncItem {
 	toString(): string;
 }
 
-export type AsyncFetchedData = RawAsyncItem[] | { jokes?: RawAsyncItem[] };
+export type AsyncFetchedData = RawAsyncItem[] | { items?: RawAsyncItem[]; jokes?: RawAsyncItem[] };
+
+export const getDefaultAsyncSelectData = (data: AsyncFetchedData): RawAsyncItem[] => (Array.isArray(data) ? data : (data.items ?? data.jokes ?? []));
 type RawItemValue = string | number | boolean | bigint | symbol | null | undefined | object;
 
 export type AsyncSelectOption = {

@@ -148,7 +148,7 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 					</div>
 				)}
 
-				{inline && <div className={clsx('es:ml-auto es:flex es:items-center es:gap-4', controlContainerClassName)}>{children}</div>}
+				{inline && <div className={clsx('es:ml-auto es:flex es:items-center es:gap-4', hasInlineRow && 'es:ps-12', controlContainerClassName)}>{children}</div>}
 			</div>
 
 			{!inline && hasMultipleChildren && <div className={clsx('es:space-y-4', controlContainerClassName)}>{children}</div>}

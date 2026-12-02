@@ -80,7 +80,7 @@ const RowControls = ({
 		<span className={clsx('es:flex es:shrink-0 es:items-center es:gap-4', selecting && 'es:hidden!')}>
 			<ButtonContext.Provider value={buttonContext}>
 				<Button
-					hidden={selecting}
+					hidden={selecting || dragDisabled}
 					slot='drag'
 					data-row-drag-handle
 					aria-label={`${__('Reorder', 'eightshift-ui-components')}: ${label}`}
@@ -88,6 +88,7 @@ const RowControls = ({
 					className={clsx(
 						'es:grid es:size-32 es:shrink-0 es:cursor-grab es:place-items-center es:rounded-6 es:text-gray-900 es:hover:bg-gray-200 es:focus-visible:ring-2 es:focus-visible:ring-color-900/40 es:disabled:cursor-default es:disabled:opacity-40 es:icon:size-16',
 						'es:group-focus-within/reorderable-row:opacity-100! es:group-hover/reorderable-row:opacity-100! es:focus:opacity-100! es:motion-safe:transition-opacity',
+						dragDisabled && 'es:hidden!',
 						!alwaysShowDragHandle && moveMenuInItem && 'es:opacity-0 es:group-dragging/reorderable-row:opacity-100!',
 						!alwaysShowDragHandle && !moveMenuInItem && 'es:pointer-fine:opacity-0 es:any-pointer-coarse:opacity-100!',
 					)}
@@ -131,7 +132,7 @@ type ReorderableGridProps<Item> = {
 	itemControlsPlacement?: ItemControlsPlacement;
 	selection?: { keys: Set<Key>; onChange: (selection: Selection) => void };
 	getItemMenuOptions?: (row: Row<Item>, index: number) => ReactNode;
-	getRowLabel?: (item: Item) => string | undefined;
+	getRowLabel?: (item: Item, index: number) => string | undefined;
 	isDragDisabled?: (id: string) => boolean;
 	children: (row: Row<Item>, index: number, dragging: boolean, controls: ListItemControls) => ReactNode;
 };
@@ -160,7 +161,7 @@ export const ReorderableGrid = <Item extends object>({
 	const [announcement, setAnnouncement] = useState('');
 	const reducedMotion = useReducedMotion();
 	const dropType = `application/x-eightshift-row-${useId().replaceAll(':', '').toLowerCase()}`;
-	const getLabel = (item: Item, index: number) => getRowLabel?.(item) || `${__('Item', 'eightshift-ui-components')} ${index + 1}`;
+	const getLabel = (item: Item, index: number) => getRowLabel?.(item, index) || `${__('Item', 'eightshift-ui-components')} ${index + 1}`;
 	const { dragAndDropHooks } = useDragAndDrop({
 		isDisabled: Boolean(selection),
 		getItems: (keys) => rows.filter(({ id }) => keys.has(id) && !isDragDisabled?.(id)).map(({ id }) => ({ [dropType]: id })),
@@ -251,7 +252,7 @@ export const ReorderableGrid = <Item extends object>({
 					return;
 				}
 				const row = target.closest('[data-reorderable-row]');
-				if (row && row === blockedDragRow.current && target === row) {
+				if (row && target === row && (row === blockedDragRow.current || row.hasAttribute('data-row-drag-disabled'))) {
 					event.preventDefault();
 					return;
 				}
@@ -269,6 +270,8 @@ export const ReorderableGrid = <Item extends object>({
 			</div>
 			<GridList
 				ref={gridRef}
+				keyboardNavigationBehavior='tab'
+				disallowTypeAhead
 				aria-label={label}
 				style={gridStyle}
 				className={clsx(
@@ -291,6 +294,7 @@ export const ReorderableGrid = <Item extends object>({
 							key={row.id}
 							textValue={rowLabel}
 							data-reorderable-row
+							data-row-drag-disabled={isDragDisabled?.(row.id) || undefined}
 							className={clsx(
 								'es:group es:group/reorderable-row es:relative es:w-full es:rounded-t-(--es-uic-reorder-top-radius,var(--es-uic-reorder-radius,var(--es-radius-12))) es:rounded-b-(--es-uic-reorder-bottom-radius,var(--es-uic-reorder-radius,var(--es-radius-12))) es:outline-hidden es:focus-visible:ring-2 es:focus-visible:ring-color-900/40',
 								mouseDrag &&

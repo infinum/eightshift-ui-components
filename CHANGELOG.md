@@ -3,6 +3,38 @@ All notable changes to this project will be documented in this file.
 
 This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a CHANGELOG](https://keepachangelog.com/).
 
+## [9.0.1] - 2026-12-02
+
+- Improved Responsive action labels and focus, and kept the compact header visible.
+- Preserved JSX submenu labels and fetched AsyncSelect options.
+- Preserved explicit color modes and exported the dark sidebar override at its direct asset path.
+- Made ColumnConfigSlider gutter chevrons thicker and centered the slider thumbs on the outer track borders.
+
+- Replaced the Responsive overflow menu with an outlined Preview button and a mode menu in the expanded view. Full-size Responsive places the red-tinted Clear all overrides action at the end of the Default row. Expanded breakpoint rows use thin dividers instead of individual outlines. A row’s red-tinted Clear button appears only when that breakpoint has an override.
+- Moved compact Responsive actions into a secondary-style ellipsis menu beside the title and restored standard popover styling with an arrow and no extra horizontal row padding. Kept breakpoint preview text at normal contrast.
+
+- Refreshed the heading and paragraph icons in both the UI and block icon sets.
+- Updated `ContextualHelp` triggers to use default Button sizing while staying fully rounded.
+- Framed empty image pickers, added a muted image icon, and matched their default size to the 3:2 image preview.
+- Placed the file icon beside the filename, strengthened the preview inset shading and kept its space reserved with a centered, muted file icon when empty.
+
+- Hid the reorder grabber and blocked dragging for open `List.Editable` items.
+- Kept reorderable list item controls on one row by default, with an `allowWrap` opt-in per item.
+- Added an opt-in dark-mode override for the WordPress block editor settings sidebar.
+
+- Added optional inline icons and subtitles to `ControlGroup.Section` labels and set the title weight to 500.
+- Fixed inline and stacked selects overflowing narrow containers and lowered their default minimum width to 80px.
+- Lowered the minimum width of Select popovers to 220px.
+- Set the minimum space before the control to 16px in inline `BaseControl` layouts.
+- Fixed `List.Reorderable` drag previews and accessible row names to use the row’s `textValue` or `label` instead of a generic item number.
+- Fixed keyboard input inside editable and reorderable list rows. Use Tab to move between controls within a row.
+- Fixed `AsyncSelect` losing its displayed selection after a search. Both async selects now accept `{ items: [...] }` by default, alongside arrays and legacy `{ jokes: [...] }` responses.
+- Fixed WordPress styles overriding Eightshift text field focus styles and popover outlines.
+- Centered the clear icon alongside its label in select dropdown footers. Changed the shared small text size from 12.5px to 12px, including clear-action labels.
+- Stopped WordPress admin and editor stylesheet imports from changing the host page’s color scheme.
+- Preserved accessible names for `OptionPicker.Menu` triggers when customizing trigger props.
+- Fixed standalone `Disclosure` closing without notifying listeners when disabled, duplicate text input handlers, and custom Repeater add buttons bypassing item limits.
+
 ## [9.0.0] - 2026-12-01
 
 - Updated Motion and build dependencies while retaining React 18 compatibility.
@@ -825,6 +857,7 @@ Co-authored with @piqusy
 ## [1.0.0] - 2024-06-20
 - Initial release
 
+[9.0.1]: https://github.com/infinum/eightshift-ui-components/compare/9.0.0...9.0.1
 [9.0.0]: https://github.com/infinum/eightshift-ui-components/compare/8.5.0...9.0.0
 
 [8.5.0]: https://github.com/infinum/eightshift-ui-components/compare/8.4.1...8.5.0

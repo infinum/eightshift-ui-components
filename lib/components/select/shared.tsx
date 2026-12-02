@@ -210,7 +210,7 @@ export const SelectClearButton = ({ multi = false }: Prettify<SelectClearButtonP
 			>
 				<span
 					aria-hidden='true'
-					className='es:shrink-0 es:icon:size-16'
+					className='es:grid es:size-16 es:shrink-0 es:place-items-center es:icon:size-16'
 				>
 					{clear}
 				</span>

@@ -2,6 +2,10 @@
 
 `ResponsiveLegacy` is deprecated. Use `Responsive` for new code. This is not a drop-in rename: `Responsive` reads and writes a single object keyed by breakpoint, rather than updating one named attribute at a time.
 
+Expanded breakpoint rows use thin dividers. Each override has a red-tinted Clear button, and in full-size `Responsive`, **Clear all overrides** appears at the end of the Default row when overrides exist. In full-size `Responsive`, the mode menu sits beside **Preview** and respects `noModeSelect`. To try it, open **Responsive → Responsive mode selector** in the demo.
+
+`MiniResponsive` keeps its default control separate from the accent-tinted overrides trigger. Its standard popover keeps the arrow and has no extra horizontal row padding. The title and ellipsis menu stay visible whenever the popover is open. Preview, Clear all overrides, and Mode appear in the menu when applicable. If there are no overrides and mode selection is disabled, the menu shows “No overrides”.
+
 ## Copyable migration prompt
 
 > Find usages of `ResponsiveLegacy` from `@eightshift/ui-components` and replace them with `Responsive`. Before changing the JSX, inspect the old `attribute` mapping, saved values, breakpoint order, and the code that consumes those values (including the frontend styles). Preserve the effective value at each viewport width.

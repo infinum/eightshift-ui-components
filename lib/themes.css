@@ -1,9 +1,5 @@
 @reference 'tailwindcss/theme';
 
-:root {
-	color-scheme: light dark;
-}
-
 .es-uic-light {
 	color-scheme: only light;
 }

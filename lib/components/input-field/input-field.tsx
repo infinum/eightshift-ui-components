@@ -93,6 +93,10 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 			| 'hidden'
 			| 'monospaceFont'
 			| 'children'
+			| 'id'
+			| 'onFocus'
+			| 'onBlur'
+			| 'onKeyDown'
 		>,
 		className: string,
 	) => ReactNode,
@@ -117,6 +121,10 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 		hidden,
 		monospaceFont,
 		children: _children,
+		id,
+		onFocus,
+		onBlur,
+		onKeyDown,
 		...other
 	} = props;
 
@@ -134,6 +142,10 @@ const renderInputField = <Props extends CommonInputProps & { type?: InputType }>
 			isReadOnly={readOnly}
 			isRequired={isRequired}
 			className={wrapperClassName}
+			id={id}
+			onFocus={onFocus}
+			onBlur={onBlur}
+			onKeyDown={onKeyDown}
 			{...other}
 		>
 			<BaseControl

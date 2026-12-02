@@ -138,7 +138,11 @@ function StackExample() {
 				<ControlGroup.Item variant='solid'>Solid</ControlGroup.Item>
 			</ControlGroup>
 			<Panel>
-				<ControlGroup.Section label='Source'>
+				<ControlGroup.Section
+					label='Source'
+					icon={listUnordered}
+					subtitle='Content settings'
+				>
 					<OptionPicker.Select
 						label='Post type'
 						icon={group}
@@ -614,7 +618,9 @@ function GalleryPreview({ value }: { value: ResponsiveValue }) {
 		<BlockPreview label='Studio tour gallery preview'>
 			<div className='es:grid es:gap-12 es:sm:grid-cols-3'>
 				{(['mobile', 'tablet', 'desktop'] as const).map((device) => {
-					const columns = Number((device === 'desktop' && value.desktop) || (device !== 'mobile' && value.tablet) || value['_default'] || '1');
+					const mobileFirst = (device === 'desktop' && value.desktop) || (device !== 'mobile' && value.tablet);
+					const desktopFirst = (device === 'mobile' && value['max-tablet']) || (device !== 'desktop' && value['max-desktop']);
+					const columns = Number((value._desktopFirst ? desktopFirst : mobileFirst) || value['_default'] || '1');
 					return (
 						<div
 							key={device}
@@ -644,17 +650,20 @@ function GalleryPreview({ value }: { value: ResponsiveValue }) {
 	);
 }
 
-function ResponsiveExample() {
+function ResponsiveExample({ showMode = false }: { showMode?: boolean }) {
 	const [value, setValue] = useState<ResponsiveValue>({ _default: '1', tablet: '2', desktop: '3' });
 	const [compact, setCompact] = useState(false);
 	const Control = compact ? MiniResponsive : Responsive;
 	return (
 		<VStack>
-			<Toggle
-				label='Use compact toolbar control'
-				checked={compact}
-				onChange={setCompact}
-			/>
+			{!showMode && (
+				<Toggle
+					label='Use compact toolbar control'
+					checked={compact}
+					onChange={setCompact}
+				/>
+			)}
+			{showMode && <p className={muted}>Open responsive overrides to switch modes. Switching modes keeps the default value and clears breakpoint overrides.</p>}
 			<Control
 				label='Gallery columns'
 				value={value}
@@ -662,7 +671,7 @@ function ResponsiveExample() {
 				breakpoints={breakpoints}
 				breakpointData={breakpointData}
 				options={galleryOptions}
-				noModeSelect
+				noModeSelect={!showMode}
 			>
 				{(controls) => (controls.isInlineCollapsedView ? <OptionPicker.Menu {...getGalleryPicker(controls)} /> : <OptionPicker.Buttons {...getGalleryPicker(controls)} />)}
 			</Control>
@@ -793,6 +802,7 @@ export const layoutGroups: [DemoGroup, DemoGroup] = [
 		description: 'Set breakpoint overrides and preview how content spans the grid.',
 		examples: [
 			{ id: 'responsive-2', title: 'Responsive & MiniResponsive', icon: responsive, content: <ResponsiveExample />, wide: true },
+			{ id: 'responsive-mode', title: 'Responsive mode selector', icon: responsive, content: <ResponsiveExample showMode />, wide: true },
 			{ id: 'resp-preview', title: 'Breakpoint previews', icon: previewResponsive, content: <BreakpointPreviewExample />, wide: true },
 			{ id: 'column-output', title: 'Live column output', icon: columnGuttersLr, content: <ColumnOutputExample />, wide: true },
 			{ id: 'col-config-slider', title: 'Column config slider', icon: columnGuttersLr, content: <ColumnConfigExample />, wide: true },

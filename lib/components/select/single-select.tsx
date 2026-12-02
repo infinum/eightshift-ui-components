@@ -284,6 +284,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 				actions={actions}
 				help={help}
 				inline={inline}
+				controlContainerClassName='es:min-w-0'
 				labelAs={Label}
 			>
 				<div

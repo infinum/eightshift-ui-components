@@ -6,10 +6,14 @@ import type { Prettify } from '../../utilities/types';
 
 type DraggableListItemProps = HTMLAttributes<HTMLDivElement> & {
 	children?: ReactNode;
+	/** Allow the row contents and controls to wrap onto multiple lines. */
+	allowWrap?: boolean;
 	/** Icon to display in the label. */
 	icon?: ReactElement;
 	/** Label to display. */
 	label?: string;
+	/** Plain-text name for drag previews and accessibility. */
+	textValue?: string;
 	/** Subtitle to display. */
 	subtitle?: string;
 	/** Classes to pass to the label. */
@@ -37,19 +41,34 @@ type DraggableListItemHandleProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  * @see {@link DraggableList} for usage example.
  */
 export const DraggableListItem = (props: Prettify<DraggableListItemProps>) => {
-	const { children, icon, label, subtitle, className, iconClassName, labelClassName, subtitleClassName, labelContainerClassName, ...rest } = props;
+	const {
+		children,
+		allowWrap = false,
+		icon,
+		label,
+		textValue: _textValue,
+		subtitle,
+		className,
+		iconClassName,
+		labelClassName,
+		subtitleClassName,
+		labelContainerClassName,
+		...rest
+	} = props;
 
 	return (
 		<HStack
 			className={clsx('es:group es:w-fill', className)}
 			{...rest}
+			noWrap={!allowWrap}
 		>
 			<RichLabel
 				icon={icon}
 				label={label}
 				subtitle={subtitle}
-				className={clsx('es:mr-auto es:min-h-36', labelContainerClassName)}
+				className={clsx('es:mr-auto es:min-h-36', !allowWrap && 'es:min-w-0', labelContainerClassName)}
 				iconClassName={iconClassName}
+				labelSubtitleWrapClassName={clsx(!allowWrap && 'es:min-w-0 es:wrap-anywhere')}
 				labelClassName={labelClassName}
 				subtitleClassName={subtitleClassName}
 				fullWidth

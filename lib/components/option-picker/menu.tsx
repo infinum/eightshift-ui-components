@@ -210,13 +210,19 @@ export const MenuPicker = ({
 						tooltip
 					)
 				}
-				triggerProps={{
-					...wrapperProps?.triggerProps,
-					'aria-label': label !== undefined ? undefined : (ariaLabel ?? (isStringValue(label) ? label : undefined) ?? (isStringValue(tooltip) ? tooltip : undefined)),
-				}}
 				keepOpen
 				aria-label={ariaLabel ?? (isStringValue(label) ? label : undefined) ?? (isStringValue(tooltip) ? tooltip : undefined) ?? __('Menu', 'eightshift-ui-components')}
 				{...wrapperProps}
+				triggerProps={{
+					'aria-label':
+						ariaLabel ??
+						(noTriggerLabel
+							? ((isStringValue(label) ? label : undefined) ??
+								(isStringValue(tooltip) ? tooltip : undefined) ??
+								(isStringValue(currentItem?.label) ? currentItem.label : undefined))
+							: undefined),
+					...wrapperProps?.triggerProps,
+				}}
 			>
 				{renderMenuOptions(items)}
 				{children}

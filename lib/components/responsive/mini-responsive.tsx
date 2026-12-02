@@ -1,17 +1,15 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { clsx } from 'clsx';
-import { cloneElement, type ReactElement, type ReactNode } from 'react';
-import { Text } from 'react-aria-components';
+import { type ReactNode } from 'react';
 
-import { Icon, clearAlt, dropdownCaretAlt, responsiveOverridesAlt2Fill, responsiveOverridesAltFill } from '../../icons/internal';
+import { Icon, clearAlt, moreH, previewResponsive, responsiveOverridesAlt3Fill, responsiveOverridesAlt2Fill, responsiveOverridesAltFill } from '../../icons/internal';
 import { upperFirst } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
 import { BreakpointPreview } from '../breakpoint-preview/breakpoint-preview';
-import { Button, ButtonGroup } from '../button/button';
-import { ControlGroup } from '../base-control/control-group';
+import { Button } from '../button/button';
 import { DecorativeTooltip } from '../tooltip/tooltip';
-import { HStack } from '../layout/hstack';
-import { Buttons as PickerButtons } from '../option-picker/buttons';
+import { Menu, MenuItem, MenuSectionHeader, SubMenuItem } from '../menu/menu';
+import { MenuItems } from '../option-picker/menu';
 import { Popover } from '../popover/popover';
 import type { Prettify } from '../../utilities/types';
 import { ResponsivePreview } from '../responsive-preview/responsive-preview';
@@ -270,7 +268,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 			help={help}
 			inline
 		>
-			<ButtonGroup>
+			<>
 				{children({
 					breakpoint: defaultKey,
 					currentValue: getResponsiveValue(value, defaultKey),
@@ -285,28 +283,89 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 				})}
 
 				<Popover.WithTrigger
-					triggerButtonIcon={cloneElement(
-						// SAFETY: dropdownCaretAlt is an internal JSX icon element.
-						dropdownCaretAlt as ReactElement,
-						{ className: 'es:size-20!' },
-					)}
+					triggerButtonIcon={responsiveOverridesAlt3Fill}
 					triggerButtonProps={{
+						type: 'primary',
+						'aria-label': __('Responsive overrides', 'eightshift-ui-components'),
 						tooltip: __('Responsive overrides', 'eightshift-ui-components'),
-						className: 'es:w-24',
 					}}
-					className='es:min-w-320 es:p-0!'
-					wrapperClassName='es:rounded-24'
+					showArrow
 				>
-					<Text className='es:block es:px-16 es:pt-12 es:pb-2 es:text-center es:text-base es:font-weight-450 es:text-gray-1000'>
-						{__('Responsive overrides', 'eightshift-ui-components')}
-					</Text>
+					<BaseControl
+						inline
+						label={__('Responsive overrides', 'eightshift-ui-components')}
+					>
+						<Menu
+							triggerIcon={moreH}
+							aria-label={__('Responsive options', 'eightshift-ui-components')}
+							triggerProps={{ type: 'secondary', 'aria-label': __('Responsive options', 'eightshift-ui-components') }}
+						>
+							{!responsiveOverridesApplied && noModeSelect && <MenuItem disabled>{__('No overrides', 'eightshift-ui-components')}</MenuItem>}
+							{responsiveOverridesApplied && (
+								<>
+									<SubMenuItem
+										manualWidth
+										trigger={<MenuItem icon={previewResponsive}>{__('Preview', 'eightshift-ui-components')}</MenuItem>}
+									>
+										<MenuItem
+											disabled
+											className='es:text-ink!'
+										>
+											<ResponsivePreview
+												value={value}
+												isDesktopFirst={isDesktopFirst}
+												breakpoints={breakpoints}
+												desktopFirstBreakpoints={desktopFirstBreakpoints}
+												options={options}
+												breakpointData={breakpointData}
+												breakpointUiData={breakpointUiData}
+											/>
+										</MenuItem>
+									</SubMenuItem>
+									<MenuItem
+										icon={clearAlt}
+										danger
+										onClick={() => {
+											const newValue = { ...value };
 
-					<div className='es:mt-4 es:space-y-2 es:px-8'>
+											[...breakpoints, ...desktopFirstBreakpoints].forEach((breakpoint) => {
+												delete newValue[breakpoint];
+											});
+
+											onChange(newValue);
+										}}
+									>
+										{__('Clear all overrides', 'eightshift-ui-components')}
+									</MenuItem>
+								</>
+							)}
+							{!noModeSelect && (
+								<>
+									<MenuSectionHeader>{__('Mode', 'eightshift-ui-components')}</MenuSectionHeader>
+									<MenuItems
+										value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
+										onChange={(newMode) => {
+											onChange({
+												[defaultKey]: getResponsiveValue(value, defaultKey),
+												[desktopFirstKey]: newMode === desktopFirstMode,
+											});
+										}}
+										options={[
+											{ icon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
+											{ icon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
+										]}
+									/>
+								</>
+							)}
+						</Menu>
+					</BaseControl>
+
+					<div className='es:mt-4'>
 						{!isDesktopFirst ? (
 							<div
 								className={clsx(
 									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-									'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
+									'es:py-6',
 									innerContentAlign === 'start' && 'es:justify-items-start',
 									innerContentAlign === 'center' && 'es:justify-items-center',
 									innerContentAlign === 'end' && 'es:justify-items-end',
@@ -355,13 +414,14 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 								<div
 									className={clsx(
 										'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-6',
-										'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60 es:first:rounded-t-16 es:last:rounded-b-16',
+										'es:py-6',
 										innerContentAlign === 'start' && 'es:justify-items-start',
 										innerContentAlign === 'center' && 'es:justify-items-center',
 										innerContentAlign === 'end' && 'es:justify-items-end',
 										innerContentAlign === 'stretch' && 'es:justify-items-stretch',
 									)}
 									key={realBreakpointName}
+									tabIndex={-1}
 								>
 									<DecorativeTooltip
 										placement='left'
@@ -515,16 +575,20 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 										key: Object.keys(value),
 									})}
 
-									<Button
-										onPress={() => {
-											const newValue = { ...value };
-											delete newValue[breakpoint];
-											onChange(newValue);
-										}}
-										icon={clearAlt}
-										disabled={value[breakpoint] === undefined}
-										type='ghost'
-									/>
+									{value[breakpoint] !== undefined && (
+										<Button
+											onPress={(event) => {
+												const newValue = { ...value };
+												delete newValue[breakpoint];
+												event.target.parentElement?.focus();
+												onChange(newValue);
+											}}
+											icon={clearAlt}
+											aria-label={__('Clear override', 'eightshift-ui-components')}
+											className='es-uic-theme-red es:text-color-1400'
+											type='ghost'
+										/>
+									)}
 								</div>
 							);
 						})}
@@ -533,7 +597,7 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 							<div
 								className={clsx(
 									'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
-									'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
+									'es:py-6',
 									innerContentAlign === 'start' && 'es:justify-items-start',
 									innerContentAlign === 'center' && 'es:justify-items-center',
 									innerContentAlign === 'end' && 'es:justify-items-end',
@@ -560,80 +624,8 @@ export const MiniResponsive = (props: Prettify<MiniResponsiveProps>) => {
 							</div>
 						) : null}
 					</div>
-
-					<ControlGroup
-						wrapClassName='es:m-8 es:mt-16'
-						label={__('Breakpoints', 'eightshift-ui-components')}
-					>
-						<ControlGroup.Item
-							variant='secondary'
-							lessSpaceEnd
-						>
-							<BaseControl
-								label={__('Actions', 'eightshift-ui-components')}
-								inline
-							>
-								<HStack>
-									<Popover.WithTrigger
-										triggerButtonLabel={__('Preview', 'eightshift-ui-components')}
-										triggerButtonProps={{
-											disabled: !responsiveOverridesApplied,
-										}}
-									>
-										<ResponsivePreview
-											value={value}
-											isDesktopFirst={isDesktopFirst}
-											breakpoints={breakpoints}
-											desktopFirstBreakpoints={desktopFirstBreakpoints}
-											options={options}
-											breakpointData={breakpointData}
-											breakpointUiData={breakpointUiData}
-										/>
-									</Popover.WithTrigger>
-
-									<Button
-										icon={clearAlt}
-										disabled={!responsiveOverridesApplied}
-										onPress={() => {
-											const newValue = { ...value };
-
-											[...breakpoints, ...desktopFirstBreakpoints].forEach((breakpoint) => {
-												delete newValue[breakpoint];
-											});
-
-											onChange(newValue);
-										}}
-									>
-										{__('Clear overrides', 'eightshift-ui-components')}
-									</Button>
-								</HStack>
-							</BaseControl>
-						</ControlGroup.Item>
-
-						<ControlGroup.Item
-							variant='secondary'
-							lessSpaceEnd
-						>
-							<PickerButtons
-								hidden={noModeSelect}
-								label={__('Mode', 'eightshift-ui-components')}
-								value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
-								onChange={(newMode) => {
-									onChange({
-										[defaultKey]: getResponsiveValue(value, defaultKey),
-										[desktopFirstKey]: newMode === desktopFirstMode,
-									});
-								}}
-								options={[
-									{ icon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
-									{ icon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
-								]}
-								inline
-							/>
-						</ControlGroup.Item>
-					</ControlGroup>
 				</Popover.WithTrigger>
-			</ButtonGroup>
+			</>
 		</BaseControl>
 	);
 };
