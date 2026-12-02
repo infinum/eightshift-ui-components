@@ -138,7 +138,11 @@ function StackExample() {
 				<ControlGroup.Item variant='solid'>Solid</ControlGroup.Item>
 			</ControlGroup>
 			<Panel>
-				<ControlGroup.Section label='Source'>
+				<ControlGroup.Section
+					label='Source'
+					icon={listUnordered}
+					subtitle='Content settings'
+				>
 					<OptionPicker.Select
 						label='Post type'
 						icon={group}
