@@ -5,7 +5,22 @@ This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a 
 
 ## [9.0.1] - 2026-12-02
 
+- Hid the reorder grabber and blocked dragging for open `List.Editable` items.
+- Kept reorderable list item controls on one row by default, with an `allowWrap` opt-in per item.
+- Added an opt-in dark-mode override for the WordPress block editor settings sidebar.
+
+- Added optional inline icons and subtitles to `ControlGroup.Section` labels and set the title weight to 500.
+- Fixed inline and stacked selects overflowing narrow containers and lowered their default minimum width to 80px.
+- Lowered the minimum width of Select popovers to 220px.
+- Set the minimum space before the control to 16px in inline `BaseControl` layouts.
 - Fixed `List.Reorderable` drag previews and accessible row names to use the row’s `textValue` or `label` instead of a generic item number.
+- Fixed keyboard input inside editable and reorderable list rows. Use Tab to move between controls within a row.
+- Fixed `AsyncSelect` losing its displayed selection after a search. Both async selects now accept `{ items: [...] }` by default, alongside arrays and legacy `{ jokes: [...] }` responses.
+- Fixed WordPress styles overriding Eightshift text field focus styles and popover outlines.
+- Centered the clear icon alongside its label in select dropdown footers. Changed the shared small text size from 12.5px to 12px, including clear-action labels.
+- Stopped WordPress admin and editor stylesheet imports from changing the host page’s color scheme.
+- Preserved accessible names for `OptionPicker.Menu` triggers when customizing trigger props.
+- Fixed standalone `Disclosure` closing without notifying listeners when disabled, duplicate text input handlers, and custom Repeater add buttons bypassing item limits.
 
 ## [9.0.0] - 2026-12-01
 
