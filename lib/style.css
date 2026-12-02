@@ -4,6 +4,6 @@
 
 @import './radii.css';
 
-:root {
+:where(:root) {
 	color-scheme: light dark;
 }
