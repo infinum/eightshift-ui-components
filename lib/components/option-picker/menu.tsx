@@ -136,7 +136,7 @@ export const Submenu = ({ hidden, icon, label, subtitle, noTriggerLabel, noTrigg
 	}
 
 	const currentItem = items.options.find(({ value }) => value === items.value);
-	const resolvedTriggerLabel = noTriggerLabel ? null : (label ?? currentItem?.label ?? getNotSetLabel());
+	const resolvedTriggerLabel = noTriggerLabel ? null : (label ?? (isStringValue(currentItem?.label) ? currentItem.label : undefined) ?? getNotSetLabel());
 	const resolvedTriggerIcon = getTriggerIcon(currentItem, icon, noTriggerLabel, noTriggerIcon);
 
 	return (
@@ -210,13 +210,19 @@ export const MenuPicker = ({
 						tooltip
 					)
 				}
-				triggerProps={{
-					...wrapperProps?.triggerProps,
-					'aria-label': label !== undefined ? undefined : (ariaLabel ?? (isStringValue(label) ? label : undefined) ?? (isStringValue(tooltip) ? tooltip : undefined)),
-				}}
 				keepOpen
 				aria-label={ariaLabel ?? (isStringValue(label) ? label : undefined) ?? (isStringValue(tooltip) ? tooltip : undefined) ?? __('Menu', 'eightshift-ui-components')}
 				{...wrapperProps}
+				triggerProps={{
+					'aria-label':
+						ariaLabel ??
+						(noTriggerLabel
+							? ((isStringValue(label) ? label : undefined) ??
+								(isStringValue(tooltip) ? tooltip : undefined) ??
+								(isStringValue(currentItem?.label) ? currentItem.label : undefined))
+							: undefined),
+					...wrapperProps?.triggerProps,
+				}}
 			>
 				{renderMenuOptions(items)}
 				{children}

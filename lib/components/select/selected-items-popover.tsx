@@ -28,7 +28,7 @@ export const SelectedItemsPopover = <Item extends { value: Primitive; label: str
 			aria-label={label}
 			trigger={<SelectReorderButton />}
 			className='es:p-4'
-			wrapperClassName='es:w-(--select-width) es:min-w-288'
+			wrapperClassName='es:w-(--select-width) es:min-w-220'
 			hidden={hidden || items.length < 2}
 			style={style}
 		>

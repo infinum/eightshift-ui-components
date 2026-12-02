@@ -322,6 +322,7 @@ export const MultiSelect = (props: Prettify<MultiSelectProps>) => {
 				actions={actions}
 				help={help}
 				inline={inline}
+				controlContainerClassName='es:min-w-0'
 				labelAs={Label}
 			>
 				<div
