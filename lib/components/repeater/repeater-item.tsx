@@ -3,13 +3,14 @@ import { clsx } from 'clsx';
 import { type ComponentPropsWithoutRef, type ReactNode, useContext } from 'react';
 import type { Prettify } from '../../utilities/types';
 
-import { copy, dropdownCaretAlt, moreH, trash } from '../../icons/internal';
+import { copy, dropdownCaret, moreH, trash } from '../../icons/internal';
 import { Button } from '../button/button';
-import { Expandable } from '../expandable/expandable';
+import { Disclosure } from '../disclosure/disclosure';
+import { rowMenuVisibilityClass } from '../list/reorderable-grid';
 import { Menu, MenuItem, MenuSeparator } from '../menu/menu';
 import { RepeaterContext } from './repeater-context';
 
-type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Expandable>, 'icon' | 'label' | 'subtitle' | 'className' | 'actions'> & {
+type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Disclosure>, 'icon' | 'label' | 'subtitle' | 'className' | 'actions'> & {
 	/** Icon to display in the label. */
 	icon?: ReactNode;
 	/** Label to display. */
@@ -41,94 +42,96 @@ type RepeaterItemProps = Omit<ComponentPropsWithoutRef<typeof Expandable>, 'icon
  * @see {@link Repeater} for usage example.
  */
 export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
-	const { children, icon, label, subtitle, className, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
+	const { children, icon, label, subtitle, className, headerClassName, contentWrapClassName, actions, expandDisabled, menuOptions, noMenuButton, ...rest } = props;
 	const context = useContext(RepeaterContext);
-	// SAFETY: This literal contains valid intrinsic div data attributes and is passed directly to Expandable's header element.
-	const movableHandleHeaderProps = {
-		'data-movable-handle': true,
-	} as ComponentPropsWithoutRef<'div'>;
 
 	if (!context) {
 		throw new Error('RepeaterItem must be used within RepeaterContext.Provider');
 	}
 
-	const { deleteItem, duplicateItem, isDragged, isOutOfBounds, canDelete, canAdd, allOpen, setAllOpen, setOpenItems, isItemOpen, index, noDuplicateButton } = context;
+	const { controls, deleteItem, duplicateItem, isDragged, canDelete, canAdd, allOpen, setOpenItems, isItemOpen, id, noDuplicateButton } = context;
 
 	return (
-		<Expandable
-			icon={isOutOfBounds ? trash : icon}
-			label={isOutOfBounds ? __('Release to delete', 'eightshift-ui-components') : label}
-			subtitle={isOutOfBounds ? null : subtitle}
-			labelClassName={clsx(className, isDragged && 'es:cursor-grabbing', !isDragged && !isItemOpen && 'es:cursor-grab')}
+		<Disclosure
+			icon={!controls.selectionCheckbox && icon}
+			leadingControl={controls.selectionCheckbox}
+			label={label}
+			subtitle={subtitle}
+			labelClassName={className}
+			contentWrapClassName={clsx('es:border-be-0!', contentWrapClassName)}
 			headerClassName={clsx(
-				'es:transition-plus',
-				!isItemOpen && !isDragged && 'es:not-group-first:not-group-before-current:rounded-t-md es:not-group-last:not-group-after-current:rounded-b-md',
-				!isItemOpen && isOutOfBounds && 'es:bg-red-50! es:text-red-900! es:inset-ring-red-200! es:[&_button]:invisible es:[&_svg_path]:stroke-red-600',
-				isDragged && 'es:rounded-2xl! es:bg-surface-50! es:inset-ring-surface-100',
+				'es:transition-plus es:[&>label]:pointer-events-none',
+				!isItemOpen && !isDragged && 'es:not-group-first:not-group-before-current:rounded-t-6 es:not-group-last:not-group-after-current:rounded-b-6',
+				isDragged && 'es:rounded-16! es:bg-gray-100! es:inset-ring-gray-200',
+				headerClassName,
 			)}
-			open={allOpen}
+			open={isItemOpen}
 			disabled={expandDisabled}
 			onOpenChange={(open) => {
-				if (allOpen && !open) {
-					setAllOpen(false);
-				}
-
-				setOpenItems((previousOpenItems) => ({ ...previousOpenItems, [index]: open }));
+				setOpenItems((previousOpenItems) => ({ ...previousOpenItems, [id]: open }));
 			}}
 			key={String(allOpen)}
 			customOpenButton={({ open, toggleOpen, tooltip, disabled }) => (
-				<div className='es:flex es:items-center es:gap-px'>
-					<Menu
-						hidden={noMenuButton}
-						triggerIcon={moreH}
-						triggerProps={{
-							className: 'es:icon:size-5 es:icon:shrink-0',
-							size: 'small',
-							type: 'ghost',
-						}}
-						tooltip={__('More options', 'eightshift-ui-components')}
-					>
-						{menuOptions}
-
-						{menuOptions ? <MenuSeparator /> : null}
-
-						{!noDuplicateButton ? (
-							<MenuItem
-								disabled={!canAdd}
-								icon={copy}
-								onPress={() => duplicateItem()}
-							>
-								{__('Duplicate', 'eightshift-ui-components')}
-							</MenuItem>
-						) : null}
-
-						<MenuItem
-							disabled={!canDelete}
-							icon={trash}
-							onPress={() => deleteItem()}
-							danger
+				<div className='es:flex es:items-center es:gap-4'>
+					{controls.dragHandle}
+					<div className={clsx(rowMenuVisibilityClass, 'es:empty:hidden')}>
+						{noMenuButton && controls.moveMenu}
+						<Menu
+							hidden={noMenuButton}
+							triggerIcon={moreH}
+							triggerProps={{
+								className: 'es:icon:size-20 es:icon:shrink-0',
+								type: 'ghost',
+								'aria-label': __('More options', 'eightshift-ui-components'),
+							}}
+							tooltip={__('More options', 'eightshift-ui-components')}
 						>
-							{__('Remove', 'eightshift-ui-components')}
-						</MenuItem>
-					</Menu>
-					<Button
-						type='ghost'
-						icon={dropdownCaretAlt}
-						onPress={toggleOpen}
-						tooltip={tooltip}
-						disabled={disabled}
-						className={clsx('es:icon:size-5 es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
-						size='small'
-					/>
+							{menuOptions}
+
+							{menuOptions ? <MenuSeparator /> : null}
+							{controls.moveActions}
+							{controls.moveActions && <MenuSeparator />}
+
+							{!noDuplicateButton ? (
+								<MenuItem
+									disabled={!canAdd}
+									icon={copy}
+									onPress={() => duplicateItem()}
+								>
+									{__('Duplicate', 'eightshift-ui-components')}
+								</MenuItem>
+							) : null}
+
+							<MenuItem
+								disabled={!canDelete}
+								icon={trash}
+								onPress={() => deleteItem()}
+								danger
+							>
+								{__('Remove', 'eightshift-ui-components')}
+							</MenuItem>
+						</Menu>
+					</div>
+					<div className='es:grid es:size-32 es:shrink-0 es:place-items-center'>
+						<Button
+							type='secondary'
+							icon={dropdownCaret}
+							onPress={toggleOpen}
+							tooltip={tooltip}
+							aria-label={tooltip}
+							aria-expanded={open}
+							disabled={disabled}
+							className={clsx('es:size-26! es:rounded-6! es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
+						/>
+					</div>
 				</div>
 			)}
 			actions={actions}
-			headerProps={movableHandleHeaderProps}
 			noFocusHandling
 			standalone
 			{...rest}
 		>
 			{children}
-		</Expandable>
+		</Disclosure>
 	);
 };

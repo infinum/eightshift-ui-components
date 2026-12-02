@@ -9,7 +9,6 @@ import {
 	Label,
 	ListBox,
 	ListBoxSection,
-	Popover,
 	SearchField,
 	Select as ReactAriaSelect,
 	SelectValue,
@@ -19,11 +18,14 @@ import {
 } from 'react-aria-components';
 import { cloneElement, useMemo, useRef, useState, type CSSProperties, type JSX, type ReactNode } from 'react';
 
-import { Icon, clearAlt, dropdownCaret, searchEmpty } from '../../icons/internal';
+import { Icon, dropdownCaret } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
+import { SearchFieldClearButton } from '../input-field/input-clear-button';
+import { ResizingPopover } from '../popover/resizing-popover';
+import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
 import { getGroupedOptions, getOptionKey, isPrimitive, isStringValue, OptionItemBase, SelectClearButton, type Primitive } from './shared';
-import { selectButtonClass, selectControlClass } from './styles';
+import { searchableSelectListClass, selectButtonClass, selectControlClass, selectListClass, selectPopoverClass, selectSearchClass } from './styles';
 import type { Prettify } from '../../utilities/types';
 
 type IconValue = string | JSX.Element | null;
@@ -42,7 +44,10 @@ type GroupValueMapping = object;
 
 type SelectValueType = SelectOption | Primitive | null;
 
-type SelectProps = Omit<ReactAriaSelectProps<SelectOption>, 'children' | 'className' | 'isDisabled' | 'selectedKey' | 'onSelectionChange' | 'items' | 'placeholder'> & {
+type SelectProps = Omit<
+	ReactAriaSelectProps<SelectOption>,
+	'children' | 'className' | 'isDisabled' | 'selectedKey' | 'defaultSelectedKey' | 'onSelectionChange' | 'items' | 'placeholder'
+> & {
 	/** Icon of the component. */
 	icon?: ReactNode;
 	/** Help text of the component. */
@@ -53,6 +58,8 @@ type SelectProps = Omit<ReactAriaSelectProps<SelectOption>, 'children' | 'classN
 	inline?: boolean;
 	/** Actions to show to the right of the label. */
 	actions?: ReactNode;
+	/** Action to show beside the label, including when inline. Takes precedence over `actions`. */
+	action?: ReactNode;
 	/** Subtitle of the component. */
 	subtitle?: ReactNode;
 	/** Options to display in the select. `[{ label: string, value: string }]`. */
@@ -85,12 +92,12 @@ type SelectProps = Omit<ReactAriaSelectProps<SelectOption>, 'children' | 'classN
 	noMinWidth?: boolean;
 	/** If `true`, the menu will allow searching through the options. */
 	searchable?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** Sets the size of the input field. Defaults to `default`. */
 	size?: SelectSize;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
+	/** Animate suggestion dropdown height changes. Defaults to `true`. */
+	animateHeight?: boolean;
 };
 
 const getSelectedKey = (value: SelectValueType, simpleValue: boolean) => {
@@ -151,6 +158,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 		help,
 		label,
 		inline,
+		action,
 		actions,
 		subtitle,
 		value,
@@ -166,11 +174,11 @@ export const Select = (props: Prettify<SelectProps>) => {
 		customValueDisplay,
 		customDropdownArrow,
 		className,
-		flat,
 		size = 'default',
 		noMinWidth = false,
 		searchable,
 		hidden,
+		animateHeight = true,
 		...rest
 	} = props;
 
@@ -206,6 +214,9 @@ export const Select = (props: Prettify<SelectProps>) => {
 						icon={itemIcon ? <Icon icon={itemIcon} /> : null}
 						label={item.label}
 						subtitle={item.subtitle}
+						labelClassName='es:leading-16'
+						subtitleClassName='es:-mt-px es:text-xs/14'
+						fullSizeSubtitle
 						noColor
 					/>
 				) : null}
@@ -220,13 +231,13 @@ export const Select = (props: Prettify<SelectProps>) => {
 	return (
 		<ReactAriaSelect<SelectOption>
 			isDisabled={disabled}
-			selectedKey={currentValue}
+			value={currentValue}
 			onOpenChange={(isOpen) => {
 				if (!isOpen) {
 					setSearchTerm('');
 				}
 			}}
-			onSelectionChange={(selected) => {
+			onChange={(selected) => {
 				if (selected === null || selected === undefined) {
 					onChange(null);
 
@@ -269,13 +280,14 @@ export const Select = (props: Prettify<SelectProps>) => {
 				label={label}
 				icon={icon}
 				subtitle={subtitle}
+				action={action}
 				actions={actions}
 				help={help}
 				inline={inline}
 				labelAs={Label}
 			>
 				<div
-					className={clsx(selectControlClass({ disabled, flat, size, clearable, hasMinWidth: !noMinWidth, inline }), className)}
+					className={clsx(selectControlClass({ disabled, hasMinWidth: !noMinWidth, inline }), className)}
 					ref={ref}
 				>
 					<Button className={selectButtonClass({ size })}>
@@ -288,7 +300,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 								}
 
 								if (!currentValue) {
-									return <span className='es:pointer-events-none es:pr-6 es:text-sm es:text-surface-500 es:select-none'>{placeholder}</span>;
+									return <span className='es:pointer-events-none es:pr-24 es:text-sm es:text-gray-900 es:select-none es:group-disabled:text-gray-1000'>{placeholder}</span>;
 								}
 
 								const selectedIcon = selectedItem?.icon ?? null;
@@ -298,56 +310,38 @@ export const Select = (props: Prettify<SelectProps>) => {
 										icon={selectedIcon ? <Icon icon={selectedIcon} /> : null}
 										label={selectedItem?.label}
 										subtitle={selectedItem?.subtitle}
-										className={clsx('es:w-full es:grow es:pr-6', disabled && 'es:pointer-events-none es:grayscale')}
+										fullSizeSubtitle
+										labelClassName='es:line-clamp-1'
+										subtitleClassName='es:-mt-px es:text-xs es:line-clamp-1'
+										className={clsx('es:w-full es:grow es:pe-24', disabled && 'es:pointer-events-none es:grayscale')}
 										iconClassName='es:pointer-events-none es:select-none'
+										labelSubtitleWrapClassName='es:min-w-0 es:max-w-full'
 									/>
 								);
 							}}
 						</SelectValue>
 
 						<div
-							className={clsx('es:absolute es:inset-y-0 es:right-3 es:my-auto es:flex es:items-center', disabled ? 'es:text-secondary-300' : 'es:text-secondary-500')}
+							className={clsx('es:absolute es:inset-y-0 es:right-12 es:my-auto es:flex es:items-center', disabled ? 'es:text-gray-600' : 'es:text-gray-900')}
 							aria-hidden='true'
 						>
 							{!customDropdownArrow
 								? cloneElement(dropdownCaret, {
-										className: 'es:w-4 es:stroke-[1.2] es:group-aria-expanded:-scale-y-100 es:transition-transform es:duration-200',
+										className: 'es:w-16 es:stroke-[1.6]',
 									})
 								: null}
 
-							{customDropdownArrow ? (
-								<div
-									aria-hidden='true'
-									className='es:transition-transform es:duration-200 es:group-aria-expanded:-scale-y-100'
-								>
-									{customDropdownArrow}
-								</div>
-							) : null}
+							{customDropdownArrow ? <div aria-hidden='true'>{customDropdownArrow}</div> : null}
 						</div>
 					</Button>
-
-					{clearable ? <SelectClearButton /> : null}
 				</div>
 
-				<Popover
+				<ResizingPopover
+					animateHeight={animateHeight}
+					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', searchable ? 'es:grid-rows-[auto_minmax(0,1fr)_auto]' : 'es:grid-rows-[minmax(0,1fr)_auto]')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
-							'es:font-sans',
-							'es:w-(--select-width) es:min-w-72',
-							'es:outline-hidden',
-							searchable ? 'es:rounded-t-3xl es:rounded-b-xl' : 'es:rounded-2xl',
-							'es:grid es:grid-cols-1 es:overflow-clip',
-							searchable ? 'es:grid-rows-[auto_minmax(0,1fr)]' : 'es:grid-rows-1',
-							!searchable && !options.length ? 'es:has-first-selected:rounded-t-20!' : null,
-							'es:has-last-selected:rounded-b-20!',
-							'es:inset-ring es:inset-ring-surface-500/10',
-							'es:inset-shadow-sm es:inset-shadow-white/30',
-							searchable && !options.length ? 'es:bg-surface-50/50' : 'es:bg-surface-300/50',
-							searchable && !options.length ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
-							searchable && !options.length ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
-							'es:backdrop-saturate-125',
-							'es:shadow-lg es:shadow-black/10',
-							'es:transition-plus',
+							selectPopoverClass,
 							'es:motion-ease-spring-bouncy es:motion-duration-300',
 							'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 							isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
@@ -357,7 +351,7 @@ export const Select = (props: Prettify<SelectProps>) => {
 						)
 					}
 					placement='bottom left'
-					maxHeight={260}
+					maxHeight={276}
 					triggerRef={ref}
 					style={getPopoverStyle(null)}
 				>
@@ -374,50 +368,26 @@ export const Select = (props: Prettify<SelectProps>) => {
 							>
 								<Input
 									placeholder={__('Search...', 'eightshift-ui-components')}
-									className={clsx(
-										'es:peer es:size-full es:h-9.5 es:pr-9 es:pl-3.5 es:text-13! es:shadow-none! es:outline-hidden! es:placeholder:text-surface-500 es:[&::-webkit-search-cancel-button]:hidden',
-										'es:m-1.5 es:rounded-3xl! es:border-none! es:bg-accent-900/8',
-										'es:inset-ring! es:inset-ring-accent-950/7 es:focus:inset-ring-accent-950/20',
-										'es:text-accent-950 es:placeholder:text-accent-700/50',
-										'es:transition',
-									)}
+									className={selectSearchClass}
 								/>
 
-								<Button
-									slot='clear'
-									aria-label={__('Clear', 'eightshift-ui-components')}
-									className={clsx(
-										'es:absolute es:inset-y-0 es:right-3 es:my-auto es:border-none es:bg-transparent',
-										'es:flex es:size-7 es:items-center es:justify-center es:rounded-3xl es:text-sm es:text-surface-700 es:transition es:hover:bg-accent-50 es:hover:text-accent-800 es:focus:ring-2 es:focus:ring-accent-500/50 es:disabled:text-secondary-300 es:any-focus:outline-hidden',
-										'es:peer-placeholder-shown:opacity-0',
-									)}
-								>
-									{clearAlt}
-								</Button>
+								<SearchFieldClearButton />
 							</SearchField>
 
 							<ListBox
-								className='es:h-full es:space-y-0.75 es:overflow-y-auto es:rounded-t-xl es:p-1.5 es:pt-0 es:any-focus:outline-hidden'
-								renderEmptyState={() => (
-									<RichLabel
-										icon={searchEmpty}
-										label={__('No results', 'eightshift-ui-components')}
-										subtitle={__('Try a different search term', 'eightshift-ui-components')}
-										className='es:mx-auto es:min-h-14 es:w-fit es:shrink-0 es:motion-preset-slide-up es:p-2 es:motion-ease-spring-bouncy es:motion-duration-200'
-										iconClassName='es:text-accent-700 es:icon:size-7!'
-										noColor
-									/>
-								)}
+								className={searchableSelectListClass}
+								renderEmptyState={SuggestionEmptyState}
 							>
 								{groupedOptions ? (
 									<Collection items={groupedOptions}>
 										{(item) => (
 											<ListBoxSection
 												id={item.key}
-												className='es:flex es:flex-col es:gap-0.75'
+												className='es:flex es:shrink-0 es:flex-col es:gap-px'
 											>
-												<Header className='es:px-2.5 es:pt-3 es:pb-1 es:select-none'>
+												<Header className='es:ps-8 es:pe-10 es:pt-12 es:pb-4 es:select-none'>
 													<RichLabel
+														labelClassName='es:text-12 es:font-[450] es:text-color-1200'
 														icon={item.icon}
 														label={item.label}
 														subtitle={item.subtitle}
@@ -436,27 +406,19 @@ export const Select = (props: Prettify<SelectProps>) => {
 						</Autocomplete>
 					) : (
 						<ListBox
-							className='es:h-full es:space-y-0.75 es:overflow-y-auto es:rounded-t-xl es:p-1.5 es:any-focus:outline-hidden'
-							renderEmptyState={() => (
-								<RichLabel
-									icon={searchEmpty}
-									label={__('No results', 'eightshift-ui-components')}
-									subtitle={__('Try a different search term', 'eightshift-ui-components')}
-									className='es:mx-auto es:min-h-14 es:w-fit es:motion-preset-slide-up es:p-2 es:motion-ease-spring-bouncy es:motion-duration-200'
-									iconClassName='es:text-accent-700 es:icon:size-7!'
-									noColor
-								/>
-							)}
+							className={selectListClass}
+							renderEmptyState={SuggestionEmptyState}
 						>
 							{groupedOptions ? (
 								<Collection items={groupedOptions}>
 									{(item) => (
 										<ListBoxSection
 											id={item.key}
-											className='es:flex es:flex-col es:gap-0.75'
+											className='es:flex es:shrink-0 es:flex-col es:gap-px'
 										>
-											<Header className='es:px-2.5 es:pt-3 es:pb-1 es:select-none'>
+											<Header className='es:ps-8 es:pe-10 es:pt-12 es:pb-4 es:select-none'>
 												<RichLabel
+													labelClassName='es:text-12 es:font-[450] es:text-color-1200'
 													icon={item.icon}
 													label={item.label}
 													subtitle={item.subtitle}
@@ -473,7 +435,8 @@ export const Select = (props: Prettify<SelectProps>) => {
 							)}
 						</ListBox>
 					)}
-				</Popover>
+					{clearable && !disabled && <SelectClearButton />}
+				</ResizingPopover>
 			</BaseControl>
 		</ReactAriaSelect>
 	);

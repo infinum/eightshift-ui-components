@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { Switch as ReactAriaSwitch } from 'react-aria-components';
+import { SwitchButton, SwitchField } from 'react-aria-components';
 import type { Prettify } from '../../utilities/types';
 
 const outsideClasses = cva(
@@ -9,15 +9,15 @@ const outsideClasses = cva(
 		'es:flex es:shrink-0 es:items-center',
 		'es:rounded-full',
 		'es:transition es:duration-300',
-		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-accent-500/30 es:group-focus-visible:inset-ring-accent-500',
+		'es:outline-offset-2 es:outline-color-900 es:group-focus-visible:outline-2 es:group-focus-visible:outline-solid',
 		'es:inset-ring',
 	],
 	{
 		variants: {
 			size: {
-				small: 'es:h-3 es:w-5 es:p-0.5',
-				medium: 'es:h-4.5 es:w-7.5 es:p-0.75',
-				default: 'es:h-6 es:w-10 es:p-1',
+				small: 'es:h-12 es:w-20 es:p-2',
+				medium: 'es:h-18 es:w-30 es:p-3',
+				default: 'es:h-20 es:w-33 es:p-3',
 			},
 			checked: {
 				false: null,
@@ -33,31 +33,28 @@ const outsideClasses = cva(
 				checked: false,
 				disabled: false,
 				class: [
-					'es:bg-white es:bg-linear-to-r es:from-secondary-800/1 es:to-secondary-800/3 es:inset-ring-secondary-400',
-					'es:hover:bg-surface-100',
-					'es:group-hover:inset-ring-surface-400',
+					'es:bg-gray-100 es:inset-ring-transparent',
+					'es:inset-shadow-[0_0_0_1px_var(--es-uic-gray-500),0_2px_0_light-dark(#fff,#fff6),0_-4px_2px_light-dark(oklch(30%_0_0/0.08),transparent),0_3px_2px_light-dark(transparent,#ffffff1a)]',
 				],
 			},
 			{
 				checked: true,
 				disabled: false,
 				class: [
-					'es:bg-accent-500',
-					'es:bg-linear-to-r es:from-accent-800/0 es:to-accent-800/25',
-					'es:inset-ring-accent-800/30',
-					'es:inset-shadow-xs es:inset-shadow-accent-50/25',
-					'es:group-focus-visible:inset-ring-accent-800',
+					'es:bg-color-900',
+					'es:inset-ring-transparent',
+					'es:inset-shadow-[0_-1px_0_oklch(from_var(--es-uic-color-900)_45%_c_h),0_0_0_1px_var(--es-uic-color-900),0_2px_0_light-dark(#fff5,#fff8)]',
 				],
 			},
 			{
 				checked: false,
 				disabled: true,
-				class: ['es:bg-white es:inset-ring-secondary-300'],
+				class: ['es:bg-canvas es:inset-ring-gray-400'],
 			},
 			{
 				checked: true,
 				disabled: true,
-				class: ['es:bg-secondary-300 es:inset-ring-secondary-300'],
+				class: ['es:bg-gray-400 es:inset-ring-gray-400'],
 			},
 		],
 		defaultVariants: {
@@ -68,99 +65,127 @@ const outsideClasses = cva(
 	},
 );
 
-const thumbClasses = cva(['es:block es:rounded-full es:will-change-transform', 'es:shrink-0', 'es:no-webkit-highlight', 'es:transition es:duration-400 es:ease-spring-bouncy'], {
-	variants: {
-		checked: {
-			false: 'es:not-pressed:scale-90',
-			true: 'es:scale-110',
-		},
-		size: {
-			small: 'es:size-2',
-			medium: 'es:size-3',
-			default: 'es:size-4',
-		},
-		disabled: {
-			false: null,
-			true: null,
-		},
-		indeterminate: {
-			false: null,
-			true: null,
-		},
-	},
-	compoundVariants: [
-		{
-			checked: true,
-			indeterminate: false,
-			size: 'small',
-			class: 'es:translate-x-2',
-		},
-		{
-			checked: true,
-			indeterminate: false,
-			size: 'medium',
-			class: 'es:translate-x-3',
-		},
-		{
-			checked: true,
-			indeterminate: false,
-			size: 'default',
-			class: 'es:translate-x-4',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			size: 'small',
-			class: 'es:translate-x-1',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			size: 'medium',
-			class: 'es:translate-x-1.5',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			size: 'default',
-			class: 'es:translate-x-2',
-		},
-		{
-			checked: false,
-			indeterminate: true,
-			class: 'es:scale-100',
-		},
-		{
-			checked: false,
-			disabled: false,
-			class: ['es:bg-secondary-500', 'es:group-hover:bg-surface-500'],
-		},
-		{
-			checked: true,
-			disabled: false,
-			class: ['es:bg-accent-50', 'es:bg-linear-to-br es:from-white/10 es:to-white/20', 'es:shadow-xs es:shadow-accent-950/20'],
-		},
-		{
-			checked: false,
-			disabled: true,
-			class: ['es:bg-secondary-400'],
-		},
-		{
-			checked: true,
-			disabled: true,
-			class: ['es:bg-white'],
-		},
+const thumbClasses = cva(
+	[
+		'es:block es:rounded-[50%] es:will-change-transform',
+		'es:shrink-0',
+		'es:no-webkit-highlight',
+		'es:transition-[color,background-color,box-shadow,scale,translate,border-radius] es:duration-400 es:ease-spring-bouncy',
+		'es:scale-[calc(var(--es-uic-switch-thumb-scale)*var(--es-uic-switch-thumb-stretch))_var(--es-uic-switch-thumb-scale)] es:[--es-uic-switch-thumb-stretch:1]',
 	],
-	defaultVariants: {
-		disabled: false,
-		checked: false,
-		size: 'default',
+	{
+		variants: {
+			checked: {
+				false: 'es:[--es-uic-switch-thumb-scale:0.9]',
+				true: 'es:[--es-uic-switch-thumb-scale:1.1]',
+			},
+			size: {
+				small: 'es:size-8',
+				medium: 'es:size-12',
+				default: 'es:size-14',
+			},
+			disabled: {
+				false: 'es:motion-safe:group-pressed:rounded-[38%] es:motion-safe:group-pressed:[--es-uic-switch-thumb-stretch:1.2]',
+				true: null,
+			},
+			indeterminate: {
+				false: null,
+				true: null,
+			},
+		},
+		compoundVariants: [
+			{
+				checked: true,
+				indeterminate: false,
+				size: 'small',
+				class: 'es:translate-x-8 es:rtl:-translate-x-8',
+			},
+			{
+				checked: true,
+				indeterminate: false,
+				size: 'medium',
+				class: 'es:translate-x-12 es:rtl:-translate-x-12',
+			},
+			{
+				checked: true,
+				indeterminate: false,
+				size: 'default',
+				class: 'es:translate-x-13 es:rtl:-translate-x-13',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				size: 'small',
+				class: 'es:translate-x-4 es:rtl:-translate-x-4',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				size: 'medium',
+				class: 'es:translate-x-6 es:rtl:-translate-x-6',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				size: 'default',
+				class: 'es:translate-x-7 es:rtl:-translate-x-7',
+			},
+			{
+				checked: false,
+				indeterminate: true,
+				class: 'es:origin-center es:[--es-uic-switch-thumb-scale:1]',
+			},
+			{
+				checked: false,
+				indeterminate: false,
+				class: 'es:origin-left es:rtl:origin-right',
+			},
+			{
+				checked: true,
+				indeterminate: false,
+				class: 'es:origin-right es:rtl:origin-left',
+			},
+			{
+				checked: true,
+				indeterminate: true,
+				class: 'es:origin-left es:rtl:origin-right',
+			},
+			{
+				checked: false,
+				disabled: false,
+				class: 'es:bg-gray-900',
+			},
+			{
+				checked: true,
+				disabled: false,
+				class: 'es:bg-color-100 es:shadow-xs es:ring-1 es:shadow-color-1600/20 es:ring-color-900',
+			},
+			{
+				checked: false,
+				disabled: true,
+				class: ['es:bg-gray-500'],
+			},
+			{
+				checked: true,
+				disabled: true,
+				class: ['es:bg-canvas'],
+			},
+		],
+		defaultVariants: {
+			disabled: false,
+			checked: false,
+			size: 'default',
+		},
 	},
-});
+);
 
 type SwitchSize = NonNullable<VariantProps<typeof outsideClasses>['size']>;
 
-type SwitchProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaSwitch>, 'children' | 'className' | 'isDisabled' | 'isSelected' | 'onChange'> & {
+type SwitchProps = Omit<
+	Omit<ComponentPropsWithoutRef<typeof SwitchField>, 'style' | 'render'> &
+		Pick<ComponentPropsWithoutRef<typeof SwitchButton>, 'style' | 'render' | 'onHoverStart' | 'onHoverChange' | 'onHoverEnd'>,
+	'children' | 'className' | 'isDisabled' | 'isSelected' | 'onChange'
+> & {
 	/** Whether the switch is checked. */
 	checked?: boolean;
 	/** Function to call when the switch is toggled. */
@@ -172,8 +197,6 @@ type SwitchProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaSwitch>, 'child
 	className?: string;
 	/** If `true`, the switch will render in an indeterminate state. */
 	isIndeterminate?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	/** The size of the switch. Defaults to `default`. */
@@ -197,31 +220,56 @@ type SwitchProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaSwitch>, 'child
  * />
  */
 export const Switch = (props: Prettify<SwitchProps>) => {
-	const { checked, onChange, disabled, id, children, className, isIndeterminate, flat, hidden, size = 'default', ...rest } = props;
+	const {
+		checked,
+		onChange,
+		disabled,
+		id,
+		children,
+		className,
+		isIndeterminate,
+		hidden,
+		size = 'default',
+		style,
+		render,
+		onHoverStart,
+		onHoverChange,
+		onHoverEnd,
+		...rest
+	} = props;
 
 	if (hidden) {
 		return null;
 	}
 
 	return (
-		<ReactAriaSwitch
+		<SwitchField
 			id={id}
 			isDisabled={disabled}
 			isSelected={checked ?? false}
 			onChange={onChange}
-			className='es:group es:flex es:items-center es:justify-between es:gap-2.5 es:any-focus:outline-hidden'
+			className='es:contents'
 			{...rest}
 		>
-			{children}
+			<SwitchButton
+				className='es:group es:flex es:items-center es:justify-between es:gap-10 es:any-focus:outline-hidden'
+				style={style}
+				render={render}
+				onHoverStart={onHoverStart}
+				onHoverChange={onHoverChange}
+				onHoverEnd={onHoverEnd}
+			>
+				{children}
 
-			<div className={clsx(outsideClasses({ checked: checked ?? false, disabled: Boolean(disabled), size }), !flat && !disabled && 'es:shadow-xs es:shadow-black/5', className)}>
-				<div
-					className={clsx(
-						thumbClasses({ checked: checked ?? false, disabled: Boolean(disabled), indeterminate: Boolean(isIndeterminate), size }),
-						!flat && !disabled && 'es:shadow-xs es:shadow-black/5',
-					)}
-				/>
-			</div>
-		</ReactAriaSwitch>
+				<div className={clsx(outsideClasses({ checked: checked ?? false, disabled: Boolean(disabled), size }), !disabled && 'es:shadow-xs es:shadow-black/5', className)}>
+					<div
+						className={clsx(
+							thumbClasses({ checked: checked ?? false, disabled: Boolean(disabled), indeterminate: Boolean(isIndeterminate), size }),
+							!disabled && 'es:shadow-xs es:shadow-black/5',
+						)}
+					/>
+				</div>
+			</SwitchButton>
+		</SwitchField>
 	);
 };

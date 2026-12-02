@@ -1,12 +1,13 @@
 import { __ } from '@wordpress/i18n';
 import clsx from 'clsx';
 import { type ReactNode } from 'react';
-import { Radio, RadioGroup } from 'react-aria-components';
+import { RadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { Icon } from '../../icons/internal';
 import { camelCase, upperFirst } from '../../utilities';
 import { BaseControl } from '../base-control/base-control';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
+import { sliderThumbSurface } from '../slider/styles';
 import type { Prettify } from '../../utilities/types';
 
 type MatrixSize = '3x3' | '2x2';
@@ -88,15 +89,15 @@ const allSizeOptions: MatrixAlignOption[] = [
 	},
 ];
 
-// SAFETY: This adapter exposes the TriggeredPopover props used by MatrixAlign and handled by the component at runtime.
-const TypedTriggeredPopover = TriggeredPopover as (props: {
+// SAFETY: This adapter exposes the Popover.WithTrigger props used by MatrixAlign and handled by the component at runtime.
+const TypedTriggeredPopover = Popover.WithTrigger as (props: {
 	children?: ReactNode;
 	triggerButtonIcon?: ReactNode;
 	triggerButtonProps?: {
 		'aria-label'?: string;
 		tooltip?: ReactNode;
 	};
-	wrapperClassName?: string;
+	showArrow?: boolean;
 }) => ReactNode;
 
 /**
@@ -123,7 +124,9 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 	}
 
 	const sizeOptions = allSizeOptions.filter(({ availableOn }) => availableOn.includes(size));
-	const currentItemLabel = sizeOptions.find(({ value: itemValue }) => itemValue === value)?.label;
+	const selectedIndex = sizeOptions.findIndex(({ value: itemValue }) => itemValue === value);
+	const currentItemLabel = sizeOptions[selectedIndex]?.label;
+	const columns = size === '2x2' ? 2 : 3;
 
 	let triggerTooltip: ReactNode = currentItemLabel;
 
@@ -145,41 +148,78 @@ export const MatrixAlign = (props: Prettify<MatrixAlignProps>) => {
 			inline
 		>
 			<TypedTriggeredPopover
+				showArrow
 				triggerButtonIcon={<Icon icon={`position${size}${upperFirst(camelCase(value))}`} />}
 				triggerButtonProps={{
-					'aria-label': ariaLabel,
+					'aria-label': ariaLabel ?? (isStringValue(label) ? label : __('Position', 'eightshift-ui-components')),
 					tooltip: triggerTooltip,
 				}}
-				wrapperClassName='es:from-surface-300/30 es:to-surface-300/30 es:p-0.5'
 			>
-				<div className='es:rounded-t-xl es:rounded-b-md es:bg-accent-50/60 es:inset-ring es:inset-ring-accent-800/3'>
+				<div
+					data-alignment-surface=''
+					className={clsx('es:field-surface', 'es:p-6')}
+					onPointerMove={(event) => {
+						const surface = event.currentTarget;
+						if (!surface.hasPointerCapture(event.pointerId)) return;
+						const target = surface.ownerDocument
+							.elementsFromPoint(event.clientX, event.clientY)
+							.find((element) => element.hasAttribute('data-alignment-position') && surface.contains(element));
+						const next = target?.getAttribute('data-alignment-position');
+						if (next && next !== value) onChange(next);
+					}}
+				>
 					<RadioGroup
 						aria-label={isStringValue(tooltip) ? tooltip : __('Position', 'eightshift-ui-components')}
 						value={value}
 						onChange={onChange}
 						orientation='horizontal'
-						className={clsx('es:mx-auto es:grid es:w-fit es:gap-1', size === '2x2' && 'es:grid-cols-2 es:p-5', size === '3x3' && 'es:grid-cols-3 es:p-3')}
+						className={clsx('es:relative es:grid', size === '2x2' && 'es:grid-cols-2', size === '3x3' && 'es:grid-cols-3')}
 					>
 						{sizeOptions.map(({ value: itemValue, label: itemLabel }) => (
-							<Radio
+							<RadioField
 								aria-label={itemLabel}
 								key={itemValue}
 								autoFocus={itemValue === value}
 								value={itemValue}
-								className={({ isSelected }) =>
-									clsx(
-										'es:size-6 es:rounded-sm es:inset-ring es:transition-plus es:ease-spring-bouncy es:pressed:scale-90',
-										isSelected &&
-											'es:rounded-xl es:bg-accent-500 es:bg-linear-to-b es:from-accent-700/5 es:from-25% es:to-accent-700/30 es:shadow-xs es:inset-shadow-sm es:shadow-black/10 es:inset-shadow-accent-50/25 es:inset-ring-accent-700',
-										!isSelected && 'es:bg-surface-300 es:inset-ring-surface-400/20 es:hover:rounded-md es:hover:bg-surface-400 es:focus-visible:rounded-lg es:pressed:rounded-xl',
-									)
-								}
-							/>
+								className='es:contents'
+							>
+								<RadioButton
+									data-alignment-position={itemValue}
+									className='es:group es:grid es:size-36 es:cursor-pointer es:place-items-center es:rounded-8 es:focus-highlight'
+								>
+									{({ isSelected }) =>
+										!isSelected && (
+											<span
+												aria-hidden='true'
+												className='es:size-6 es:rounded-full es:bg-gray-900 es:group-hover:bg-color-1100'
+											/>
+										)
+									}
+								</RadioButton>
+							</RadioField>
 						))}
+						{selectedIndex >= 0 && (
+							<span
+								aria-hidden='true'
+								className={clsx(
+									sliderThumbSurface(false),
+									'es:absolute es:-translate-1/2 es:touch-none es:active:cursor-grabbing es:rtl:translate-x-1/2',
+									'es:motion-safe:transition-[inset-inline-start,top] es:motion-safe:duration-150 es:motion-safe:ease-out',
+								)}
+								style={{
+									insetInlineStart: `${(((selectedIndex % columns) + 0.5) / columns) * 100}%`,
+									top: `${((Math.floor(selectedIndex / columns) + 0.5) / columns) * 100}%`,
+								}}
+								onPointerDown={(event) => {
+									if (!event.isPrimary || event.button !== 0) return;
+									event.currentTarget.closest('[data-alignment-surface]')?.setPointerCapture(event.pointerId);
+								}}
+							/>
+						)}
 					</RadioGroup>
 				</div>
 
-				<div className='es:pt-1.5 es:pb-1 es:text-center es:text-12 es:text-surface-600'>{currentItemLabel}</div>
+				<div className='es:pt-6 es:pb-4 es:text-center es:text-12 es:text-gray-1000'>{currentItemLabel}</div>
 			</TypedTriggeredPopover>
 		</BaseControl>
 	);

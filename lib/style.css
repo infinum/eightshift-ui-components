@@ -1,3 +1,5 @@
 @import './index.css';
 @import './themes.css';
-@import 'tailwindcss' prefix(es);
+@import 'tailwindcss' prefix(es) source(none);
+
+@import './radii.css';

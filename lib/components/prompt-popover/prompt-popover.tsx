@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Button } from '../button/button';
 import { HStack } from '../layout/hstack';
 import { VStack } from '../layout/vstack';
-import { TriggeredPopover } from '../popover/popover';
+import { Popover } from '../popover/popover';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 import { isString } from '../../utilities/es-dash';
@@ -13,14 +13,7 @@ export type PromptPopoverType = 'default' | 'ai' | 'danger' | 'success';
 
 type PromptPopoverAction = (close: () => void, event: Parameters<NonNullable<ComponentPropsWithoutRef<typeof Button>['onPress']>>[0]) => void;
 
-type TriggeredPopoverWithCloseProps = Omit<ComponentPropsWithoutRef<typeof TriggeredPopover>, 'children'> & {
-	children?: ReactNode | ((props: { close: () => void }) => ReactNode);
-};
-
-// SAFETY: TriggeredPopover forwards children unchanged through Popover to React Aria Dialog, which supports the close render prop.
-const TypedTriggeredPopover = TriggeredPopover as (props: TriggeredPopoverWithCloseProps) => ReactNode;
-
-export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof TriggeredPopover>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'> & {
+export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof Popover.WithTrigger>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'> & {
 	/** Content to display between the label and action buttons. */
 	children?: ReactNode;
 	/** Additional props for the trigger button. */
@@ -47,7 +40,7 @@ export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof TriggeredP
 	primaryLabel?: ReactNode;
 	/** Label for the secondary action. */
 	secondaryLabel?: ReactNode;
-	/** Tooltip and accessible label for the trigger button. */
+	/** Tooltip for the trigger button. A string also labels an icon-only trigger unless an accessible label is supplied. */
 	tooltip?: ReactNode;
 	/** Additional actions to display before the primary and secondary actions. */
 	additionalActions?: ReactNode;
@@ -58,7 +51,7 @@ export type PromptPopoverProps = Omit<ComponentPropsWithoutRef<typeof TriggeredP
 	/** If `true`, the secondary action is not rendered. Defaults to `false`. */
 	hideSecondary?: boolean;
 	/** Additional props for the underlying triggered popover. */
-	popoverProps?: Omit<ComponentPropsWithoutRef<typeof TriggeredPopover>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'>;
+	popoverProps?: Omit<ComponentPropsWithoutRef<typeof Popover.WithTrigger>, 'children' | 'triggerButtonIcon' | 'triggerButtonProps'>;
 };
 
 const typeClassNames = {
@@ -97,6 +90,7 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 		hidden,
 		hideSecondary,
 		popoverProps,
+		wrapperClassName,
 		...rest
 	} = props;
 
@@ -106,17 +100,18 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 
 	const typeClassName = typeClassNames[type];
 	const StackComponent = verticalActions ? VStack : HStack;
-	const triggerAriaLabel = isString(tooltip) ? tooltip : undefined;
+	const triggerLabel = popoverProps?.triggerButtonLabel ?? rest.triggerButtonLabel;
+	const triggerAriaLabel = !triggerLabel && isString(tooltip) ? tooltip : undefined;
 
 	return (
-		<TypedTriggeredPopover
-			className='es:w-60! es:p-3!'
+		<Popover.WithTrigger
+			className='es:w-240! es:p-12!'
 			triggerButtonIcon={triggerButtonIcon}
-			triggerButtonProps={{ 'aria-label': triggerAriaLabel, tooltip, className: typeClassName, ...triggerButtonProps }}
-			wrapperClassName={typeClassName}
+			triggerButtonProps={{ type: 'primary', 'aria-label': triggerAriaLabel, tooltip, className: typeClassName, ...triggerButtonProps }}
 			showArrow
 			{...rest}
 			{...popoverProps}
+			wrapperClassName={clsx('es:bg-linear-to-b es:from-color-900/0 es:to-color-900/8', popoverProps?.wrapperClassName ?? wrapperClassName ?? typeClassName)}
 		>
 			{({ close }) => (
 				<>
@@ -124,14 +119,16 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 						label={label}
 						subtitle={subtitle}
 						icon={icon}
-						labelClassName={children ? 'es:text-sm' : undefined}
+						iconBackplate
+						iconClassName='es:self-start'
+						labelClassName={clsx(children && 'es:text-sm', subtitle && 'es:mt-3')}
 						noColor
 					/>
 
-					{children && <div className='es:mt-3'>{children}</div>}
+					{children && <div className='es:mt-12'>{children}</div>}
 
 					<StackComponent
-						className='es:mt-3'
+						className='es:mt-12'
 						noWrap
 					>
 						{additionalActions}
@@ -146,7 +143,7 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 							{secondaryLabel}
 						</Button>
 						<Button
-							type='selected'
+							type='primary'
 							onPress={onPrimary ? (event) => onPrimary(close, event) : () => close()}
 							className={!verticalActions ? 'es:flex-1' : undefined}
 							{...primaryProps}
@@ -156,6 +153,6 @@ export const PromptPopover = (props: Prettify<PromptPopoverProps>) => {
 					</StackComponent>
 				</>
 			)}
-		</TypedTriggeredPopover>
+		</Popover.WithTrigger>
 	);
 };

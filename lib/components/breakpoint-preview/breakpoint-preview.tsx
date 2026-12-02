@@ -65,20 +65,20 @@ const activeColors = {
 		bg: 'es:bg-cyan-500',
 	},
 	teal: {
-		text: 'es:text-accent-500',
-		bg: 'es:bg-accent-500',
+		text: 'es:text-color-900',
+		bg: 'es:bg-color-900',
 	},
 	fuchsia: {
 		text: 'es:text-fuchsia-500',
 		bg: 'es:bg-fuchsia-500',
 	},
 	black: {
-		text: 'es:text-black',
+		text: 'es:text-ink',
 		bg: 'es:bg-black',
 	},
 	default: {
-		text: 'es:text-secondary-600',
-		bg: 'es:bg-secondary-600',
+		text: 'es:text-gray-1000',
+		bg: 'es:bg-gray-1000',
 	},
 } satisfies Record<BreakpointColor, { text: string; bg: string }>;
 
@@ -120,14 +120,14 @@ export const BreakpointPreview = (props: Prettify<BreakpointPreviewProps>) => {
 	const hasActive = blocks.some(({ active }) => active);
 
 	return (
-		<div className={clsx('es:mx-auto es:grid es:w-fit es:shrink-0 es:auto-cols-auto es:grid-rows-[auto_auto] es:gap-x-2 es:gap-y-0.5')}>
+		<div className={clsx('es:mx-auto es:grid es:w-fit es:shrink-0 es:auto-cols-auto es:grid-rows-[auto_auto] es:gap-x-8 es:gap-y-2')}>
 			{dotsStart ? (
 				<>
-					<div className='es:row-start-1 es:flex es:shrink-0 es:translate-x-1 es:items-center es:gap-1 es:justify-self-end es:text-secondary-400'>
-						<div className='es:flex es:gap-0.5 es:text-secondary-300'>
-							<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-							<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-							<div className='es:size-0.5 es:rounded-sm es:bg-current' />
+					<div className='es:row-start-1 es:flex es:shrink-0 es:translate-x-4 es:items-center es:gap-4 es:justify-self-end es:text-gray-500'>
+						<div className='es:flex es:gap-2 es:text-gray-400'>
+							<div className='es:size-2 es:rounded-4 es:bg-current' />
+							<div className='es:size-2 es:rounded-4 es:bg-current' />
+							<div className='es:size-2 es:rounded-4 es:bg-current' />
 						</div>
 					</div>
 					<div className='es:row-start-2 es:size-px es:justify-self-end' />
@@ -141,39 +141,39 @@ export const BreakpointPreview = (props: Prettify<BreakpointPreviewProps>) => {
 
 				return (
 					<Fragment key={index}>
-						<div className='es:row-start-1 es:flex es:min-w-28 es:items-center es:gap-1 es:font-mono es:font-medium es:text-secondary-400'>
+						<div className='es:row-start-1 es:flex es:min-w-112 es:items-center es:gap-4 es:font-mono es:font-medium es:text-gray-500'>
 							{blockDotsStart ? (
-								<div className={clsx('es:flex es:gap-0.5', active ? activeTextColor : 'es:text-secondary-300')}>
-									<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-									<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-									<div className='es:size-0.5 es:rounded-sm es:bg-current' />
+								<div className={clsx('es:flex es:gap-2', active ? activeTextColor : 'es:text-gray-400')}>
+									<div className='es:size-2 es:rounded-4 es:bg-current' />
+									<div className='es:size-2 es:rounded-4 es:bg-current' />
+									<div className='es:size-2 es:rounded-4 es:bg-current' />
 								</div>
 							) : null}
 							{width ? <span>{width}</span> : null}
-							<div className={clsx('es:grow es:rounded-sm', active ? 'es:h-0.5' : 'es:h-px es:bg-secondary-300', active && activeBgColor)} />
+							<div className={clsx('es:grow es:rounded-4', active ? 'es:h-2' : 'es:h-px es:bg-gray-400', active && activeBgColor)} />
 							{widthEnd ? <span>{widthEnd}</span> : null}
 							{blockDotsEnd ? (
-								<div className={clsx('es:flex es:gap-0.5', active ? activeTextColor : 'es:text-secondary-300')}>
-									<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-									<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-									<div className='es:size-0.5 es:rounded-sm es:bg-current' />
+								<div className={clsx('es:flex es:gap-2', active ? activeTextColor : 'es:text-gray-400')}>
+									<div className='es:size-2 es:rounded-4 es:bg-current' />
+									<div className='es:size-2 es:rounded-4 es:bg-current' />
+									<div className='es:size-2 es:rounded-4 es:bg-current' />
 								</div>
 							) : null}
 						</div>
-						<div className='es:row-start-2 es:flex es:w-full es:min-w-28 es:flex-col es:items-start es:gap-1'>
+						<div className='es:row-start-2 es:flex es:w-full es:min-w-112 es:flex-col es:items-start es:gap-4'>
 							<span
 								className={clsx(
-									'es:rounded-sm es:px-1 es:py-0.5',
+									'es:rounded-4 es:px-4 es:py-2',
 									hasActive && active && 'es:text-white',
 									hasActive && active && activeBgColor,
-									hasActive && !active && 'es:bg-secondary-200 es:text-secondary-500',
-									!hasActive && 'es:bg-secondary-600 es:text-white',
+									hasActive && !active && 'es:bg-gray-300 es:text-gray-900',
+									!hasActive && 'es:bg-gray-1000 es:text-on-accent',
 									alignEnd && 'es:ml-auto',
 								)}
 							>
 								{upperFirst(breakpoint)}
 							</span>
-							{value ? <span className={clsx('es:-mt-0.5 es:px-1', 'es:text-secondary-400', alignEnd && 'es:ml-auto')}>{value}</span> : null}
+							{value ? <span className={clsx('es:-mt-2 es:px-4', 'es:text-gray-500', alignEnd && 'es:ml-auto')}>{value}</span> : null}
 						</div>
 					</Fragment>
 				);
@@ -181,11 +181,11 @@ export const BreakpointPreview = (props: Prettify<BreakpointPreviewProps>) => {
 
 			{dotsEnd ? (
 				<>
-					<div className='es:row-start-1 es:flex es:shrink-0 es:-translate-x-1 es:items-center es:gap-1 es:font-mono es:font-medium es:text-secondary-400'>
-						<div className='es:flex es:gap-0.5 es:text-secondary-300'>
-							<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-							<div className='es:size-0.5 es:rounded-sm es:bg-current' />
-							<div className='es:size-0.5 es:rounded-sm es:bg-current' />
+					<div className='es:row-start-1 es:flex es:shrink-0 es:-translate-x-4 es:items-center es:gap-4 es:font-mono es:font-medium es:text-gray-500'>
+						<div className='es:flex es:gap-2 es:text-gray-400'>
+							<div className='es:size-2 es:rounded-4 es:bg-current' />
+							<div className='es:size-2 es:rounded-4 es:bg-current' />
+							<div className='es:size-2 es:rounded-4 es:bg-current' />
 						</div>
 					</div>
 					<div className='es:row-start-2 es:size-px' />

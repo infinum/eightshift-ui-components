@@ -4,7 +4,7 @@ export const altTextGeneric = (
 		focusable='false'
 		xmlns='http://www.w3.org/2000/svg'
 		viewBox='0 0 21 20'
-		width='21'
+		width='22'
 		height='20'
 		fill='none'
 	>

@@ -1,20 +1,19 @@
 import { createContext, type Dispatch, type SetStateAction } from 'react';
+import type { ListItemControls } from '../list/reorderable-grid';
 
-export type RepeaterOpenItems = Record<number, boolean>;
+export type RepeaterOpenItems = Record<string, boolean>;
 
 export type RepeaterContextValue = {
+	controls: ListItemControls;
 	deleteItem: () => void;
 	duplicateItem: () => void;
 	isDragged?: boolean;
-	isOutOfBounds?: boolean;
-	isSelected?: boolean;
 	canDelete: boolean;
 	canAdd: boolean;
 	allOpen: boolean;
-	setAllOpen: Dispatch<SetStateAction<boolean>>;
 	setOpenItems: Dispatch<SetStateAction<RepeaterOpenItems>>;
 	isItemOpen: boolean;
-	index: number;
+	id: string;
 	noDuplicateButton?: boolean;
 };
 

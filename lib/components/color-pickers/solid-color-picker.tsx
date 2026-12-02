@@ -1,14 +1,20 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import { useState } from 'react';
-import { ColorArea, ColorField, ColorSlider, ColorThumb, Input, SliderTrack, parseColor } from 'react-aria-components';
+import { ColorArea, ColorField, ColorSlider, ColorThumb, Group, Input, Label, SliderTrack, parseColor } from 'react-aria-components';
 import type { Color, ColorFormat } from 'react-aria-components';
 
-import { dropdownCaretAlt } from '../../icons/internal';
+import { dropdownCaret } from '../../icons/internal';
 import { BaseControl } from '../base-control/base-control';
-import { TriggeredPopover } from '../popover/popover';
+import { ControlGroup } from '../base-control/control-group';
+import { ButtonGroup } from '../button/button';
+import { fieldSizes } from '../input-field/styles';
+import { Popover } from '../popover/popover';
+import { ToggleButton } from '../toggle-button/toggle-button';
 import { ColorSwatch } from './color-swatch';
 import type { Prettify } from '../../utilities/types';
+
+const colorModes = ['RGB', 'HSL', 'HSB'] as const;
 
 type SolidColorPickerProps = {
 	/** The color value. Hex format is preferred, but HSL, HSB, and RGB are also supported. */
@@ -50,6 +56,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 	const defaultColor = parseColor('#00000000').toFormat(allowTransparency ? 'hsla' : 'hsl');
 	const modifiedValue = value && value.length > 1 ? parseColor(value) : defaultColor;
 	const [color, setColor] = useState<Color>(modifiedValue.toFormat(allowTransparency ? 'hsla' : 'hsl'));
+	const [colorMode, setColorMode] = useState<(typeof colorModes)[number]>('RGB');
 
 	if (hidden) {
 		return null;
@@ -71,45 +78,23 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 		onChangeEnd?.(nextColor?.toString(resolvedOutputFormat));
 	};
 
-	const valueInputClassName = clsx(
-		'es:leading-none',
-		'es:border-none!',
-		'es:max-w-14',
-		'es:min-h-9',
-		'es:px-3',
-		'es:font-mono es:text-12',
-		'es:rounded-lg es:focus:rounded-xl es:aria-[controls]:rounded-xl',
-		'es:transition-plus',
-		'es:any-focus:outline-hidden',
-		'es:inset-ring!',
-		'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/30',
-		'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
-		'es:focus:placeholder:text-surface-400',
-		'es:inset-ring-secondary-100',
-		'es:focus:text-accent-950',
-		'es:text-secondary-900',
-		'es:placeholder:text-secondary-500/80',
-		'es:bg-secondary-100 es:focus:bg-surface-50',
-		'es:inset-ring-secondary-200/15 es:hover:inset-ring-secondary-200/65 es:focus:inset-ring-surface-200',
-		'es:selection:bg-surface-100 es:selection:text-accent-800',
-	);
+	const valueInputClassName = clsx('es:field-surface', 'es:focus-highlight', fieldSizes.default, 'es:m-0 es:py-0 es:font-mono es:text-12!', disabled && 'es:field-disabled');
+	const colorSurfaceClassName =
+		'es:border es:border-gray-400 es:outline-offset-2 es:outline-color-900 es:focus-visible-within:outline-2 es:focus-visible-within:outline-solid es:disabled:bg-linear-to-r! es:disabled:from-canvas es:disabled:to-gray-200';
+	const colorThumbClassName = 'es:size-20 es:rounded-full es:border es:border-white es:outline es:outline-black es:disabled:invisible';
 
 	return (
-		<div className='es:flex es:flex-col es:items-center es:gap-2'>
+		<div className='es:flex es:flex-col es:items-center es:gap-8'>
 			<ColorArea
 				value={color}
 				xChannel='saturation'
 				yChannel='lightness'
-				className={clsx(
-					'es:size-48 es:rounded-xl es:border es:border-secondary-300 es:shadow-sm es:transition',
-					'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-accent-500/50',
-					'es:disabled:bg-linear-to-r! es:disabled:from-white es:disabled:to-secondary-100',
-				)}
+				className={clsx(colorSurfaceClassName, 'es:size-192 es:rounded-12')}
 				onChange={applyColorChange}
 				onChangeEnd={onChangeEnd ? applyColorChangeEnd : undefined}
 				isDisabled={disabled}
 			>
-				<ColorThumb className='es:size-5 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible es:dragging:scale-110!' />
+				<ColorThumb className={clsx(colorThumbClassName, 'es:motion-safe:transition-transform es:motion-safe:dragging:scale-110!')} />
 			</ColorArea>
 
 			<ColorSlider
@@ -118,14 +103,8 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 				onChange={applyColorChange}
 				isDisabled={disabled}
 			>
-				<SliderTrack
-					className={clsx(
-						'es:h-7 es:w-48 es:rounded-10 es:border es:border-secondary-300 es:shadow-sm',
-						'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-accent-500/50',
-						'es:disabled:bg-linear-to-r! es:disabled:from-white es:disabled:to-secondary-100',
-					)}
-				>
-					<ColorThumb className='es:top-3.25 es:size-5 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible es:dragging:scale-110!' />
+				<SliderTrack className={clsx(colorSurfaceClassName, 'es:h-28 es:w-192 es:rounded-10')}>
+					<ColorThumb className={clsx(colorThumbClassName, 'es:top-13 es:motion-safe:transition-transform es:motion-safe:dragging:scale-110!')} />
 				</SliderTrack>
 			</ColorSlider>
 
@@ -137,11 +116,7 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 					isDisabled={disabled}
 				>
 					<SliderTrack
-						className={clsx(
-							'es:h-7 es:w-48 es:rounded-10 es:border es:border-secondary-300 es:shadow-sm',
-							'es:[&:has(>_[data-focus-visible="true"])]:ring-2 es:[&:has(>_[data-focus-visible="true"])]:ring-accent-500/50',
-							'es:disabled:bg-linear-to-r! es:disabled:from-white es:disabled:to-secondary-100',
-						)}
+						className={clsx(colorSurfaceClassName, 'es:h-28 es:w-192 es:rounded-10')}
 						style={() => {
 							const startColor = color.clone().withChannelValue('alpha', 0).toString('hsla');
 							const endColor = color.clone().withChannelValue('alpha', 1).toString('hsla');
@@ -151,246 +126,219 @@ export const SolidColorPicker = (props: Prettify<SolidColorPickerProps>) => {
 							};
 						}}
 					>
-						<ColorThumb className='es:top-3.25 es:size-5 es:rounded-full es:border es:border-white es:shadow-[0_0_0_1px_black] es:transition es:disabled:invisible' />
+						<ColorThumb className={clsx(colorThumbClassName, 'es:top-13')} />
 					</SliderTrack>
 				</ColorSlider>
 			) : null}
 
-			<div className='es:flex es:items-center es:justify-center es:gap-0.75'>
+			<Group
+				aria-label={__('Color value', 'eightshift-ui-components')}
+				className='es:flex es:items-center'
+				isDisabled={disabled}
+			>
 				<ColorField
 					value={color}
 					onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
 					aria-label={__('Hex color value', 'eightshift-ui-components')}
 					isDisabled={disabled}
 				>
-					<Input
-						className={clsx(
-							'es:leading-none',
-							'es:w-20',
-							'es:transition-plus',
-							'es:any-focus:outline-hidden',
-							'es:inset-ring',
-							'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/30',
-							'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
-							'es:focus:placeholder:text-surface-400',
-							'es:h-8',
-							'es:px-3',
-							'es:font-mono es:text-12',
-							'es:bg-white',
-							'es:bg-linear-to-b es:from-secondary-100/0 es:from-25% es:to-secondary-100/50',
-							'es:hover:from-surface-100/0 es:hover:to-surface-100/50',
-							'es:inset-ring-secondary-400/50 es:hover:inset-ring-surface-300 es:focus:inset-ring-surface-400',
-							'es:inset-shadow-sm es:inset-shadow-secondary-100/50',
-							'es:hover:placeholder:text-surface-400',
-							'es:placeholder:text-secondary-400',
-							'es:shadow-xs es:shadow-black/5',
-							'es:rounded-lg! es:focus:rounded-xl!',
-							'es:border-none!',
-						)}
-					/>
+					<Input className={clsx(valueInputClassName, 'es:block es:w-96', !noAdvancedOptions && 'es:rounded-e-none! es:focus-visible:relative es:focus-visible:z-10')} />
 				</ColorField>
 
-				<TriggeredPopover
-					triggerButtonIcon={dropdownCaretAlt}
-					className='es:w-52 es:p-3'
+				<Popover.WithTrigger
+					triggerButtonIcon={dropdownCaret}
+					className='es:w-240 es:max-w-[calc(100vw-24px)]'
 					triggerButtonProps={{
 						disabled,
+						'aria-label': __('Advanced color options', 'eightshift-ui-components'),
 						tooltip: __('Advanced color options', 'eightshift-ui-components'),
-						className: 'es:w-6 es:h-8 es:icon:size-4.5!',
+						className: 'es:-ms-px es:w-24 es:h-32 es:rounded-s-none! es:icon:size-16! es:icon:stroke-[1.6]',
 					}}
 					hidden={noAdvancedOptions}
 				>
-					<BaseControl label='RGB'>
+					<ButtonGroup
+						aria-label={__('Color mode', 'eightshift-ui-components')}
+						type='segmented'
+						className='es:mb-8'
+					>
+						{colorModes.map((mode) => (
+							<ToggleButton
+								key={mode}
+								selected={colorMode === mode}
+								onChange={() => setColorMode(mode)}
+								disabled={disabled}
+								className='es:flex-1'
+							>
+								{mode}
+							</ToggleButton>
+						))}
+					</ButtonGroup>
+
+					<ControlGroup
+						hidden={colorMode !== 'RGB'}
+						role='group'
+						aria-label='RGB'
+					>
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'rgba' : 'rgb')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='red'
 						>
 							<BaseControl
-								icon={
-									<ColorSwatch
-										color='#ff0000'
-										className='es:size-5!'
-										flat
-									/>
-								}
+								icon={<ColorSwatch color='#ff0000' />}
 								label={__('Red', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'rgba' : 'rgb')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='green'
 						>
 							<BaseControl
-								icon={
-									<ColorSwatch
-										color='#00ff00'
-										className='es:size-5!'
-										flat
-									/>
-								}
+								icon={<ColorSwatch color='#00ff00' />}
 								label={__('Green', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'rgba' : 'rgb')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='blue'
 						>
 							<BaseControl
-								icon={
-									<ColorSwatch
-										color='#0000ff'
-										className='es:size-5!'
-										flat
-									/>
-								}
+								icon={<ColorSwatch color='#0000ff' />}
 								label={__('Blue', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
-					</BaseControl>
+					</ControlGroup>
 
-					<BaseControl
-						label='HSL'
-						className='es:mt-3'
+					<ControlGroup
+						hidden={colorMode !== 'HSL'}
+						role='group'
+						aria-label='HSL'
 					>
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsla' : 'hsl')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='hue'
 						>
 							<BaseControl
-								icon={
-									<ColorSwatch
-										gradient='linear-gradient(to right, red, yellow, lime, cyan, blue, magenta)'
-										className='es:size-5!'
-										flat
-									/>
-								}
+								icon={<ColorSwatch gradient='linear-gradient(to right, red, yellow, lime, cyan, blue, magenta)' />}
 								label={__('Hue', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
 
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsla' : 'hsl')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='saturation'
 						>
 							<BaseControl
-								icon={
-									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-surface-400), var(--es-color-accent-500))'
-										className='es:size-5!'
-										flat
-									/>
-								}
+								icon={<ColorSwatch gradient='linear-gradient(to right, var(--es-uic-gray-500), var(--es-uic-color-900))' />}
 								label={__('Saturation', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
 
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsla' : 'hsl')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='lightness'
 						>
 							<BaseControl
 								icon={
-									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-secondary-50), var(--es-color-secondary-100), var(--es-color-secondary-200), var(--es-color-secondary-300), var(--es-color-secondary-400), var(--es-color-secondary-500), var(--es-color-secondary-600), var(--es-color-secondary-700), var(--es-color-secondary-800), var(--es-color-secondary-900))'
-										className='es:size-5!'
-										flat
-									/>
+									<ColorSwatch gradient='linear-gradient(to right, var(--es-uic-gray-100), var(--es-uic-gray-200), var(--es-uic-gray-300), var(--es-uic-gray-400), var(--es-uic-gray-500), var(--es-uic-gray-900), var(--es-uic-gray-1000), var(--es-uic-gray-1100), var(--es-uic-gray-1200), var(--es-uic-gray-1400))' />
 								}
 								label={__('Lightness', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
-					</BaseControl>
+					</ControlGroup>
 
-					<BaseControl
-						label='HSB'
-						className='es:mt-3'
+					<ControlGroup
+						hidden={colorMode !== 'HSB'}
+						role='group'
+						aria-label='HSB'
 					>
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsba' : 'hsb')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='hue'
 						>
 							<BaseControl
-								icon={
-									<ColorSwatch
-										gradient='linear-gradient(to right, red, yellow, lime, cyan, blue, magenta)'
-										className='es:size-5!'
-										flat
-									/>
-								}
+								icon={<ColorSwatch gradient='linear-gradient(to right, red, yellow, lime, cyan, blue, magenta)' />}
 								label={__('Hue', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
 
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsba' : 'hsb')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='saturation'
 						>
 							<BaseControl
-								icon={
-									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-surface-400), var(--es-color-accent-500))'
-										className='es:size-5!'
-										flat
-									/>
-								}
+								icon={<ColorSwatch gradient='linear-gradient(to right, var(--es-uic-gray-500), var(--es-uic-color-900))' />}
 								label={__('Saturation', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
 
 						<ColorField
 							value={color.toFormat(allowTransparency ? 'hsba' : 'hsb')}
 							onChange={(nextColor) => applyColorChange(nextColor?.toFormat('hsl'))}
+							isDisabled={disabled}
 							channel='brightness'
 						>
 							<BaseControl
 								icon={
-									<ColorSwatch
-										gradient='linear-gradient(to right, var(--es-color-secondary-50), var(--es-color-secondary-100), var(--es-color-secondary-200), var(--es-color-secondary-300), var(--es-color-secondary-400), var(--es-color-secondary-500), var(--es-color-secondary-600), var(--es-color-secondary-700), var(--es-color-secondary-800), var(--es-color-secondary-900))'
-										className='es:size-5!'
-										flat
-									/>
+									<ColorSwatch gradient='linear-gradient(to right, var(--es-uic-gray-100), var(--es-uic-gray-200), var(--es-uic-gray-300), var(--es-uic-gray-400), var(--es-uic-gray-500), var(--es-uic-gray-900), var(--es-uic-gray-1000), var(--es-uic-gray-1100), var(--es-uic-gray-1200), var(--es-uic-gray-1400))' />
 								}
 								label={__('Brightness', 'eightshift-ui-components')}
+								labelAs={Label}
 								inline
 							>
-								<Input className={valueInputClassName} />
+								<Input className={clsx(valueInputClassName, 'es:w-68')} />
 							</BaseControl>
 						</ColorField>
-					</BaseControl>
-				</TriggeredPopover>
-			</div>
+					</ControlGroup>
+				</Popover.WithTrigger>
+			</Group>
 		</div>
 	);
 };

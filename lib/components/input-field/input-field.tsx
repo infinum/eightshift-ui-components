@@ -1,88 +1,30 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
-import { type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Input as ReactAriaInput, Label, TextArea, TextField } from 'react-aria-components';
+import { search } from '../../icons/internal';
 import { BaseControl, type BaseControlProps } from '../base-control/base-control';
 import type { Prettify } from '../../utilities/types';
 
-const inputClass = cva(
-	[
-		'es:leading-none',
-		'es:border-none!',
-		'es:w-fill',
-		'es:rounded-lg! es:focus:rounded-xl!',
-		'es:transition-plus',
-		'es:any-focus:outline-hidden',
-		'es:inset-ring',
-		'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/30',
-		'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
-		'es:focus:placeholder:text-surface-400',
-	],
-	{
-		variants: {
-			size: {
-				small: ['es:min-h-8', 'es:px-2.5'],
-				medium: ['es:min-h-9', 'es:px-3'],
-				default: ['es:min-h-10', 'es:px-3'],
-				large: ['es:min-h-12', 'es:px-4'],
-			},
-			mono: {
-				true: 'es:font-mono es:text-12!',
-				false: 'es:text-13! es:font-variation-["wdth"_80,"wght"_325,"slnt"_0,"ROND"_100] es:placeholder-shown:font-variation-["wdth"_64,"wght"_300,"slnt"_-10,"ROND"_0]',
-			},
-			multiline: {
-				false: 'es:py-2',
-				true: 'es:rounded-br-sm! es:py-3',
-			},
-			disabled: {
-				false: 'es:selection:bg-surface-100 es:selection:text-accent-800',
-				true: 'es:selection:bg-secondary-200 es:selection:text-secondary-600',
-			},
-			flat: {
-				false: null,
-				true: null,
-			},
-			readOnly: {
-				false: null,
-				true: null,
-			},
+import { InputClearButton } from './input-clear-button';
+import { UrlOriginPreview } from './url-origin-preview';
+import { fieldSizes } from './styles';
+
+const inputClass = cva(['es:field-surface', 'es:focus-highlight', 'es:m-0 es:w-fill'], {
+	variants: {
+		size: fieldSizes,
+		mono: {
+			true: 'es:font-mono es:text-12!',
+			false: 'es:text-13! es:font-normal',
 		},
-		compoundVariants: [
-			{
-				flat: false,
-				disabled: false,
-				readOnly: false,
-				class: [
-					'es:bg-white',
-					'es:bg-linear-to-b es:from-secondary-100/0 es:from-25% es:to-secondary-100/50',
-					'es:hover:from-surface-100/0 es:hover:to-surface-100/50',
-					'es:inset-ring-secondary-400/50 es:hover:inset-ring-surface-300 es:focus:inset-ring-surface-400',
-					'es:inset-shadow-sm es:inset-shadow-secondary-100/50',
-					'es:hover:placeholder:text-surface-400',
-					'es:placeholder:text-secondary-400',
-					'es:shadow-xs es:shadow-black/5',
-				],
-			},
-			{
-				flat: true,
-				disabled: false,
-				readOnly: false,
-				class: [
-					'es:inset-ring-secondary-100',
-					'es:focus:text-accent-950',
-					'es:placeholder:text-secondary-500/80',
-					'es:bg-secondary-100 es:focus:bg-surface-50',
-					'es:inset-ring-secondary-200/15 es:hover:inset-ring-secondary-200/65 es:focus:inset-ring-surface-200',
-					'es:shadow-none',
-				],
-			},
-			{ disabled: true, class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-200'] },
-			{ readOnly: true, flat: false, class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-300'] },
-			{ readOnly: true, flat: true, class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-300/60'] },
-		],
-		defaultVariants: { disabled: false, flat: false, mono: false, size: 'default', multiline: false, readOnly: false },
+		multiline: {
+			false: 'es:py-0',
+			true: 'es:min-h-66! es:py-8',
+		},
+		disabled: { false: null, true: 'es:field-disabled' },
 	},
-);
+	defaultVariants: { disabled: false, mono: false, size: 'default', multiline: false },
+});
 
 type InputType = 'text' | 'search' | 'url' | 'tel' | 'email' | 'password' | 'multiline';
 type InputSize = NonNullable<VariantProps<typeof inputClass>['size']>;
@@ -91,16 +33,12 @@ type SharedFieldProps = Omit<ComponentPropsWithoutRef<typeof TextField>, 'childr
 type InputElementProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaInput>, 'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'disabled' | 'readOnly'>;
 type TextAreaElementProps = Omit<ComponentPropsWithoutRef<typeof TextArea>, 'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'disabled' | 'readOnly'>;
 
-type InputFieldProps = SharedFieldProps &
-	InputElementProps &
-	TextAreaElementProps &
+type CommonInputProps = SharedFieldProps &
 	BaseControlProps & {
 		/** The current value of the input. */
 		value?: string;
 		/** Function to run when the input value changes. */
 		onChange?: (value: string) => void;
-		/** The input type. Renders a `<textarea>` instead of `<input>` if set to 'multiline'. Defaults to `'text'`. */
-		type?: InputType;
 		/** If `true`, the input is disabled. */
 		disabled?: boolean;
 		/** If `true`, the input is read-only. */
@@ -111,8 +49,6 @@ type InputFieldProps = SharedFieldProps &
 		wrapperClassName?: string;
 		/** If `true`, the input uses a monospace font. Useful for things like IDs to make them easier to read. */
 		monospaceFont?: boolean;
-		/** If `true`, component will look more flat. Useful for nested layer of controls. */
-		flat?: boolean;
 		/** Sets the size of the input field. */
 		size?: InputSize;
 		/** If `true`, the component is not rendered. */
@@ -120,41 +56,67 @@ type InputFieldProps = SharedFieldProps &
 		children?: ReactNode;
 	};
 
-/**
- * An input field.
- *
- * @component
- * @param {InputFieldProps} props - Component props.
- *
- * @returns {JSX.Element} The InputField component.
- *
- * @example
- * <InputField
- * 	label='My input'
- * 	value={inputValue}
- * 	onChange={setInputValue}
- * />
- */
-export const InputField = (props: Prettify<InputFieldProps>) => {
+type TextInputProps = {
+	/** Dim the current origin when a URL field is unfocused. Defaults to true. */
+	fadeCurrentOrigin?: boolean;
+	/** Hide the matching origin until hover or focus. Defaults to the inline layout setting. */
+	hideCurrentOrigin?: boolean;
+} & CommonInputProps &
+	Omit<InputElementProps, 'size'> & { type?: Exclude<InputType, 'multiline' | 'search'> };
+type SearchInputProps = Omit<TextInputProps, 'type'>;
+type TextAreaInputProps = CommonInputProps & TextAreaElementProps;
+
+type SingleLineProps = SearchInputProps & { type?: Exclude<InputType, 'multiline'> };
+type MultilineProps = TextAreaInputProps & { type: 'multiline' };
+
+const renderInputField = <Props extends CommonInputProps & { type?: InputType }>(
+	props: Props,
+	renderControl: (
+		elementProps: Omit<
+			Props,
+			| 'icon'
+			| 'label'
+			| 'subtitle'
+			| 'help'
+			| 'action'
+			| 'actions'
+			| 'inline'
+			| 'value'
+			| 'onChange'
+			| 'type'
+			| 'disabled'
+			| 'readOnly'
+			| 'isRequired'
+			| 'className'
+			| 'size'
+			| 'wrapperClassName'
+			| 'hidden'
+			| 'monospaceFont'
+			| 'children'
+		>,
+		className: string,
+	) => ReactNode,
+) => {
 	const {
 		icon,
 		label,
 		subtitle,
 		help,
+		action,
 		actions,
 		inline,
 		value,
 		onChange,
-		type = 'text',
+		type,
 		disabled,
 		readOnly,
+		isRequired,
 		className,
-		flat,
 		size,
 		wrapperClassName,
 		hidden,
 		monospaceFont,
-		onKeyUp,
+		children: _children,
 		...other
 	} = props;
 
@@ -162,13 +124,7 @@ export const InputField = (props: Prettify<InputFieldProps>) => {
 		return null;
 	}
 
-	const handleKeyUp = (event: KeyboardEvent<HTMLInputElement>) => {
-		if (type === 'search' && event.key === 'Escape') {
-			onChange?.('');
-		}
-
-		onKeyUp?.(event);
-	};
+	const controlClassName = clsx(inputClass({ disabled, size, mono: monospaceFont || type === 'password', multiline: type === 'multiline' }), className);
 
 	return (
 		<TextField
@@ -176,6 +132,7 @@ export const InputField = (props: Prettify<InputFieldProps>) => {
 			onChange={onChange}
 			isDisabled={disabled}
 			isReadOnly={readOnly}
+			isRequired={isRequired}
 			className={wrapperClassName}
 			{...other}
 		>
@@ -183,25 +140,108 @@ export const InputField = (props: Prettify<InputFieldProps>) => {
 				icon={icon}
 				label={label}
 				subtitle={subtitle}
+				action={action}
 				actions={actions}
 				inline={inline}
 				labelAs={Label}
 				help={help}
 			>
-				{type !== 'multiline' ? (
-					<ReactAriaInput
-						{...other}
-						type={type}
-						className={clsx(inputClass({ disabled, flat, size, readOnly, mono: monospaceFont || type === 'password' }), className)}
-						onKeyUp={handleKeyUp}
-					/>
-				) : (
-					<TextArea
-						{...other}
-						className={clsx(inputClass({ disabled, flat, size, readOnly, mono: monospaceFont, multiline: true }), className)}
-					/>
-				)}
+				{renderControl(other, controlClassName)}
 			</BaseControl>
 		</TextField>
 	);
 };
+
+const SingleLineInput = (props: SingleLineProps) => {
+	const { type = 'text', onKeyUp, fadeCurrentOrigin = true, hideCurrentOrigin = props.inline ?? false, ...rest } = props;
+	const inputRef = useRef<HTMLInputElement>(null);
+	const canClear = type === 'search' && !props.disabled && !props.readOnly && Boolean(props.value && props.onChange);
+	const clear = () => props.onChange?.('');
+
+	return renderInputField({ ...rest, type }, (elementProps, className) => {
+		const hasSearchPlaceholder = type === 'search' && Boolean(elementProps.placeholder);
+		const input = (
+			<ReactAriaInput
+				{...elementProps}
+				type={type}
+				ref={inputRef}
+				className={clsx(className, hasSearchPlaceholder && 'es:peer es:placeholder-shown:ps-31', canClear && 'es:pe-36 es:native-search-cancel:hidden')}
+				onKeyUp={(event) => {
+					if (canClear && event.key === 'Escape') {
+						clear();
+					}
+
+					onKeyUp?.(event);
+				}}
+			/>
+		);
+
+		if (type === 'url' && fadeCurrentOrigin) {
+			return (
+				<UrlOriginPreview
+					value={props.value ?? ''}
+					enabled
+					hideOrigin={hideCurrentOrigin}
+					className={className}
+				>
+					{input}
+				</UrlOriginPreview>
+			);
+		}
+
+		if (type !== 'search') {
+			return input;
+		}
+
+		return (
+			<div className='es:relative es:w-full'>
+				{input}
+				{hasSearchPlaceholder && (
+					<span
+						aria-hidden='true'
+						className='es:pointer-events-none es:absolute es:inset-y-0 es:inset-s-9 es:hidden es:items-center es:text-gray-1000 es:peer-placeholder-shown:flex es:peer-disabled:text-gray-700 es:icon:size-16'
+					>
+						{search}
+					</span>
+				)}
+				{canClear && (
+					<InputClearButton
+						inputRef={inputRef}
+						onClear={clear}
+					/>
+				)}
+			</div>
+		);
+	});
+};
+
+const MultilineInput = (props: MultilineProps) => {
+	const { onKeyUp, ...rest } = props;
+
+	return renderInputField(rest, (elementProps, className) => (
+		<TextArea
+			{...elementProps}
+			className={className}
+			onKeyUp={onKeyUp}
+		/>
+	));
+};
+
+/** A single-line text field, including native email, telephone, password, and URL types. */
+export const TextInput = (props: Prettify<TextInputProps>) => <SingleLineInput {...props} />;
+
+/** A search field that clears when Escape is pressed. */
+export const SearchInput = (props: Prettify<SearchInputProps>) => (
+	<SingleLineInput
+		{...props}
+		type='search'
+	/>
+);
+
+/** A multiline text field. */
+export const TextAreaInput = (props: Prettify<TextAreaInputProps>) => (
+	<MultilineInput
+		{...props}
+		type='multiline'
+	/>
+);

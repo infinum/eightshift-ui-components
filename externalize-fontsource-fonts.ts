@@ -1,17 +1,11 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 import { transform } from 'lightningcss';
 import type { Plugin } from 'vite';
 
-const FONT_CSS_SOURCES = [
-	resolve(process.cwd(), 'font-faces/geist.css'),
-	resolve(process.cwd(), 'font-faces/geist-mono.css'),
-	resolve(process.cwd(), 'font-faces/google-sans-flex.css'),
-];
-
-const FONT_STYLE_OUTPUTS = new Set(['assets/style.css', 'assets/style-editor.css', 'assets/style-admin.css']);
+const FONT_CSS_SOURCES = [resolve(process.cwd(), 'font-faces/dm-mono.css')];
 
 interface ExternalFontAssets {
 	fontCss: string;
@@ -20,21 +14,7 @@ interface ExternalFontAssets {
 
 const resolveFontAssetPath = (cssPath: string, fontPath: string): string => {
 	if (fontPath.startsWith('@')) {
-		const packagePath = resolve(process.cwd(), 'node_modules', fontPath);
-
-		if (existsSync(packagePath)) {
-			return packagePath;
-		}
-
-		if (fontPath.startsWith('@fontsource/geist/')) {
-			const variablePackagePath = resolve(process.cwd(), 'node_modules', fontPath.replace('@fontsource/geist/', '@fontsource-variable/geist/'));
-
-			if (existsSync(variablePackagePath)) {
-				return variablePackagePath;
-			}
-		}
-
-		return packagePath;
+		return resolve(process.cwd(), 'node_modules', fontPath);
 	}
 
 	return resolve(dirname(cssPath), fontPath);
@@ -96,7 +76,7 @@ export default function externalizeFontsourceFonts(): Plugin {
 			}
 		},
 
-		generateBundle(_, bundle) {
+		generateBundle() {
 			const fonts: Array<{ hash: string; file: string }> = [];
 
 			for (const [fontFileName, absoluteFontPath] of emittedFonts) {
@@ -117,20 +97,7 @@ export default function externalizeFontsourceFonts(): Plugin {
 				source: JSON.stringify({ version: 1, fonts, css: fontCss }, null, 2),
 			});
 
-			for (const file of Object.values(bundle)) {
-				if (file.type !== 'asset' || !FONT_STYLE_OUTPUTS.has(file.fileName)) {
-					continue;
-				}
-
-				this.emitFile({
-					type: 'asset',
-					fileName: file.fileName.replace(/\.css$/, '-no-fonts.css'),
-					source: file.source,
-				});
-
-				const styleCss = file.source instanceof Uint8Array ? new TextDecoder().decode(file.source) : file.source;
-				file.source = `${fontCss}\n\n${styleCss}`;
-			}
+			this.emitFile({ type: 'asset', fileName: 'assets/font-dm-mono.css', source: fontCss });
 		},
 	};
 }

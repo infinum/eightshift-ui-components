@@ -2,25 +2,16 @@ import { clsx } from 'clsx';
 import { image } from '../../icons/internal';
 import type { Prettify } from '../../utilities/types';
 
-type ImagePlaceholderStyle = 'default' | 'simple';
 type ImagePlaceholderImageMode = 'cover' | 'contain' | 'fill';
-type ImagePlaceholderSize = 'auto' | 'default' | 'large' | 'fullWidth' | 'fullHeight' | 'full' | 'video';
 
 type ImagePlaceholderProps = {
 	/** The image URL. */
 	url?: string;
 	/** The image alt text. */
 	alt?: string;
-	/** Style of the image placeholder. Defaults to `'default'`. */
-	style?: ImagePlaceholderStyle;
-	/** Size of the image placeholder. Defaults to `'default'`. */
-	size?: ImagePlaceholderSize;
 	/** If `true`, the image within the placeholder will not be displayed, even if `url` is provided. */
 	noImage?: boolean;
-	/** Classes to pass to the component. */
 	className?: string;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	/** Determines inner image display mode. Defaults to `'cover'`. */
@@ -39,55 +30,31 @@ type ImagePlaceholderProps = {
  * <ImagePlaceholder url='https://example.com/image.jpg' alt='Image alt text' />
  */
 export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
-	const { url, alt, style = 'default', size = 'default', noImage, className, hidden, imageMode = 'cover', flat } = props;
-	const hasUrl = Boolean(url && url.length > 0);
+	const { url, alt, noImage, className, hidden, imageMode = 'cover' } = props;
+	const hasImage = Boolean(url && !noImage);
 
 	if (hidden) {
 		return null;
 	}
 
-	const styleClassName = {
-		default: [
-			'es:rounded-2xl',
-			hasUrl && 'es:ring es:ring-secondary-300',
-			!hasUrl && 'es:inset-ring es:inset-ring-surface-300/30',
-			'es:bg-surface-200',
-			' es:bg-linear-to-b es:from-surface-100/50 es:to-surface-300/50 es:from-25%',
-			'es:text-surface-500',
-			'es:inset-shadow-sm es:inset-shadow-surface-50/30',
-			!flat && 'es:shadow-xs es:shadow-black/5',
-		],
-		simple: ['es:rounded-xl es:bg-surface-500 es:text-surface-50'],
-	} satisfies Record<ImagePlaceholderStyle, Array<string | false | undefined>>;
-
-	const sizeClassName = {
-		auto: '',
-		default: 'es:size-20',
-		large: 'es:size-40',
-		fullWidth: 'es:w-full',
-		fullHeight: 'es:h-full',
-		full: 'es:size-full',
-		video: 'es:w-full es:aspect-video',
-	} satisfies Record<ImagePlaceholderSize, string>;
-
 	return (
 		<div
 			className={clsx(
-				'es:grid es:grid-cols-1 es:grid-rows-1 es:overflow-hidden',
+				'es:relative es:grid es:grid-cols-1 es:grid-rows-1 es:overflow-hidden es:rounded-12',
 				'es:*:col-start-1 es:*:col-end-1 es:*:row-start-1 es:*:row-end-1',
-				styleClassName[style],
-				sizeClassName[size],
+				'es:bg-gray-200 es:text-gray-900',
+				'es:overridable:size-80',
 				className,
 			)}
 		>
-			{!noImage && (
+			{hasImage && (
 				<img
 					className={clsx(
 						'es:size-full! es:select-none es:[animation-fill-mode:forwards]',
 						imageMode === 'cover' && 'es:object-cover',
 						imageMode === 'contain' && 'es:object-contain',
 						imageMode === 'fill' && 'es:object-fill',
-						hasUrl ? 'es:motion-preset-fade-sm es:motion-scale-in-125 es:motion-blur-in-xs es:motion-ease-spring-snappy/scale es:motion-delay-300/blur' : 'es:hidden',
+						'es:motion-safe:motion-opacity-in-0 es:motion-safe:motion-duration-180',
 					)}
 					src={url}
 					alt={alt}
@@ -95,9 +62,18 @@ export const ImagePlaceholder = (props: Prettify<ImagePlaceholderProps>) => {
 			)}
 
 			<div
+				aria-hidden='true'
 				className={clsx(
-					'es:place-self-center es:justify-self-center es:transition es:[animation-fill-mode:forwards] es:icon:size-7',
-					!hasUrl ? 'es:motion-preset-fade-sm es:motion-scale-in-90 es:motion-ease-spring-snappy/scale' : 'es:invisible',
+					'es:pointer-events-none es:absolute es:inset-0 es:rounded-[inherit] es:inset-shadow-[0_-1px_light-dark(#0002,#0004),0_0_0_1px_var(--es-uic-image-placeholder-edge,transparent),0_2px_light-dark(#fff5,#fff3)]',
+					'es:[--es-uic-image-placeholder-edge:color-mix(in_oklab,var(--es-uic-gray-400)_50%,transparent)]',
+				)}
+			/>
+
+			<div
+				className={clsx(
+					'es:place-self-center es:justify-self-center es:[animation-fill-mode:forwards] es:icon:size-28',
+					!hasImage && 'es:motion-safe:motion-opacity-in-0 es:motion-safe:motion-duration-180',
+					hasImage && 'es:invisible',
 				)}
 			>
 				{image}

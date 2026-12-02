@@ -1,92 +1,13 @@
-import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { Checkbox as ReactAriaCheckbox, Label } from 'react-aria-components';
-import { check } from '../../icons/internal';
-import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
+import { CheckboxButton, CheckboxField } from 'react-aria-components';
+import { selectionIndicator } from '../selection-indicator';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 
-const checkboxClasses = cva(
-	[
-		'es:size-5 es:shrink-0',
-		'es:grid es:grid-cols-1 es:grid-rows-1 es:place-items-center',
-		'es:*:col-start-1 es:*:row-start-1',
-		'es:rounded-sm',
-		'es:transition-plus es:duration-300 es:ease-spring-smooth',
-		'es:inset-ring',
-		'es:any-focus:outline-hidden',
-		'es:group-focus-visible:ring-2 es:group-focus-visible:ring-accent-500/30',
-	],
-	{
-		variants: {
-			disabled: {
-				true: 'es:cursor-not-allowed',
-				false: 'es:bg-linear-to-b es:from-25% es:inset-shadow-xs',
-			},
-			flat: {
-				true: null,
-				false: null,
-			},
-			active: {
-				true: null,
-				false: null,
-			},
-			indeterminate: {
-				true: null,
-				false: null,
-			},
-			checked: {
-				true: null,
-				false: null,
-			},
-		},
-		compoundVariants: [
-			{ flat: false, disabled: false, class: 'es:shadow-xs es:shadow-black/5' },
-			{
-				active: false,
-				disabled: false,
-				class: [
-					'es:bg-secondary-50 es:inset-ring-secondary-300/80',
-					'es:from-black/1 es:to-black/5',
-					'es:hover:bg-surface-100 es:hover:inset-ring-surface-300/60',
-					'es:inset-shadow-white/50',
-					'es:group-focus-visible:inset-ring-accent-500',
-				],
-			},
-			{
-				active: true,
-				disabled: false,
-				class: [
-					'es:bg-accent-600 es:text-white es:inset-ring-accent-800/5',
-					'es:from-accent-50/10 es:to-accent-50/2',
-					'es:inset-shadow-accent-50/35',
-					'es:group-focus-visible:inset-ring-accent-950',
-				],
-			},
-			{
-				active: true,
-				disabled: true,
-				class: ['es:bg-secondary-400 es:text-white es:inset-ring-secondary-400'],
-			},
-			{
-				active: false,
-				disabled: true,
-				class: ['es:bg-white es:text-secondary-50 es:inset-ring-secondary-300', 'es:bg-linear-to-b es:from-secondary-800/0 es:to-secondary-800/3'],
-			},
-		],
-		defaultVariants: {
-			flat: false,
-			active: false,
-			indeterminate: false,
-			checked: false,
-			disabled: false,
-		},
-	},
-);
-
 type CheckboxProps = Omit<
-	ComponentPropsWithoutRef<typeof ReactAriaCheckbox>,
+	Omit<ComponentPropsWithoutRef<typeof CheckboxField>, 'style' | 'render'> &
+		Pick<ComponentPropsWithoutRef<typeof CheckboxButton>, 'style' | 'render' | 'onHoverStart' | 'onHoverChange' | 'onHoverEnd'>,
 	'children' | 'className' | 'isDisabled' | 'isReadOnly' | 'isIndeterminate' | 'isSelected' | 'onChange'
 > & {
 	/** The checkbox icon. */
@@ -113,8 +34,6 @@ type CheckboxProps = Omit<
 	alignEnd?: boolean;
 	/** If `true`, the subtitle is shown after the label instead of below it. */
 	inlineSubtitle?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 	children?: ReactNode;
@@ -136,76 +55,115 @@ type CheckboxProps = Omit<
  * />
  */
 export const Checkbox = (props: Prettify<CheckboxProps>) => {
-	const { icon, label, subtitle, checked, disabled, readOnly, indeterminate, onChange, className, labelClassName, inlineSubtitle, flat, alignEnd, children, hidden, ...other } =
-		props;
+	const {
+		icon,
+		label,
+		subtitle,
+		checked,
+		disabled,
+		readOnly,
+		indeterminate,
+		onChange,
+		className,
+		labelClassName,
+		inlineSubtitle,
+		alignEnd,
+		children,
+		hidden,
+		style,
+		render,
+		onHoverStart,
+		onHoverChange,
+		onHoverEnd,
+		...other
+	} = props;
 
 	if (hidden) {
 		return null;
 	}
 
 	return (
-		<ReactAriaCheckbox
+		<CheckboxField
 			isDisabled={disabled}
 			isIndeterminate={indeterminate}
 			isReadOnly={readOnly}
 			isSelected={checked ?? false}
 			onChange={onChange}
-			className={clsx('es:group es:flex es:w-fill es:items-center es:gap-2', className)}
+			className='es:contents'
 			{...other}
 		>
-			{!alignEnd && (label || subtitle) && (
-				<RichLabel
-					icon={icon}
-					label={label}
-					subtitle={subtitle}
-					className={labelClassName}
-					inlineSubtitle={inlineSubtitle}
-					fullSizeSubtitle
-					fullWidth
-					as={Label}
-					noColor
-				/>
-			)}
-			<div
-				className={checkboxClasses({
-					active: checked || indeterminate,
-					indeterminate,
-					checked,
-					disabled,
-					flat,
-				})}
+			<CheckboxButton
+				className={clsx('es:group es:flex es:w-fill es:items-center es:gap-8', className)}
+				style={style}
+				render={render}
+				onHoverStart={onHoverStart}
+				onHoverChange={onHoverChange}
+				onHoverEnd={onHoverEnd}
 			>
-				<AnimatedVisibility
-					transition='scaleRotateFade'
-					visible={Boolean(indeterminate)}
-					className='es:transition-none'
-				>
-					<div className={clsx('es:h-0.5 es:w-3 es:rounded-full es:bg-white', !disabled && 'es:shadow-xs es:shadow-accent-950/30')} />
-				</AnimatedVisibility>
+				{(state) => (
+					<>
+						{!alignEnd && (label || subtitle) && (
+							<RichLabel
+								icon={icon}
+								label={label}
+								subtitle={subtitle}
+								className={labelClassName}
+								inlineSubtitle={inlineSubtitle}
+								fullSizeSubtitle
+								fullWidth
+								noColor
+							/>
+						)}
+						<div
+							className='es:grid es:size-32 es:shrink-0 es:place-items-center'
+							aria-hidden='true'
+						>
+							<div className={clsx(selectionIndicator(state, state.isSelected || state.isIndeterminate), 'es:rounded-5')}>
+								<svg
+									className='es:size-14'
+									viewBox='0 0 16 16'
+									fill='none'
+								>
+									{state.isIndeterminate && (
+										<path
+											d='M2.5 8h11'
+											stroke='currentColor'
+											strokeWidth='2'
+										/>
+									)}
+									{!state.isIndeterminate && (
+										<path
+											d='m3 8 3.2 3.2L13 4.5'
+											pathLength='1'
+											stroke='currentColor'
+											strokeWidth='2'
+											strokeLinecap='round'
+											strokeLinejoin='round'
+											strokeDasharray='1'
+											strokeDashoffset={state.isSelected ? 0 : 1}
+											className='es:duration-200 es:motion-safe:transition-[stroke-dashoffset]'
+										/>
+									)}
+								</svg>
+							</div>
+						</div>
 
-				<AnimatedVisibility
-					transition='scaleRotateFade'
-					visible={!indeterminate && Boolean(checked)}
-					className={clsx('es:transition-none es:icon:size-3.5 es:icon:stroke-[2.5]', !disabled && 'es:icon:drop-shadow-xs es:icon:drop-shadow-accent-950/30')}
-					noInitial
-				>
-					{check}
-				</AnimatedVisibility>
-			</div>
+						{alignEnd && (label || subtitle) && (
+							<RichLabel
+								icon={icon}
+								label={label}
+								subtitle={subtitle}
+								className={clsx(subtitle && 'es:mt-5', labelClassName)}
+								inlineSubtitle={inlineSubtitle}
+								fullSizeSubtitle
+								noColor
+							/>
+						)}
 
-			{alignEnd && (label || subtitle) && (
-				<RichLabel
-					label={label}
-					subtitle={subtitle}
-					className={clsx(subtitle && 'es:mt-1.25', labelClassName)}
-					inlineSubtitle={inlineSubtitle}
-					fullSizeSubtitle
-					as={Label}
-					noColor
-				/>
-			)}
-
-			{!(icon || label || subtitle) && children}
-		</ReactAriaCheckbox>
+						{!(icon || label || subtitle) && children}
+					</>
+				)}
+			</CheckboxButton>
+		</CheckboxField>
 	);
 };

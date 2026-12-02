@@ -12,4 +12,4 @@ es:border-l
 es:border-r
 es:border-y
 es:border-x
-es:border-secondary-200
+es:border-gray-300

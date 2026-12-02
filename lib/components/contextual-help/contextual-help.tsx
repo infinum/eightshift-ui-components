@@ -9,7 +9,8 @@ import clsx from 'clsx';
 import { RichLabel, type RichLabelProps } from '../rich-label/rich-label';
 import { helpAlt } from '../../icons/ui-icons/help-alt';
 
-type ContextualHelpProps = PopoverProps & {
+type ContextualHelpProps = Omit<PopoverProps, 'children'> & {
+	children?: ReactNode;
 	/** The icon for the built-in trigger button. */
 	triggerButtonIcon?: ReactNode;
 	/** The label for the built-in trigger button. */
@@ -80,9 +81,8 @@ export const ContextualHelp = (props: Prettify<ContextualHelpProps>) => {
 			<Button
 				icon={triggerButtonIcon || typeIcons?.[type] || typeIcons.help}
 				aria-label={typeAriaLabels?.[type] || typeAriaLabels.help}
-				type='simple'
-				size='small'
-				className='es:size-6! es:rounded-full! es:p-0! es:icon:size-4!'
+				type='ghost'
+				className='es:size-24! es:rounded-full! es:p-0! es:icon:size-16!'
 				{...triggerButtonProps}
 			>
 				{triggerButtonLabel}
@@ -91,7 +91,7 @@ export const ContextualHelp = (props: Prettify<ContextualHelpProps>) => {
 				placement={'bottom start'}
 				offset={8}
 				crossOffset={-8}
-				className={clsx('es:flex es:max-w-56! es:flex-col es:gap-2 es:p-3.5', className)}
+				className={clsx('es:flex es:max-w-224! es:flex-col es:gap-8 es:p-14', className)}
 				style={style}
 				showArrow
 				{...rest}
@@ -101,8 +101,8 @@ export const ContextualHelp = (props: Prettify<ContextualHelpProps>) => {
 						icon={icon}
 						label={label}
 						subtitle={subtitle}
-						iconClassName='es:text-surface-500'
-						subtitleClassName='es:pt-0.75'
+						iconClassName='es:text-gray-900'
+						subtitleClassName='es:pt-3'
 						{...richLabelProps}
 					/>
 				)}

@@ -20,28 +20,28 @@ export const dividerStatus = (
 		/>
 		<path
 			d='M1 17V3'
-			stroke='var(--es-color-accent-600)'
+			stroke='var(--es-uic-color-1000)'
 			strokeOpacity='var(--left-opacity, 0)'
 			strokeLinecap='round'
 			fill='none'
 		/>
 		<path
 			d='M3 19h14'
-			stroke='var(--es-color-accent-600)'
+			stroke='var(--es-uic-color-1000)'
 			strokeOpacity='var(--bottom-opacity, 0)'
 			strokeLinecap='round'
 			fill='none'
 		/>
 		<path
 			d='M19 17V3'
-			stroke='var(--es-color-accent-600)'
+			stroke='var(--es-uic-color-1000)'
 			strokeOpacity='var(--right-opacity, 0)'
 			strokeLinecap='round'
 			fill='none'
 		/>
 		<path
 			d='M3 1h14'
-			stroke='var(--es-color-accent-600)'
+			stroke='var(--es-uic-color-1000)'
 			strokeOpacity='var(--top-opacity, 0)'
 			strokeLinecap='round'
 			fill='none'

@@ -94,8 +94,8 @@ const ModalInternal = (props: ModalProps) => {
 			className={({ isEntering, isExiting }) =>
 				clsx(
 					'es:font-sans',
-					'es:fixed es:inset-0 es:z-9999 es:flex es:min-h-full es:items-center es:justify-center es:overflow-hidden es:p-4',
-					!noBackdrop && 'es:bg-accent-950/20 es:backdrop-blur-xs',
+					'es:fixed es:inset-0 es:z-9999 es:flex es:min-h-full es:items-center es:justify-center es:overflow-hidden es:p-16',
+					!noBackdrop && 'es:bg-black/50',
 					isEntering && 'es:motion-opacity-in es:motion-duration-150',
 					isExiting && 'es:motion-opacity-out es:motion-duration-150',
 					overlayClassName,
@@ -106,8 +106,8 @@ const ModalInternal = (props: ModalProps) => {
 			<ReactAriaModal
 				className={({ isEntering, isExiting }) =>
 					clsx(
-						'es:w-full es:overflow-y-hidden es:rounded-3xl es:bg-white es:bg-linear-to-b es:from-accent-300/3 es:to-accent-300/1 es:text-left es:align-middle es:text-surface-900 es:shadow-xl es:inset-ring es:inset-ring-surface-400/30',
-						width === 'default' && 'es:max-w-lg',
+						'es:w-full es:overflow-y-hidden es:rounded-16 es:bg-canvas es:text-left es:align-middle es:text-gray-1400 es:shadow-[0_8px_32px_rgb(0_0_0/0.2)]',
+						width === 'default' && 'es:max-w-500',
 						width === 'wide' && 'es:max-w-[80vw]',
 						isEntering && 'es:motion-preset-fade-sm es:motion-scale-in-95 es:motion-translate-y-in-[2rem] es:motion-ease-spring-smooth/scale',
 						isExiting && 'es:motion-scale-out-95 es:motion-opacity-out es:motion-translate-y-out-[2rem] es:motion-ease-spring-smooth/scale es:motion-duration-250',
@@ -116,15 +116,15 @@ const ModalInternal = (props: ModalProps) => {
 				}
 			>
 				<Dialog
-					className={clsx('es:relative es:text-sm es:outline-hidden', (!title || headerActions) && 'es:pt-8')}
+					className={clsx('es:relative es:text-sm es:outline-hidden', (!title || headerActions) && 'es:pt-32')}
 					aria-label={ariaLabel}
 				>
 					{({ close }) => (
 						<>
-							<HStack className={clsx(title && 'es:justify-between es:p-6 es:pb-3', headerClassName)}>
+							<HStack className={clsx(title && 'es:justify-between es:px-12 es:pt-12 es:pb-6 es:sm:px-20 es:sm:pt-20', headerClassName)}>
 								{title ? (
 									<Heading
-										className='es:my-0! es:text-3xl! es:text-balance es:text-accent-800 es:font-variation-["wdth"_40,"wght"_425,"slnt"_-3,"ROND"_100]'
+										className='es:my-0! es:text-[1.3125rem]! es:font-bold es:text-balance es:text-gray-1400'
 										slot='title'
 									>
 										{title}
@@ -132,15 +132,14 @@ const ModalInternal = (props: ModalProps) => {
 								) : null}
 
 								{!noCloseButton || headerActions ? (
-									<HStack className={clsx(!title && 'es:absolute es:top-3 es:right-3 es:z-20')}>
+									<HStack className={clsx(!title && 'es:absolute es:top-12 es:right-12 es:z-20')}>
 										{headerActions}
 
 										{!noCloseButton ? (
 											<Button
-												className={clsx(!title && 'es:bg-surface-50/60 es:backdrop-blur-lg')}
+												className={clsx(!title && 'es:bg-gray-100/60 es:backdrop-blur-lg')}
 												onPress={close}
 												type='ghost'
-												size='small'
 												icon={clear}
 												aria-label={__('Close', 'eightshift-ui-components')}
 												tooltip
@@ -151,10 +150,12 @@ const ModalInternal = (props: ModalProps) => {
 							</HStack>
 
 							{children ? (
-								<div className={clsx('es:max-h-[70vh] es:space-y-2.5 es:overflow-y-auto es:px-6', !actions && 'es:mb-6', contentContainerClassName)}>{children}</div>
+								<div className={clsx('es:max-h-[70vh] es:space-y-10 es:overflow-y-auto es:px-12 es:sm:px-20', !actions && 'es:mb-12 es:sm:mb-20', contentContainerClassName)}>
+									{children}
+								</div>
 							) : null}
 
-							{actions ? <HStack className={clsx('es:justify-end es:px-6 es:py-4', actionsClassName)}>{actions}</HStack> : null}
+							{actions ? <HStack className={clsx('es:justify-end es:px-12 es:pt-24 es:pb-8 es:sm:px-20 es:sm:pb-20', actionsClassName)}>{actions}</HStack> : null}
 						</>
 					)}
 				</Dialog>

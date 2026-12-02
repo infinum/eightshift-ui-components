@@ -1,6 +1,5 @@
 import { clsx } from 'clsx';
-import { type ButtonHTMLAttributes, cloneElement, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
-import { reorderGrabberV } from '../../icons/internal';
+import { type ButtonHTMLAttributes, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { HStack } from '../layout/hstack';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
@@ -42,23 +41,19 @@ export const DraggableListItem = (props: Prettify<DraggableListItemProps>) => {
 
 	return (
 		<HStack
-			className={clsx('es:group es:w-fill es:pl-1', className)}
+			className={clsx('es:group es:w-fill', className)}
 			{...rest}
 		>
 			<RichLabel
 				icon={icon}
 				label={label}
 				subtitle={subtitle}
-				className={clsx('es:mr-auto es:min-h-9', labelContainerClassName)}
+				className={clsx('es:mr-auto es:min-h-36', labelContainerClassName)}
 				iconClassName={iconClassName}
 				labelClassName={labelClassName}
 				subtitleClassName={subtitleClassName}
 				fullWidth
 			/>
-
-			{cloneElement(reorderGrabberV, {
-				className: 'es:opacity-0 es:transition-opacity es:group-focus-visible:opacity-100 es:text-secondary-400 es:size-4 es:group-hover:opacity-100',
-			})}
 
 			{children}
 		</HStack>
@@ -83,7 +78,7 @@ export const DraggableListItemHandle = (props: Prettify<DraggableListItemHandleP
 		<button
 			className={
 				className ??
-				'es:relative es:h-6 es:w-2 es:items-center es:justify-center es:self-center es:rounded-sm es:border es:border-secondary-300 es:bg-secondary-50 es:transition es:after:absolute es:after:inset-0 es:after:m-auto es:after:h-4 es:after:w-px es:after:bg-secondary-200 es:after:transition es:after:content-[""] es:hover:border-accent-500 es:hover:bg-accent-400 es:hover:after:bg-accent-500'
+				'es:relative es:h-24 es:w-8 es:items-center es:justify-center es:self-center es:rounded-4 es:border es:border-gray-400 es:bg-gray-100 es:transition es:after:absolute es:after:inset-0 es:after:m-auto es:after:h-16 es:after:w-px es:after:bg-gray-300 es:after:transition es:after:content-[""] es:hover:border-color-900 es:hover:bg-color-500 es:hover:after:bg-color-900'
 			}
 			{...rest}
 			data-movable-handle

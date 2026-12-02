@@ -3,6 +3,144 @@ All notable changes to this project will be documented in this file.
 
 This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a CHANGELOG](https://keepachangelog.com/).
 
+## [9.0.0] - 2026-12-01
+
+- Updated Motion and build dependencies while retaining React 18 compatibility.
+
+- Dimmed the current origin in unfocused URL fields, with a `fadeCurrentOrigin` opt-out. Inline URL fields hide the matching origin until hover or focus, with an accent-colored horizontal ellipsis (`⋯`) at rest and an animated fade on hover; use `hideCurrentOrigin` to override that behavior.
+
+- Made `OptionPicker.Buttons` use the secondary ToggleButton style by default.
+
+- Increased the Select dropdown maximum height from 260px to 276px.
+
+- Matched Select group headings to `ControlGroup.Section` typography and accent color, with 8px of leading padding.
+
+- Moved Select clear actions into the dropdown footer with a clear icon and neutral colors, and improved trigger layout for long selected labels.
+
+- Lowered tab label font weight from 500 to 400 across all variants.
+
+- Top-aligned icon sidebar tabs with 2px gaps and gave their 20px icons smaller rounded-rectangle backplates.
+
+- Added optional CSS-only overflow fades to horizontal tab lists, enabled by default.
+
+- Made `IntroCard` more compact and removed its drop shadow. It now uses a subtly accent-tinted background and inset border, and uses the large `EmptyState` text sizes with a lighter 450-weight title and its own text colors.
+
+- Removed top padding from panels that are direct children of a tab panel.
+
+- Centered the checkbox indicator in a 32 × 32px container without changing the indicator size.
+
+- Added `ControlGroup.Section` for grouping full-width controls under an accent-colored section label, with extra spacing between adjacent sections.
+
+- SmartImage now exposes a versioned worker manifest and a dedicated worker factory module for integrations that host the worker themselves. Default Vite worker behavior is unchanged.
+
+- Fixed the Gutenberg sidebar width and toolbar button minimum width for the 1px spacing scale. The 320px sidebar override now applies to both the sidebar wrapper and the editor sidebar, without the legacy WordPress 6.x selectors.
+
+- Color tokens now follow the system color scheme. Use `es-uic-light` or `es-uic-dark` to force a mode, or `es-uic-theme-custom` to generate a tint from one color. All tint presets remain available, with per-preset chroma for softer accents. The `color-*` and `gray-*` scales use all 16 React Aria shade stops.
+
+- Published JavaScript is now compressed and minified by the production build.
+
+- Added `Input.DatePicker`, `Input.DateRangePicker`, `Input.DateField`, and `Input.TimeField` with locale-aware keyboard editing, BaseControl layout, and shared styling for the calendar popovers.
+
+- Loading spinners now use an accent-colored arc on a neutral track and stay still when reduced motion is enabled.
+
+### Breaking changes
+
+- WordPress editor and admin resets are scoped to `es:css-reset` mounts. Add the marker to the editor mount and any separate overlay container. The admin stylesheet no longer changes the page background automatically. See [WordPress style isolation](./README.md#wordpress-style-isolation).
+
+- Published CSS no longer includes utilities used only by the demo. Compile any additional utilities used by your application in your own stylesheet.
+
+- Removed the remaining `flat` props from `Button`, `ToggleButton`, `Switch`, `Toggle`, `IntroCard`, `Notice`, all four Select variants, `Checkbox`, `RadioButton`, `RadioButtonGroup`, `Slider`, `ColumnConfigSlider`, `Disclosure`, and `RepeaterItem`. Drop `flat` from existing calls, including any radio picker `wrapperProps` or `itemProps`. Components keep their default appearance.
+- Replaced `MediaPlaceholder` with `EmptyState`. Use `label` or `subtitle` for the message and pass the former children as `actions`. Use `className` for sizing or a surrounding surface. `ImagePlaceholder`, `FilePlaceholder`, and `FilePickerShell` remain available.
+
+- Removed `ImagePlaceholder`’s `flat`, `size`, and `style` props. It keeps the default appearance without an outer shadow. The preview defaults to 80×80px; replace `size='large'` with `className='es:size-160'` or use width and height classes for custom dimensions.
+
+- `ColorSwatch` now defaults to 20×20px with a subtle border and no shadow. Remove the `flat` prop from existing usages; all swatches are now flat.
+
+- Removed `size='small'` from `Button`, `Button.Glass`, and `ToggleButton`. Omit `size` to use the 32px default; `large` remains 40px.
+
+- `ControlGroup.Item` now defaults to a softer `secondary` surface; `outline`, `primary`, `raised`, and `solid` remain available. Replace `accent` with `variant='primary'` and remove `elevated` and the old `primary` flag. Migrate v8 groups to `ControlGroup.Section`, remove item wrappers and `dividers`, and pass `hidden` to controls that support it or render them conditionally. Group titles now match section title typography with muted text.
+
+- The `es:rounded-*` scale now uses [numeric corner-radius tokens](./README.md#corner-radius) instead of named sizes such as `sm`, `md`, and `xl`.
+
+- The `es:` Tailwind spacing unit is now 1px. Multiply old numeric spacing values by four to retain the same dimensions at a 16px root font size (for example, `es:gap-4` becomes `es:gap-16`).
+
+- [`Draggable`](./docs/components/draggable.md) no longer wraps each item by default. Attach `itemRef` to the item’s DOM root or pass `itemWrapper` to keep the wrapper.
+
+The old component exports below were removed. Update imports and JSX as follows:
+
+| Removed API | Replacement |
+| --- | --- |
+| `ToggleButton` types `default` and `simple` | Use `primary` (now the default) and `ghost`, respectively. See the [ToggleButton guide](./docs/components/button.md#togglebutton). |
+| Legacy `Button` types | Use `primary`, `secondary`, `ghost`, or `outline`; apply tint classes for color and use `Button.Glass` for image overlays. See the [migration guide](./docs/components/button.md#migrating-from-older-button-types). |
+| `Tabs` design props (`type`, `vertical`, `flat`) | Use [`Tabs` or a named variant](./docs/components/tabs.md): `Tabs.Segmented`, `Tabs.Pill`, `Tabs.Sidebar`, or `Tabs.IconSidebar`. For vertical pills, use `Tabs.Pill` with `orientation='vertical'`. |
+| `ContainerGroup`, `Container` | Import `ControlGroup` and use `ControlGroup.Item` for each item. Standalone items still support `standalone`. |
+| `OptionsPanel`, `OptionsPanelSection` | Use `ControlGroup` with `ControlGroup.Item` children. Map the old panel `title` to `label` and render `help` separately. Add `es:max-w-lg` to a `ControlGroup.Item` to retain the section width. |
+| `OptionsPanelHeader`, `OptionsPanelIntro` | `PageHeader`, `IntroCard` |
+| `ContainerPanel` | [`Panel` for layout only](./docs/migrations/container-panel.md). Compose headings, actions, toggles, or `Disclosure` separately as needed. Use conditional rendering instead of `hidden` if the panel should not mount. |
+| `ComponentToggle` | [`Toggle` and conditionally rendered options](./docs/migrations/component-toggle.md) |
+| `OptionSelect` | [`OptionPicker` variants](./docs/components/option-picker.md#migrating-from-optionselect) |
+| `MatrixAlign` | `OptionPicker.Alignment` |
+| `Select`, `AsyncSelect` | `OptionPicker.Select`, `OptionPicker.SelectAsync` |
+| `MultiSelect`, `AsyncMultiSelect` | `OptionPicker.MultiSelect`, `OptionPicker.MultiSelectAsync` |
+| `InputField` | [`Input.Text`, `Input.Search`, or `Input.TextArea`](./docs/components/input.md#migrating) |
+| `NumberPicker`, `LinkInput` | `Input.Number`, `Input.Link` |
+| `Expandable` | `Disclosure` |
+| `TriggeredPopover` | `Popover.WithTrigger` |
+| `ItemCollection`, `Repeater`, `DraggableList` | `List`, `List.Editable`, `List.Reorderable` |
+| Callable `FilePickerShell` | `FilePickerShell.File` or `FilePickerShell.Image` |
+| `OptionPicker.Radios design='segmented'` | `OptionPicker.Segmented` |
+
+### Deprecated
+
+- Deprecated `ResponsiveLegacy`. It remains available; see the [migration prompt for `Responsive`](./docs/migrations/responsive-legacy.md).
+
+### Other changes
+
+- Removed built-in forced-colors overrides. Components now rely on the browser’s forced palette; separate `prefers-contrast` styles remain in place.
+
+- Restyled tooltips to follow React Aria’s Vanilla CSS example. They use the active accent color and a matching arrow by default, with a short fade-and-slide that respects reduced motion. The `variant` prop replaces `theme`: use `primary` (the default) for the accent surface or `secondary` for a high-contrast neutral surface with subtle backdrop blur. Tooltips use 6px vertical and 10px horizontal padding, with balanced wrapping for multiline text. Use `arrow={false}` to hide the arrow.
+- `Modal` now follows React Aria’s Vanilla CSS example more closely, with a neutral backdrop, flat surface, 16px corners, and a bold title. The default width is capped at 500px. Interior horizontal padding is 12px on narrow screens and 20px on wider screens, with 24px of space above the actions.
+
+- `ImagePlaceholder` keeps the same 12px frame and subtle inset shading in both states, so the image can fade in without the border or shadow shifting. `FilePlaceholder` offers `primary`, `secondary` (default), and `outline` icon backplates with 20×20px icons and an optional `subtitle` below the filename. Its `flat` prop has been removed. `EmptyState` offers `primary`, `secondary` (default), and `outline` backplates with 24px icons, plus a `ghost` variant with a 32px icon and 4px padding on each side. Its 16px medium-weight title sits above a 12px subtitle. Use `bordered` to add a subtle border.
+
+- `ColumnConfigSlider` shows one box per column in a recessed tray, with a tinted selected range and contrasting resize grips. Drag the selected range or focus it and use the arrow keys to move it without resizing. The start and end handles resize the range independently; locking either edge disables whole-range movement.
+
+- `GradientEditor` uses a wider color-stop track with numbered handles and a checkerboard behind transparent colors. Stops use `List.Editable` directly above the track. Each stop shows a color swatch and expands to reveal its color picker, with removal available in its overflow menu. A swatch button next to Add stop opens the full gradient preview without taking up space above the stop track. The stop editor and gradient options sit in separate groups without surrounding surfaces, with spacing between visible option rows. Radial and conic gradients use `OptionPicker.Point` for percentage-based center positioning.
+- Restyled `Notice` with softly tinted surfaces, subtle outlines, and icon backplates. All six color schemes remain available.
+
+- Made `ControlGroup.Item` flatter and more compact, with 10px group end caps, 4px inner corners, and vertically centered content at minimum height. Taller containers align content to the top, but inline rows up to 32px tall still center their labels and controls. Surfaced items have a 40px minimum height and 9px base padding, with 1px less on the leading side. The `compact` prop was removed. Containers get 2px of extra top padding when they grow taller than their minimum height. Field labels use the container’s padding without an extra text inset. Select trigger values keep their normal padding. Toggles inside containers rely on container padding rather than adding their own vertical label padding. RichLabel defaults to 20px leading icons and a 7px icon-to-label gap, including in BaseControl and Disclosure. `ControlGroup` uses a 3px gap between items. `List.Reorderable` uses compact, unboxed rows with 4px gaps and a highlight while dragging. Remove the `itemVariant` prop; use `itemClassName` for custom row styling. Menu separators have 4px of vertical margin on each side.
+
+- Restyled sliders with continuous 8px inset tracks, round 22px thumbs with a tinted fill, crisp inset rim, and a neutral disabled surface, and offset keyboard focus outlines, inspired by React Aria’s Vanilla CSS example. Slider marker ticks use a higher-contrast neutral shade outside the highlighted range and switch to the on-accent color inside it. Slider endpoints keep their inward-aligned labels but omit ticks. Range fills, tooltips, and custom thumb content remain available.
+
+- The `ControlGroup.Item` outline variant uses a double inset outline with a darker outer edge and a subtle inner highlight, tuned for light and dark modes.
+- `SolidColorPicker` uses shadow-free color areas, tracks, and thumbs with offset keyboard focus outlines. Hex and channel values use the standard inset input style. The hex field and advanced-options button share an accessible group with a 1px overlap, and the button uses the same chevron as Select. The popover shows inline fields for the selected RGB, HSL, or HSB mode.
+- Standalone inline `BaseControl` rows are at least 36px tall and vertically centered. Rows inside a `ControlGroup.Item` keep the container’s sizing and alignment.
+
+- `Button`, `Button.Glass`, and `ToggleButton` use 20px icons at both sizes.
+
+- Restyled single and multiple selects, including async variants, with a 32px default trigger minimum height, no hover change, an offset keyboard focus outline, a darker pressed and open state, and menu-style dropdowns and options. Disabled triggers use a flat gray fill with muted text and chevron. Dropdown search fields share the inset surface, keyboard focus outline, and clear button styling of search and URL inputs, with slightly rounder 10px corners and 2px less space above the results. Select trigger actions for clearing and reordering use the same compact button styling. Option and trigger subtitles use 11.5px text and sit 1px closer to their labels.
+
+- Added `EmptyState` for empty lists and search results. URL suggestions use its compact layout when there are no matches.
+
+- Restyled text, search, multiline, number, and link inputs with a shared inset surface, 13px text (12px in monospace fields), a 32px default minimum height for single-line inputs, and a 2px focus-visible outline offset by 2px. In dark mode, the border and bottom highlight stay above the inset shading. The invalid ring sits above all of these layers. Disabled inputs use a transparent fill, a muted outline, and no inset shading. Read-only inputs keep the standard appearance. Number input stepper buttons smoothly expand and fade on hover or focus, respecting reduced motion. Removed the `flat` prop from these inputs; drop it from existing calls.
+
+- Prompt popovers use a subtle theme gradient and a top-aligned, tinted icon backplate, also available through `RichLabel`’s `iconBackplate` option. Titles have a 3px top margin when a subtitle is present. The built-in trigger and confirm buttons default to `primary`, and Cancel defaults to `outline`. These styles remain overridable.
+
+- Restyled shared popover surfaces with 12px corners, a subtle outline and drop shadow, and a blurred backdrop with 90% background opacity in light mode and 85% in dark mode. Popovers default to 12px of inner padding; menus and submenus use 4px. Menu items have a 32px minimum height regardless of icon presence, a 1px gap, and 8px horizontal padding. Vertical padding is 8px per side, 7px with a leading icon, or 4px with a subtitle. Items use 18px leading icons, tighter line heights, and corners 4px tighter than the default popover. Menu items use solid highlights on hover and keyboard focus: accent for regular items, green for primary, and red for danger. Primary and danger icons are tinted at rest. Menu section titles use 12px semibold text. Submenu triggers stay gray while their submenu is open. Checkbox menu items use the same thicker checkmark as checkboxes, and radio menu items have a larger dot.
+
+- Reduced the default toggle track to 33×20px and replaced toggle gradients with solid fills and radio-style inset shading. On press, the thumb stretches into a rounded rectangle toward the center of the track, or evenly in both directions when centered. The checked thumb has a track-colored rim.
+
+- Restyled checkbox and radio indicators: both are 18px, with 5px checkbox corners, inner shading on enabled controls, no hover treatment, and a subtle 98% press scale. Checkmarks draw in and radio dots scale and fade, respecting reduced motion.
+- Updated demo app and added a single-page component lab for comparing variants and states.
+
+- Added opt-in batch selection and removal to `List.Editable` with `allowBatchSelection`.
+
+- Migrated `List.Editable` and `List.Reorderable` to React Aria drag and drop, with keyboard handles and reduced-motion-aware reorder animations. `List.Editable` no longer deletes on drag-out; use the item menu’s Remove action instead.
+- Added `DisclosureGroup`, which allows multiple open panels by default.
+- Added `OptionPicker.Checkboxes` for visible multi-selection with optional Select all.
+- Migrated Switch, Checkbox, RadioButton, and `OptionPicker.Alignment` to React Aria's field and button primitives. Toggle inherits the Switch migration.
+- Migrated `OptionPicker.Select` to React Aria's `value` and `onChange` API. Select wrappers no longer expose React Aria's legacy selection props; use the wrapper's `value` and `onChange` instead.
+
 ## [8.5.0] - 2026-11-16
 
 - Added opt-in font-free stylesheet exports: `styles-no-fonts`, `styles-editor-no-fonts`, and `styles-admin-no-fonts`, including explicit `dist/assets` paths.
@@ -687,7 +825,7 @@ Co-authored with @piqusy
 ## [1.0.0] - 2024-06-20
 - Initial release
 
-[Unreleased]: https://github.com/infinum/eightshift-ui-components/compare/8.4.1...HEAD
+[9.0.0]: https://github.com/infinum/eightshift-ui-components/compare/8.5.0...9.0.0
 
 [8.5.0]: https://github.com/infinum/eightshift-ui-components/compare/8.4.1...8.5.0
 [8.4.1]: https://github.com/infinum/eightshift-ui-components/compare/8.4.0...8.4.1

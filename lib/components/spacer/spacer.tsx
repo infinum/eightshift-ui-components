@@ -68,22 +68,22 @@ export const Spacer = (props: Prettify<SpacerProps>) => {
 			sizeVerticalBorder: 'es:w-px',
 		},
 		xs: {
-			sizeHorizontal: 'es:h-1',
-			sizeHorizontalBorder: 'es:h-0.5',
-			sizeVertical: 'es:w-1',
-			sizeVerticalBorder: 'es:w-0.5',
+			sizeHorizontal: 'es:h-4',
+			sizeHorizontalBorder: 'es:h-2',
+			sizeVertical: 'es:w-4',
+			sizeVerticalBorder: 'es:w-2',
 		},
 		s: {
-			sizeHorizontal: 'es:h-2.5',
-			sizeHorizontalBorder: 'es:h-1',
-			sizeVertical: 'es:w-2.5',
-			sizeVerticalBorder: 'es:w-1',
+			sizeHorizontal: 'es:h-10',
+			sizeHorizontalBorder: 'es:h-4',
+			sizeVertical: 'es:w-10',
+			sizeVerticalBorder: 'es:w-4',
 		},
 		m: {
-			sizeHorizontal: 'es:h-5',
-			sizeHorizontalBorder: 'es:h-2',
-			sizeVertical: 'es:w-5',
-			sizeVerticalBorder: 'es:w-2',
+			sizeHorizontal: 'es:h-20',
+			sizeHorizontalBorder: 'es:h-8',
+			sizeVertical: 'es:w-20',
+			sizeVerticalBorder: 'es:w-8',
 		},
 	} satisfies Record<SpacerSize, SpacerSizeClasses>;
 
@@ -97,15 +97,15 @@ export const Spacer = (props: Prettify<SpacerProps>) => {
 
 	if (label || icon) {
 		return (
-			<div className={clsx('es:flex es:items-center es:gap-1.5', className)}>
+			<div className={clsx('es:flex es:items-center es:gap-6', className)}>
 				<RichLabel
 					icon={icon}
 					label={label}
 					subtitle={subtitle}
-					className='es:shrink-0 es:text-secondary-500'
+					className='es:shrink-0 es:text-gray-900'
 				/>
 
-				{border && <div className='es:h-px es:w-full es:bg-surface-300 es:leading-3' />}
+				{border && <div className='es:h-px es:w-full es:bg-gray-400 es:leading-12' />}
 			</div>
 		);
 	}
@@ -114,7 +114,7 @@ export const Spacer = (props: Prettify<SpacerProps>) => {
 		return (
 			<div className={className}>
 				{size !== 'px' && <div className={spaceClass} />}
-				<div className={clsx('es:bg-surface-500/15', vertical ? 'es:h-full es:w-px' : 'es:h-px es:w-full')} />
+				<div className={clsx('es:bg-gray-900/15', vertical ? 'es:h-full es:w-px' : 'es:h-px es:w-full')} />
 				{size !== 'px' && <div className={spaceClass} />}
 			</div>
 		);

@@ -18,8 +18,6 @@ type ColorSwatchProps = Omit<ReactAriaColorSwatchProps, 'children' | 'className'
 	className?: string;
 	/** The name of the color. Should be auto-generated for colors. */
 	colorName?: string;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** Set to `true` if using a custom gradient. Defaults to `false`. */
 	customGradient?: boolean;
 };
@@ -39,7 +37,7 @@ type ColorSwatchProps = Omit<ReactAriaColorSwatchProps, 'children' | 'className'
  * <ColorSwatch gradient='linear-gradient(45deg, #FF0000, #00FF00)' />
  */
 export const ColorSwatch = (props: Prettify<ColorSwatchProps>) => {
-	const { color: rawColor, gradient, className, colorName, flat, customGradient = false, ...rest } = props;
+	const { color: rawColor, gradient, className, colorName, customGradient = false, ...rest } = props;
 
 	const checkerPattern = 'repeating-conic-gradient(#CCC 0% 25%, white 0% 50%) 50% / 0.75rem 0.75rem';
 
@@ -73,18 +71,11 @@ export const ColorSwatch = (props: Prettify<ColorSwatchProps>) => {
 			style={{
 				background: hasVisibleColor ? backgroundGradient : undefined,
 			}}
-			className={() =>
-				clsx(
-					'es:size-6 es:rounded-5 es:border es:border-secondary-300 es:transition-[border-radius] es:in-aria-expanded:rounded-2xl',
-					!hasVisibleColor && 'es:bg-white',
-					!flat && 'es:shadow-sm',
-					className,
-				)
-			}
+			className={() => clsx('es:rounded-5 es:border es:border-gray-400 es:overridable:size-20', !hasVisibleColor && 'es:bg-white', className)}
 			colorName={!hasVisibleColor ? __('No color', 'eightshift-ui-components') : colorName}
 			color={color ?? undefined}
 		>
-			{!hasVisibleColor && <div className='es:m-auto es:h-full es:w-px es:rotate-45 es:rounded-md es:bg-red-500' />}
+			{!hasVisibleColor && <div className='es:m-auto es:h-full es:w-px es:rotate-45 es:rounded-6 es:bg-red-500' />}
 		</TypedReactAriaColorSwatch>
 	);
 };

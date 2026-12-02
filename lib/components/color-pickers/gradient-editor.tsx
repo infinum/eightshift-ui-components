@@ -1,30 +1,27 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { parseConicGradient, parseLinearGradient, parseRadialGradient } from 'css-gradient-parser';
 import { clsx } from 'clsx';
-import { srgb } from '@thi.ng/color';
-import { useMemo, useState, type JSX, type ReactNode } from 'react';
+import { useMemo, useState, type JSX } from 'react';
+import { useLocale } from 'react-aria';
+import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 
-import { Container, ContainerGroup } from '../base-control/container';
-import { BaseControl } from '../base-control/base-control';
-import { Button, ButtonGroup } from '../button/button';
-import { DraggableList } from '../draggable-list/draggable-list';
-import { DraggableListItem } from '../draggable-list/draggable-list-item';
-import { MatrixAlign } from '../matrix-align/matrix-align';
+import { ControlGroup } from '../base-control/control-group';
+import { Button } from '../button/button';
+import { List } from '../list/list';
+import { RepeaterItem } from '../repeater/repeater-item';
+import { Point, type PointValue } from '../option-picker/point';
 import { Menu, MenuItem } from '../menu/menu';
 import { NumberPicker } from '../number-picker/number-picker';
-import { OptionSelect } from '../option-select/option-select';
-import { TriggeredPopover } from '../popover/popover';
-import { Slider } from '../slider/slider';
+import { Buttons as PickerButtons } from '../option-picker/buttons';
+import { Popover } from '../popover/popover';
 import { Toggle } from '../toggle/toggle';
 // oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name.
-import { add, angle, centerPoint, genericShapesAlt, gradientRepeat, gradientStop, sliders, trash } from '../../icons/internal';
-import { isColorDark } from '../../utilities';
+import { add, angle, centerPoint, genericShapesAlt, gradientRepeat, gradientStop, multiple, sliders } from '../../icons/internal';
 import { ColorSwatch } from './color-swatch';
 import { SolidColorPicker } from './solid-color-picker';
 import type { Prettify } from '../../utilities/types';
 
 type GradientType = 'linear' | 'radial' | 'conic';
-type MatrixAlignValue = 'top left' | 'top center' | 'top right' | 'center left' | 'center center' | 'center right' | 'bottom left' | 'bottom center' | 'bottom right';
 type GradientStop = {
 	color: string;
 	offset?: {
@@ -72,17 +69,6 @@ type GradientEditorProps = {
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
 };
-
-// SAFETY: This adapter binds DraggableList's generic item contract to GradientStop for this editor.
-const TypedDraggableList = DraggableList as (props: {
-	children: (item: GradientStop & { updateData: (newValue: Partial<GradientStop>) => void; itemIndex: number; deleteItem: () => void }) => ReactNode;
-	items?: GradientStop[] | null;
-	onChange: (items: GradientStop[]) => void;
-	className?: string;
-	itemContainerClassName?: string;
-	itemClassName?: string;
-	hidden?: boolean;
-}) => ReactNode;
 
 const defaultGradientData: GradientData = {
 	repeating: false,
@@ -162,17 +148,17 @@ const gradientTypes: Array<{ label: string; value: GradientType; icon: JSX.Eleme
 	{
 		label: __('Linear'),
 		value: 'linear',
-		icon: <div className='es:size-4 es:rounded-full es:bg-linear-to-br es:from-current' />,
+		icon: <div className='es:size-16 es:rounded-full es:bg-linear-to-br es:from-current' />,
 	},
 	{
 		label: __('Radial'),
 		value: 'radial',
-		icon: <div className='es:size-4 es:rounded-full es:bg-radial es:from-current/75 es:to-current/10' />,
+		icon: <div className='es:size-16 es:rounded-full es:bg-radial es:from-current/75 es:to-current/10' />,
 	},
 	{
 		label: __('Conic'),
 		value: 'conic',
-		icon: <div className='es:size-4 es:rounded-full es:bg-conic es:from-current' />,
+		icon: <div className='es:size-16 es:rounded-full es:bg-conic es:from-current' />,
 	},
 ] as const;
 
@@ -235,30 +221,22 @@ const parseGradientData = (value: string | null | undefined, type: GradientType)
 	}
 };
 
-const toMatrixAlignValue = (x = 'center', y = 'center'): MatrixAlignValue => {
-	const value = `${y} ${x}`;
-
-	if (
-		value === 'top left' ||
-		value === 'top center' ||
-		value === 'top right' ||
-		value === 'center left' ||
-		value === 'center center' ||
-		value === 'center right' ||
-		value === 'bottom left' ||
-		value === 'bottom center' ||
-		value === 'bottom right'
-	) {
-		return value;
+const axisPercent = (value: string, start: string, end: string) => {
+	if (value === start || value === '0' || value === '0px') return 0;
+	if (value === end) return 100;
+	if (value.endsWith('%')) {
+		const percent = Number(value.slice(0, -1));
+		if (Number.isFinite(percent)) return percent;
 	}
-
-	return 'center center';
+	return 50;
 };
 
-const parseMatrixAlignValue = (value: string) => {
-	const [y = 'center', x = 'center'] = value.split(' ');
-
-	return { x, y };
+const toCenterPoint = (position: string): PointValue => {
+	const [first = 'center', second = 'center'] = position.trim().toLowerCase().split(/\s+/);
+	// CSS permits keyword positions in either axis order.
+	const verticalFirst = first === 'top' || first === 'bottom' || second === 'left' || second === 'right';
+	const [x, y] = verticalFirst ? [second, first] : [first, second];
+	return { x: axisPercent(x, 'left', 'right'), y: axisPercent(y, 'top', 'bottom') };
 };
 
 /**
@@ -282,6 +260,7 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 	const gradientData = useMemo(() => parseGradientData(value, gradientType), [gradientType, value]);
 	const outputGradient = useMemo(() => getGradientResult(gradientData, gradientType), [gradientData, gradientType]);
 	const [squarePreview, setSquarePreview] = useState(false);
+	const { direction } = useLocale();
 
 	if (hidden) {
 		return null;
@@ -292,322 +271,320 @@ export const GradientEditor = (props: Prettify<GradientEditorProps>) => {
 	};
 
 	const stops = gradientData.stops ?? defaultGradientData.stops;
+	const stopPositions = stops.map(({ offset }, index) => {
+		const position = Number(offset?.value);
+		return Number.isFinite(position) ? Math.max(0, Math.min(100, position)) : (index * 100) / Math.max(1, stops.length - 1);
+	});
+	const stopColors = stops.map(({ color }, index) => `${color} ${stopPositions[index]}%`).join(', ');
+	const checkerboard = 'repeating-conic-gradient(#ccc 0% 25%, white 0% 50%) 0 0 / 12px 12px';
+	const stopBackground = `linear-gradient(to ${direction === 'rtl' ? 'left' : 'right'}, ${stopColors}), ${checkerboard}`;
+	const previewBackground = outputGradient ? `${outputGradient}, ${checkerboard}` : checkerboard;
+	const previewLabel = __('Preview gradient', 'eightshift-ui-components');
 	const radialPosition = isObjectValue(gradientData.position) ? gradientData.position : undefined;
 	const conicPosition = isStringValue(gradientData.position) ? gradientData.position : 'center center';
+	const centerPointLabel = __('Center point', 'eightshift-ui-components');
 
 	return (
-		<div className='es:w-full es:space-y-2.5'>
-			<ContainerGroup>
-				<Container>
-					<button
-						className={clsx(
-							'es:mx-auto es:block es:h-40 es:rounded-lg es:border es:border-secondary-300 es:shadow-sm es:transition-[width] es:duration-300 es:ease-spring-snappy',
-							'es:mb-2',
-							squarePreview ? 'es:w-40' : 'es:w-full',
-						)}
-						style={{ backgroundImage: outputGradient }}
-						onClick={() => setSquarePreview((previousValue) => !previousValue)}
-						aria-label={__('Toggle preview size', 'eightshift-ui-components')}
-					/>
-
-					<div className='es:mb-5'>
-						<Slider
-							aria-label={__('Stop positions', 'eightshift-ui-components')}
-							min={0}
-							max={100}
-							step={1}
-							value={stops.map(({ offset }, index) => {
-								if (!offset) {
-									return stops.length > 1 ? (index * 100) / (stops.length - 1) : 0;
+		<div className='es:w-full es:space-y-10'>
+			<div>
+				<ControlGroup>
+					<List.Editable<GradientStop>
+						label={__('Gradient stops', 'eightshift-ui-components')}
+						icon={gradientStop}
+						actions={
+							<Popover.WithTrigger
+								aria-label={previewLabel}
+								triggerButtonIcon={
+									<span
+										className='es:block es:size-20 es:rounded-4 es:inset-ring es:inset-ring-black/20'
+										style={{ background: previewBackground }}
+									/>
 								}
-
-								return parseInt(String(offset.value), 10);
-							})}
-							onChange={(nextValue) => {
-								if (!Array.isArray(nextValue)) {
-									return;
-								}
-
-								setGradientData({
-									...gradientData,
-									stops: stops.map((stop, index) => ({
-										...stop,
-										offset: { value: nextValue[index], unit: '%' },
-									})),
-								});
-							}}
-							thumbContent={(index) => {
-								const colorData = srgb(stops[index]?.color ?? '#000000');
-
-								let foregroundColor = 'black';
-
-								if (colorData.alpha >= 0.5 && isColorDark(colorData.r, colorData.g, colorData.b)) {
-									foregroundColor = 'white';
-								}
-
-								return (
-									<div
-										className='es:pointer-events-none es:absolute es:-bottom-4.5 es:flex es:w-3 es:-translate-x-1/3 es:items-center es:justify-center es:rounded-sm es:py-px es:text-center es:font-mono es:text-12 es:leading-none es:font-semibold es:tabular-nums es:ring es:ring-accent-600'
-										style={{
-											backgroundColor: stops[index]?.color,
-											color: foregroundColor,
-										}}
-									>
-										{index + 1}
-									</div>
-								);
-							}}
-							noActiveHighlight
-							tooltipContent={(currentValue) => `${Math.round(currentValue)}%`}
-						/>
-					</div>
-				</Container>
-			</ContainerGroup>
-
-			<ContainerGroup>
-				<Container>
-					<OptionSelect
-						label={__('Type', 'eightshift-ui-components')}
-						value={gradientType}
-						onChange={(nextType) => {
-							if (isGradientType(nextType)) {
-								onChange(getGradientResult({ stops }, nextType));
-							}
-						}}
-						options={gradientTypes}
-						type='toggleButtons'
-						inline
-					/>
-				</Container>
-
-				<Container hidden={gradientType !== 'linear'}>
-					<NumberPicker
-						inline
-						icon={angle}
-						label={__('Angle', 'eightshift-ui-components')}
-						min={0}
-						max={360}
-						step={1}
-						value={gradientData.orientation?.type === 'angular' ? Number(gradientData.orientation.value.value) : undefined}
-						onChange={(nextAngle) => {
-							setGradientData({
-								...gradientData,
-								orientation: { type: 'angular', value: { value: nextAngle, unit: 'deg' } },
-							});
-						}}
-						suffix='°'
-						size='medium'
-						className='es:grow'
-						placeholder={String(
-							linearDirections.find(({ value }) => value === (gradientData.orientation?.type === 'directional' ? gradientData.orientation.value : undefined))?.valueDegrees ?? '',
-						)}
-					>
-						<Menu
-							triggerIcon={sliders}
-							triggerProps={{
-								tooltip: __('Presets', 'eightshift-ui-components'),
-								slot: null,
-							}}
-							keepOpen
-						>
-							{linearDirections.map(({ label, value, iconClass }) => (
-								<MenuItem
-									key={value}
-									icon={<div className={clsx('es:size-5 es:rounded-sm es:from-secondary-700 es:to-secondary-200', iconClass)} />}
-									onClick={() => {
-										setGradientData({
-											...gradientData,
-											orientation: { type: 'directional', value },
-										});
-									}}
-								>
-									{label}
-								</MenuItem>
-							))}
-						</Menu>
-					</NumberPicker>
-				</Container>
-
-				<Container hidden={gradientType !== 'radial'}>
-					<OptionSelect
-						label={__('Shape', 'eightshift-ui-components')}
-						icon={
-							/* oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name. */
-							genericShapesAlt
+								triggerButtonProps={{ type: 'secondary', 'aria-label': previewLabel, tooltip: previewLabel }}
+								showArrow
+							>
+								<div className='es:w-240 es:max-w-[calc(100vw-64px)]'>
+									<button
+										type='button'
+										className={clsx(
+											'es:mx-auto es:block es:h-160 es:max-w-full es:rounded-8 es:border es:border-gray-400 es:duration-300 es:ease-spring-snappy es:motion-safe:transition-[width]',
+											'es:focus-highlight',
+											squarePreview ? 'es:w-160' : 'es:w-full',
+										)}
+										style={{ background: previewBackground }}
+										onClick={() => setSquarePreview((previousValue) => !previousValue)}
+										aria-label={__('Toggle preview size', 'eightshift-ui-components')}
+										aria-pressed={squarePreview}
+									/>
+								</div>
+							</Popover.WithTrigger>
 						}
-						inline
-						options={[
-							{ label: __('Circle', 'eightshift-ui-components'), value: 'circle' },
-							{ label: __('Ellipse', 'eightshift-ui-components'), value: 'ellipse' },
-						]}
-						value={gradientData['shape']}
-						onChange={(nextValue) => {
-							if (isGradientForm(nextValue)) {
-								setGradientData({
-									...gradientData,
-									'shape': nextValue,
-								});
-							}
-						}}
-					/>
-				</Container>
-
-				<Container hidden={gradientType !== 'radial'}>
-					<MatrixAlign
-						icon={centerPoint}
-						label={__('Center point', 'eightshift-ui-components')}
-						value={toMatrixAlignValue(radialPosition?.x?.value, radialPosition?.y?.value)}
-						onChange={(nextPosition) => {
-							const { x, y } = parseMatrixAlignValue(nextPosition);
-
+						items={stops}
+						minItems={2}
+						noExpandAllButton
+						noDuplicateButton
+						addDefaultItem={{ color: '#000000FF' }}
+						addButton={({ addItem, disabled }) => (
+							<Button
+								type='primary'
+								icon={add}
+								aria-label={__('Add stop', 'eightshift-ui-components')}
+								disabled={disabled}
+								onPress={() => addItem()}
+							/>
+						)}
+						onChange={(items) => {
+							// Reordering moves colors between positions; adding, removing and editing keep their own offsets.
+							const reordered = items.length === stops.length && items.every((stop) => stops.includes(stop));
 							setGradientData({
 								...gradientData,
-								position: {
-									x: { type: 'keyword', value: x },
-									y: { type: 'keyword', value: y },
-								},
+								stops: reordered ? items.map(({ color }, index) => ({ ...stops[index], color })) : items,
 							});
 						}}
-					/>
-				</Container>
-
-				<Container hidden={gradientType !== 'conic'}>
-					<NumberPicker
-						inline
-						icon={angle}
-						label={__('Angle', 'eightshift-ui-components')}
-						min={0}
-						max={360}
-						step={1}
-						value={parseInt(gradientData.angle?.replace('deg', '') ?? '0', 10)}
-						onChange={(nextValue) => {
-							setGradientData({
-								...gradientData,
-								angle: `${nextValue}deg`,
-							});
-						}}
-						size='medium'
-						suffix='°'
-					/>
-				</Container>
-
-				<Container hidden={gradientType !== 'conic'}>
-					<MatrixAlign
-						icon={centerPoint}
-						label={__('Center point', 'eightshift-ui-components')}
-						value={(() => {
-							const [x = 'center', y = 'center'] = conicPosition.split(' ');
-
-							return toMatrixAlignValue(x, y);
-						})()}
-						onChange={(nextValue) => {
-							const { x, y } = parseMatrixAlignValue(nextValue);
-
-							setGradientData({
-								...gradientData,
-								position: `${x} ${y}`,
-							});
-						}}
-					/>
-				</Container>
-
-				<Container>
-					<Toggle
-						checked={Boolean(gradientData.repeating)}
-						onChange={(nextValue) => {
-							setGradientData({
-								...gradientData,
-								repeating: nextValue,
-							});
-						}}
-						label={__('Repeating', 'eightshift-ui-components')}
-						icon={gradientRepeat}
-					/>
-				</Container>
-			</ContainerGroup>
-
-			<BaseControl
-				icon={gradientStop}
-				label={__('Gradient stops', 'eightshift-ui-components')}
-				inline
-			>
-				<Button
-					icon={add}
-					size='small'
-					onPress={() => {
-						setGradientData({
-							...gradientData,
-							stops: [...stops, { color: '#000000FF' }],
-						});
-					}}
-					type='simple'
-					aria-label={__('Add stop', 'eightshift-ui-components')}
-				/>
-			</BaseControl>
-
-			<ContainerGroup>
-				<TypedDraggableList
-					items={stops}
-					onChange={(items) => {
-						setGradientData({
-							...gradientData,
-							stops: items.map(({ color }, index) => ({
-								...stops[index],
-								color,
-							})),
-						});
-					}}
-					className='es:contents'
-				>
-					{(item) => {
-						const { color, updateData, itemIndex } = item;
-
-						return (
-							<DraggableListItem
+					>
+						{({ color, updateData, itemIndex }) => (
+							<RepeaterItem
 								label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(itemIndex + 1))}
 								subtitle={color}
-								icon={
-									<TriggeredPopover
-										triggerButtonIcon={
-											<ColorSwatch
-												className='es:size-5.5 es:rounded-full es:border es:border-white es:ring-1 es:ring-black'
-												color={color}
-											/>
-										}
-										triggerButtonProps={{ size: 'small', type: 'ghost', className: 'es:p-0!' }}
-										className='es:p-2.5'
-									>
-										<SolidColorPicker
-											value={color}
-											onChange={(nextColor) => {
-												updateData({ color: nextColor ?? color });
-											}}
-											allowTransparency
-											outputFormat='rgba'
-										/>
-									</TriggeredPopover>
-								}
+								icon={<ColorSwatch color={color} />}
+								headerClassName='es:bg-transparent es:bg-none es:inset-ring-0 es:inset-shadow-none'
 							>
-								<ButtonGroup>
-									<Button
-										onPress={() => {
-											setGradientData({
-												...gradientData,
-												stops: stops.filter((_, index) => index !== itemIndex),
-											});
-										}}
-										icon={trash}
-										size='small'
-										aria-label={__('Delete stop', 'eightshift-ui-components')}
-										disabled={stops.length <= 2}
-										type='dangerGhost'
+								<SolidColorPicker
+									value={color}
+									onChange={(nextColor) => updateData({ color: nextColor ?? color })}
+									allowTransparency
+									outputFormat='rgba'
+								/>
+							</RepeaterItem>
+						)}
+					</List.Editable>
+
+					<Slider<number[]>
+						aria-label={__('Stop positions', 'eightshift-ui-components')}
+						className='es:px-12 es:pt-4 es:pb-24'
+						minValue={0}
+						maxValue={100}
+						step={1}
+						formatOptions={{ style: 'unit', unit: 'percent' }}
+						value={stopPositions}
+						onChange={(nextValue) => {
+							setGradientData({
+								...gradientData,
+								stops: stops.map((stop, index) => ({
+									...stop,
+									offset: { value: nextValue[index], unit: '%' },
+								})),
+							});
+						}}
+					>
+						<SliderTrack className='es:relative es:isolate es:h-32'>
+							<div
+								aria-hidden='true'
+								className='es:pointer-events-none es:absolute es:inset-0 es:rounded-8 es:inset-ring es:inset-ring-black/20'
+								style={{ background: stopBackground }}
+							/>
+							{stops.map(({ color }, index) => (
+								<SliderThumb
+									key={index}
+									index={index}
+									aria-label={sprintf(__('Stop %s', 'eightshift-ui-components'), String(index + 1))}
+									className={clsx(
+										'es:group es:top-full es:z-10 es:grid es:h-22 es:min-w-24 es:cursor-grab es:place-items-center es:rounded-6 es:bg-canvas es:px-4 es:text-12 es:font-medium es:text-gray-1400 es:tabular-nums es:shadow-xs es:inset-ring es:inset-ring-gray-400 es:focus-visible:z-20 es:dragging:z-20 es:dragging:cursor-grabbing',
+										'es:focus-highlight',
+									)}
+								>
+									<span
+										aria-hidden='true'
+										className='es:absolute es:inset-x-2 es:top-2 es:h-3 es:rounded-full'
+										style={{ background: `linear-gradient(${color}, ${color}), ${checkerboard}` }}
 									/>
-								</ButtonGroup>
-							</DraggableListItem>
-						);
-					}}
-				</TypedDraggableList>
-			</ContainerGroup>
+									<span
+										aria-hidden='true'
+										className='es:pt-3'
+									>
+										{index + 1}
+									</span>
+									<span
+										aria-hidden='true'
+										className='es:pointer-events-none es:absolute es:bottom-full es:mb-4 es:hidden es:rounded-6 es:bg-canvas es:px-6 es:py-2 es:shadow-sm es:group-hover:block es:group-focus-visible:block es:group-dragging:block'
+									>
+										{Math.round(stopPositions[index] ?? 0)}%
+									</span>
+								</SliderThumb>
+							))}
+						</SliderTrack>
+					</Slider>
+				</ControlGroup>
+			</div>
+
+			<div>
+				<div className='es:flex es:flex-col es:gap-12'>
+					<div>
+						<PickerButtons
+							label={__('Type', 'eightshift-ui-components')}
+							icon={multiple}
+							value={gradientType}
+							onChange={(nextType) => {
+								if (isGradientType(nextType)) {
+									onChange(getGradientResult({ stops }, nextType));
+								}
+							}}
+							options={gradientTypes}
+							inline
+						/>
+					</div>
+
+					{gradientType === 'linear' && (
+						<div>
+							<NumberPicker
+								inline
+								icon={angle}
+								label={__('Angle', 'eightshift-ui-components')}
+								min={0}
+								max={360}
+								step={1}
+								value={gradientData.orientation?.type === 'angular' ? Number(gradientData.orientation.value.value) : undefined}
+								onChange={(nextAngle) => {
+									setGradientData({
+										...gradientData,
+										orientation: { type: 'angular', value: { value: nextAngle, unit: 'deg' } },
+									});
+								}}
+								suffix='°'
+								size='medium'
+								className='es:grow'
+								placeholder={String(
+									linearDirections.find(({ value }) => value === (gradientData.orientation?.type === 'directional' ? gradientData.orientation.value : undefined))?.valueDegrees ??
+										'',
+								)}
+							>
+								<Menu
+									triggerIcon={sliders}
+									triggerProps={{
+										tooltip: __('Presets', 'eightshift-ui-components'),
+										slot: null,
+									}}
+									keepOpen
+								>
+									{linearDirections.map(({ label, value, iconClass }) => (
+										<MenuItem
+											key={value}
+											icon={<div className={clsx('es:size-20 es:rounded-4 es:from-gray-1100 es:to-gray-300', iconClass)} />}
+											onClick={() => {
+												setGradientData({
+													...gradientData,
+													orientation: { type: 'directional', value },
+												});
+											}}
+										>
+											{label}
+										</MenuItem>
+									))}
+								</Menu>
+							</NumberPicker>
+						</div>
+					)}
+
+					{gradientType === 'radial' && (
+						<div>
+							<PickerButtons
+								label={__('Shape', 'eightshift-ui-components')}
+								icon={
+									/* oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Established public icon name. */
+									genericShapesAlt
+								}
+								inline
+								options={[
+									{ label: __('Circle', 'eightshift-ui-components'), value: 'circle' },
+									{ label: __('Ellipse', 'eightshift-ui-components'), value: 'ellipse' },
+								]}
+								value={gradientData['shape']}
+								onChange={(nextValue) => {
+									if (isGradientForm(nextValue)) {
+										setGradientData({
+											...gradientData,
+											'shape': nextValue,
+										});
+									}
+								}}
+							/>
+						</div>
+					)}
+
+					{gradientType === 'radial' && (
+						<div>
+							<Point
+								icon={centerPoint}
+								label={centerPointLabel}
+								aria-label={centerPointLabel}
+								value={toCenterPoint(`${radialPosition?.x?.value ?? 'center'} ${radialPosition?.y?.value ?? 'center'}`)}
+								onChange={({ x, y }) => {
+									setGradientData({
+										...gradientData,
+										position: {
+											x: { type: 'length', value: `${x}%` },
+											y: { type: 'length', value: `${y}%` },
+										},
+									});
+								}}
+							/>
+						</div>
+					)}
+
+					{gradientType === 'conic' && (
+						<div>
+							<NumberPicker
+								inline
+								icon={angle}
+								label={__('Angle', 'eightshift-ui-components')}
+								min={0}
+								max={360}
+								step={1}
+								value={parseInt(gradientData.angle?.replace('deg', '') ?? '0', 10)}
+								onChange={(nextValue) => {
+									setGradientData({
+										...gradientData,
+										angle: `${nextValue}deg`,
+									});
+								}}
+								size='medium'
+								suffix='°'
+							/>
+						</div>
+					)}
+
+					{gradientType === 'conic' && (
+						<div>
+							<Point
+								icon={centerPoint}
+								label={centerPointLabel}
+								aria-label={centerPointLabel}
+								value={toCenterPoint(conicPosition)}
+								onChange={({ x, y }) => {
+									setGradientData({
+										...gradientData,
+										position: `${x}% ${y}%`,
+									});
+								}}
+							/>
+						</div>
+					)}
+
+					<div>
+						<Toggle
+							checked={Boolean(gradientData.repeating)}
+							onChange={(nextValue) => {
+								setGradientData({
+									...gradientData,
+									repeating: nextValue,
+								});
+							}}
+							label={__('Repeating', 'eightshift-ui-components')}
+							icon={gradientRepeat}
+						/>
+					</div>
+				</div>
+			</div>
 		</div>
 	);
 };

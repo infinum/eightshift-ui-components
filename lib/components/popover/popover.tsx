@@ -1,17 +1,19 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import type { Prettify } from '../../utilities/types';
-import { type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
-import { Dialog, DialogTrigger, OverlayArrow, Popover as ReactAriaPopover } from 'react-aria-components';
+import { useContext, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
+import { Dialog, DialogTrigger, OverlayArrow, OverlayTriggerStateContext, Popover as ReactAriaPopover } from 'react-aria-components';
 import { Button } from '../button/button';
+import { ResizingContent } from './resizing-popover';
 
 type ReactAriaPopoverProps = ComponentPropsWithoutRef<typeof ReactAriaPopover>;
-type DialogProps = Omit<ComponentPropsWithoutRef<typeof Dialog>, 'children' | 'className' | 'aria-label'>;
+type DialogProps = Omit<ComponentPropsWithoutRef<typeof Dialog>, 'className' | 'aria-label'>;
 
 type PopoverPlacement = ReactAriaPopoverProps['placement'];
 
 export type PopoverProps = DialogProps & {
-	children?: ReactNode;
+	/** Animate content height changes while open. Defaults to `false`. */
+	animateHeight?: boolean;
 	/** Ref of the trigger button. In uncontrolled mode, this element will be used to open the popover. In controlled mode, the popover will be anchored to this element. */
 	triggerRef?: ReactAriaPopoverProps['triggerRef'];
 	/** (**Controlled mode**) If `true`, the popover is open by default. */
@@ -61,6 +63,18 @@ export type PopoverProps = DialogProps & {
 	showArrow?: boolean;
 };
 
+function PopoverTriggerButton({ tooltipProps, ...props }: ComponentPropsWithoutRef<typeof Button>) {
+	const state = useContext(OverlayTriggerStateContext);
+	const resolvedTooltipProps = state?.isOpen ? { ...tooltipProps, disabled: true } : tooltipProps;
+
+	return (
+		<Button
+			{...props}
+			tooltipProps={resolvedTooltipProps}
+		/>
+	);
+}
+
 type TriggeredPopoverProps = Omit<PopoverProps, 'triggerRef' | 'isOpen'> & {
 	/** Allows using a custom trigger element. */
 	trigger?: ReactNode;
@@ -109,9 +123,10 @@ type TriggeredPopoverProps = Omit<PopoverProps, 'triggerRef' | 'isOpen'> & {
  * 	...
  * </Popover>
  */
-export const Popover = (props: Prettify<PopoverProps>) => {
+const PopoverBase = (props: Prettify<PopoverProps>) => {
 	const {
 		children,
+		animateHeight = false,
 		triggerRef,
 		openByDefault,
 		isOpen,
@@ -131,6 +146,13 @@ export const Popover = (props: Prettify<PopoverProps>) => {
 		popoverProps,
 		...other
 	} = props;
+
+	let content = children;
+	if (animateHeight) {
+		// oxlint-disable-next-line anti-slop/no-runtime-typeof -- React Aria's children API accepts either a node or a render function.
+		const renderContent = typeof children === 'function' ? children : () => children;
+		content = (dialog) => <ResizingContent>{renderContent(dialog)}</ResizingContent>;
+	}
 
 	let ariaLabel = rawAriaLabel;
 
@@ -156,15 +178,11 @@ export const Popover = (props: Prettify<PopoverProps>) => {
 			containerPadding={containerPadding}
 			className={({ isEntering, isExiting }) =>
 				clsx(
-					'es:font-sans',
-					'es:rounded-2xl es:bg-linear-to-br es:from-surface-50/90 es:to-surface-50/90 es:shadow-xl es:inset-ring es:inset-ring-surface-500/15 es:outline-hidden',
-					'es:backdrop-blur-xl es:backdrop-brightness-110 es:backdrop-saturate-115',
-					'es:inset-shadow-sm es:inset-shadow-white/30',
+					'es:popover-surface es:font-sans',
 					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 					'es:placement-left:origin-right es:placement-right:origin-left',
 					'es:motion-ease-spring-bouncy',
 					isEntering && 'es:motion-duration-300 es:*:pointer-events-none',
-					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
 					isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-90',
 					isEntering && 'es:placement-top:motion-translate-y-in-[0.25rem] es:placement-bottom:motion-translate-y-in-[-0.25rem]',
 					isExiting && 'es:motion-opacity-out-0 es:motion-scale-x-out-95 es:motion-scale-y-out-90 es:motion-duration-200',
@@ -182,7 +200,7 @@ export const Popover = (props: Prettify<PopoverProps>) => {
 						height={12}
 						viewBox='0 0 12 12'
 						className={clsx(
-							'es:block es:fill-surface-50 es:stroke-surface-500/10 es:stroke-1',
+							'es:block es:fill-(--es-uic-popover-surface) es:stroke-(--es-uic-popover-edge) es:stroke-1',
 							'es:group-placement-top:-translate-y-px',
 							'es:group-placement-bottom:translate-y-px es:group-placement-bottom:rotate-180',
 							'es:group-placement-left:-translate-x-px es:group-placement-left:-rotate-90',
@@ -194,11 +212,11 @@ export const Popover = (props: Prettify<PopoverProps>) => {
 				</OverlayArrow>
 			)}
 			<Dialog
-				className={clsx('es:p-1 es:text-sm es:outline-hidden', className)}
+				className={clsx('es:max-h-[inherit] es:text-sm es:outline-hidden es:overridable:overflow-y-auto es:overridable:p-12', className)}
 				aria-label={ariaLabel}
 				{...other}
 			>
-				{children}
+				{content}
 			</Dialog>
 		</ReactAriaPopover>
 	);
@@ -212,15 +230,14 @@ export const Popover = (props: Prettify<PopoverProps>) => {
  * @component
  * @param {TriggeredPopoverProps} props - Component props.
  *
- * @returns {JSX.Element} The TriggeredPopover component.
+ * @returns {JSX.Element} The popover and its trigger.
  *
  * @example
- * <TriggeredPopover>
+ * <Popover.WithTrigger>
  * 	...
- * </TriggeredPopover>
+ * </Popover.WithTrigger>
  */
-
-export const TriggeredPopover = (props: Prettify<TriggeredPopoverProps>) => {
+const PopoverWithTrigger = (props: Prettify<TriggeredPopoverProps>) => {
 	const {
 		trigger,
 		triggerButtonIcon,
@@ -244,19 +261,21 @@ export const TriggeredPopover = (props: Prettify<TriggeredPopoverProps>) => {
 	}
 
 	return (
-		<DialogTrigger onOpenChange={onOpenChange}>
+		<DialogTrigger
+			defaultOpen={openByDefault}
+			onOpenChange={onOpenChange}
+		>
 			{trigger}
 			{!trigger ? (
-				<Button
+				<PopoverTriggerButton
 					icon={triggerButtonIcon}
 					{...triggerButtonProps}
 				>
 					{triggerButtonLabel}
-				</Button>
+				</PopoverTriggerButton>
 			) : null}
-			<Popover
+			<PopoverBase
 				placement={placement}
-				openByDefault={openByDefault}
 				offset={offset}
 				crossOffset={crossOffset}
 				containerPadding={containerPadding}
@@ -265,7 +284,10 @@ export const TriggeredPopover = (props: Prettify<TriggeredPopoverProps>) => {
 				{...rest}
 			>
 				{children}
-			</Popover>
+			</PopoverBase>
 		</DialogTrigger>
 	);
 };
+
+/** A popover for custom anchoring or use with a trigger via `.WithTrigger`. */
+export const Popover = Object.assign(PopoverBase, { WithTrigger: PopoverWithTrigger });

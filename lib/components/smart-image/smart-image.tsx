@@ -6,6 +6,8 @@ import { cyrb64Hash } from '../../utilities/hash';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import type { Prettify } from '../../utilities/types';
 
+import { createImageAnalysisWorker } from './create-image-analysis-worker';
+
 type AnalysisSource = 'worker' | 'cache' | 'analysisData';
 
 type ImageAnalysisSettings = {
@@ -199,7 +201,7 @@ const SmartImage = (props: Prettify<SmartImageProps>) => {
 	const lastAnalysisNotificationKeyRef = useRef<string | null>(null);
 
 	useEffect(() => {
-		workerRef.current = new Worker(new URL('./image-analysis-worker.ts', import.meta.url), { type: 'module' });
+		workerRef.current = createImageAnalysisWorker();
 
 		return () => {
 			workerRef.current?.terminate();
@@ -469,10 +471,10 @@ const SmartImage = (props: Prettify<SmartImageProps>) => {
 		const hasCustomErrorRenderer = isChildrenRenderer(children);
 
 		return (
-			<div className={clsx(!hasCustomErrorRenderer && 'es:flex es:flex-col es:items-center-safe es:justify-center es:gap-2 es:p-2', 'es:motion-preset-fade', errorClassName)}>
+			<div className={clsx(!hasCustomErrorRenderer && 'es:flex es:flex-col es:items-center-safe es:justify-center es:gap-8 es:p-8', 'es:motion-preset-fade', errorClassName)}>
 				{!hasCustomErrorRenderer && (
 					<DecorativeTooltip text={__('Error loading image', 'eightshift-ui-components')}>
-						{cloneElement(imageError, { className: 'es:text-surface-600 es:size-8' })}
+						{cloneElement(imageError, { className: 'es:text-gray-1000 es:size-32' })}
 					</DecorativeTooltip>
 				)}
 
@@ -490,7 +492,7 @@ const SmartImage = (props: Prettify<SmartImageProps>) => {
 							errorBadge: (
 								<div className='es:flex es:size-full es:items-center es:justify-center'>
 									<DecorativeTooltip text={__('Error loading image', 'eightshift-ui-components')}>
-										{cloneElement(imageError, { className: 'es:text-surface-600 es:size-8' })}
+										{cloneElement(imageError, { className: 'es:text-gray-1000 es:size-32' })}
 									</DecorativeTooltip>
 								</div>
 							),

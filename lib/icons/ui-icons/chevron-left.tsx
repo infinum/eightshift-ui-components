@@ -9,10 +9,10 @@ export const chevronLeft = (
 		fill='none'
 	>
 		<path
-			d='m14.5 19-8.646-8.646a.5.5 0 0 1 0-.708L14.5 1'
-			stroke='currentColor'
+			d='m14 17-8.5-7L14 3'
 			strokeLinecap='round'
 			strokeLinejoin='round'
+			stroke='currentColor'
 			fill='none'
 		/>
 	</svg>

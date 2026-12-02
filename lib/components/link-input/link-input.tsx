@@ -2,17 +2,22 @@ import { __ } from '@wordpress/i18n';
 import { cva } from 'class-variance-authority';
 import clsx from 'clsx';
 import { useAsyncList } from 'react-stately';
-import { Button as ReactAriaButton, ComboBox, Group, Input, Label, ListBox, ListBoxItem, Popover } from 'react-aria-components';
-import { type ReactNode } from 'react';
+import { ComboBox, Group, Input, Label, ListBox, ListBoxItem } from 'react-aria-components';
+import { useRef, type ReactNode } from 'react';
 
-import { anchor, clearAlt, externalLink, file, formAlt, globe, layoutAlt, searchEmpty } from '../../icons/internal';
+import { anchor, externalLink, file, formAlt, globe, layoutAlt } from '../../icons/internal';
 import { Spinner } from '../../icons/spinner';
 import { randomId } from '../../utilities';
-import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
+import { InputClearButton } from '../input-field/input-clear-button';
 import { BaseControl } from '../base-control/base-control';
+import { suggestionPopoverWidth } from '../popover/styles';
+import { ResizingPopover } from '../popover/resizing-popover';
+import { SuggestionEmptyState } from '../popover/suggestion-empty-state';
 import { RichLabel } from '../rich-label/rich-label';
-import { Tooltip } from '../tooltip/tooltip';
+import { OptionCheckmark } from '../option-checkmark';
 import type { Prettify } from '../../utilities/types';
+import { UrlOriginPreview } from '../input-field/url-origin-preview';
+import { fieldSizes } from '../input-field/styles';
 
 type InputSize = 'small' | 'medium' | 'default' | 'large';
 
@@ -30,6 +35,10 @@ type LinkSuggestionItem = {
 };
 
 type LinkInputProps = {
+	/** Dim the current origin when unfocused. Defaults to true. */
+	fadeCurrentOrigin?: boolean;
+	/** Hide the matching origin until hover or focus. Defaults to the inline layout setting. */
+	hideCurrentOrigin?: boolean;
 	/** The current URL. Defaults to `''`. */
 	url?: string;
 	/** Function to run when the URL changes. */
@@ -46,7 +55,7 @@ type LinkInputProps = {
 	actions?: ReactNode;
 	/** Icon to display in the label. Defaults to `globe`. */
 	icon?: ReactNode;
-	/** Icon to display in the input's clear button. Defaults to `clearAlt`. */
+	/** Icon to display in the input's clear button. Defaults to `clear`. */
 	removeIcon?: ReactNode;
 	/** If `true`, the input is disabled. Defaults to `false`. */
 	disabled?: boolean;
@@ -60,8 +69,6 @@ type LinkInputProps = {
 	suggestionTypeIconOverride?: (type: string) => ReactNode;
 	/** If `true`, the suggestion list will be shown when down arrow is pressed even the input is empty. */
 	showSuggestionsWhenEmpty?: boolean;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, keyboard shortcuts are shown in the suggestion list. */
 	keyboardShortcuts?: boolean;
 	/** Sets the size of the input field. Defaults to `'default'`. */
@@ -70,79 +77,19 @@ type LinkInputProps = {
 	inline?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
+	/** Animate suggestion dropdown height changes. Defaults to `true`. */
+	animateHeight?: boolean;
 };
 
-const inputClass = cva(
-	[
-		'es:text-13! es:leading-none',
-		'es:w-fill',
-		'es:border-none!',
-		'es:rounded-lg! es:focus:rounded-xl! es:aria-[controls]:rounded-xl!',
-		'es:transition-plus',
-		'es:any-focus:outline-hidden',
-		'es:inset-ring!',
-		'es:focus-visible:ring-2 es:focus-visible:ring-accent-500/30',
-		'es:focus-visible:text-accent-950 es:focus-visible:inset-ring-accent-500',
-		'es:pr-10 es:placeholder-shown:pr-0',
-		'es:focus:placeholder:text-surface-400',
-		'es:font-variation-["wdth"_80,"wght"_325,"slnt"_0,"ROND"_100] es:placeholder-shown:font-variation-["wdth"_60,"wght"_300,"slnt"_-10,"ROND"_0]',
-	],
-	{
-		variants: {
-			size: {
-				small: ['es:min-h-8', 'es:px-2.5 es:py-2'],
-				medium: ['es:min-h-9', 'es:px-3 es:py-2'],
-				default: ['es:min-h-10', 'es:px-3 es:py-2'],
-				large: ['es:min-h-12', 'es:px-4 es:py-2'],
-			},
-			inline: {
-				true: 'es:min-w-48',
-				false: '',
-			},
-			flat: {
-				true: '',
-				false: '',
-			},
-			disabled: {
-				true: '',
-				false: '',
-			},
-		},
-		compoundVariants: [
-			{
-				flat: false,
-				disabled: false,
-				class: [
-					'es:bg-white',
-					'es:bg-linear-to-b es:from-secondary-100/0 es:from-25% es:to-secondary-100/50',
-					'es:hover:from-surface-100/0 es:hover:to-surface-100/50',
-					'es:inset-ring-secondary-400/50 es:hover:inset-ring-surface-300 es:focus:inset-ring-surface-400',
-					'es:inset-shadow-sm es:inset-shadow-secondary-100/50',
-					'es:hover:placeholder:text-surface-400',
-					'es:placeholder:text-secondary-400',
-					'es:shadow-xs! es:shadow-black/5',
-				],
-			},
-			{
-				flat: true,
-				disabled: false,
-				class: [
-					'es:inset-ring-secondary-100',
-					'es:focus:text-accent-950',
-					'es:placeholder:text-secondary-500/80',
-					'es:bg-secondary-100 es:focus:bg-surface-50',
-					'es:inset-ring-secondary-200/15 es:hover:inset-ring-secondary-200/65 es:focus:inset-ring-surface-200',
-					'es:shadow-none!',
-				],
-			},
-			{
-				disabled: true,
-				class: ['es:bg-white es:text-secondary-400 es:inset-ring-secondary-200'],
-			},
-		],
-		defaultVariants: { disabled: false, flat: false, inline: false },
+const inputClass = cva(['es:field-surface', 'es:focus-highlight', 'es:m-0 es:w-fill es:py-0 es:text-13! es:font-normal'], {
+	variants: {
+		size: fieldSizes,
+		inline: { true: 'es:min-w-192', false: null },
+		disabled: { false: null, true: 'es:field-disabled' },
+		hasValue: { false: null, true: 'es:pe-36' },
 	},
-);
+	defaultVariants: { disabled: false, inline: false, size: 'default', hasValue: false },
+});
 
 const getSuggestionIcon = (subtype: string) => {
 	if (subtype.toLowerCase() === 'url') {
@@ -193,46 +140,37 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 		inline,
 		placeholder = __('Type to search or enter URL', 'eightshift-ui-components'),
 		icon = globe,
-		removeIcon = clearAlt,
+		removeIcon,
 		disabled = false,
 		suggestionTypeIconOverride,
 		showSuggestionsWhenEmpty,
 		fetchSuggestions,
 		className,
 		keyboardShortcuts,
-		flat,
 		size = 'default',
 		hidden,
+		animateHeight = true,
+		fadeCurrentOrigin = true,
+		hideCurrentOrigin = inline ?? false,
 	} = props;
 
+	const inputRef = useRef<HTMLInputElement>(null);
 	const canShowSuggestions = fetchSuggestions !== undefined;
 
-	let shouldShowSuggestions = true;
-
-	if (!canShowSuggestions || (!showSuggestionsWhenEmpty && url.length < 1)) {
-		shouldShowSuggestions = false;
-	} else {
-		shouldShowSuggestions = !(
-			(showSuggestionsWhenEmpty !== true && url.trim().length < 3) ||
-			url.startsWith('/') ||
-			url.startsWith('#') ||
-			url.startsWith(':') ||
-			url.startsWith('mailto') ||
-			url.startsWith('tel') ||
-			url.startsWith('http') ||
-			url.startsWith('www')
-		);
-	}
+	const canSuggestFor = (query: string) =>
+		(showSuggestionsWhenEmpty === true || query.trim().length >= 3) && !['/', '#', ':', 'mailto', 'tel', 'http', 'www'].some((prefix) => query.startsWith(prefix));
+	const shouldShowSuggestions = canShowSuggestions && canSuggestFor(url);
 
 	const suggestionList = useAsyncList<LinkSuggestionItem>({
-		async load({ signal }) {
-			if (disabled || !canShowSuggestions || !shouldShowSuggestions || !fetchSuggestions) {
+		initialFilterText: url,
+		async load({ signal, filterText = '' }) {
+			if (disabled || !fetchSuggestions || !canSuggestFor(filterText)) {
 				return {
 					items: [],
 				};
 			}
 
-			const items = await fetchSuggestions(url, signal);
+			const items = await fetchSuggestions(filterText, signal);
 
 			return {
 				items: items ?? [],
@@ -244,6 +182,17 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 		return null;
 	}
 
+	const canClear = !disabled && Boolean(url && onChange);
+	const clear = () => {
+		onChange?.({ url: undefined, isAnchor: false });
+		suggestionList.setFilterText('');
+	};
+	let clearIcon = removeIcon;
+	if (shouldShowSuggestions && suggestionList.isLoading) {
+		clearIcon = <Spinner className='es:spinner-3! es:size-16!' />;
+	}
+
+	const urlClassName = clsx(inputClass({ disabled, size, inline, hasValue: canClear }), className);
 	const noResults = shouldShowSuggestions && !suggestionList.isLoading && suggestionList.items.length === 0;
 
 	return (
@@ -253,14 +202,12 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 			onInputChange={(value) => {
 				onChange?.({ url: value, isAnchor: value.includes('#') });
 
-				if (shouldShowSuggestions) {
-					suggestionList.reload();
-				}
+				suggestionList.setFilterText(value);
 			}}
 			allowsCustomValue
 			allowsEmptyCollection
 			isDisabled={disabled}
-			className='es:selection:bg-surface-100 es:selection:text-accent-800'
+			className='es:selection:bg-gray-200 es:selection:text-color-1200'
 		>
 			<BaseControl
 				icon={icon}
@@ -272,67 +219,43 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 				help={help}
 			>
 				<Group className='es:group es:relative'>
-					<Input
-						placeholder={disabled ? undefined : placeholder}
-						className={clsx(inputClass({ disabled, flat, size, inline }), className)}
-					/>
-
-					<AnimatedVisibility
-						visible={!disabled && url.length > 0}
-						className='es:absolute es:inset-y-1 es:right-1'
-						transition='scaleFade'
+					<UrlOriginPreview
+						value={url}
+						enabled={fadeCurrentOrigin}
+						hideOrigin={hideCurrentOrigin}
+						className={urlClassName}
 					>
-						<ReactAriaButton
-							slot={null}
-							onPress={() => {
-								onChange?.({ url: undefined, isAnchor: false });
-							}}
-							className='es:rounded-xs es:transition-plus es:focus-visible:rounded-md es:focus-visible:bg-surface-200 es:focus-visible:text-accent-900 es:any-focus:outline-hidden'
-						>
-							{!(shouldShowSuggestions && suggestionList.isLoading) ? (
-								<Tooltip text={__('Clear', 'eightshift-ui-components')}>
-									<div
-										className={clsx(
-											'es:opacity-0 es:group-focus-within:opacity-100 es:group-hover:opacity-100 es:focus-visible:opacity-100',
-											'es:flex es:size-8 es:items-center es:justify-center es:rounded-md es:text-secondary-600 es:backdrop-blur-sm es:transition',
-											'es:hover:bg-red-600/5 es:hover:text-red-600',
-											'es:icon:size-6',
-										)}
-									>
-										{removeIcon}
-									</div>
-								</Tooltip>
-							) : null}
+						<Input
+							ref={inputRef}
+							placeholder={placeholder}
+							className={urlClassName}
+						/>
+					</UrlOriginPreview>
 
-							{shouldShowSuggestions && suggestionList.isLoading ? <Spinner className='es:m-1.5 es:size-5! es:spinner-4!' /> : null}
-						</ReactAriaButton>
-					</AnimatedVisibility>
+					{canClear && (
+						<InputClearButton
+							inputRef={inputRef}
+							onClear={clear}
+							icon={clearIcon}
+						/>
+					)}
 				</Group>
 			</BaseControl>
 
 			{canShowSuggestions && shouldShowSuggestions ? (
-				<Popover
+				<ResizingPopover
+					animateHeight={animateHeight}
+					contentClassName='es:max-h-[inherit] es:overflow-y-auto'
 					aria-label={__('URL suggestions', 'eightshift-ui-components')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
-							'es:font-sans',
+							'es:popover-surface es:font-sans',
+							suggestionPopoverWidth,
 							'es:w-(--trigger-width)',
-							'es:min-w-72 es:rounded-xl es:outline-hidden',
-							'es:has-first-selected:rounded-t-18!',
-							'es:has-last-selected:rounded-b-18!',
-							'es:inset-ring es:inset-ring-surface-500/10',
-							'es:inset-shadow-sm es:inset-shadow-white/50',
-							noResults ? 'es:bg-surface-50/50' : 'es:bg-surface-50/65',
-							noResults ? 'es:backdrop-blur-sm' : 'es:backdrop-blur-md',
-							noResults ? 'es:backdrop-brightness-105' : 'es:backdrop-brightness-110',
-							'es:backdrop-saturate-125',
-							'es:shadow-lg es:shadow-black/10',
-							'es:transition-plus',
 							'es:motion-ease-spring-bouncy es:motion-duration-250',
 							'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
-							(isEntering || !(suggestionList.isLoading || !shouldShowSuggestions)) && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
-							(isEntering || !(suggestionList.isLoading || !shouldShowSuggestions)) &&
-								'es:placement-top:motion-translate-y-in-[0.5rem] es:placement-bottom:motion-translate-y-in-[-0.5rem]',
+							isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-85',
+							isEntering && 'es:placement-top:motion-translate-y-in-[0.5rem] es:placement-bottom:motion-translate-y-in-[-0.5rem]',
 							isExiting && 'es:motion-opacity-out-0 es:motion-scale-x-out-95 es:motion-scale-y-out-85',
 							isExiting && 'es:placement-top:motion-translate-y-out-[0.5rem] es:placement-bottom:motion-translate-y-out-[-0.5rem]',
 							(suggestionList.isLoading || !shouldShowSuggestions) && 'es:invisible',
@@ -341,23 +264,11 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 					offset={3}
 					maxHeight={0.8 * (window.innerWidth ?? 1000)}
 				>
-					{noResults ? (
-						<RichLabel
-							icon={searchEmpty}
-							label={__('No results', 'eightshift-ui-components')}
-							subtitle={__('Try a different search term', 'eightshift-ui-components')}
-							className='es:mx-auto es:w-fit es:flex-col es:items-center es:gap-2.5 es:p-4'
-							iconClassName='es:text-accent-50 es:bg-linear-to-br es:from-accent-600 es:to-accent-700 es:p-2 es:rounded-full es:icon:size-7!'
-							labelClassName='es:mx-auto'
-							subtitleClassName='es:mx-auto'
-							fullSizeSubtitle
-							noColor
-						/>
-					) : null}
+					{noResults && <SuggestionEmptyState />}
 
 					{suggestionList.items.length > 0 && !suggestionList.isLoading ? (
 						<>
-							<ListBox<LinkSuggestionItem> className='es:space-y-0.75 es:p-1.5'>
+							<ListBox<LinkSuggestionItem> className='es:flex es:flex-col es:gap-px es:p-4 es:outline-hidden'>
 								{(item) => {
 									const title = item.label;
 									const itemUrl = item.value;
@@ -377,66 +288,62 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 										<ListBoxItem
 											id={item.value || randomId(8)}
 											className={clsx(
-												'es:transition-plus',
-												'es:px-2 es:py-2.5',
-												'es:rounded-sm es:bg-accent-900/4 es:first:rounded-t-lg es:last:rounded-b-lg es:before-current:rounded-b-lg es:after-current:rounded-t-lg',
-												'es:focus-visible:rounded-2xl es:focus-visible:bg-surface-200/65 es:focus-visible:text-accent-950',
-												'es:hover:rounded-2xl es:hover:bg-surface-200/50 es:hover:text-accent-900',
-												'es:pressed:rounded-3xl!',
-												'es:text-surface-950',
+												'es:flex es:min-h-32 es:items-center es:gap-6 es:rounded-[calc(var(--es-radius-12)-4px)] es:px-8 es:py-4 es:text-gray-1100 es:transition',
+												'es:inset-ring-0 es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35 es:any-focus:outline-hidden',
+												'es:hover:bg-color-1100 es:hover:text-on-accent es:focus:bg-color-1100 es:focus:text-on-accent',
 											)}
 											textValue={itemUrl}
 										>
-											<RichLabel
-												icon={typeIcon}
-												label={title}
-												subtitle={itemUrl.replace(location.origin, '').replace(/\/$/, '')}
-												className='es:select-none'
-												subtitleClassName='es:font-variation-["wdth"_80,"wght"_250,"ROND"_100,"slnt"_-2]!'
-												iconClassName='es:p-1 es:text-accent-900 es:bg-surface-50/65 es:rounded-md'
-												noColor
-											/>
+											{({ isSelected }) => (
+												<>
+													<RichLabel
+														icon={typeIcon}
+														label={title}
+														subtitle={itemUrl.replace(location.origin, '').replace(/\/$/, '')}
+														className='es:select-none'
+														labelClassName='es:leading-16'
+														subtitleClassName='es:leading-14'
+														iconClassName='es:icon:size-18!'
+														noColor
+													/>
+													<OptionCheckmark selected={isSelected} />
+												</>
+											)}
 										</ListBoxItem>
 									);
 								}}
 							</ListBox>
 
 							{keyboardShortcuts ? (
-								<div className='es:flex es:flex-wrap es:items-center es:justify-end-safe es:gap-x-4 es:gap-y-0.5 es:px-2.5 es:pt-0.5 es:pb-2'>
-									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:text-surface-600 es:font-variation-["wdth"_100,"wght"_450,"ROND"_100] es:text-box-trim'>
+								<div className='es:flex es:flex-wrap es:items-center es:justify-end-safe es:gap-x-16 es:gap-y-2 es:px-10 es:pt-2 es:pb-8'>
+									<div className='es:flex es:items-center es:gap-4'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											&darr;
 										</kbd>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:text-surface-600 es:font-variation-["wdth"_100,"wght"_450,"ROND"_100] es:text-box-trim'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											&uarr;
 										</kbd>
-										<span className='es:text-12 es:text-surface-700 es:font-variation-["wdth"_75,"wght"_325,"ROND"_100,"slnt"_-4] es:text-box-trim'>
-											{__('Navigate', 'eightshift-ui-components')}
-										</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:text-box-trim'>{__('Navigate', 'eightshift-ui-components')}</span>
 									</div>
 
-									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:size-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:font-sans es:text-13 es:text-surface-600 es:font-variation-["wdth"_100,"wght"_450,"ROND"_100] es:text-box-trim'>
+									<div className='es:flex es:items-center es:gap-4'>
+										<kbd className='es:flex es:size-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:font-sans es:text-13 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											&crarr;
 										</kbd>
-										<span className='es:text-12 es:text-surface-700 es:font-variation-["wdth"_75,"wght"_325,"ROND"_100,"slnt"_-4] es:text-box-trim'>
-											{__('Select', 'eightshift-ui-components')}
-										</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:text-box-trim'>{__('Select', 'eightshift-ui-components')}</span>
 									</div>
 
-									<div className='es:flex es:items-center es:gap-1'>
-										<kbd className='es:flex es:h-4 es:items-center es:justify-center es:rounded-sm es:bg-surface-600/10 es:px-0.75 es:font-sans es:text-10 es:text-surface-600 es:font-variation-["wdth"_67,"wght"_450,"ROND"_100] es:text-box-trim'>
+									<div className='es:flex es:items-center es:gap-4'>
+										<kbd className='es:flex es:h-16 es:items-center es:justify-center es:rounded-4 es:bg-gray-1000/10 es:px-3 es:font-sans es:text-10 es:font-weight-450 es:text-gray-1000 es:text-box-trim'>
 											Esc
 										</kbd>
-										<span className='es:text-12 es:text-surface-700 es:font-variation-["wdth"_75,"wght"_325,"ROND"_100,"slnt"_-4] es:text-box-trim'>
-											{__('Hide', 'eightshift-ui-components')}
-										</span>
+										<span className='es:text-12 es:font-normal es:text-gray-1100 es:text-box-trim'>{__('Hide', 'eightshift-ui-components')}</span>
 									</div>
 								</div>
 							) : null}
 						</>
 					) : null}
-				</Popover>
+				</ResizingPopover>
 			) : null}
 		</ComboBox>
 	);

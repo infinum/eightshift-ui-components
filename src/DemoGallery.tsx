@@ -1,0 +1,100 @@
+import { useState, type ReactNode } from 'react';
+import { clsx } from 'clsx';
+import { Tab, TabList, TabPanel, Tabs } from '../lib';
+
+type DemoExample = {
+	id: string;
+	title: string;
+	icon: ReactNode;
+	content: ReactNode;
+	wide?: boolean;
+	previewClassName?: string;
+};
+
+export type DemoGroup = {
+	id: string;
+	title: string;
+	description: string;
+	examples: [DemoExample, ...DemoExample[]];
+};
+
+export const DemoGallery = ({ groups, settings }: { groups: [DemoGroup, ...DemoGroup[]]; settings: ReactNode }) => {
+	const [exampleId, setExampleId] = useState(() => new URLSearchParams(window.location.search).get('tab'));
+	const activeGroup = groups.find(({ examples }) => examples.some(({ id }) => id === exampleId)) ?? groups[0];
+	const activeExample = activeGroup.examples.find(({ id }) => id === exampleId) ?? activeGroup.examples[0];
+
+	const selectExample = (id: string) => {
+		setExampleId(id);
+		const url = new URL(window.location.href);
+		url.searchParams.set('tab', id);
+		window.history.replaceState(window.history.state, '', url);
+	};
+
+	return (
+		<main className='es:mx-auto es:w-full es:max-w-6xl es:space-y-24 es:p-16 es:sm:p-32'>
+			<header className='es:flex es:items-start es:justify-between es:gap-16'>
+				<div className='es:space-y-4'>
+					<h1 className='es:text-3xl es:font-medium es:text-gray-1600'>Eightshift UI Components</h1>
+					<p className='es:text-sm es:text-gray-1100'>Interactive examples for testing components and their states.</p>
+				</div>
+				{settings}
+			</header>
+			<Tabs.Pill
+				selectedKey={activeGroup.id}
+				onSelectionChange={(key) => {
+					const group = groups.find(({ id }) => id === key);
+					if (group) {
+						selectExample(group.examples[0].id);
+					}
+				}}
+			>
+				<TabList aria-label='Component families'>
+					{groups.map(({ id, title }) => (
+						<Tab
+							key={id}
+							id={id}
+							label={title}
+						/>
+					))}
+				</TabList>
+				{groups.map(({ id, title, description, examples }) => (
+					<TabPanel
+						key={id}
+						className='es:min-w-0 es:space-y-16'
+					>
+						<div className='es:space-y-4'>
+							<h2 className='es:text-xl es:font-medium es:text-gray-1600'>{title}</h2>
+							<p className='es:text-sm es:text-gray-1100'>{description}</p>
+						</div>
+						<Tabs
+							selectedKey={id === activeGroup.id ? activeExample.id : examples[0].id}
+							onSelectionChange={(key) => selectExample(String(key))}
+						>
+							<TabList aria-label={`${title} examples`}>
+								{examples.map((example) => (
+									<Tab
+										key={example.id}
+										id={example.id}
+										label={example.title}
+										icon={example.icon}
+									/>
+								))}
+							</TabList>
+							{examples.map((example) => (
+								<TabPanel
+									key={example.id}
+									className='es:min-w-0'
+								>
+									<section className='es:space-y-16 es:rounded-16 es:border es:border-gray-300 es:bg-canvas es:p-16 es:sm:p-24'>
+										<h3 className='es:text-lg es:font-medium es:text-gray-1600'>{example.title}</h3>
+										<div className={clsx('es:w-full es:min-w-0 es:space-y-16', !example.wide && 'es:max-w-xl', example.previewClassName)}>{example.content}</div>
+									</section>
+								</TabPanel>
+							))}
+						</Tabs>
+					</TabPanel>
+				))}
+			</Tabs.Pill>
+		</main>
+	);
+};

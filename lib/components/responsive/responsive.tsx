@@ -9,7 +9,7 @@ import { BaseControl } from '../base-control/base-control';
 import { BreakpointPreview } from '../breakpoint-preview/breakpoint-preview';
 import { Button, ButtonGroup } from '../button/button';
 import { Menu, MenuItem, MenuSectionHeader, MenuSeparator, SubMenuItem } from '../menu/menu';
-import { OptionSelect } from '../option-select/option-select';
+import { MenuItems as PickerMenuItems } from '../option-picker/menu';
 import { ResponsivePreview } from '../responsive-preview/responsive-preview';
 import { DecorativeTooltip } from '../tooltip/tooltip';
 import { ToggleButton } from '../toggle-button/toggle-button';
@@ -197,17 +197,15 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 		return (
 			<DecorativeTooltip
 				placement='left'
-				className='es:max-w-96! es:rounded-2xl! es:p-4!'
-				theme='light'
+				className='es:max-w-384! es:rounded-16! es:p-16!'
+				variant='secondary'
 				offset={7.5}
 				arrow
 				text={
 					<>
-						<span className='es:block es:text-14 es:leading-none es:text-surface-600 es:font-variation-["wdth"_95,"wght"_475,"ROND"_100]'>
-							{__('Default', 'eightshift-ui-components')}
-						</span>
+						<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000'>{__('Default', 'eightshift-ui-components')}</span>
 
-						<span className='es:mt-1 es:block es:text-balance es:text-surface-500 es:tabular-nums es:font-variation-["wdth"_64,"wght"_275,"ROND"_50,"slnt"_-2]'>
+						<span className='es:mt-4 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
 							{!firstMobileFirstOverride && !lastDesktopFirstOverride ? __('Always applied, regardless of browser width.', 'eightshift-ui-components') : null}
 
 							{firstMobileFirstOverride && !isDesktopFirst
@@ -220,7 +218,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 						</span>
 
 						{(firstMobileFirstOverride && !isDesktopFirst) || (lastDesktopFirstOverride && isDesktopFirst) ? (
-							<div className='es:mx-auto es:mt-5'>
+							<div className='es:mx-auto es:mt-20'>
 								{firstMobileFirstOverride && !isDesktopFirst ? (
 									<BreakpointPreview
 										blocks={[
@@ -265,7 +263,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 					</>
 				}
 			>
-				<div className='es:mx-0.5 es:text-accent-700 es:icon:size-6'>
+				<div className='es:mx-2 es:text-color-1100 es:icon:size-24'>
 					<Icon
 						icon={overrideIcon}
 						fallback={<Icon icon={`screen${upperFirst(fallbackBreakpoint)}`} />}
@@ -286,7 +284,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 				<>
 					{inline ? (
 						<AnimatedVisibility
-							className='es:mr-0.5'
+							className='es:mr-2'
 							visible={!detailsVisible}
 							key='_default-inline'
 							transition='scaleFade'
@@ -319,13 +317,13 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 							aria-label={__('Responsive options', 'eightshift-ui-components')}
 							tooltip={__('Responsive options', 'eightshift-ui-components')}
 							popoverProps={{ placement: 'bottom right' }}
-							triggerProps={{ className: 'es:w-6 es:stroke-[1.25]' }}
+							triggerProps={{ className: 'es:w-24 es:stroke-[1.25]' }}
 							triggerIcon={dropdownCaretAlt}
 						>
 							{!noModeSelect ? (
 								<>
 									<MenuSectionHeader>{__('Mode', 'eightshift-ui-components')}</MenuSectionHeader>
-									<OptionSelect
+									<PickerMenuItems
 										value={isDesktopFirst ? desktopFirstMode : mobileFirstMode}
 										onChange={(newMode) => {
 											onChange({
@@ -337,7 +335,6 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 											{ endIcon: responsiveOverridesAltFill, label: __('Mobile-first', 'eightshift-ui-components'), value: mobileFirstMode },
 											{ endIcon: responsiveOverridesAlt2Fill, label: __('Desktop-first', 'eightshift-ui-components'), value: desktopFirstMode },
 										]}
-										type='standaloneMenuItems'
 									/>
 									<MenuSeparator />
 								</>
@@ -388,13 +385,13 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 			{!isDesktopFirst && !inline ? (
 				<div
 					className={clsx(
-						'es:grid es:items-center es:gap-x-2 es:transition-[grid-template-columns,margin-block-end] es:duration-200',
-						detailsVisible && 'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:grid es:items-center es:gap-x-8 es:transition-[grid-template-columns,margin-block-end] es:duration-200',
+						detailsVisible && 'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
 						innerContentAlign === 'stretch' && 'es:justify-items-stretch',
-						detailsVisible ? 'es:mb-0.5 es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)]' : 'es:grid-cols-[minmax(0,0rem)_minmax(0,1fr)_minmax(0,2.25rem)]',
+						detailsVisible ? 'es:mb-2 es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)]' : 'es:grid-cols-[minmax(0,0rem)_minmax(0,1fr)_minmax(0,2.25rem)]',
 					)}
 					key='_default-mobile-first'
 				>
@@ -418,8 +415,8 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 			{!isDesktopFirst && inline ? (
 				<AnimatedVisibility
 					className={clsx(
-						'es:mb-0.5 es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
-						'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:mb-2 es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
+						'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
@@ -448,7 +445,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 
 			<AnimatedVisibility
 				visible={detailsVisible}
-				className='es:space-y-0.5'
+				className='es:space-y-2'
 			>
 				{breakpointsToMap.map((breakpoint, index) => {
 					const realBreakpointName = breakpoint.replace('max-', '');
@@ -471,10 +468,10 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 					return (
 						<div
 							className={clsx(
-								'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2',
-								'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-surface-200/60',
-								!isDesktopFirst && 'es:last:rounded-b-2xl',
-								isDesktopFirst && 'es:first:rounded-t-2xl',
+								'es:grid es:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8',
+								'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-gray-300/60',
+								!isDesktopFirst && 'es:last:rounded-b-16',
+								isDesktopFirst && 'es:first:rounded-t-16',
 								innerContentAlign === 'start' && 'es:justify-items-start',
 								innerContentAlign === 'center' && 'es:justify-items-center',
 								innerContentAlign === 'end' && 'es:justify-items-end',
@@ -484,17 +481,17 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 						>
 							<DecorativeTooltip
 								placement='left'
-								theme='light'
-								className='es:max-w-96! es:rounded-2xl! es:p-4!'
+								variant='secondary'
+								className='es:max-w-384! es:rounded-16! es:p-16!'
 								offset={7.5}
 								arrow
 								text={
 									<>
-										<span className='es:block es:text-14 es:leading-none es:text-surface-600 es:font-variation-["wdth"_95,"wght"_475,"ROND"_100]'>
+										<span className='es:block es:text-14 es:leading-none es:font-medium es:text-gray-1000'>
 											{breakpointUiData?.[realBreakpointName]?.label ?? upperFirst(realBreakpointName)}
 										</span>
 
-										<span className='es:mt-1 es:block es:text-balance es:text-surface-500 es:tabular-nums es:font-variation-["wdth"_64,"wght"_275,"ROND"_50,"slnt"_-2]'>
+										<span className='es:mt-4 es:block es:font-normal es:text-balance es:text-gray-900 es:tabular-nums es:font-roundness-50'>
 											{!isDesktopFirst ? (
 												<>
 													{!belowOverride && value[breakpoint] !== undefined
@@ -531,13 +528,11 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 										</span>
 
 										{value[breakpoint] === undefined ? (
-											<span className='es:mt-2 es:block es:text-sm es:leading-none es:font-variation-["wdth"_75,"wght"_300,"slnt"_-5]'>
-												{__('Not set', 'eightshift-ui-components')}
-											</span>
+											<span className='es:mt-8 es:block es:text-sm es:leading-none es:font-normal es:font-roundness-0'>{__('Not set', 'eightshift-ui-components')}</span>
 										) : null}
 
 										{value[breakpoint] !== undefined ? (
-											<div className='es:mx-auto es:mt-5'>
+											<div className='es:mx-auto es:mt-20'>
 												{!isDesktopFirst ? (
 													<BreakpointPreview
 														dotsStart={Boolean(belowOverride)}
@@ -615,7 +610,7 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 									</>
 								}
 							>
-								<div className={clsx('es:mx-0.5 es:transition-colors es:icon:size-6', value[breakpoint] !== undefined ? 'es:text-surface-600' : 'es:text-surface-300')}>
+								<div className={clsx('es:mx-2 es:transition-colors es:icon:size-24', value[breakpoint] !== undefined ? 'es:text-gray-1000' : 'es:text-gray-400')}>
 									<Icon
 										icon={breakpointUiData?.[realBreakpointName]?.icon}
 										fallback={<Icon icon={`screen${upperFirst(realBreakpointName)}`} />}
@@ -654,13 +649,13 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 			{isDesktopFirst && !inline ? (
 				<div
 					className={clsx(
-						'es:grid es:items-center es:gap-x-2 es:transition-[grid-template-columns,margin-block-start] es:duration-150',
-						detailsVisible && 'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:transition-plus es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:grid es:items-center es:gap-x-8 es:transition-[grid-template-columns,margin-block-start] es:duration-150',
+						detailsVisible && 'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:transition-plus es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',
 						innerContentAlign === 'stretch' && 'es:justify-items-stretch',
-						detailsVisible ? 'es:mt-0.5 es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)]' : 'es:grid-cols-[minmax(0,0rem)_minmax(0,1fr)_minmax(0,2.25rem)]',
+						detailsVisible ? 'es:mt-2 es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)]' : 'es:grid-cols-[minmax(0,0rem)_minmax(0,1fr)_minmax(0,2.25rem)]',
 					)}
 					key='_default-desktop-first'
 				>
@@ -684,8 +679,8 @@ export const Responsive = (props: Prettify<ResponsiveProps>) => {
 			{isDesktopFirst && inline ? (
 				<AnimatedVisibility
 					className={clsx(
-						'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-2 es:pt-1',
-						'es:rounded-sm es:bg-white/50 es:p-1.5 es:inset-ring es:inset-ring-accent-600/25 es:first:rounded-t-2xl es:last:rounded-b-2xl',
+						'es:grid es:grid-cols-[minmax(0,1.75rem)_minmax(0,1fr)_minmax(0,2.25rem)] es:items-center es:gap-x-8 es:pt-4',
+						'es:rounded-4 es:bg-canvas/50 es:p-6 es:inset-ring es:inset-ring-color-1000/25 es:first:rounded-t-16 es:last:rounded-b-16',
 						innerContentAlign === 'start' && 'es:justify-items-start',
 						innerContentAlign === 'center' && 'es:justify-items-center',
 						innerContentAlign === 'end' && 'es:justify-items-end',

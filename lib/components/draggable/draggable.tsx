@@ -2,27 +2,16 @@ import { arrayMove } from '@dnd-kit/helpers';
 import { RestrictToHorizontalAxis, RestrictToVerticalAxis } from '@dnd-kit/abstract/modifiers';
 import { RestrictToElement } from '@dnd-kit/dom/modifiers';
 import { DragDropProvider } from '@dnd-kit/react';
-import { useSortable } from '@dnd-kit/react/sortable';
+import { isSortable, useSortable } from '@dnd-kit/react/sortable';
 import { __ } from '@wordpress/i18n';
-import { type HTMLAttributes, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type HTMLAttributes, type ReactNode, useCallback, useMemo, useRef } from 'react';
 import { DraggableContext, type DraggableContextValue } from './draggable-context';
+import { useReorderableRows } from '../list/use-reorderable-rows';
 import type { Prettify } from '../../utilities/types';
 
 type DragAxis = 'both' | 'horizontal' | 'vertical';
 
-type SortableState = {
-	initialIndex?: number;
-	index?: number;
-};
-
-type DragOperationEvent = {
-	canceled?: boolean;
-	operation?: {
-		source?: {
-			sortable?: SortableState;
-		};
-	};
-};
+type ItemRef = (element: Element | null) => void;
 
 type DraggableRenderContext<TItem extends object> = TItem & {
 	updateData: (newValue: Partial<TItem>) => void;
@@ -30,8 +19,10 @@ type DraggableRenderContext<TItem extends object> = TItem & {
 	deleteItem: () => void;
 };
 
-type DraggableProps<TItem extends object> = HTMLAttributes<HTMLDivElement> & {
-	children: (item: DraggableRenderContext<TItem>) => ReactNode;
+type DraggableProps<TItem extends object> = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {
+	children: (item: DraggableRenderContext<TItem>, controls: { itemRef?: ItemRef }) => ReactNode;
+	/** Set to true to wrap each item in a sortable div. Otherwise, attach `itemRef` to the item's DOM root. Defaults to false. */
+	itemWrapper?: boolean;
 	/** Data to display in the list. */
 	items?: TItem[] | null;
 	/** Function to run when the items change. */
@@ -53,27 +44,13 @@ type SortableItemProps = {
 	index: number;
 	disabled?: boolean;
 	axis: DragAxis;
-	children: (handleRef: DraggableContextValue['handleRef'], isDragSource: boolean, status: DraggableContextValue['status']) => ReactNode;
+	itemWrapper: boolean;
+	children: (controls: { itemRef?: ItemRef }) => ReactNode;
 };
 
 type SortableModifier = typeof RestrictToElement | typeof RestrictToHorizontalAxis;
 
-const isNumberValue = <T,>(value: T): value is T & number => Object.prototype.toString.call(value) === '[object Number]';
-const mergeItem = <TItem extends object>(item: TItem, newValue: Partial<TItem>): TItem => ({ ...item, ...newValue });
-
-const getSortableIndexes = (event: DragOperationEvent): { oldIndex: number; newIndex: number } | null => {
-	const oldIndex = event.operation?.source?.sortable?.initialIndex;
-	const newIndex = event.operation?.source?.sortable?.index;
-
-	if (!isNumberValue(oldIndex) || !isNumberValue(newIndex)) {
-		return null;
-	}
-
-	return { oldIndex, newIndex };
-};
-
-const SortableItem = ({ id, index, disabled, children, axis }: SortableItemProps) => {
-	const [element, setElement] = useState<HTMLDivElement | null>(null);
+const SortableItem = ({ id, index, disabled, children, axis, itemWrapper }: SortableItemProps) => {
 	const handleRef = useRef<HTMLDivElement | null>(null);
 	const modifiers: SortableModifier[] = [RestrictToElement];
 
@@ -83,10 +60,9 @@ const SortableItem = ({ id, index, disabled, children, axis }: SortableItemProps
 		modifiers.push(RestrictToVerticalAxis);
 	}
 
-	const { isDragSource } = useSortable({
+	const { isDragSource, ref } = useSortable({
 		id,
 		index,
-		element,
 		type: 'item',
 		modifiers,
 		transition: { idle: true, duration: 400, easing: 'cubic-bezier(0, 0.55, 0.45, 1)' },
@@ -95,7 +71,15 @@ const SortableItem = ({ id, index, disabled, children, axis }: SortableItemProps
 	});
 	const status: DraggableContextValue['status'] = isDragSource ? 'dragging' : 'idle';
 
-	return <div ref={setElement}>{children(handleRef, isDragSource, status)}</div>;
+	const itemRef = useCallback((element: Element | null) => ref(element), [ref]);
+	const content = children({ itemRef: itemWrapper ? undefined : itemRef });
+
+	return (
+		<DraggableContext.Provider value={{ handleRef, isDragSource, status }}>
+			{itemWrapper && <div ref={ref}>{content}</div>}
+			{!itemWrapper && content}
+		</DraggableContext.Provider>
+	);
 };
 
 /**
@@ -111,11 +95,11 @@ const SortableItem = ({ id, index, disabled, children, axis }: SortableItemProps
  * 	items={items}
  * 	onChange={setItems}
  * >
- * 	{(item) => {
+ * 	{(item, { itemRef }) => {
  * 		const { title } = item;
  *
  * 		return (
- * 			<div>
+ * 			<div ref={itemRef}>
  * 				<DraggableHandle />
  * 				<span>{title}</span>
  * 			</div>
@@ -124,7 +108,7 @@ const SortableItem = ({ id, index, disabled, children, axis }: SortableItemProps
  * </Draggable>
  */
 export const Draggable = <TItem extends object>(props: Prettify<DraggableProps<TItem>>) => {
-	const { children, items, onChange, noReorder, axis = 'both', className, onAfterItemRemove, hidden, ...rest } = props;
+	const { children, items, itemWrapper = false, onChange, noReorder, axis = 'both', className, onAfterItemRemove, hidden, ...rest } = props;
 
 	const normalizedItems = useMemo(() => (Array.isArray(items) ? items : []), [items]);
 
@@ -132,19 +116,7 @@ export const Draggable = <TItem extends object>(props: Prettify<DraggableProps<T
 		console.warn(__("Draggable: 'items' are not an array or are undefined!", 'eightshift-ui-components'));
 	}
 
-	const [internalIds, setInternalIds] = useState<number[]>(normalizedItems.map((_, itemIndex) => itemIndex));
-
-	useEffect(() => {
-		queueMicrotask(() => {
-			setInternalIds((currentIds) => {
-				if (normalizedItems.length === currentIds.length) {
-					return currentIds;
-				}
-
-				return normalizedItems.map((_, itemIndex) => itemIndex);
-			});
-		});
-	}, [normalizedItems]);
+	const rows = useReorderableRows(normalizedItems);
 
 	if (hidden) {
 		return null;
@@ -156,53 +128,42 @@ export const Draggable = <TItem extends object>(props: Prettify<DraggableProps<T
 			{...rest}
 		>
 			<DragDropProvider
-				onDragEnd={(event) => {
-					if (event?.canceled) {
+				onDragEnd={({ canceled, operation: { source } }) => {
+					if (canceled || !isSortable(source)) {
 						return;
 					}
 
-					// SAFETY: DragDropProvider supplies its documented drag-operation event shape to this callback.
-					const sortableIndexes = getSortableIndexes(event as DragOperationEvent);
-
-					if (!sortableIndexes) {
+					const { initialIndex, index } = source;
+					if (initialIndex < 0 || initialIndex >= rows.length || index < 0 || index >= rows.length) {
 						return;
 					}
 
-					const { oldIndex, newIndex } = sortableIndexes;
-
-					onChange(arrayMove(normalizedItems, oldIndex, newIndex));
-					setInternalIds(arrayMove(internalIds, oldIndex, newIndex));
+					onChange(arrayMove(normalizedItems, initialIndex, index));
 				}}
 			>
-				{normalizedItems.map((item, itemIndex) => (
+				{rows.map(({ id, item }, itemIndex) => (
 					<SortableItem
-						key={`item-${internalIds?.[itemIndex] ?? itemIndex}`}
-						id={`item-${internalIds?.[itemIndex] ?? itemIndex}`}
+						key={id}
+						id={`item-${id}`}
 						index={itemIndex}
 						disabled={noReorder}
 						axis={axis}
+						itemWrapper={itemWrapper}
 					>
-						{(handleRef, isDragSource, status) => (
-							<DraggableContext.Provider value={{ isDragSource, handleRef, status }}>
-								{children({
+						{(controls) =>
+							children(
+								{
 									...item,
-									updateData: (newValue) => {
-										const updated = normalizedItems.map((currentItem, index) => (index === itemIndex ? mergeItem(currentItem, newValue) : currentItem));
-
-										onChange(updated);
-									},
+									updateData: (newValue) => onChange(normalizedItems.map((current, index) => (index === itemIndex ? { ...current, ...newValue } : current))),
 									itemIndex,
 									deleteItem: () => {
 										onChange(normalizedItems.filter((_, index) => index !== itemIndex));
-										setInternalIds(internalIds.filter((_, index) => index !== itemIndex));
-
-										if (onAfterItemRemove) {
-											onAfterItemRemove(item);
-										}
+										onAfterItemRemove?.(item);
 									},
-								})}
-							</DraggableContext.Provider>
-						)}
+								},
+								controls,
+							)
+						}
 					</SortableItem>
 				))}
 			</DragDropProvider>

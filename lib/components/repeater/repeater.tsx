@@ -1,10 +1,14 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { clsx } from 'clsx';
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
-import { List, arrayMove, arrayRemove, type OnChangeMeta, type RenderItemParams, type RenderListParams } from 'react-movable';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
+import { getListLabel, ReorderableGrid, type ListItemControls } from '../list/reorderable-grid';
+import { useReorderableRows } from '../list/use-reorderable-rows';
+import type { Key } from 'react-aria-components';
+import { Checkbox } from '../checkbox/checkbox';
+import { isString } from '../../utilities/es-dash';
 import type { Prettify } from '../../utilities/types';
 
-import { add, moreH, panelCollapse, panelExpand } from '../../icons/internal';
+import { add, checkCircle, checkSquare, moreH, panelCollapse, panelExpand } from '../../icons/internal';
 import { AnimatedVisibility } from '../animated-visibility/animated-visibility';
 import { BaseControl } from '../base-control/base-control';
 import { Button } from '../button/button';
@@ -24,7 +28,7 @@ type AddButtonProps<Item extends object> = {
 };
 
 type RepeaterProps<Item extends object = object> = {
-	children: (item: RepeaterChildValue<Item>) => ReactNode;
+	children: (item: RepeaterChildValue<Item>, controls: ListItemControls) => ReactNode;
 	/** Function to run when the items change. */
 	onChange: (items: Item[]) => void;
 	/** Data to display in the repeater. */
@@ -63,7 +67,9 @@ type RepeaterProps<Item extends object = object> = {
 	noExpandAllButton?: boolean;
 	/** If `true`, the "Duplicate" button is not displayed. */
 	noDuplicateButton?: boolean;
-	/** If `true`, the "drag to remove" functionality will be disabled. */
+	/** Show a Select items action for batch removal. */
+	allowBatchSelection?: boolean;
+	/** @deprecated Dragging no longer removes items. Use the item menu to remove them. */
 	noDragToRemove?: boolean;
 	/** Options to add in the "More options" menu. */
 	moreOptions?: ReactNode;
@@ -129,11 +135,16 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 		emptyState,
 		noExpandAllButton,
 		noDuplicateButton,
-		noDragToRemove,
+		allowBatchSelection,
 		moreOptions,
+		itemLabelProp,
 		hidden,
 	} = props;
 
+	const [selecting, setSelecting] = useState(false);
+	const [selectedKeys, setSelectedKeys] = useState<Set<Key>>(() => new Set());
+	const moreOptionsButton = useRef<HTMLButtonElement>(null);
+	const [duplicatedItem, setDuplicatedItem] = useState<Item>();
 	const [allOpen, setAllOpen] = useState(false);
 	const [openItems, setOpenItems] = useState<RepeaterOpenItems>({});
 
@@ -151,78 +162,38 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 
 			onChange([...items, newItem]);
 			onAfterItemAdd?.(newItem);
+			return newItem;
 		},
 		[addDefaultItem, items, onAfterItemAdd, onChange],
 	);
 
-	const handleListChange = useCallback(
-		({ oldIndex, newIndex }: OnChangeMeta) => onChange(newIndex === -1 ? arrayRemove(items, oldIndex) : arrayMove(items, oldIndex, newIndex)),
-		[items, onChange],
-	);
-
-	const listValues = useMemo<RepeaterListItemValue<Item>[]>(() => items.map((item, index) => ({ ...item, disabled: openItems[index] })), [items, openItems]);
-
-	const renderList = useCallback(
-		({ children: listChildren, props: listProps }: RenderListParams) => (
-			<ul
-				className={clsx('es:m-0! es:flex es:w-full es:list-none es:flex-col es:gap-0.75', className)}
-				{...listProps}
-			>
-				{listChildren}
-			</ul>
-		),
-		[className],
-	);
-
-	const renderItem = useCallback(
-		({ value: item, index = 0, isDragged, isSelected, isOutOfBounds, props: itemProps }: RenderItemParams<RepeaterListItemValue<Item>>) => {
-			const { key, ...rest } = itemProps;
-
-			const deleteItem = () => {
-				onChange(items.filter((_, itemIndex) => itemIndex !== index));
-				onAfterItemRemove?.(item);
-			};
-
-			return (
-				<li
-					className='es:group es:m-0! es:w-full es:list-none es:any-focus:outline-hidden'
-					key={key}
-					{...rest}
-				>
-					<RepeaterContext.Provider
-						value={{
-							...item,
-							index,
-							deleteItem,
-							duplicateItem: () => addItem(item),
-							isDragged,
-							isOutOfBounds,
-							isSelected,
-							canDelete,
-							canAdd,
-							allOpen,
-							setAllOpen,
-							setOpenItems,
-							isItemOpen: openItems[index] ?? allOpen,
-							noDuplicateButton,
-						}}
-					>
-						{children({
-							...item,
-							updateData: (newValue) => {
-								const updatedItems = items.map((currentItem, itemIndex) => (itemIndex === index ? mergeItem(currentItem, newValue) : currentItem));
-
-								onChange(updatedItems);
-							},
-							itemIndex: index,
-							deleteItem,
-						})}
-					</RepeaterContext.Provider>
-				</li>
-			);
-		},
-		[addItem, allOpen, canAdd, canDelete, children, items, noDuplicateButton, onAfterItemRemove, onChange, openItems],
-	);
+	const rows = useReorderableRows(items);
+	const selectionActive = Boolean(allowBatchSelection && selecting);
+	const selectedRows = rows.filter(({ id }) => selectedKeys.has(id));
+	const activeKeys = new Set<Key>(selectedRows.map(({ id }) => id));
+	const allSelected = rows.length > 0 && selectedRows.length === rows.length;
+	const canRemoveSelected = selectedRows.length > 0 && rows.length - selectedRows.length >= (minItems ?? 0);
+	const toggleSelectionMode = () => {
+		setSelecting(!selecting);
+		setSelectedKeys(new Set());
+	};
+	const removeSelected = () => {
+		if (!canRemoveSelected) {
+			return;
+		}
+		moreOptionsButton.current?.focus();
+		onChange(rows.filter(({ id }) => !activeKeys.has(id)).map(({ item }) => item));
+		setSelectedKeys(new Set());
+		selectedRows.forEach(({ item }) => onAfterItemRemove?.(item));
+	};
+	const removeItem = (id: string) => {
+		const row = rows.find((candidate) => candidate.id === id);
+		if (!row || !canDelete) {
+			return;
+		}
+		onChange(rows.filter((candidate) => candidate.id !== id).map(({ item }) => item));
+		onAfterItemRemove?.(row.item);
+	};
 
 	if (hidden) {
 		return null;
@@ -241,26 +212,37 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 					<Menu
 						tooltip={__('More options', 'eightshift-ui-components')}
 						triggerIcon={moreH}
-						triggerProps={{ type: 'ghost', size: 'small' }}
-						hidden={items.length < 1 || (noExpandAllButton && !moreOptions)}
+						triggerProps={{ type: 'ghost', forwardedRef: moreOptionsButton, 'aria-label': __('More options', 'eightshift-ui-components') }}
+						hidden={!selectionActive && (items.length < 1 || (noExpandAllButton && !moreOptions && !allowBatchSelection))}
 					>
 						{!noExpandAllButton ? (
 							<MenuItem
-								endIcon={allOpen ? panelCollapse : panelExpand}
-								onClick={() => setAllOpen(!allOpen)}
+								icon={allOpen ? panelCollapse : panelExpand}
+								onClick={() => {
+									setOpenItems({});
+									setAllOpen(!allOpen);
+								}}
 							>
 								{allOpen ? __('Collapse all', 'eightshift-ui-components') : __('Expand all', 'eightshift-ui-components')}
 							</MenuItem>
 						) : null}
 
-						{moreOptions ? <MenuSeparator /> : null}
+						{allowBatchSelection && (
+							<MenuItem
+								icon={selectionActive ? checkCircle : checkSquare}
+								onClick={toggleSelectionMode}
+							>
+								{selectionActive ? __('Done selecting', 'eightshift-ui-components') : __('Select items', 'eightshift-ui-components')}
+							</MenuItem>
+						)}
+						{moreOptions && (!noExpandAllButton || allowBatchSelection) && <MenuSeparator />}
 						{moreOptions}
 					</Menu>
 
 					{!addButton ? (
 						<Button
+							type='primary'
 							onPress={() => addItem()}
-							size='small'
 							icon={add}
 							className={!hideEmptyState && items.length < 1 ? 'es:invisible' : undefined}
 							tooltip={__('Add item', 'eightshift-ui-components')}
@@ -268,37 +250,100 @@ export const Repeater = <Item extends RepeaterItemData>(props: Prettify<Repeater
 						/>
 					) : null}
 
-					{addButton ? (
-						<div className={clsx(!hideEmptyState && items.length < 1 && 'es:invisible')}>
-							{addButton({
-								addItem,
-								disabled: addDisabled,
-							})}
-						</div>
-					) : null}
+					{addButton ? <div className={clsx(!hideEmptyState && items.length < 1 && 'es:invisible')}>{addButton({ addItem, disabled: addDisabled })}</div> : null}
 				</>
 			}
 			className='es:w-full'
 		>
-			<List
-				values={listValues}
-				onChange={handleListChange}
-				renderList={renderList}
-				renderItem={renderItem}
-				removableByMove={!noDragToRemove}
-			/>
+			{selectionActive && (
+				<div className='es:flex es:flex-wrap es:items-center es:gap-8'>
+					<div className='es:shrink-0'>
+						<Checkbox
+							label={__('Select all', 'eightshift-ui-components')}
+							alignEnd
+							checked={allSelected}
+							indeterminate={!allSelected && selectedRows.length > 0}
+							disabled={!rows.length}
+							onChange={(checked) => setSelectedKeys(new Set(checked ? rows.map(({ id }) => id) : []))}
+						/>
+					</div>
+					<span
+						role='status'
+						className='es:text-sm es:text-gray-1000'
+					>
+						{sprintf(__('%d selected', 'eightshift-ui-components'), selectedRows.length)}
+					</span>
+					<Button
+						type='primary'
+						className='es-uic-theme-red'
+						disabled={!canRemoveSelected}
+						onPress={removeSelected}
+					>
+						{__('Remove selected', 'eightshift-ui-components')}
+					</Button>
+				</div>
+			)}
+			<ReorderableGrid
+				rows={rows}
+				label={getListLabel(label)}
+				className={clsx('es:flex es:flex-col', className)}
+				onReorder={onChange}
+				itemControlsPlacement='custom'
+				moveMenuInItem
+				dividers
+				enteringItem={duplicatedItem}
+				selection={selectionActive ? { keys: activeKeys, onChange: (next) => setSelectedKeys(new Set(next === 'all' ? rows.map(({ id }) => id) : next)) } : undefined}
+				getRowLabel={(item) => {
+					const text: unknown = itemLabelProp && Object.entries(item).find(([key]) => key === itemLabelProp)?.[1];
+					return isString(text) ? text : undefined;
+				}}
+				isDragDisabled={(id) => openItems[id] ?? allOpen}
+			>
+				{({ id, item }, index, isDragged, controls) => {
+					const deleteItem = () => removeItem(id);
+					const isItemOpen = openItems[id] ?? allOpen;
+					return (
+						<RepeaterContext.Provider
+							value={{
+								controls,
+								deleteItem,
+								duplicateItem: () => setDuplicatedItem(addItem(item)),
+								isDragged,
+								canDelete,
+								canAdd,
+								allOpen,
+								setOpenItems,
+								isItemOpen,
+								id,
+								noDuplicateButton,
+							}}
+						>
+							{children(
+								{
+									...item,
+									disabled: isItemOpen,
+									updateData: (next) => onChange(items.map((current, i) => (i === index ? mergeItem(current, next) : current))),
+									itemIndex: index,
+									deleteItem,
+								},
+								controls,
+							)}
+						</RepeaterContext.Provider>
+					);
+				}}
+			</ReorderableGrid>
 
 			<AnimatedVisibility visible={items.length < 1}>
 				{emptyState}
 
 				{!hideEmptyState ? (
-					<div className='es:flex es:flex-col es:items-center es:gap-2 es:rounded-md es:border es:border-dashed es:border-secondary-300 es:p-4 es:text-center es:text-sm es:text-secondary-400'>
+					<div className='es:flex es:flex-col es:items-center es:gap-8 es:rounded-6 es:border es:border-dashed es:border-gray-400 es:p-16 es:text-center es:text-sm es:text-gray-500'>
 						{!addButton ? (
 							<Button
+								type='primary'
 								onPress={() => addItem()}
-								size='small'
 								icon={add}
-								className='es:icon:size-4'
+								className='es:icon:size-16'
 								disabled={addDisabled}
 							>
 								{__('Add item', 'eightshift-ui-components')}

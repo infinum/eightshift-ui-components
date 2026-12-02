@@ -1,10 +1,12 @@
 /* Tailwind */
+@source './';
 @source '../safelist.txt';
 
 @theme {
-	--font-sans: 'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	--font-sans-alt: 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+	--font-sans: var(--es-uic-sans-family, ui-sans-serif), system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-sans--font-variation-settings: "ROND" 100;
+	--font-sans-alt: var(--es-uic-sans-family, ui-sans-serif), system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-mono: var(--es-uic-mono-family, ui-monospace), SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
 	--default-transition-duration: 300ms;
 
@@ -26,57 +28,10 @@
 	--text-14: 0.875rem;
 	--text-14--line-height: 1.15;
 
-	--spacing-3_25: 0.8125rem; /* 13px */
-	--spacing-5_5: 1.375rem;
-	--spacing-18: 4.5rem;
-
-	--radius-5: 0.3125rem; /* 5px */
-	--radius-7: 0.4375rem; /* 7px */
-	--radius-10: 0.625rem; /* 10px */
-	--radius-14: 1.125rem; /* 18px */
-	--radius-18: 1.125rem; /* 18px */
-	--radius-20: 1.25rem; /* 20px */
-	--radius-28: 1.75rem; /* 28px */
+	--spacing: 1px;
 
 	--aspect-3-2: 3 / 2;
 	--aspect-cinema: 21 / 9;
-
-	/* Theme colors */
-	--color-secondary-50: var(--es-color-neutral-50);
-	--color-secondary-100: var(--es-color-neutral-100);
-	--color-secondary-200: var(--es-color-neutral-200);
-	--color-secondary-300: var(--es-color-neutral-300);
-	--color-secondary-400: var(--es-color-neutral-400);
-	--color-secondary-500: var(--es-color-neutral-500);
-	--color-secondary-600: var(--es-color-neutral-600);
-	--color-secondary-700: var(--es-color-neutral-700);
-	--color-secondary-800: var(--es-color-neutral-800);
-	--color-secondary-900: var(--es-color-neutral-900);
-	--color-secondary-950: var(--es-color-neutral-950);
-
-	--color-accent-50: var(--es-color-teal-50);
-	--color-accent-100: var(--es-color-teal-100);
-	--color-accent-200: var(--es-color-teal-200);
-	--color-accent-300: var(--es-color-teal-300);
-	--color-accent-400: var(--es-color-teal-400);
-	--color-accent-500: var(--es-color-teal-500);
-	--color-accent-600: var(--es-color-teal-600);
-	--color-accent-700: var(--es-color-teal-700);
-	--color-accent-800: var(--es-color-teal-800);
-	--color-accent-900: var(--es-color-teal-900);
-	--color-accent-950: var(--es-color-teal-950);
-
-	--color-surface-50: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-50));
-	--color-surface-100: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-100));
-	--color-surface-200: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-200));
-	--color-surface-300: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-300));
-	--color-surface-400: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-400));
-	--color-surface-500: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-500));
-	--color-surface-600: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-600));
-	--color-surface-700: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-700));
-	--color-surface-800: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-800));
-	--color-surface-900: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-900));
-	--color-surface-950: color-mix(in oklab, var(--es-color-teal-600) 4%, var(--es-color-neutral-950));
 
 	/* Easings */
 
@@ -99,6 +54,71 @@
 	--transition-property-plus-m: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events, border-radius, font-variation-settings, margin;
 	--transition-property-plus-size: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events, border-radius, font-variation-settings, width, height;
 }
+
+@theme inline {
+	--color-gray-*: initial;
+	--color-color-100: var(--es-uic-color-100);
+	--color-color-200: var(--es-uic-color-200);
+	--color-color-300: var(--es-uic-color-300);
+	--color-color-400: var(--es-uic-color-400);
+	--color-color-500: var(--es-uic-color-500);
+	--color-color-600: var(--es-uic-color-600);
+	--color-color-700: var(--es-uic-color-700);
+	--color-color-800: var(--es-uic-color-800);
+	--color-color-900: var(--es-uic-color-900);
+	--color-color-1000: var(--es-uic-color-1000);
+	--color-color-1100: var(--es-uic-color-1100);
+	--color-color-1200: var(--es-uic-color-1200);
+	--color-color-1300: var(--es-uic-color-1300);
+	--color-color-1400: var(--es-uic-color-1400);
+	--color-color-1500: var(--es-uic-color-1500);
+	--color-color-1600: var(--es-uic-color-1600);
+	--color-gray-100: var(--es-uic-gray-100);
+	--color-gray-200: var(--es-uic-gray-200);
+	--color-gray-300: var(--es-uic-gray-300);
+	--color-gray-400: var(--es-uic-gray-400);
+	--color-gray-500: var(--es-uic-gray-500);
+	--color-gray-600: var(--es-uic-gray-600);
+	--color-gray-700: var(--es-uic-gray-700);
+	--color-gray-800: var(--es-uic-gray-800);
+	--color-gray-900: var(--es-uic-gray-900);
+	--color-gray-1000: var(--es-uic-gray-1000);
+	--color-gray-1100: var(--es-uic-gray-1100);
+	--color-gray-1200: var(--es-uic-gray-1200);
+	--color-gray-1300: var(--es-uic-gray-1300);
+	--color-gray-1400: var(--es-uic-gray-1400);
+	--color-gray-1500: var(--es-uic-gray-1500);
+	--color-gray-1600: var(--es-uic-gray-1600);
+
+	--color-status-blue-100: var(--es-uic-status-blue-100);
+	--color-status-blue-600: var(--es-uic-status-blue-600);
+	--color-status-blue-700: var(--es-uic-status-blue-700);
+	--color-status-blue-950: var(--es-uic-status-blue-950);
+	--color-status-green-100: var(--es-uic-status-green-100);
+	--color-status-green-600: var(--es-uic-status-green-600);
+	--color-status-green-700: var(--es-uic-status-green-700);
+	--color-status-green-950: var(--es-uic-status-green-950);
+	--color-status-indigo-100: var(--es-uic-status-indigo-100);
+	--color-status-indigo-600: var(--es-uic-status-indigo-600);
+	--color-status-indigo-700: var(--es-uic-status-indigo-700);
+	--color-status-indigo-900: var(--es-uic-status-indigo-900);
+	--color-status-orange-100: var(--es-uic-status-orange-100);
+	--color-status-orange-600: var(--es-uic-status-orange-600);
+	--color-status-orange-700: var(--es-uic-status-orange-700);
+	--color-status-orange-950: var(--es-uic-status-orange-950);
+	--color-status-red-100: var(--es-uic-status-red-100);
+	--color-status-red-50: var(--es-uic-status-red-50);
+	--color-status-red-600: var(--es-uic-status-red-600);
+	--color-status-red-700: var(--es-uic-status-red-700);
+	--color-status-red-900: var(--es-uic-status-red-900);
+	--color-status-red-950: var(--es-uic-status-red-950);
+
+	--color-canvas: var(--es-uic-canvas);
+	--color-ink: var(--es-uic-ink);
+	--color-on-accent: var(--es-uic-on-accent);
+}
+
+@custom-variant overridable (:where(&));
 
 @custom-variant focus-visible {
 	&:is(:focus-visible:not(:focus), [data-rac][data-focus-visible]) {
@@ -154,23 +174,6 @@
 	}
 }
 
-@custom-variant btn-group {
-	:where(.es-button-group-h, .es-button-group-v) & {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-h {
-	.es-button-group-h & {
-		@slot;
-	}
-}
-@custom-variant btn-group-v {
-	.es-button-group-v & {
-		@slot;
-	}
-}
-
 @custom-variant has-selected {
 	&:has(:where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'])) {
 		@slot;
@@ -190,13 +193,13 @@
 }
 
 @custom-variant before-current {
-	&:has(+ :where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'])) {
+	&:has(+ :where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'], .es\:group\/radio-option:has(> label:where([data-focus-visible='true'], [data-hovered='true'])))) {
 		@slot;
 	}
 }
 
 @custom-variant after-current {
-	:where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true']) + & {
+	:where(:active, [data-selected='true'], [data-focus-visible='true'], [data-hovered='true'], [aria-expanded='true'], [data-expanded='true'], .es\:group\/radio-option:has(> label:where([data-focus-visible='true'], [data-hovered='true']))) + & {
 		@slot;
 	}
 }
@@ -213,36 +216,6 @@
 	}
 }
 
-@custom-variant btn-group-mid {
-	:where(.es-button-group-h, .es-button-group-v) &:not(:first-child):not(:last-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-h-start {
-	:where(.es-button-group-h) &:first-child:not(:last-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-v-start {
-	:where(.es-button-group-v) &:first-child:not(:last-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-h-end {
-	:where(.es-button-group-h) &:last-child:not(:first-child) {
-		@slot;
-	}
-}
-
-@custom-variant btn-group-v-end {
-	:where(.es-button-group-v) &:last-child:not(:first-child) {
-		@slot;
-	}
-}
-
 @custom-variant focus-visible-within {
 	&:has(:focus-visible:not(:focus), [data-rac][data-focus-visible]) {
 		@slot;
@@ -252,12 +225,36 @@
 @plugin 'tailwindcss-motion';
 @plugin 'tailwindcss-react-aria-components';
 
+@utility focus-highlight {
+	@apply es:outline-color-900 es:focus-visible:outline-2 es:focus-visible:outline-offset-2 es:focus-visible:outline-solid;
+}
+
+@utility popover-surface {
+	@apply es:[--es-uic-popover-edge:light-dark(rgb(0_0_0/0.06),rgb(255_255_255/0.2))] es:[--es-uic-popover-surface:light-dark(color-mix(in_oklab,var(--es-uic-canvas)_90%,transparent),color-mix(in_oklab,var(--es-uic-gray-100)_85%,transparent))];
+	@apply es:rounded-12 es:bg-(--es-uic-popover-surface) es:outline es:outline-(--es-uic-popover-edge);
+	@apply es:drop-shadow-[0_8px_20px_light-dark(rgb(0_0_0/0.12),rgb(0_0_0/0.5))];
+	@apply es:backdrop-blur-md;
+}
+
+@utility field-surface {
+	@apply es:box-border es:rounded-8 es:border-none! es:bg-(--es-uic-field-bg,light-dark(var(--es-uic-canvas),oklch(22%_0_0))) es:text-(--es-uic-field-text,var(--es-uic-gray-1400)) es:outline-hidden;
+	@apply es:inset-shadow-[0_0_0_1px_var(--es-uic-field-invalid-ring,transparent),0_-1px_var(--es-uic-field-highlight,light-dark(transparent,var(--es-uic-gray-400))),0_0_0_1px_var(--es-uic-field-edge,light-dark(var(--es-uic-gray-400),var(--es-uic-gray-200))),0_2px_4px_var(--es-uic-field-light-shade,light-dark(#00000026,transparent)),0_1px_6px_var(--es-uic-field-dark-shade,light-dark(transparent,#000))];
+	@apply es:shadow-[0_1px_light-dark(var(--es-uic-canvas),transparent)];
+	@apply es:placeholder:text-gray-1000 es:disabled:placeholder:text-gray-700;
+	@apply es:selection:bg-color-300 es:selection:text-color-1600 es:no-webkit-highlight;
+	@apply es:aria-invalid:[--es-uic-field-invalid-ring:var(--es-uic-status-red-700)];
+}
+
+@utility field-disabled {
+	@apply es:[--es-uic-field-bg:transparent] es:[--es-uic-field-text:var(--es-uic-gray-700)] es:[--es-uic-field-edge:var(--es-uic-gray-300)] es:[--es-uic-field-highlight:transparent] es:[--es-uic-field-light-shade:transparent] es:[--es-uic-field-dark-shade:transparent] es:shadow-none;
+}
+
 @utility no-webkit-highlight {
 	-webkit-tap-highlight-color: transparent;
 }
 
 @utility accent-text-shadow {
-	text-shadow: 0 1px 0 color-mix(in oklab, var(--es-color-accent-900) 25%, transparent);
+	text-shadow: 0 1px 0 color-mix(in oklab, var(--es-uic-color-1400) 25%, transparent);
 }
 
 @keyframes es-uic-shimmer {
@@ -286,8 +283,12 @@
 	animation: es-uic-shimmer 3s infinite linear;
 }
 
-@utility font-variation-* {
-	font-variation-settings: --value([*]);
+@utility font-roundness-* {
+	font-variation-settings: "ROND" --value(integer);
+}
+
+@utility font-weight-* {
+	font-weight: --value(integer);
 }
 
 @utility squircle {
@@ -358,8 +359,36 @@
 	all: revert-layer;
 }
 
-input[data-rac]::-webkit-search-cancel-button {
-	display: none;
+@custom-variant native-search-cancel (&::-webkit-search-cancel-button);
+@layer components {
+	:is(.es-button-primary, .es-control-neutral-shadow, .es-button-selected) {
+		--es-uic-button-highlight: light-dark(#fffc, #ffffff26);
+		@apply es:inset-shadow-[0_1px_light-dark(transparent,var(--es-uic-button-highlight)),0_-1px_var(--es-uic-button-shade),0_0_0_1px_var(--es-uic-button-edge),0_2px_light-dark(var(--es-uic-button-highlight),transparent),0_-8px_8px_-2px_light-dark(var(--es-uic-button-inner),transparent),0_8px_8px_-2px_light-dark(transparent,var(--es-uic-button-inner))];
+	}
+
+	.es-button-primary {
+		--es-uic-button-edge: var(--es-uic-color-300);
+		--es-uic-button-shade: light-dark(var(--es-uic-color-400), var(--es-uic-color-200));
+		--es-uic-button-inner: var(--es-uic-color-200);
+	}
+
+	.es-control-neutral-shadow {
+		--es-uic-button-edge: var(--es-uic-gray-300);
+		--es-uic-button-shade: light-dark(var(--es-uic-gray-400), var(--es-uic-gray-200));
+		--es-uic-button-inner: var(--es-uic-gray-200);
+	}
+
+	.es-button-selected {
+		--es-uic-button-seed: var(--es-uic-color-1000);
+		--es-uic-button-edge: oklch(from var(--es-uic-button-seed) 50% c h);
+		--es-uic-button-shade: light-dark(oklch(from var(--es-uic-button-seed) 30% c h), var(--es-uic-button-edge));
+		--es-uic-button-inner: light-dark(var(--es-uic-button-edge), #fff3);
+		--es-uic-button-highlight: light-dark(#fff3, #fff6);
+	}
+
+	.es-button-selected-neutral {
+		--es-uic-button-seed: var(--es-uic-gray-1000);
+	}
 }
 
 @utility anim-duration-* {
@@ -367,9 +396,39 @@ input[data-rac]::-webkit-search-cancel-button {
 }
 
 @utility spinner-* {
-	background:
-		radial-gradient(farthest-side, currentColor 94%, color-mix(in srgb, currentColor 0%, transparent 100%)) top/calc(--value(integer) * 0.0625rem) calc(--value(integer) * 0.0625rem) no-repeat,
-		conic-gradient(color-mix(in srgb, currentColor 0%, transparent 100%) 30%, currentColor);
+	@apply es:box-border es:border-solid es:border-gray-400 es:border-t-current;
+	border-width: calc(--value(integer) * 0.0625rem);
+}
 
-	mask: radial-gradient(farthest-side, color-mix(in srgb, currentColor 0%, transparent 100%) calc(100% - calc(--value(integer) * 0.0625rem)), #000 0);
+@property --es-uic-tab-fade-start {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --es-uic-tab-fade-end {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@keyframes es-uic-tab-fade-start {
+	from { --es-uic-tab-fade-start: 0px; }
+	to { --es-uic-tab-fade-start: 12px; }
+}
+
+@keyframes es-uic-tab-fade-end {
+	from { --es-uic-tab-fade-end: 12px; }
+	to { --es-uic-tab-fade-end: 0px; }
+}
+
+@utility tab-overflow-indicator {
+	@supports (animation-timeline: scroll(self inline)) and (animation-range: calc(100% - 12px) 100%) {
+		--es-uic-tab-fade-direction: to right;
+		&:dir(rtl) { --es-uic-tab-fade-direction: to left; }
+		mask-image: linear-gradient(var(--es-uic-tab-fade-direction), transparent, black var(--es-uic-tab-fade-start), black calc(100% - var(--es-uic-tab-fade-end)), transparent);
+		animation: es-uic-tab-fade-start auto linear both, es-uic-tab-fade-end auto linear both;
+		animation-timeline: scroll(self inline);
+		animation-range: 0px 12px, calc(100% - 12px) 100%;
+	}
 }

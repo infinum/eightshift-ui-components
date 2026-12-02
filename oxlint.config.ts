@@ -124,8 +124,10 @@ export default defineConfig({
 			'error',
 			{
 				ignore: [
-					'^es-uic-theme-(green|blue|mono|orange|purple|red|magenta|mist|mauve|olive|slate|yellow)$',
-					'^es-button-group-(h|v)$',
+					'^es-uic-(light|dark)$',
+					'^es-uic-theme-(green|blue|mono|orange|purple|red|magenta|mist|mauve|olive|slate|yellow|custom)$',
+					'^es-button-(primary|selected|selected-neutral)$',
+					'^es-control-neutral-shadow$',
 					'^es-has-animated-fill$',
 					'^es-animated-trash-alt-(base|lid)$',
 					'^es-toggle-icon-(container|thumb)$',

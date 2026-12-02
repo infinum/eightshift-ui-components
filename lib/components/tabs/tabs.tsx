@@ -1,35 +1,45 @@
 import { __, sprintf } from '@wordpress/i18n';
-import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
-import { Children, cloneElement, isValidElement, useId, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
-import { Tab as ReactAriaTab, TabList as ReactAriaTabList, TabPanel as ReactAriaTabPanel, Tabs as ReactAriaTabs } from 'react-aria-components';
+import { Children, cloneElement, createContext, isValidElement, useContext, useId, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
+import { SelectionIndicator, Tab as ReactAriaTab, TabList as ReactAriaTabList, TabPanel as ReactAriaTabPanel, Tabs as ReactAriaTabs } from 'react-aria-components';
 
 import { Notice } from '../notice/notice';
-import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 
-type TabsType = 'underline' | 'underlineSecondary' | 'pill' | 'pillCompact' | 'bubble' | 'chips';
+type TabsDesign = 'basic' | 'segmented' | 'pill' | 'sidebar' | 'iconSidebar';
+type Orientation = NonNullable<ComponentPropsWithoutRef<typeof ReactAriaTabs>['orientation']>;
 
-type TabsProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTabs>, 'orientation' | 'children'> & {
+type TabsProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTabs>, 'orientation' | 'children' | 'className'> & {
 	children?: ReactNode;
-	/** Whether the tabs are vertical. */
-	vertical?: boolean;
 	/** Classes to pass to the tabs container. */
 	className?: string;
-	/** Design of the tabs. Defaults to `underline`. */
-	type?: TabsType;
-	/** If `true`, component will look more flat. Useful for nested layer of controls. */
-	flat?: boolean;
 	/** If `true`, the component is not rendered. */
 	hidden?: boolean;
+};
+
+type TabAlignment = 'start' | 'center' | 'end';
+
+type AlignedTabsProps = TabsProps & {
+	/** Aligns horizontal tabs within the strip, or a vertical pill strip beside its panel. Defaults to `start`. */
+	align?: TabAlignment;
+};
+
+type SegmentedTabsProps = TabsProps & {
+	/** Stretch the strip and segments across the available width. Defaults to `true`. */
+	fullWidth?: boolean;
+};
+
+type PillTabsProps = AlignedTabsProps & {
+	/** Direction of the pill strip and arrow-key navigation. Defaults to `horizontal`. */
+	orientation?: Orientation;
 };
 
 type TabListProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTabList>, 'children' | 'className'> & {
 	children?: ReactNode;
 	/** Classes to pass to the tab list. */
 	className?: string;
-	type?: TabsType;
-	flat?: boolean;
+	/** Show edge fades when the horizontal tab list overflows. Defaults to true. */
+	showOverflowIndicator?: boolean;
 };
 
 type TabProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTab>, 'className' | 'children' | 'isDisabled'> & {
@@ -47,20 +57,13 @@ type TabProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTab>, 'className' 
 	invisible?: boolean;
 	/** Tab label. **Note**: overrides inner items! */
 	label?: ReactNode;
-	/** Tab subtitle. **Note**: overrides inner items! */
+	/** Optional subtitle for the sidebar variant. */
 	subtitle?: ReactNode;
 	/** The tab unique identifier. */
 	id?: string;
-	isParentVertical?: boolean;
-	type?: TabsType;
-	flat?: boolean;
 };
 
-type TabPanelProps = ComponentPropsWithoutRef<typeof ReactAriaTabPanel> & {
-	type?: TabsType;
-	vertical?: boolean;
-	flat?: boolean;
-};
+type TabPanelProps = Omit<ComponentPropsWithoutRef<typeof ReactAriaTabPanel>, 'className'> & { className?: string };
 
 type NamedElement<Props> = ReactElement<Props> & {
 	type: {
@@ -71,8 +74,10 @@ type NamedElement<Props> = ReactElement<Props> & {
 const isReactElement = <Props,>(child: ReactNode): child is ReactElement<Props> => isValidElement<Props>(child);
 const isStringValue = <T,>(value: T): value is T & string => Object.prototype.toString.call(value) === '[object String]';
 
+const isSymbolValue = <T,>(value: T): value is T & symbol => Object.prototype.toString.call(value) === '[object Symbol]';
+
 const isNamedElement = <Props,>(child: ReactNode, name: string): child is NamedElement<Props> => {
-	if (!isValidElement(child) || isStringValue(child.type)) {
+	if (!isValidElement(child) || isStringValue(child.type) || isSymbolValue(child.type)) {
 		return false;
 	}
 
@@ -80,450 +85,62 @@ const isNamedElement = <Props,>(child: ReactNode, name: string): child is NamedE
 	return (child.type as { displayName?: string }).displayName === name;
 };
 
-const tabListClasses = cva('es:flex', {
-	variants: {
-		type: {
-			underline: '',
-			underlineSecondary: '',
-			pill: '',
-			pillCompact: '',
-			bubble: 'es:gap-px es:rounded-28 es:bg-white es:p-1.5',
-			chips: '',
-		},
-		orientation: {
-			horizontal: 'es:max-h-none es:items-stretch es:overflow-x-auto es:overflow-y-visible',
-			vertical: 'es:max-h-[85vh] es:flex-col es:gap-0.75 es:self-start es:overflow-y-auto',
-		},
-		flat: {
-			true: '',
-			false: '',
-		},
-	},
-	compoundVariants: [
-		{
-			type: ['underline', 'underlineSecondary'],
-			orientation: 'vertical',
-			class: 'es:bg-white',
-		},
-		{
-			type: ['underline', 'underlineSecondary'],
-			orientation: 'horizontal',
-			class: 'es:justify-center-safe es:rounded-t-lg es:border-b es:border-b-secondary-200',
-		},
-		{
-			type: ['underline', 'underlineSecondary'],
-			orientation: 'horizontal',
-			class: 'es:px-1',
-		},
-		{
-			type: ['underline', 'underlineSecondary'],
-			orientation: 'vertical',
-			class: 'es:rounded-28 es:p-1.5',
-		},
-		{
-			type: 'underline',
-			orientation: 'horizontal',
-			class: 'es:gap-px',
-		},
-		{
-			type: ['bubble'],
-			orientation: 'horizontal',
-			class: 'es:h-15 es:has-any-icon:h-20',
-		},
-		{
-			type: ['pill', 'pillCompact'],
-			class: 'es:bg-secondary-50',
-		},
-		{
-			type: ['pill', 'pillCompact'],
-			orientation: 'horizontal',
-			class: 'es:mx-auto es:w-fit es:gap-0.5 es:rounded-full',
-		},
-		{
-			type: ['pill'],
-			orientation: 'vertical',
-			class: 'es:rounded-4xl es:p-3',
-		},
-		{
-			type: ['pillCompact'],
-			orientation: 'vertical',
-			class: 'es:rounded-3xl es:p-3',
-		},
-		{
-			type: ['chips'],
-			orientation: 'horizontal',
-			class: 'es:flex es:gap-0.75 es:rounded-xl',
-		},
-		{
-			type: ['pill', 'pillCompact'],
-			flat: false,
-			class: 'es:shadow-sm es:shadow-black/5',
-		},
-	],
-	defaultVariants: {
-		orientation: 'horizontal',
-		flat: false,
-	},
-});
+const listStyles = {
+	basic: 'es:border-b es:border-gray-300',
+	segmented: 'es:gap-4 es:rounded-16 es:bg-gray-200 es:p-4 es:inset-shadow-[0_0_0_1px_light-dark(#0001,#fff1),0_-1px_light-dark(#fff8,#fff2),0_1px_4px_light-dark(#0002,#0005)]',
+	pill: 'es:gap-4',
+	sidebar: 'es:flex-col es:gap-4',
+	iconSidebar: 'es:flex-col es:items-stretch es:justify-start es:self-start es:gap-2',
+};
 
-const tabClasses = cva(
-	[
-		'es:group es:relative es:shrink-0',
-		'es:flex es:items-center es:gap-1.5',
-		'es:select-none',
-		'es:text-center es:text-12 es:leading-[1.15] es:transition-plus es:text-box-trim',
-		'es:any-focus:outline-hidden',
-		'es:contrast-more:inset-ring es:contrast-more:inset-ring-accent-500/0 es:contrast-more:focus-visible:inset-ring-accent-500',
-		'es:disabled:text-secondary-400',
-		'es:font-variation-["wdth"_102,"wght"_325,"ROND"_0,"slnt"_0,"GRAD"_0] es:hover:font-variation-["wdth"_102,"wght"_325,"ROND"_100,"slnt"_0,"GRAD"_0] es:selected:font-variation-["wdth"_102,"wght"_325,"ROND"_50,"slnt"_0,"GRAD"_50]',
-	],
-	{
-		variants: {
-			type: {
-				underline: '',
-				underlineSecondary: '',
-				pill: '',
-				pillCompact: '',
-				bubble: '',
-				chips: '',
-			},
-			vertical: {
-				true: '',
-				false: '',
-			},
-			flat: {
-				true: '',
-				false: '',
-			},
-			invisible: {
-				true: 'es:hidden',
-				false: '',
-			},
-			iconWithLabel: {
-				true: 'es:justify-start',
-				false: 'es:justify-center-safe',
-			},
-			selected: {
-				false: [
-					'es:btn-group-h:not-pressed:not-after-current:not-first:rounded-l-sm',
-					'es:btn-group-h:not-pressed:not-before-current:not-last:rounded-r-sm',
-					'es:btn-group-v:not-pressed:not-after-current:not-first:rounded-t-sm',
-					'es:btn-group-v:not-pressed:not-before-current:not-last:rounded-b-sm',
-				],
-				true: '',
-			},
-		},
-		compoundVariants: [
-			{ type: ['underline', 'underlineSecondary', 'bubble'], class: ['es:flex-col es:justify-center-safe', 'es:text-secondary-700 es:selected:text-accent-700'] },
-			{
-				type: ['pill', 'pillCompact'],
-				vertical: true,
-				flat: false,
-				class: 'es:selected:shadow-md es:selected:shadow-accent-700/10',
-			},
-			{
-				vertical: false,
-				type: 'underline',
-				class: [
-					'es:min-h-12 es:rounded-t-lg es:px-3 es:not-has-any-icon:py-3 es:has-any-icon:py-2.5',
-					'es:after:absolute es:after:inset-x-0 es:after:bottom-0 es:after:mx-auto es:after:h-0.75 es:after:w-3/5 es:after:content-[""] es:selected:after:bg-accent-600',
-					'es:selected:after:inset-shadow-xs es:selected:after:inset-shadow-accent-50/30',
-					'es:not-selected:hover:bg-secondary-50 es:selected:hover:bg-accent-600/5',
-					'es:selected:text-accent-600',
-					'es:after:rounded-t-full es:after:transition',
-				],
-			},
-			{
-				vertical: false,
-				type: 'underlineSecondary',
-				class: [
-					'es:min-h-12 es:rounded-t-sm es:px-3 es:pt-2 es:pb-2.5',
-					'es:not-selected:hover:bg-secondary-50 es:selected:hover:bg-accent-600/5',
-					'es:after:absolute es:after:inset-x-0 es:after:bottom-0 es:after:mx-auto es:after:h-0.75 es:after:w-full es:after:content-[""]',
-					'es:after:bg-linear-to-b es:hover:not-selected:not-disabled:after:from-secondary-200 es:hover:not-selected:not-disabled:after:to-secondary-300 es:selected:after:from-accent-500 es:selected:after:to-accent-600',
-					'es:after:transition',
-				],
-			},
-			{
-				vertical: true,
-				type: ['underline', 'underlineSecondary'],
-				class: [
-					'es:rounded-xl es:p-2 es:not-has-any-icon:aspect-5/3 es:not-has-any-icon:rounded-3xl es:has-any-icon:aspect-4/3',
-					'es:text-secondary-500 es:selected:text-accent-800',
-					'es:not-has-any-icon:not-selected:hover:bg-secondary-50 es:not-has-any-icon:selected:bg-accent-600/5',
-				],
-			},
-			{
-				type: ['bubble'],
-				class: [
-					'es:rounded-xl es:not-has-any-icon:rounded-3xl',
-					'es:text-secondary-500 es:selected:text-accent-800',
-					'es:not-has-any-icon:not-selected:hover:bg-secondary-50 es:not-has-any-icon:selected:bg-accent-600/5',
-				],
-			},
-			{
-				type: ['bubble'],
-				vertical: false,
-				class: 'es:grow es:px-2 es:py-0.5',
-			},
-			{
-				type: ['bubble'],
-				vertical: true,
-				class: 'es:p-2 es:not-has-any-icon:aspect-5/3 es:has-any-icon:aspect-4/3',
-			},
-			{
-				type: ['pill', 'pillCompact'],
-				class: [
-					'es:rounded-full',
-					'es:not-selected:hover:bg-secondary-100 es:selected:bg-accent-50 es:selected:text-accent-900',
-					'es:bg-linear-to-br es:selected:from-accent-600/5 es:selected:to-accent-600/15',
-					'es:selected:inset-ring es:selected:inset-ring-accent-600/10',
-				],
-			},
-			{
-				type: ['pill'],
-				class: ['es:min-h-12 es:py-3'],
-			},
-			{
-				type: ['pillCompact'],
-				class: ['es:min-h-9.5 es:py-2'],
-			},
-			{
-				type: ['pill'],
-				vertical: false,
-				class: ['es:justify-center-safe es:px-6'],
-			},
-			{
-				type: ['pillCompact'],
-				vertical: false,
-				class: ['es:justify-center-safe es:px-3'],
-			},
-			{
-				type: ['pill'],
-				vertical: true,
-				class: ['es:pr-6 es:pl-5 es:has-any-icon:pl-4'],
-			},
-			{
-				type: ['pillCompact'],
-				vertical: true,
-				class: ['es:pr-3 es:pl-4 es:has-any-icon:pl-3'],
-			},
-			{
-				type: ['chips'],
-				class: [
-					'es:bg-secondary-50 es:selected:bg-accent-500',
-					'es:inset-ring es:inset-ring-secondary-200/30 es:selected:inset-ring-accent-600/30',
-					'es:bg-linear-to-b es:from-accent-700/0 es:from-25% es:to-accent-700/0 es:selected:from-accent-700/10 es:selected:to-accent-700/30',
-					'es:selected:inset-shadow-sm es:selected:inset-shadow-accent-50/30',
-					'es:text-secondary-700 es:selected:text-white',
-					'es:min-h-7.5 es:rounded-lg es:selected:rounded-xl',
-					'es:transition-plus',
-					'es:px-3 es:py-1.5 es:has-any-icon:pl-2',
-				],
-			},
-			{
-				type: ['chips'],
-				flat: false,
-				class: 'es:selected:shadow-xs es:selected:shadow-black/5',
-			},
-		],
-	},
+const tabStyles = {
+	basic: 'es:overridable:max-w-112 es:flex-col es:gap-6 es:px-12 es:pt-8 es:pb-12 es:selected:text-color-1200',
+	segmented: 'es:gap-6 es:rounded-12 es:px-16 es:py-8',
+	pill: 'es:gap-6 es:rounded-full es:px-16 es:py-8',
+	sidebar: 'es:justify-start es:gap-10 es:rounded-12 es:px-12 es:py-10 es:text-start',
+	iconSidebar: 'es:flex-col es:justify-start es:gap-6 es:rounded-12 es:px-8 es:py-8 es:selected:text-color-1200',
+};
+
+const indicatorStyles = {
+	basic: 'es:inset-x-0 es:bottom-0 es:h-3 es:bg-color-1000',
+	segmented:
+		'es:inset-0 es:rounded-12 es:bg-canvas es:shadow-sm es:inset-shadow-[0_-1px_light-dark(#0001,#0003),0_0_0_1px_light-dark(#0001,#fff1),0_2px_light-dark(#fffc,#fff3),0_-2px_3px_light-dark(#0001,#0003)]',
+	pill: 'es:inset-0 es:rounded-full es:bg-gray-300',
+	sidebar: 'es:inset-0 es:rounded-12 es:bg-gray-200',
+	iconSidebar: 'es:inset-0 es:rounded-8 es:bg-color-200',
+};
+
+// Keep foreground layers above the indicator even while it crosses neighboring tabs.
+const tabForeground = 'es:relative es:z-10 es:group-disabled:opacity-45';
+
+const stripAlignment = {
+	horizontal: { start: 'es:justify-start', center: 'es:justify-center-safe', end: 'es:justify-end-safe' },
+	vertical: { start: 'es:self-start', center: 'es:self-center', end: 'es:self-end' },
+};
+
+const TabDesign = createContext<{ design: TabsDesign; align: TabAlignment; fullWidth: boolean }>({ design: 'basic', align: 'start', fullWidth: true });
+
+const TabIndicator = ({ design }: { design: TabsDesign }) => (
+	<SelectionIndicator
+		className={clsx(
+			'es:pointer-events-none es:absolute es:z-0 es:group-disabled:opacity-45 es:motion-safe:transition-[translate,width,height] es:motion-safe:duration-250 es:motion-safe:ease-out',
+			indicatorStyles[design],
+		)}
+	/>
 );
 
-const tabIconClasses = cva('es:transition es:duration-200 es:ease-spring-bouncy', {
-	variants: {
-		type: {
-			underline: '',
-			underlineSecondary: '',
-			pill: '',
-			pillCompact: '',
-			bubble: '',
-			chips: '',
-		},
-		vertical: {
-			true: '',
-			false: '',
-		},
-	},
-	compoundVariants: [
-		{
-			vertical: true,
-			type: ['underline', 'underlineSecondary'],
-			class: [
-				'es:rounded-full es:bg-white es:px-3.5 es:py-1.25',
-				'es:group-hover:bg-surface-500/7',
-				'es:group-selected:bg-accent-500/10 es:group-selected:text-accent-800',
-				'es:group-hover:group-selected:ring es:group-hover:group-selected:ring-accent-500/10',
-			],
-		},
-		{
-			type: ['bubble'],
-			class: [
-				'es:rounded-full es:bg-white es:px-3.5 es:py-1.25',
-				'es:group-hover:bg-surface-500/7',
-				'es:group-selected:bg-accent-500/10 es:group-selected:text-accent-800',
-				'es:group-hover:group-selected:ring es:group-hover:group-selected:ring-accent-500/10',
-			],
-		},
-	],
-});
-
-const tabBadgeClasses = cva(
-	[
-		'es:transition-plus',
-		'es:flex es:items-center-safe es:justify-center-safe',
-		'es:min-h-4.5 es:min-w-4.5 es:shrink-0 es:rounded-full es:leading-none',
-		'es:text-12 es:leading-none es:text-box-trim',
-		'es:any-icon:size-2.5',
-	],
-	{
-		variants: {
-			type: {
-				underline: '',
-				underlineSecondary: '',
-				pill: '',
-				pillCompact: '',
-				bubble: '',
-				chips: '',
-			},
-			vertical: {
-				true: '',
-				false: '',
-			},
-			simple: {
-				true: '',
-				false: '',
-			},
-			icon: {
-				true: '',
-				false: '',
-			},
-			flat: {
-				true: '',
-				false: '',
-			},
-		},
-		compoundVariants: [
-			{
-				type: ['underline', 'underlineSecondary', 'bubble'],
-				class: ['es:bg-secondary-100 es:group-selected:bg-accent-600 es:group-selected:text-white', 'es:group-hover:ring es:group-hover:ring-white'],
-			},
-			{
-				vertical: true,
-				icon: false,
-				type: ['underline', 'underlineSecondary'],
-				class: 'es:absolute es:top-0 es:right-0',
-			},
-			{
-				vertical: true,
-				icon: true,
-				type: ['underline', 'underlineSecondary'],
-				class: 'es:absolute es:top-1.5 es:right-6 es:group-hover:bg-surface-100',
-			},
-			{
-				type: ['pill', 'pillCompact'],
-				class: 'es:ml-auto es:bg-white es:group-selected:bg-accent-600 es:group-selected:text-white',
-			},
-			{
-				icon: false,
-				type: ['bubble'],
-				vertical: true,
-				class: 'es:absolute es:top-0 es:right-0',
-			},
-			{
-				icon: true,
-				type: ['bubble'],
-				class: 'es:absolute es:group-hover:bg-surface-100',
-			},
-			{
-				icon: true,
-				type: ['bubble'],
-				vertical: false,
-				class: 'es:top-1 es:right-11.5',
-			},
-			{
-				icon: true,
-				type: ['bubble'],
-				vertical: true,
-				class: 'es:top-1.5 es:right-6',
-			},
-			{
-				type: ['chips'],
-				class: 'es:bg-secondary-200/50 es:group-selected:bg-accent-600 es:group-selected:text-white',
-			},
-			{
-				type: ['chips'],
-				vertical: true,
-				class: 'es:ml-auto',
-			},
-		],
-		defaultVariants: {
-			vertical: false,
-			simple: false,
-			icon: false,
-			flat: false,
-		},
-	},
-);
-
-const tabPanelClasses = cva('es:space-y-3 es:text-13 es:any-focus:outline-hidden', {
-	variants: {
-		type: {
-			underline: '',
-			underlineSecondary: '',
-			pill: '',
-			pillCompact: '',
-			bubble: '',
-			chips: '',
-		},
-		vertical: {
-			true: '',
-			false: '',
-		},
-		flat: {
-			true: '',
-			false: '',
-		},
-	},
-	compoundVariants: [
-		{
-			type: ['pill', 'pillCompact', 'bubble', 'chips'],
-			vertical: false,
-			class: 'es:mt-4',
-		},
-		{
-			type: ['underline', 'underlineSecondary'],
-			vertical: false,
-			class: 'es:mt-1',
-		},
-	],
-	defaultVariants: {
-		flat: false,
-		vertical: false,
-	},
-});
-
-/**
- * Main tab container.
- *
- * @component
- * @param {TabsProps} props - Component props.
- *
- * @returns {JSX.Element} The Tabs component.
- *
- * @example
- * <Tabs>
- * 	<TabList>
- * 		<Tab>Tab 1</Tab>
- * 		<Tab>Tab 2</Tab>
- * 	</TabList>
- * 	<TabPanel>Content 1</TabPanel>
- * 	<TabPanel>Content 2</TabPanel>
- * </Tabs>
- */
-export const Tabs = (props: Prettify<TabsProps>) => {
-	const { children, vertical, className, hidden, type = 'underline', flat, ...rest } = props;
+const TabsRoot = ({
+	children,
+	className,
+	hidden,
+	design,
+	orientation = 'horizontal',
+	align = 'start',
+	fullWidth = true,
+	...rest
+}: PillTabsProps & SegmentedTabsProps & { design: TabsDesign }) => {
 	const baseId = useId();
+	const vertical = orientation === 'vertical';
 
 	if (hidden) {
 		return null;
@@ -551,16 +168,11 @@ export const Tabs = (props: Prettify<TabsProps>) => {
 					child,
 					{
 						key: index,
-						type,
-						flat,
 					},
 					childItems.map((innerChild, innerIndex) =>
 						cloneElement(innerChild, {
 							id: innerChild.props.id ?? realTabIds[innerIndex] ?? `tab-${baseId}-${innerIndex + 1}`,
 							key: innerIndex,
-							isParentVertical: vertical,
-							type,
-							flat,
 						}),
 					),
 				),
@@ -576,10 +188,6 @@ export const Tabs = (props: Prettify<TabsProps>) => {
 				cloneElement(child, {
 					id: panelId,
 					key: index,
-					className: child.props.className,
-					flat,
-					type,
-					vertical,
 				}),
 			];
 		}
@@ -603,22 +211,69 @@ export const Tabs = (props: Prettify<TabsProps>) => {
 	}
 
 	return (
-		<ReactAriaTabs
-			{...rest}
-			orientation={vertical ? 'vertical' : 'horizontal'}
-			className={clsx(
-				vertical ? 'es:grid es:gap-4' : 'es:flex-col',
-				vertical && ['underline', 'underlineSecondary', 'bubble'].includes(type) && 'es:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)]',
-				vertical && !['underline', 'underlineSecondary', 'bubble'].includes(type) && 'es:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]',
-				className,
-			)}
-		>
-			{childrenWithIds}
-		</ReactAriaTabs>
+		<TabDesign.Provider value={{ design, align, fullWidth }}>
+			<ReactAriaTabs
+				{...rest}
+				orientation={orientation}
+				className={clsx(
+					'es:min-w-0 es:overridable:gap-16',
+					vertical ? 'es:grid es:items-start' : 'es:flex es:flex-col',
+					design === 'iconSidebar' && 'es:grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)]',
+					vertical && design !== 'iconSidebar' && 'es:grid-cols-[minmax(0,clamp(6rem,27%,13rem))_minmax(0,1fr)]',
+					className,
+				)}
+			>
+				{childrenWithIds}
+			</ReactAriaTabs>
+		</TabDesign.Provider>
 	);
 };
 
-Tabs.displayName = 'Tabs';
+const BasicTabs = (props: Prettify<AlignedTabsProps>) => (
+	<TabsRoot
+		{...props}
+		design='basic'
+		orientation='horizontal'
+	/>
+);
+
+BasicTabs.displayName = 'Tabs';
+
+/** Basic underline tabs. Use a named variant for other designs. */
+export const Tabs = Object.assign(BasicTabs, {
+	/** Horizontal tabs on a tinted strip with a raised selection indicator. */
+	Segmented: (props: Prettify<SegmentedTabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='segmented'
+			orientation='horizontal'
+		/>
+	),
+	/** Rounded selection highlight, horizontal by default. */
+	Pill: ({ orientation = 'horizontal', ...props }: Prettify<PillTabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='pill'
+			orientation={orientation}
+		/>
+	),
+	/** Vertical navigation with an optional subtitle on each tab. */
+	Sidebar: (props: Prettify<TabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='sidebar'
+			orientation='vertical'
+		/>
+	),
+	/** Compact vertical navigation with a highlight behind the active icon. */
+	IconSidebar: (props: Prettify<TabsProps>) => (
+		<TabsRoot
+			{...props}
+			design='iconSidebar'
+			orientation='vertical'
+		/>
+	),
+});
 
 /**
  * Container for tabs within the Tabs component.
@@ -631,12 +286,25 @@ Tabs.displayName = 'Tabs';
  * @see {@link Tabs} for usage example.
  */
 export const TabList = (props: Prettify<TabListProps>) => {
-	const { children, 'aria-label': ariaLabel, className, type, flat, ...other } = props;
+	const { children, 'aria-label': ariaLabel, className, showOverflowIndicator = true, ...other } = props;
+
+	const { design, align, fullWidth } = useContext(TabDesign);
 
 	return (
 		<ReactAriaTabList
 			aria-label={ariaLabel ?? __('tabs', 'eightshift-ui-components')}
-			className={({ orientation }) => clsx(tabListClasses({ orientation, type, flat }), className)}
+			className={({ orientation }) =>
+				clsx(
+					'es:isolate es:flex es:min-w-0',
+					listStyles[design],
+					orientation === 'horizontal' && 'es:overflow-x-auto',
+					orientation === 'horizontal' && showOverflowIndicator && 'es:tab-overflow-indicator',
+					(design === 'basic' || design === 'pill') && stripAlignment[orientation][align],
+					design === 'pill' && (orientation === 'vertical' ? 'es:flex-col es:items-start' : 'es:py-4'),
+					design === 'segmented' && !fullWidth && 'es:w-fit es:max-w-full es:self-start',
+					className,
+				)
+			}
 			{...other}
 		>
 			{children}
@@ -657,34 +325,60 @@ TabList.displayName = 'TabList';
  * @see {@link Tabs} for usage example.
  */
 export const Tab = (props: Prettify<TabProps>) => {
-	const { children, disabled, isParentVertical, className, badgeClassName, icon, label, subtitle, type, badge, invisible, flat, ...other } = props;
+	const { children, disabled, className, badgeClassName, icon, label, subtitle, badge, invisible, onFocus, ...other } = props;
+	const { design, fullWidth } = useContext(TabDesign);
+	const iconSidebar = design === 'iconSidebar';
+	const cursorClass = other.href ? 'es:cursor-pointer es:disabled:cursor-default' : 'es:cursor-default';
 
 	return (
 		<ReactAriaTab
 			{...other}
 			isDisabled={disabled || invisible}
+			onFocus={(event) => {
+				const tab = event.currentTarget;
+				const list = tab.parentElement;
+
+				// React Aria may leave a partially visible tab clipped. Scroll only the strip.
+				if (list?.dataset.orientation === 'horizontal' && list.scrollWidth > list.clientWidth) {
+					const tabBounds = tab.getBoundingClientRect();
+					const left = list.getBoundingClientRect().left + list.clientLeft;
+					const right = left + list.clientWidth;
+
+					if (tabBounds.left < left) {
+						list.scrollBy({ left: tabBounds.left - left, behavior: 'instant' });
+					} else if (tabBounds.right > right) {
+						list.scrollBy({ left: tabBounds.right - right, behavior: 'instant' });
+					}
+				}
+
+				onFocus?.(event);
+			}}
 			className={clsx(
-				tabClasses({ vertical: Boolean(isParentVertical), type, flat: Boolean(flat), invisible: Boolean(invisible), iconWithLabel: Boolean(icon && children) }),
+				'es:group es:relative es:flex es:min-h-36 es:shrink-0 es:items-center es:justify-center es:text-sm es:font-normal es:text-gray-1100 es:outline-none es:hover:text-gray-1600',
+				cursorClass,
+				'es:focus-visible:after:pointer-events-none es:focus-visible:after:absolute es:focus-visible:after:inset-0 es:focus-visible:after:z-20 es:focus-visible:after:rounded-[inherit] es:focus-visible:after:outline-2 es:focus-visible:after:-outline-offset-2 es:focus-visible:after:outline-color-1000',
+				tabStyles[design],
+				design === 'segmented' && fullWidth && 'es:grow',
+				design === 'basic' && 'es:focus-visible:after:bottom-3',
+				invisible && 'es:hidden',
 				className,
 			)}
 		>
-			{icon ? <div className={tabIconClasses({ vertical: Boolean(isParentVertical), type })}>{icon}</div> : null}
-
-			<div className={clsx(!isParentVertical && 'es:flex es:items-center-safe es:gap-1.5', isParentVertical && 'es:contents')}>
-				{subtitle ? (
-					<RichLabel
-						label={label ?? children}
-						subtitle={subtitle}
-						noColor
-					/>
-				) : (
-					(label ?? children)
-				)}
-
-				{badge ? (
-					<span className={clsx(tabBadgeClasses({ vertical: Boolean(isParentVertical), type, simple: !isValidElement(badge), icon: Boolean(icon) }), badgeClassName)}>{badge}</span>
-				) : null}
-			</div>
+			{!iconSidebar && <TabIndicator design={design} />}
+			{iconSidebar && (
+				<span className='es:relative es:grid es:h-32 es:w-36 es:place-items-center'>
+					<TabIndicator design={design} />
+					<span className={clsx(tabForeground, 'es:icon:size-20')}>{icon}</span>
+				</span>
+			)}
+			{!iconSidebar && icon && <span className={clsx(tabForeground, 'es:shrink-0', design === 'basic' ? 'es:icon:size-20' : 'es:icon:size-18')}>{icon}</span>}
+			<span
+				className={clsx(tabForeground, 'es:min-w-0', design === 'basic' && 'es:max-w-full es:truncate', design !== 'sidebar' && design !== 'iconSidebar' && 'es:whitespace-nowrap')}
+			>
+				{label ?? children}
+				{design === 'sidebar' && subtitle && <span className='es:block es:text-xs es:font-normal es:text-gray-1000'>{subtitle}</span>}
+			</span>
+			{badge != null && <span className={clsx(tabForeground, 'es:rounded-full es:bg-gray-200 es:px-6 es:text-xs', badgeClassName)}>{badge}</span>}
 		</ReactAriaTab>
 	);
 };
@@ -702,12 +396,12 @@ Tab.displayName = 'Tab';
  * @see {@link Tabs} for usage example.
  */
 export const TabPanel = (props: Prettify<TabPanelProps>) => {
-	const { children, className, type, vertical, ...other } = props;
+	const { children, className, ...other } = props;
 
 	return (
 		<ReactAriaTabPanel
 			{...other}
-			className={clsx(tabPanelClasses({ type, vertical }), className)}
+			className={clsx('es:min-w-0 es:space-y-12 es:text-13 es:focus-visible:outline-color-1000', className)}
 		>
 			{children}
 		</ReactAriaTabPanel>

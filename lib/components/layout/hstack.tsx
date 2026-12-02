@@ -34,5 +34,5 @@ export const HStack = ({ children, noWrap, className, hidden, as }: Prettify<Sta
 
 	const ComponentToRender = as ?? 'div';
 
-	return <ComponentToRender className={clsx('es:flex es:items-center es:gap-x-1.5 es:gap-y-2', !noWrap && 'es:flex-wrap', className)}>{children}</ComponentToRender>;
+	return <ComponentToRender className={clsx('es:flex es:items-center es:gap-x-6 es:gap-y-8', !noWrap && 'es:flex-wrap', className)}>{children}</ComponentToRender>;
 };

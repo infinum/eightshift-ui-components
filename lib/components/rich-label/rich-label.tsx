@@ -4,6 +4,8 @@ import { type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 
 export type RichLabelProps<T extends ElementType = 'div'> = {
 	/** Icon to display. */
 	icon?: ReactNode;
+	/** Adds a rounded, theme-tinted backplate behind the leading icon. Defaults to `false`. */
+	iconBackplate?: boolean;
 	/** Icon to display at the end of the label. */
 	endIcon?: ReactNode;
 	/** Label to display. */
@@ -52,6 +54,7 @@ export type RichLabelProps<T extends ElementType = 'div'> = {
 export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T>) => {
 	const {
 		icon,
+		iconBackplate,
 		endIcon,
 		label,
 		subtitle,
@@ -76,35 +79,48 @@ export const RichLabel = <T extends ElementType = 'div'>(props: RichLabelProps<T
 	}
 
 	const ComponentToRender = as ?? 'div';
-	const labelBaseClassName = 'es:font-variation-["wdth"_100,"wght"_330,"ROND"_100]';
-	const subtitleBaseClassName = 'es:font-variation-["wdth"_85,"wght"_285,"ROND"_100]';
+	const labelBaseClassName = 'es:overridable:font-normal';
+	const subtitleBaseClassName = 'es:font-normal';
+	const leadingIcon = icon && (
+		<span
+			className={clsx(
+				'es:overridable:icon:size-20',
+				(!contentsOnly || iconBackplate) && 'es:shrink-0',
+				!iconBackplate && 'es:not-contrast-more:opacity-85',
+				iconBackplate && 'es:inline-grid es:size-32 es:place-items-center es:rounded-8 es:bg-color-200 es:text-color-1400',
+				iconClassName,
+			)}
+		>
+			{icon}
+		</span>
+	);
 
 	if (contentsOnly) {
 		return (
 			<>
-				{icon && <span className={clsx('es:not-contrast-more:opacity-85 es:icon:size-5', iconClassName)}>{icon}</span>}
+				{leadingIcon}
 				{label && <span className={clsx('es:text-balance', labelBaseClassName, labelClassName)}>{label}</span>}
 				{subtitle && <span className={clsx('es:text-xs es:text-balance es:not-contrast-more:opacity-65', subtitleBaseClassName, subtitleClassName)}>{subtitle}</span>}
-				{endIcon && <span className={clsx('es:ml-auto es:not-contrast-more:opacity-85 es:icon:size-5', iconClassName)}>{endIcon}</span>}
+				{endIcon && <span className={clsx('es:ml-auto es:not-contrast-more:opacity-85 es:icon:size-20', iconClassName)}>{endIcon}</span>}
 			</>
 		);
 	}
 
 	return (
 		<ComponentToRender
-			className={clsx('es:flex es:items-center es:gap-1.75 es:text-sm', fullWidth && 'es:grow', noColorClassName, className)}
+			className={clsx('es:flex es:items-center es:text-sm es:overridable:gap-x-7', fullWidth && 'es:grow', noColorClassName, className)}
 			{...rest}
 		>
-			{icon && <span className={clsx('es:shrink-0 es:icon:size-5', 'es:not-contrast-more:opacity-85', iconClassName)}>{icon}</span>}
+			{leadingIcon}
 
 			{(label || subtitle) && (
-				<div className={clsx('es:flex es:items-start es:text-start es:text-balance', inlineSubtitle ? 'es:gap-1.5' : 'es:flex-col', labelSubtitleWrapClassName)}>
+				<div className={clsx('es:flex es:items-start es:text-start es:text-balance', inlineSubtitle ? 'es:gap-6' : 'es:flex-col', labelSubtitleWrapClassName)}>
 					{label && <span className={clsx(labelBaseClassName, labelClassName)}>{label}</span>}
 					{subtitle && <span className={clsx(!fullSizeSubtitle && 'es:text-12', subtitleBaseClassName, 'es:not-contrast-more:opacity-65', subtitleClassName)}>{subtitle}</span>}
 				</div>
 			)}
 
-			{endIcon && <span className={clsx('es:shrink-0 es:icon:size-5', 'es:ml-auto es:not-contrast-more:opacity-85', iconClassName)}>{endIcon}</span>}
+			{endIcon && <span className={clsx('es:shrink-0 es:icon:size-20', 'es:ml-auto es:not-contrast-more:opacity-85', iconClassName)}>{endIcon}</span>}
 		</ComponentToRender>
 	);
 };

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
-import { Children, type ElementType, type ReactNode } from 'react';
-import { Text } from 'react-aria-components';
+import { Children, type ElementType, type ReactNode, useEffect, useRef } from 'react';
+import { ButtonContext, Text } from 'react-aria-components';
 import { RichLabel } from '../rich-label/rich-label';
 import type { Prettify } from '../../utilities/types';
 
@@ -11,12 +11,14 @@ export type BaseControlProps = {
 	label?: ReactNode;
 	/** Subtitle to display below the label. */
 	subtitle?: ReactNode;
+	/** Action to show beside the label, including in inline layouts. Takes precedence over `actions`. */
+	action?: ReactNode;
 	/** Actions to show to the right of the label. */
 	actions?: ReactNode;
 	/** Help text to show below the component. */
 	help?: ReactNode;
 	children?: ReactNode;
-	/** If `true`, the component is displayed inline - icon/label/subtitle are on the left, the passed content is on the right. **Note:** not compatible with `actions`. */
+	/** If `true`, the component is displayed inline - icon/label/subtitle are on the left, the passed content is on the right. */
 	inline?: boolean;
 	/** Classes to pass to the main element wrapper. */
 	className?: string;
@@ -39,6 +41,7 @@ export type BaseControlProps = {
 // SAFETY: This adapter preserves RichLabel's polymorphic runtime props while exposing the subset used by BaseControl.
 const TypedRichLabel = RichLabel as <T extends ElementType = 'div'>(props: {
 	icon?: ReactNode;
+	iconClassName?: string;
 	label?: ReactNode;
 	subtitle?: ReactNode;
 	fullWidth?: boolean;
@@ -65,6 +68,7 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 		icon,
 		label,
 		subtitle,
+		action,
 		actions,
 		help,
 		children,
@@ -79,11 +83,34 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 		hidden,
 	} = props;
 
+	const actionContent = action ?? actions;
+	const inlineRowRef = useRef<HTMLDivElement>(null);
+	const hasInlineRow = Boolean(inline && !hidden && children && (label || icon || subtitle || actionContent));
+
+	useEffect(() => {
+		const row = inlineRowRef.current;
+		const view = row?.ownerDocument.defaultView;
+		if (!hasInlineRow || !row?.closest('[data-control-group-item]') || !view?.ResizeObserver) {
+			return undefined;
+		}
+
+		const attribute = 'data-inline-control-short';
+		const observer = new view.ResizeObserver(([entry]) => {
+			row.toggleAttribute(attribute, (entry?.borderBoxSize?.[0]?.blockSize ?? row.offsetHeight) <= 32);
+		});
+		observer.observe(row, { box: 'border-box' });
+
+		return () => {
+			observer.disconnect();
+			row.removeAttribute(attribute);
+		};
+	}, [hasInlineRow]);
+
 	if (!children || hidden) {
 		return null;
 	}
 
-	if (!(label || icon || subtitle)) {
+	if (!(label || icon || subtitle || actionContent)) {
 		return children;
 	}
 
@@ -92,7 +119,16 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 
 	return (
 		<div className={className}>
-			<div className={clsx('es:flex es:items-center es:gap-1', !inline && 'es:mb-1.5', labelContainerClassName)}>
+			<div
+				ref={inlineRowRef}
+				className={clsx(
+					'es:flex es:gap-4',
+					inline &&
+						'es:data-inline-control-short:[--es-uic-container-field-align:center] es:overridable:min-h-(--es-uic-inline-control-min-height,36px) es:overridable:[align-items:var(--es-uic-container-field-align,center)]',
+					!inline && 'es:mb-6 es:items-center',
+					labelContainerClassName,
+				)}
+			>
 				{(label || icon || subtitle) && (
 					<TypedRichLabel
 						icon={icon}
@@ -105,19 +141,22 @@ export const BaseControl = (props: Prettify<BaseControlProps>) => {
 					/>
 				)}
 
-				{inline && actions && <div className='es:mr-auto es:ml-1 es:flex es:items-center es:gap-1'>{actions}</div>}
+				{actionContent && (
+					<div className={clsx('es:flex es:items-center es:gap-4', inline && 'es:mr-auto es:ml-4', !inline && 'es:ml-auto')}>
+						{/* Keep action buttons independent of any surrounding Select trigger. */}
+						<ButtonContext.Provider value={null}>{actionContent}</ButtonContext.Provider>
+					</div>
+				)}
 
-				{inline && <div className={clsx('es:ml-auto es:flex es:items-center es:gap-1', controlContainerClassName)}>{children}</div>}
-
-				{!inline && actions && <div className={clsx('es:flex es:items-center es:gap-1', 'es:ml-auto')}>{actions}</div>}
+				{inline && <div className={clsx('es:ml-auto es:flex es:items-center es:gap-4', controlContainerClassName)}>{children}</div>}
 			</div>
 
-			{!inline && hasMultipleChildren && <div className={clsx('es:space-y-1', controlContainerClassName)}>{children}</div>}
+			{!inline && hasMultipleChildren && <div className={clsx('es:space-y-4', controlContainerClassName)}>{children}</div>}
 			{!inline && !hasMultipleChildren && children}
 
 			{help && (
 				<Text
-					className={clsx('es:mt-1.5 es:inline-block es:text-sm es:text-secondary-500 es:font-variation-["wdth"_66,"wght"_325,"slnt"_-4]', !noHelpInset && 'es:pl-1')}
+					className={clsx('es:mt-6 es:inline-block es:text-sm es:font-normal es:text-gray-900 es:font-roundness-0', !noHelpInset && 'es:pl-4')}
 					slot='description'
 				>
 					{help}

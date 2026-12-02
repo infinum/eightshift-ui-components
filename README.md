@@ -13,6 +13,29 @@ Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/
 2. `bun install`
 3. `bun start` to run the example
 
+The preview loads its component styles through [`src/preview.css`](./src/preview.css). Use that entry point rather than importing [`lib/index.css`](./lib/index.css) directly: the shared stylesheet needs the Tailwind `es:` prefix configured by the library style entry point.
+
+## Component documentation
+
+- [ControlGroup](./docs/components/control-group.md) — surfaced groups and full-width settings sections.
+- [Disclosure](./docs/components/disclosure.md) — standalone panels, grouping, and migration from `Expandable`.
+- [Draggable](./docs/components/draggable.md) — sortable custom layouts and wrapper-free items.
+- [FilePickerShell](./docs/components/file-picker-shell.md) — file and image previews.
+- [Input](./docs/components/input.md) — text, search, multiline, numeric, and link inputs.
+- [List](./docs/components/list.md) — editable and reorderable lists.
+- [OptionPicker](./docs/components/option-picker.md) — variants, usage, and migration from `OptionSelect`.
+- [Button](./docs/components/button.md) — variants, tints, and glass overlays.
+- [Popover](./docs/components/popover.md) — built-in triggers and custom anchoring.
+- [Tabs](./docs/components/tabs.md) — six designs with fixed orientations.
+
+## Migration prompts
+
+- [v8.x → v9](./docs/migrations/v8-to-v9.md) — a copyable prompt for migrating a consumer project, including component APIs, styles, and verification.
+- [Button](./docs/migrations/button.md) — replace legacy types with variants, tints, or `Button.Glass`.
+- [ComponentToggle](./docs/migrations/component-toggle.md) — use a `Toggle` and conditionally render the settings.
+- [ContainerPanel](./docs/migrations/container-panel.md) — migrate layout-only usages and review toggled or collapsible panels.
+- [ResponsiveLegacy](./docs/migrations/responsive-legacy.md) — migrate saved breakpoint values to `Responsive`.
+
 ## Linting and formatting
 
 Formatting requires Bun 1.4.4 or newer. Settings live in `bunfig.toml`; no standalone formatter is needed. `quoteProps = "preserve"` keeps intentional property-key quotes, preserving compatibility with identifier-based lint rules.
@@ -25,13 +48,66 @@ Bun loads `lib/style.css` to sort classes using the `es:` prefix and project uti
 
 Non-Tailwind theme and SVG marker classes are explicitly allowed by `better-tailwindcss/no-unknown-classes` in `oxlint.config.ts`. Extend that list only for classes defined or consumed by the project, not for unknown `es:` utilities.
 
+## Spacing
+
+The `es:` Tailwind utilities use a 1px spacing unit. For example, `es:p-16` sets 16px of padding. When migrating from the old scale, multiply numeric spacing values by four (`es:gap-4` → `es:gap-16`, `es:p-1.5` → `es:p-6`). Leave fractions like `es:w-1/2`, explicit values like `es:p-[1rem]`, and non-spacing utilities unchanged. Use an explicit `rem` value if the size should still scale with the root font size.
+
+## Corner radius
+
+The `es:rounded-*` scale uses numbers that match pixels at a 16px root font size. Replace the old names as follows: `xs` → `2`, `sm` → `4`, `md` → `6`, `lg` → `8`, `xl` → `12`, `2xl` → `16`, `3xl` → `24`, and `4xl` → `32`. The old `rounded-14` was an 18px alias; use `rounded-18`. The same mapping applies to directional utilities, such as `es:rounded-t-md` → `es:rounded-t-6`. `rounded-none`, `rounded-full`, and arbitrary values still work.
+
+## Color themes
+
+The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. Use neither class to follow the system preference at the page level. Most portaled overlays inherit from their portal container; use `<html>` to cover overlays outside a locally themed subtree. Tooltips are an exception: they pick up the anchor’s color scheme when they open, and primary tooltips also pick up its tint. Secondary tooltips stay neutral.
+
+All existing `es-uic-theme-*` presets remain available. The default uses React Aria’s turquoise seed, and Purple uses its indigo seed. Most other colored presets use the corresponding React Aria seeds; Mist, Mauve, Olive, and Slate keep their low-chroma Tailwind seeds. Both scales use all 16 React Aria lightness stops. The first five colored stops scale chroma by the seed’s lightness; the remaining stops use the seed’s chroma directly. The `gray-*` scale and the monochrome preset stay neutral.
+
+When migrating, replace `accent-*` with `color-*` and both `secondary-*` and `surface-*` with `gray-*`, using this shade mapping:
+
+| Old shade | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| New shade | 100 | 200 | 300 | 400 | 500 | 900 | 1000 | 1100 | 1200 | 1400 | 1600 |
+
+For a custom palette, apply `es-uic-theme-custom` and set `--es-uic-tint` on the same element. The ramp uses the seed’s hue and chroma, and its lightness moderates the first five stops:
+
+```html
+<div class="es-uic-theme-custom" style="--es-uic-tint: oklch(0.6 0.16 125)">
+  <!-- Accent utilities use hue 125. -->
+</div>
+```
+
+Use `es:bg-canvas` and `es:text-ink` for adaptive surfaces and text. Literal utilities such as `es:bg-white` remain the same in both modes.
+
+## WordPress style isolation
+
+`styles-editor` and `styles-admin` apply the reset only inside elements with the literal `es:css-reset` class. Put it on the Eightshift mount, not on `body` or a wrapper shared with WordPress controls. If overlays render outside the mount, use `PortalProvider` with a dedicated `portalElement` carrying the same class. The admin stylesheet no longer changes the page background when a reset wrapper is present; set a background on your mount in your app stylesheet if needed.
+
+The standalone `styles` export still applies a page-wide reset. The shared root color scheme is unchanged.
+
+## UI font
+
+The library defaults to system fonts. To enable [Allo](https://allo.joshpuckett.me/) for sans-serif text or [DM Mono](https://fontsource.org/fonts/dm-mono) for monospace text, import either stylesheet once in the host app:
+
+```ts
+import '@eightshift/ui-components/font-allo';
+import '@eightshift/ui-components/font-dm-mono';
+```
+
+The demo enables both by default. Turn off **Use custom fonts** in Demo settings to preview the system font stacks.
+
+Allo uses full roundness (`ROND` 100) by default. Use `es:font-roundness-0` to opt out or `es:font-roundness-50` for partial roundness. `es:font-weight-450` sets numeric weight (`wght`, 100–900). These utilities pass integers through without clamping. System fonts honor `font-weight` but may not support roundness.
+
 ## Shared font assets
 
-Existing `styles`, `styles-editor`, and `styles-admin` exports continue to include fonts. Applications managing shared same-origin fonts can instead load `styles-no-fonts`, `styles-editor-no-fonts`, and `styles-admin-no-fonts`. Their files are `dist/assets/style-no-fonts.css`, `style-editor-no-fonts.css`, and `style-admin-no-fonts.css`; explicit file-path exports are also available. These companions omit font declarations, not font-family styling. Load only one version of each stylesheet.
+`styles`, `styles-editor`, and `styles-admin` no longer include font declarations. When upgrading from an older release, replace `styles-no-fonts`, `styles-editor-no-fonts`, and `styles-admin-no-fonts` imports (including direct asset paths) with `styles`, `styles-editor`, and `styles-admin`, respectively.
 
-The `fonts-manifest` export (`dist/assets/fonts-manifest.json`) contains `{ version: 1, fonts: [{ hash, file }], css }`. Each hash is the full lowercase SHA-256 of the emitted font bytes; each file is an assets-relative `fonts/<filename>` path. `css` is the complete font-face stylesheet, preserving weights, subsets, display settings, and Unicode ranges, with assets-relative `./fonts/<filename>` URLs. Original files remain under `dist/assets/fonts/`.
+For hosts managing shared DM Mono assets, `fonts-manifest` exports `{ version: 1, fonts: [{ hash, file }], css }`. Each hash is a lowercase SHA-256 of the font bytes. Each file path is relative to `dist/assets/`, and the CSS uses matching `./fonts/<filename>` URLs. Validate the manifest, publish the font files at shared URLs, rewrite the URLs in the CSS, and load that CSS once instead of importing `font-dm-mono`. Allo is separate from this manifest.
 
-Consumers must validate the manifest, publish these font bytes at their shared same-origin URLs, rewrite the matching CSS URLs, and load the resulting font stylesheet once alongside the font-free companions. Do not import a font-included stylesheet as well: this would reintroduce the original font URLs. Without a shared-font integration, continue using the existing exports.
+### SmartImage worker hosting
+
+SmartImage uses Vite’s default worker handling without any consumer configuration. Integrations that host the worker themselves can resolve `@eightshift/ui-components/smart-image-worker-manifest` to `dist/smart-image-worker-manifest.json`. The JSON has the shape `{ "version": 1, "worker": "./assets/image-analysis-worker-HASH.js" }`. Resolve `worker` relative to the manifest file and publish that asset from the same package build.
+
+To use the hosted URL, intercept the built module `dist/components/smart-image/create-image-analysis-worker.js` and replace its named `createImageAnalysisWorker()` export with a factory returning `new Worker(hostedUrl, { type: "module" })`. SmartImage imports this module directly; integrations do not need to parse minified JavaScript.
 
 ## Who do I talk to?
 

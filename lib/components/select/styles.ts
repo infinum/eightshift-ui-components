@@ -1,12 +1,28 @@
 import { cva } from 'class-variance-authority';
+import { clsx } from 'clsx';
+import { fieldSizes } from '../input-field/styles';
+import { suggestionPopoverWidth } from '../popover/styles';
 
-export const selectButtonClass = cva('es:group es:inline-block es:size-full es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
+export const selectPopoverClass = ['es:font-sans es:popover-surface', suggestionPopoverWidth, 'es:w-(--select-width)'];
+const selectListBaseClass = 'es:flex es:h-full es:flex-col es:gap-px es:overflow-y-auto es:any-focus:outline-hidden';
+export const selectListClass = clsx(selectListBaseClass, 'es:p-4');
+export const searchableSelectListClass = clsx(selectListBaseClass, 'es:px-4 es:pt-2 es:pb-4');
+// Match the compact empty state (29px icon + 16px padding) and list padding (6px).
+export const asyncSelectLoadingClass = 'es:grid es:min-h-51 es:place-items-center es:p-4';
+export const selectSearchClass = clsx(
+	'es:field-surface',
+	'es:focus-highlight',
+	fieldSizes.default,
+	'es:peer es:m-4 es:w-full es:min-w-0 es:rounded-10! es:py-0 es:pe-36 es:text-13! es:font-normal es:native-search-cancel:hidden',
+);
+
+export const selectButtonClass = cva('es:group es:inline-block es:size-full es:min-w-0 es:overflow-x-clip es:text-start es:any-focus:outline-hidden', {
 	variants: {
 		size: {
-			small: ['es:min-h-8', 'es:px-2.5'],
-			medium: ['es:min-h-9', 'es:px-3'],
-			default: ['es:min-h-10', 'es:px-3'],
-			large: ['es:min-h-12', 'es:px-4'],
+			small: ['es:min-h-32', 'es:px-10'],
+			medium: ['es:min-h-36', 'es:px-12'],
+			default: ['es:min-h-32', 'es:px-12'],
+			large: ['es:min-h-48', 'es:px-16'],
 		},
 	},
 	defaultVariants: {
@@ -15,100 +31,24 @@ export const selectButtonClass = cva('es:group es:inline-block es:size-full es:o
 });
 
 export const selectControlClass = cva(
-	[
-		'es:relative',
-		'es:flex es:items-center es:gap-px',
-		'es:leading-none',
-		'es:rounded-lg es:group-open:rounded-2xl es:hover:rounded-xl es:has-focus-visible:rounded-2xl',
-		'es:transition-plus',
-		'es:any-focus:outline-hidden',
-		'es:inset-ring',
-		'es:has-focus-visible:ring-2 es:has-focus-visible:ring-accent-500/30',
-		'es:has-focus-visible:text-accent-950 es:has-focus-visible:inset-ring-accent-500',
-		'es:focus:placeholder:text-surface-400',
-	],
+	'es:relative es:flex es:items-center es:gap-px es:rounded-8 es:leading-none es:outline-color-900 es:has-[>button:first-child[data-focus-visible]]:outline-2 es:has-[>button:first-child[data-focus-visible]]:outline-offset-2 es:has-[>button:first-child[data-focus-visible]]:outline-solid',
 	{
 		variants: {
-			disabled: {
-				false: 'es:selection:bg-surface-100 es:selection:text-accent-800',
-				true: 'es:selection:bg-secondary-200 es:selection:text-secondary-600',
-			},
-			clearable: {
-				true: 'es:pr-8',
-				false: null,
-			},
-			hasMinWidth: {
-				true: 'es:min-w-48',
-				false: null,
-			},
-			inline: {
-				false: 'es:w-fill',
-				true: null,
-			},
-			flat: {
-				true: null,
-				false: null,
-			},
-			readOnly: {
-				true: null,
-				false: null,
-			},
-			size: {
-				small: null,
-				medium: null,
-				default: null,
-				large: null,
-			},
+			disabled: { true: 'es:bg-gray-300 es:text-gray-1000', false: null },
+			hasReorder: { true: 'es:pr-32', false: null },
+			hasMinWidth: { true: 'es:min-w-192', false: null },
+			inline: { false: 'es:w-fill', true: null },
 		},
 		compoundVariants: [
 			{
-				flat: false,
 				disabled: false,
-				class: [
-					'es:bg-white',
-					'es:bg-linear-to-b es:from-secondary-100/0 es:from-25% es:to-secondary-100/50',
-					'es:hover:from-surface-100/0 es:hover:to-surface-100/50',
-					'es:inset-ring-secondary-400/50 es:hover:inset-ring-surface-300 es:focus:inset-ring-surface-400',
-					'es:inset-shadow-sm es:inset-shadow-secondary-100/50',
-					'es:hover:placeholder:text-surface-400',
-					'es:placeholder:text-secondary-400',
-					'es:shadow-xs es:shadow-black/5',
-				],
+				class: 'es:bg-gray-100 es:has-[>button:first-child:is([data-pressed],[aria-expanded=true])]:bg-gray-200',
 			},
 			{
-				flat: true,
 				disabled: false,
-				class: [
-					'es:inset-ring-secondary-100',
-					'es:focus:text-accent-950',
-					'es:placeholder:text-secondary-500/80',
-					'es:bg-secondary-100 es:focus:bg-surface-50',
-					'es:inset-ring-secondary-200/15 es:hover:inset-ring-secondary-200/65 es:focus:inset-ring-surface-200',
-				],
-			},
-			{
-				disabled: true,
-				class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-200'],
-			},
-			{
-				readOnly: true,
-				flat: false,
-				class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-300'],
-			},
-			{
-				readOnly: true,
-				flat: true,
-				class: ['es:bg-secondary-50 es:text-secondary-400 es:inset-ring-secondary-300/60'],
+				class: 'es-control-neutral-shadow',
 			},
 		],
-		defaultVariants: {
-			disabled: false,
-			flat: false,
-			size: 'default',
-			clearable: false,
-			hasMinWidth: true,
-			inline: false,
-			readOnly: false,
-		},
+		defaultVariants: { disabled: false, hasReorder: false, hasMinWidth: true, inline: false },
 	},
 );
