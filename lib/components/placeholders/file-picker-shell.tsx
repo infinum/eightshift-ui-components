@@ -66,7 +66,7 @@ const FileShell = ({ url, icon = file, children, className, noUrlContent, hidden
 			{...rest}
 			className={clsx(framedShellClass, 'es:justify-between', shellFrame, className)}
 		>
-			<div className='es:flex es:min-h-72 es:grow es:items-center-safe es:justify-center es:gap-8 es:rounded-12 es:bg-canvas/50 es:px-8 es:py-8 es:font-mono es:text-12 es:text-gray-1100 es:inset-shadow-[0_1px_4px_light-dark(#0002,#0006),0_0_0_1px_var(--es-uic-gray-300)] es:icon:size-24 es:icon:text-gray-900'>
+			<div className='es:flex es:min-h-72 es:grow es:items-center-safe es:justify-center es:gap-8 es:rounded-12 es:bg-canvas/50 es:p-8 es:font-mono es:text-12 es:text-gray-1100 es:inset-shadow-[0_1px_4px_light-dark(#0002,#0006),0_0_0_1px_var(--es-uic-gray-300)] es:icon:size-24 es:icon:text-gray-900'>
 				<span
 					aria-hidden='true'
 					className={clsx('es:grid es:shrink-0 es:place-items-center', !url && 'es:rounded-8 es:bg-gray-200 es:p-8')}

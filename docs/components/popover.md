@@ -1,5 +1,7 @@
 # Popover
 
+Menus and popovers slide 4px away from the trigger as they fade in and back toward it as they fade out. A single highlight slides between rows in menus, selects and URL suggestions with a 120ms spring transition and adjusts to their height without animating the text or icons. Both effects respect reduced motion.
+
 Use `Popover.WithTrigger` when the popover should wire up its own trigger. It renders a default button, or you can pass a custom button via `trigger`. The default button’s tooltip is hidden while the popover is open. This also applies to the built-in `PromptPopover` trigger.
 
 ```tsx

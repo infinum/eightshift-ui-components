@@ -1,5 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
 import clsx from 'clsx';
+import { highlightFocusedOption, moveMenuHighlight } from '../menu-highlight';
 import { useContext, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Button, ListBoxItem, SelectStateContext } from 'react-aria-components';
 
@@ -101,21 +102,30 @@ export const OptionItemBase = (props: Prettify<OptionItemBaseProps>) => (
 	<ListBoxItem
 		{...props}
 		textValue={props.value?.label}
+		onHoverStart={(event) => {
+			moveMenuHighlight(event.target);
+			props.onHoverStart?.(event);
+		}}
 		className={(state) =>
 			clsx(
-				'es:flex es:shrink-0 es:items-center-safe es:gap-6 es:rounded-[calc(var(--es-radius-12)-4px)] es:text-gray-1100 es:transition es:select-none es:any-focus:outline-hidden',
+				'es:flex es:shrink-0 es:items-center-safe es:gap-6 es:rounded-[calc(var(--es-radius-12)-4px)] es:text-gray-1100 es:select-none es:any-focus:outline-hidden',
 				'es:icon:size-16! es:icon:shrink-0',
 				props.value?.subtitle && 'es:px-8 es:py-4',
 				!props.value?.subtitle && 'es:p-8',
-				!state.isDisabled &&
-					'es:hover:bg-color-1100 es:hover:text-on-accent es:focus-visible:bg-color-1100 es:focus-visible:text-on-accent es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35',
+				!state.isDisabled && 'es:hover:text-on-accent es:focus-visible:text-on-accent es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35',
 				state.isDisabled && 'es:text-gray-500',
 				props.className,
 			)
 		}
 	>
-		{({ isSelected }) => (
+		{({ isSelected, isFocusVisible }) => (
 			<>
+				{isFocusVisible && (
+					<span
+						hidden
+						ref={highlightFocusedOption}
+					/>
+				)}
 				{props.extraPre}
 
 				{props.children}
@@ -201,7 +211,13 @@ export const SelectClearButton = ({ multi = false }: Prettify<SelectClearButtonP
 	return (
 		<div className='es:mt-4 es:border-t es:border-gray-400/40 es:p-4'>
 			<Button
-				className='es:flex es:min-h-32 es:w-full es:items-center es:gap-8 es:rounded-8 es:px-8 es:text-start es:text-sm es:text-gray-1200 es:hover:bg-gray-200 es:focus-visible:bg-gray-200'
+				data-clear-all={multi || undefined}
+				onHoverStart={multi ? (event) => moveMenuHighlight(event.target) : undefined}
+				onFocus={multi ? (event) => moveMenuHighlight(event.currentTarget) : undefined}
+				className={clsx(
+					'es:flex es:min-h-32 es:w-full es:items-center es:gap-8 es:rounded-8 es:px-8 es:text-start es:text-sm es:text-gray-1200',
+					multi ? 'es:hover:text-on-accent es:focus-visible:text-on-accent' : 'es:hover:bg-gray-200 es:focus-visible:bg-gray-200',
+				)}
 				onPress={() => {
 					state.setValue(null);
 					state.close();

@@ -3,6 +3,16 @@ All notable changes to this project will be documented in this file.
 
 This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a CHANGELOG](https://keepachangelog.com/).
 
+## [9.0.2] - 2026-12-02
+
+- Added an arrow to the **Selected items** popover in standard and async multi-selects.
+- Added slide-and-fade transitions to menus and popovers and a shared highlight that slides between menu items, select options, **Clear all** in multi-selects and URL suggestions with a quick spring transition.
+
+- Made the expand/collapse buttons in `Disclosure` and `List.Editable` circular.
+- Fixed accessible names for radio and segmented option groups with text labels.
+- Updated dependencies, including Motion 15. React and React DOM remain on 18.3.1.
+- Fixed popover outlines and focus styling for UI Components fields in the WordPress editor stylesheet.
+
 ## [9.0.1] - 2026-12-02
 
 - Improved Responsive action labels and focus, and kept the compact header visible.
@@ -857,6 +867,7 @@ Co-authored with @piqusy
 ## [1.0.0] - 2024-06-20
 - Initial release
 
+[9.0.2]: https://github.com/infinum/eightshift-ui-components/compare/9.0.1...9.0.2
 [9.0.1]: https://github.com/infinum/eightshift-ui-components/compare/9.0.0...9.0.1
 [9.0.0]: https://github.com/infinum/eightshift-ui-components/compare/8.5.0...9.0.0
 

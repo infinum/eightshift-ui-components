@@ -121,7 +121,7 @@ export const RepeaterItem = (props: Prettify<RepeaterItemProps>) => {
 							aria-label={tooltip}
 							aria-expanded={open}
 							disabled={disabled}
-							className={clsx('es:size-26! es:rounded-6! es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
+							className={clsx('es:size-26! es:rounded-full! es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-transform', open && 'es:icon:-scale-y-100')}
 						/>
 					</div>
 				</div>
