@@ -47,7 +47,7 @@ const PickerRadios = ({
 					}
 				}}
 				design={design}
-				aria-label={fieldProps.label !== undefined ? undefined : ariaLabel}
+				aria-label={getOptionAriaLabel(ariaLabel, fieldProps.label)}
 				value={currentItem ? getOptionKey(currentItem.value) : undefined}
 				{...wrapperProps}
 			>
