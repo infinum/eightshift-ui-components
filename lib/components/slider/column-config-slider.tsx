@@ -212,7 +212,7 @@ export const ColumnConfigSlider = (props: Prettify<ColumnConfigSliderProps>) => 
 									aria-valuemax={rangeMax}
 									aria-valuenow={value[0]}
 									aria-valuetext={getColumnConfigOutputText(columns, value[0], rangeWidth, showOuterAsGutter)}
-									className='es:relative es:z-10 es:row-1 es:mx-px es:cursor-grab es:touch-none es:rounded-6 es:outline-hidden es:focus-highlight es:active:cursor-grabbing'
+									className='es:relative es:z-10 es:row-1 es:mx-px es:cursor-grab es:touch-none es:rounded-6 es:focus-highlight es:outline-hidden es:active:cursor-grabbing'
 									style={{ gridColumn: `${value[0]} / span ${rangeWidth}` }}
 									onPointerDown={(event) => {
 										event.stopPropagation();

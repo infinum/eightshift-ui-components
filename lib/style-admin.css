@@ -13,15 +13,4 @@ body :is(#wpwrap) {
 }
 
 @import './radii.css';
-
-body :is(input, textarea).es\:field-surface:focus {
-	@apply es:field-surface-shadow es:focus-highlight;
-
-	&:not([data-focus-visible]) {
-		@apply es:outline-hidden;
-	}
-}
-
-.es\:popover-surface {
-	@apply es:outline! es:outline-(--es-uic-popover-edge)!;
-}
+@import './wp-compat.css';

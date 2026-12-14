@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
 import type { Prettify } from '../../utilities/types';
-import { useContext, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
-import { Dialog, DialogTrigger, OverlayArrow, OverlayTriggerStateContext, Popover as ReactAriaPopover } from 'react-aria-components';
+import { useCallback, useContext, useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
+import { Dialog, DialogTrigger, OverlayArrow, OverlayTriggerStateContext, PopoverContext, Popover as ReactAriaPopover } from 'react-aria-components';
 import { Button } from '../button/button';
 import { ResizingContent } from './resizing-popover';
 
@@ -147,6 +147,24 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 		...other
 	} = props;
 
+	const context = useContext(PopoverContext);
+	const anchorRef = triggerRef ?? (context && 'triggerRef' in context ? context.triggerRef : undefined);
+
+	const [theme, setTheme] = useState<{ colorScheme: string; tint: string }>();
+	const captureTheme = useCallback(
+		(element: HTMLElement | null) => {
+			if (!element) return;
+			const anchor = anchorRef?.current;
+			const computed = anchor?.ownerDocument.defaultView?.getComputedStyle(anchor);
+			setTheme(computed ? { colorScheme: computed.colorScheme, tint: computed.getPropertyValue('--es-uic-tint-seed') } : undefined);
+		},
+		[anchorRef],
+	);
+	const inheritTint = theme?.tint && !wrapperClassName?.includes('es-uic-theme-');
+	const inheritedStyle: CSSProperties & { '--es-uic-tint'?: string } = {};
+	if (inheritTint) inheritedStyle['--es-uic-tint'] = theme.tint;
+	if (theme && !/\bes-uic-(light|dark)\b/.test(wrapperClassName ?? '')) inheritedStyle.colorScheme = theme.colorScheme;
+
 	let content = children;
 	if (animateHeight) {
 		// oxlint-disable-next-line anti-slop/no-runtime-typeof -- React Aria's children API accepts either a node or a render function.
@@ -166,6 +184,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 
 	return (
 		<ReactAriaPopover
+			ref={captureTheme}
 			shouldFlip={shouldFlip}
 			shouldCloseOnInteractOutside={shouldCloseOnInteractOutside}
 			triggerRef={triggerRef}
@@ -179,6 +198,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 			className={({ isEntering, isExiting }) =>
 				clsx(
 					'es:popover-surface es:font-sans',
+					inheritTint && 'es-uic-theme-custom',
 					isEntering && 'es:motion-safe:motion-opacity-in-0 es:motion-safe:motion-ease-out es:motion-safe:motion-duration-150',
 					isEntering && 'es:motion-safe:placement-top:motion-translate-y-in-[4px] es:motion-safe:placement-bottom:motion-translate-y-in-[-4px]',
 					isEntering && 'es:motion-safe:placement-left:motion-translate-x-in-[4px] es:motion-safe:placement-right:motion-translate-x-in-[-4px]',
@@ -188,7 +208,7 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 					wrapperClassName,
 				)
 			}
-			style={style}
+			style={{ ...inheritedStyle, ...style }}
 			{...popoverProps}
 		>
 			{showArrow && (

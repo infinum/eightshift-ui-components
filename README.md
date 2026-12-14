@@ -1,5 +1,9 @@
 # Eightshift UI components
 
+WordPress compatibility rules for focus, links, fields and popovers apply only under `body.wp-admin`.
+
+Load one UI Components stylesheet per document. Mixing `styles` with `styles-editor` can cause scoped base colors to override hover states.
+
 A collection of commonly-used UI components, utilities and icons, meant to provide the best experience both for users and developers while making the editor UI look modern.
 
 Built using [React Aria components](https://react-spectrum.adobe.com/react-aria/), styled using [TailwindCSS](https://tailwindcss.com/). Build process and library export is set up with [Vite](https://vitejs.dev/).
@@ -58,7 +62,7 @@ The `es:rounded-*` scale uses numbers that match pixels at a 16px root font size
 
 ## Color themes
 
-The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. The standalone `styles` entry follows the system preference by default. The `styles-admin` and `styles-editor` entries leave the WordPress page’s color scheme unchanged; use the explicit mode classes to opt in locally. Most portaled overlays inherit from their portal container; use `<html>` to cover overlays outside a locally themed subtree. Tooltips are an exception: they pick up the anchor’s color scheme when they open, and primary tooltips also pick up its tint. Secondary tooltips stay neutral.
+The two theme scales are `color-100` through `color-1600` and `gray-100` through `gray-1600`, in steps of 100. Use them with Tailwind utilities such as `es:bg-color-100` and `es:text-gray-1200`. Both scales follow the active palette and system color scheme. Add `es-uic-light` or `es-uic-dark` to `<html>` to force a mode for the whole page, or to a container to override it locally. The standalone `styles` entry follows the system preference by default. The `styles-admin` and `styles-editor` entries leave the WordPress page’s color scheme unchanged; use the explicit mode classes to opt in locally. Popovers and nested menus inherit their trigger’s color scheme and tint on first open. Explicit wrapper theme classes and inline styles take precedence. Without a trigger, they inherit from the portal container. For other portals, set the theme on `<html>` to cover the entire document. For tooltips, they pick up the anchor’s color scheme when they open, and primary tooltips also pick up its tint. Secondary tooltips stay neutral.
 
 All existing `es-uic-theme-*` presets remain available. The default uses React Aria’s turquoise seed, and Purple uses its indigo seed. Most other colored presets use the corresponding React Aria seeds; Mist, Mauve, Olive, and Slate keep their low-chroma Tailwind seeds. Both scales use all 16 React Aria lightness stops. The first five colored stops scale chroma by the seed’s lightness; the remaining stops use the seed’s chroma directly. The `gray-*` scale and the monochrome preset stay neutral.
 

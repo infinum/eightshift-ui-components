@@ -1,0 +1,17 @@
+body.wp-admin {
+	.es\:focus-highlight {
+		@apply es:focus-highlight;
+	}
+
+	:is(input, textarea).es\:field-surface:focus {
+		@apply es:field-surface-shadow;
+	}
+
+	a.es\:focus-highlight:focus {
+		box-shadow: revert-layer;
+	}
+
+	.es\:popover-surface {
+		@apply es:outline-solid es:outline-1 es:outline-(--es-uic-popover-edge);
+	}
+}
