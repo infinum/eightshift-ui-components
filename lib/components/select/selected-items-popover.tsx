@@ -27,6 +27,7 @@ export const SelectedItemsPopover = <Item extends { value: Primitive; label: str
 		<Popover.WithTrigger
 			aria-label={label}
 			trigger={<SelectReorderButton />}
+			showArrow
 			className='es:p-4'
 			wrapperClassName='es:w-(--select-width) es:min-w-220'
 			hidden={hidden || items.length < 2}

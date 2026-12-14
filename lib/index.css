@@ -162,6 +162,38 @@
 	}
 }
 
+@custom-variant is-hover-focus (&:is(:hover, :focus-visible));
+
+@utility menu-track {
+	@apply es:highlight-track es:flex es:flex-col es:gap-px;
+}
+
+@utility multi-select-track {
+	@apply es:highlight-track;
+	--menu-inset: 4px;
+
+	& [role='listbox']::before {
+		display: none;
+	}
+}
+
+@utility highlight-track {
+	@apply es:relative es:isolate;
+
+	&[role='listbox'] {
+		--menu-inset: 4px;
+	}
+
+	&:has([data-clear-all]:is(:hover, [data-focus-visible]), [data-menu-row]:not([aria-expanded='true']):is(:hover, :focus-visible), [role='option']:not([data-disabled]):is(:hover, [data-focus-visible]))::before {
+		content: var(--menu-indicator, none);
+		@apply es:pointer-events-none es:absolute es:inset-x-0 es:top-0 es:-z-10 es:rounded-[calc(var(--es-radius-12)-4px)] es:motion-safe:transition-[translate,height] es:motion-safe:duration-120 es:motion-safe:ease-spring-snappy;
+		inset-inline: var(--menu-inset, 0px);
+		background: var(--menu-color, var(--es-uic-color-1100));
+		height: var(--menu-height);
+		translate: 0 var(--menu-y);
+	}
+}
+
 @custom-variant icon {
 	& > svg {
 		@slot;

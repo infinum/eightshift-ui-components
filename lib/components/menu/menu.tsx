@@ -20,6 +20,8 @@ type MenuTriggerProps = Omit<ComponentPropsWithoutRef<typeof MenuTrigger>, 'chil
 type MenuPopoverProps = ComponentPropsWithoutRef<typeof Popover>;
 type ReactAriaMenuItemProps = ComponentPropsWithoutRef<typeof ReactAriaMenuItem>;
 
+import { moveMenuHighlight } from '../menu-highlight';
+
 type MenuProps = ReactAriaMenuProps &
 	MenuTriggerProps & {
 		children?: ReactNode;
@@ -205,7 +207,7 @@ export const Menu = (props: Prettify<MenuProps>) => {
 				wrapperClassName={popoverWrapperClassName}
 			>
 				<ReactAriaMenu
-					className='es:flex es:flex-col es:gap-px es:outline-hidden'
+					className='es:menu-track es:outline-hidden'
 					{...other}
 					{...keepOpenProps}
 				>
@@ -302,7 +304,7 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 			isDisabled={disabled}
 			className={clsx(
 				'es:flex es:min-h-32 es:min-w-176 es:items-center es:gap-6',
-				'es:rounded-[calc(var(--es-radius-12)-4px)] es:text-sm es:transition es:select-none',
+				'es:relative es:isolate es:rounded-[calc(var(--es-radius-12)-4px)] es:text-sm es:select-none',
 				'es:px-8',
 				subtitle && 'es:py-4',
 				!subtitle && itemIcon && 'es:py-7',
@@ -314,13 +316,22 @@ export const MenuItem = (props: Prettify<MenuItemProps>) => {
 				!disabled && !danger && primary && 'es:[--es-uic-menu-item-highlight:var(--es-uic-status-green-700)] es:[--es-uic-menu-item-icon:var(--es-uic-menu-item-highlight)]',
 				!disabled && 'es:inset-ring-0 es:focus-visible:inset-ring',
 				!disabled && 'es:aria-expanded:bg-gray-300 es:aria-expanded:focus-visible:inset-ring-gray-900/35',
-				!disabled &&
-					'es:not-aria-expanded:hover:bg-(--es-uic-menu-item-highlight) es:not-aria-expanded:hover:text-on-accent es:not-aria-expanded:hover:[--es-uic-menu-item-detail:currentColor]',
-				!disabled &&
-					'es:not-aria-expanded:focus-visible:bg-(--es-uic-menu-item-highlight) es:not-aria-expanded:focus-visible:text-on-accent es:not-aria-expanded:focus-visible:inset-ring-on-accent/35 es:not-aria-expanded:focus-visible:[--es-uic-menu-item-detail:currentColor]',
+				!disabled && [
+					'es:not-aria-expanded:focus-visible:inset-ring-on-accent/35',
+					'es:not-aria-expanded:is-hover-focus:text-on-accent es:not-aria-expanded:is-hover-focus:[--es-uic-menu-item-detail:currentColor]',
+				],
 				disabled ? 'es:text-gray-500' : 'es:text-gray-1100',
 				className,
 			)}
+			data-menu-row={!disabled || undefined}
+			onHoverStart={(event) => {
+				moveMenuHighlight(event.target);
+				other.onHoverStart?.(event);
+			}}
+			onFocus={(event) => {
+				moveMenuHighlight(event.currentTarget);
+				other.onFocus?.(event);
+			}}
 			onAction={onClick}
 			onClick={onClickNative}
 		>
@@ -381,7 +392,7 @@ export const SubMenuItem = (props: Prettify<SubMenuItemProps>) => {
 			>
 				<ReactAriaMenu
 					aria-label={ariaLabel ?? __('Submenu', 'eightshift-ui-components')}
-					className='es:flex es:flex-col es:gap-px es:any-focus:outline-hidden'
+					className='es:menu-track es:any-focus:outline-hidden'
 					{...keepOpenProps}
 				>
 					{children}

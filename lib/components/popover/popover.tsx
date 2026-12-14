@@ -179,14 +179,12 @@ const PopoverBase = (props: Prettify<PopoverProps>) => {
 			className={({ isEntering, isExiting }) =>
 				clsx(
 					'es:popover-surface es:font-sans',
-					'es:placement-top:origin-bottom-left es:placement-bottom:origin-top-left',
-					'es:placement-left:origin-right es:placement-right:origin-left',
-					'es:motion-ease-spring-bouncy',
-					isEntering && 'es:motion-duration-300 es:*:pointer-events-none',
-					isEntering && 'es:motion-opacity-in-0 es:motion-scale-x-in-95 es:motion-scale-y-in-90',
-					isEntering && 'es:placement-top:motion-translate-y-in-[0.25rem] es:placement-bottom:motion-translate-y-in-[-0.25rem]',
-					isExiting && 'es:motion-opacity-out-0 es:motion-scale-x-out-95 es:motion-scale-y-out-90 es:motion-duration-200',
-					isExiting && 'es:placement-top:motion-translate-y-out-[0.25rem] es:placement-bottom:motion-translate-y-out-[-0.25rem]',
+					isEntering && 'es:motion-safe:motion-opacity-in-0 es:motion-safe:motion-ease-out es:motion-safe:motion-duration-150',
+					isEntering && 'es:motion-safe:placement-top:motion-translate-y-in-[4px] es:motion-safe:placement-bottom:motion-translate-y-in-[-4px]',
+					isEntering && 'es:motion-safe:placement-left:motion-translate-x-in-[4px] es:motion-safe:placement-right:motion-translate-x-in-[-4px]',
+					isExiting && 'es:pointer-events-none es:motion-safe:motion-opacity-out-0 es:motion-safe:motion-ease-in es:motion-safe:motion-duration-100',
+					isExiting && 'es:motion-safe:placement-top:motion-translate-y-out-[4px] es:motion-safe:placement-bottom:motion-translate-y-out-[-4px]',
+					isExiting && 'es:motion-safe:placement-left:motion-translate-x-out-[4px] es:motion-safe:placement-right:motion-translate-x-out-[-4px]',
 					wrapperClassName,
 				)
 			}

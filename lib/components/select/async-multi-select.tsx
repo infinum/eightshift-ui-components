@@ -439,7 +439,7 @@ export const AsyncMultiSelect = (props: Prettify<AsyncMultiSelectProps>) => {
 
 				<ResizingPopover
 					animateHeight={animateHeight}
-					contentClassName={clsx('es:grid es:max-h-[inherit] es:grid-cols-1', 'es:grid-rows-[auto_minmax(0,1fr)_auto]')}
+					contentClassName={clsx('es:multi-select-track es:grid es:max-h-[inherit] es:grid-cols-1', 'es:grid-rows-[auto_minmax(0,1fr)_auto]')}
 					className={({ isEntering, isExiting }) =>
 						clsx(
 							selectPopoverClass,

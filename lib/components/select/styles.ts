@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { fieldSizes } from '../input-field/styles';
 
 export const selectPopoverClass = ['es:font-sans es:popover-surface', 'es:max-w-320 es:min-w-220', 'es:w-(--select-width)'];
-const selectListBaseClass = 'es:flex es:h-full es:flex-col es:gap-px es:overflow-y-auto es:any-focus:outline-hidden';
+const selectListBaseClass = 'es:menu-track es:h-full es:overflow-y-auto es:any-focus:outline-hidden';
 export const selectListClass = clsx(selectListBaseClass, 'es:p-4');
 export const searchableSelectListClass = clsx(selectListBaseClass, 'es:px-4 es:pt-2 es:pb-4');
 // Match the compact empty state (29px icon + 16px padding) and list padding (6px).

@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { cva } from 'class-variance-authority';
+import { highlightFocusedOption, moveMenuHighlight } from '../menu-highlight';
 import clsx from 'clsx';
 import { useAsyncList } from 'react-stately';
 import { ComboBox, Group, Input, Label, ListBox, ListBoxItem } from 'react-aria-components';
@@ -268,7 +269,7 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 
 					{suggestionList.items.length > 0 && !suggestionList.isLoading ? (
 						<>
-							<ListBox<LinkSuggestionItem> className='es:flex es:flex-col es:gap-px es:p-4 es:outline-hidden'>
+							<ListBox<LinkSuggestionItem> className='es:menu-track es:p-4 es:outline-hidden'>
 								{(item) => {
 									const title = item.label;
 									const itemUrl = item.value;
@@ -288,14 +289,21 @@ export const LinkInput = (props: Prettify<LinkInputProps>) => {
 										<ListBoxItem
 											id={item.value || randomId(8)}
 											className={clsx(
-												'es:flex es:min-h-32 es:items-center es:gap-6 es:rounded-[calc(var(--es-radius-12)-4px)] es:px-8 es:py-4 es:text-gray-1100 es:transition',
+												'es:flex es:min-h-32 es:items-center es:gap-6 es:rounded-[calc(var(--es-radius-12)-4px)] es:px-8 es:py-4 es:text-gray-1100',
 												'es:inset-ring-0 es:focus-visible:inset-ring es:focus-visible:inset-ring-on-accent/35 es:any-focus:outline-hidden',
-												'es:hover:bg-color-1100 es:hover:text-on-accent es:focus:bg-color-1100 es:focus:text-on-accent',
+												'es:hover:text-on-accent es:focus-visible:text-on-accent',
 											)}
+											onHoverStart={(event) => moveMenuHighlight(event.target)}
 											textValue={itemUrl}
 										>
-											{({ isSelected }) => (
+											{({ isSelected, isFocusVisible }) => (
 												<>
+													{isFocusVisible && (
+														<span
+															hidden
+															ref={highlightFocusedOption}
+														/>
+													)}
 													<RichLabel
 														icon={typeIcon}
 														label={title}
