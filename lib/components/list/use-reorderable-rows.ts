@@ -15,17 +15,18 @@ export const useReorderableRows = <Item extends object>(items: readonly Item[]) 
 		return row;
 	});
 	let nextId = snapshot.nextId;
-	const rows = items.map((item, index) => {
+	const rows = [];
+	for (const [index, item] of items.entries()) {
 		const previous = snapshot.rows[index];
 		const row = matched[index];
 		if (row) {
-			return row;
+			rows.push(row);
+		} else if (items.length === snapshot.rows.length && previous && available.delete(previous)) {
+			rows.push({ id: previous.id, item });
+		} else {
+			rows.push({ id: String(nextId++), item });
 		}
-		if (items.length === snapshot.rows.length && previous && available.delete(previous)) {
-			return { id: previous.id, item };
-		}
-		return { id: String(nextId++), item };
-	});
+	}
 	setSnapshot({ items, rows, nextId });
 	return rows;
 };

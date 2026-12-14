@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { clsx } from 'clsx';
-import { type ComponentPropsWithoutRef, type ReactNode, useContext, useEffect, useState } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { Disclosure as AriaDisclosure, DisclosureGroup as AriaDisclosureGroup, DisclosureGroupStateContext, DisclosurePanel, Label } from 'react-aria-components';
 import { dropdownCaret } from '../../icons/internal';
 import { isString } from '../../utilities/es-dash';
@@ -92,14 +92,20 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 	const group = useContext(DisclosureGroupStateContext);
 	const [openStandalone, setOpenStandalone] = useState(open);
 
-	const closeWhenDisabled = !group && Boolean(disabled || other.isDisabled) && openStandalone;
+	const wasOpen = useRef(open);
+	const disabledStandalone = !group && Boolean(disabled || other.isDisabled);
+	if (disabledStandalone && openStandalone) {
+		setOpenStandalone(false);
+	}
+
 	useEffect(() => {
-		if (closeWhenDisabled) {
-			setOpenStandalone(false);
+		const closedByDisable = disabledStandalone && wasOpen.current;
+		wasOpen.current = openStandalone;
+		if (closedByDisable) {
 			onOpenChange?.(false);
 			onExpandedChange?.(false);
 		}
-	}, [closeWhenDisabled, onOpenChange, onExpandedChange]);
+	}, [disabledStandalone, openStandalone, onOpenChange, onExpandedChange]);
 
 	if (hidden) {
 		return null;
@@ -108,7 +114,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 	return (
 		<AriaDisclosure
 			{...other}
-			isExpanded={openStandalone && !closeWhenDisabled}
+			isExpanded={openStandalone}
 			isDisabled={disabled || other.isDisabled}
 			onExpandedChange={(nextOpen) => {
 				if (!group) {
