@@ -258,12 +258,18 @@
 @plugin 'tailwindcss-react-aria-components';
 
 @utility focus-highlight {
-	@apply es:outline-color-900 es:focus-visible:outline-2 es:focus-visible:outline-offset-2 es:focus-visible:outline-solid;
+	&:is([data-focus-visible], :not([data-focused]):focus-visible) {
+		@apply es:outline-color-900 es:outline-2 es:outline-offset-2 es:outline-solid;
+	}
+
+	&[data-focused]:not([data-focus-visible]) {
+		@apply es:outline-hidden;
+	}
 }
 
 @utility popover-surface {
 	@apply es:[--es-uic-popover-edge:light-dark(rgb(0_0_0/0.06),rgb(255_255_255/0.2))] es:[--es-uic-popover-surface:light-dark(color-mix(in_oklab,var(--es-uic-canvas)_90%,transparent),color-mix(in_oklab,var(--es-uic-gray-100)_85%,transparent))];
-	@apply es:rounded-12 es:bg-(--es-uic-popover-surface) es:outline es:outline-(--es-uic-popover-edge);
+	@apply es:rounded-12 es:bg-(--es-uic-popover-surface) es:outline-solid es:outline-1 es:outline-(--es-uic-popover-edge);
 	@apply es:drop-shadow-[0_8px_20px_light-dark(rgb(0_0_0/0.12),rgb(0_0_0/0.5))];
 	@apply es:backdrop-blur-md;
 }

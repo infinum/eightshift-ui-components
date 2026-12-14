@@ -3,6 +3,12 @@
 @import 'tailwindcss' prefix(es) source(none);
 
 @import './radii.css';
+@import './wp-compat.css';
+
+/* Only the standalone entry uses layered utilities. */
+body.wp-admin a:any-link:is([class^='es:'], [class*=' es:']) {
+	color: revert-layer;
+}
 
 :where(:root) {
 	color-scheme: light dark;
