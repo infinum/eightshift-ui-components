@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 This projects adheres to [Semantic Versioning](https://semver.org/) and [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## [Unreleased]
+## [9.0.3] - 2026-12-14
 
 ### Fixed
 
@@ -875,6 +875,7 @@ Co-authored with @piqusy
 ## [1.0.0] - 2024-06-20
 - Initial release
 
+[9.0.3]: https://github.com/infinum/eightshift-ui-components/compare/9.0.2...9.0.3
 [9.0.2]: https://github.com/infinum/eightshift-ui-components/compare/9.0.1...9.0.2
 [9.0.1]: https://github.com/infinum/eightshift-ui-components/compare/9.0.0...9.0.1
 [9.0.0]: https://github.com/infinum/eightshift-ui-components/compare/8.5.0...9.0.0
