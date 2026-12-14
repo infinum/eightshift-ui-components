@@ -15,7 +15,7 @@ export const sliderTrackSurface = (active: boolean, disabled: boolean) =>
 
 export const sliderThumbSurface = (disabled: boolean) =>
 	clsx(
-		'es:z-20 es:size-22 es:shrink-0 es:rounded-full es:outline-hidden es:focus-highlight',
+		'es:z-20 es:size-22 es:shrink-0 es:rounded-full es:focus-highlight es:outline-hidden',
 		disabled && 'es:bg-canvas es:inset-ring es:inset-ring-gray-300',
 		!disabled &&
 			'es:cursor-grab es:bg-[light-dark(oklch(from_var(--es-uic-color-900)_98%_calc(c/2)_h),var(--es-uic-color-100))] es:dragging:cursor-grabbing es:dragging:bg-[light-dark(oklch(from_var(--es-uic-color-900)_95%_calc(c*0.6)_h),var(--es-uic-color-200))]',
