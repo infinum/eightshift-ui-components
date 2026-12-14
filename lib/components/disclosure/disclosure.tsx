@@ -175,7 +175,7 @@ export const Disclosure = (props: Prettify<DisclosureProps>) => {
 									tooltip={isOpen ? __('Close', 'eightshift-ui-components') : __('Open', 'eightshift-ui-components')}
 									aria-label={isString(label) && label ? label : undefined}
 									className={clsx(
-										'es:size-26! es:rounded-6! es:duration-400 es:ease-spring-bouncier es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-plus',
+										'es:size-26! es:rounded-full! es:duration-400 es:ease-spring-bouncier es:icon:size-16! es:icon:stroke-[1.6] es:icon:transition-plus',
 										isOpen && 'es:icon:-scale-y-100 es:icon:text-gray-1000',
 										!isOpen && 'es:icon:text-gray-900',
 									)}

@@ -16,7 +16,7 @@ The base `List` is headless: it does not render a `<ul>` or `<ol>`. Supply your 
 
 `List.Editable` and `List.Reorderable` show a subtle 1px divider between items by default, with 2px of space on each side. Expanded `List.Editable` rows do not add a separate divider below their content. Pass `dividers={false}` to `List.Reorderable` to hide the lines and leave a 2px gap between rows.
 
-`List.Editable` uses a 26px expand button centered in a 32px slot, matching `Disclosure`. Header and row actions use the same 4px gap. It uses primary buttons for its built-in **Add item** actions. Use `addButton` to supply a custom button.
+`List.Editable` uses a circular 26px expand button centered in a 32px slot, matching `Disclosure`. Header and row actions use the same 4px gap. It uses primary buttons for its built-in **Add item** actions. Use `addButton` to supply a custom button.
 
 Use the item menu’s **Remove** action in `List.Editable`. Dragging only reorders items, so `noDragToRemove` is deprecated and has no effect. `DraggableListItemHandle` is no longer needed for `List.Reorderable`; the list renders its own handles.
 
