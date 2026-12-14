@@ -620,7 +620,7 @@ function GalleryPreview({ value }: { value: ResponsiveValue }) {
 				{(['mobile', 'tablet', 'desktop'] as const).map((device) => {
 					const mobileFirst = (device === 'desktop' && value.desktop) || (device !== 'mobile' && value.tablet);
 					const desktopFirst = (device === 'mobile' && value['max-tablet']) || (device !== 'desktop' && value['max-desktop']);
-					const columns = Number((value._desktopFirst ? desktopFirst : mobileFirst) || value['_default'] || '1');
+					const columns = Number((value['_desktopFirst'] ? desktopFirst : mobileFirst) || value['_default'] || '1');
 					return (
 						<div
 							key={device}
